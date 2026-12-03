@@ -800,7 +800,7 @@ function makeQ(it){const c=byId[it.id];if(it.m==='mcfr'||it.m==='mcau')return {o
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='55ac5c0e5a';
+const AKV='4f459f7214';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null;
 const AKLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const jget=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' · '+r.status);return r.json()};
@@ -1657,7 +1657,7 @@ const kKopya=t=>{try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}};
 /* Konuşma ortağı: Claude ya da ChatGPT (Osman, 3 Aralık: Claude limiti bitince ChatGPT). Seçim cihazda: ak-konus-ai.
    ChatGPT projesine metin dosyası eklenemiyor ve sesli mod proje dosyalarını okumayabiliyor: bu yüzden kısa durum metni
    (kaynak/konusma/chatgpt-durum.md, gizli depo; araclar/konusma_durum.py yazar) her ChatGPT konuşmasının ilk mesajına konur. */
-const KGPTW='https://chatgpt.com/';
+const KGPTW='https://chatgpt.com/g/g-p-6b0cb18da8d081918cc9e59193de2ca8/project';   // ChatGPT projesi: Fransızca Konuşma (İlknur)
 const kAI=()=>AKLS.get('ak-konus-ai','claude')==='gpt'?'gpt':'claude',kAd=ai=>ai==='gpt'?'ChatGPT':'Claude';
 let KGPTD=null;
 async function kGptYukle(){if(KGPTD)return KGPTD;try{if(GH.ok()){const x=await GH.raw('kaynak/konusma/chatgpt-durum.md');if(x){KGPTD=x;AKLS.set('ak-gpt-durum',x)}}}catch(e){}
@@ -1681,7 +1681,7 @@ function konusGit(o){o=Object.assign({tur:'genel'},o);o.mesaj=kMesaj(o.mesaj);{c
    <div class="seg k-ai" role="group" aria-label="Konuşma ortağı"><button data-ai="claude" aria-pressed="${!gpt}">Claude</button><button data-ai="gpt" aria-pressed="${gpt}">ChatGPT</button></div>
    <p>Şimdi ${kAd(ai)} uygulamasına geçeceksin. Orada yapacakların:</p>
    ${gpt?`<ol class="k-adim">
-    <li>ChatGPT açılır. <b>Projects → Fransızca Konuşma (İlknur)</b> → <b>yeni sohbet</b>.</li>
+    <li><b>Fransızca Konuşma (İlknur)</b> projesi açılır; projede <b>yeni sohbet</b> başlat. Açılmazsa: ChatGPT'de <b>Projects → Fransızca Konuşma (İlknur)</b>.</li>
     <li>Mesaj kutusuna <b>yapıştır</b> ve gönder (uzun bir mesaj: senin durumun ve görev panoda hazır). ChatGPT yalnız <b>"Hazırım."</b> yazar.</li>
     <li><b>Aynı sohbette</b> ses düğmesine bas ve konuş${sinav?'. Bu bir <b>sınav</b>: ipucu yok, Türkçe yardım yok':''}. Her cevapta 2–3 cümle. 10–15 dakika.</li>
     <li>Bitince <b>sesi kapat</b> ve <b>"rapor" yaz</b> (sesli değil, yazıyla).</li>
@@ -2212,5 +2212,5 @@ document.addEventListener('keydown',e=>{if(tab!=='tekrar'||S.view!=='session'||e
 window.addEventListener('hashchange',()=>{if(/^#(tekrar|oku|ders|sinav|ilerleme)$/.test(location.hash)&&location.hash.slice(1)!==tab)setTab(location.hash.slice(1))});
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=55ac5c0e5a').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=4f459f7214').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
