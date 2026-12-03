@@ -3,10 +3,10 @@
  "surum": 2,
  "unite": 9,
  "baslik": "Ünite 9 · İnsanları ve kıyafetleri anlatmak",
- "durum": "aktif",
- "bekle_baslik": "Ünite 10 hazırlanıyor",
- "ozet": "",
- "not": "Her konuda önce videoyu izle, sonra dersi oku. Bölümler sırayla açılır; istersen ileri bir bölümü erkenden açabilirsin.",
+ "durum": "bekle",
+ "bekle_baslik": "Genel A1 hazırlanıyor",
+ "ozet": "Ünite 9 bitti: ödev 42,5/55, test 41/52.",
+ "not": "Bu arada istersen: Ünite 9 değerlendirmesindeki iki desen için kısa tekrar ve Claude ile bir konuşma.",
  "bekle": [
   {
    "id": "b-kart",
@@ -16,27 +16,35 @@
    "ac": "kart"
   },
   {
-   "id": "b-u8kon",
-   "tur": "konusma",
-   "ad": "Claude ile konuş: çocukluğunu ve geçen hafta sonunu anlat",
-   "not": "Quand j'étais petite, j'habitais… Le week-end dernier, je suis allée…",
-   "dk": 10,
-   "ac": "claude:gecmis"
-  },
-  {
-   "id": "b-u8yol",
+   "id": "b9-b1",
    "tur": "alistirma",
-   "ad": "Tekrar: emir kipi -ez (yol tarifi)",
-   "not": "tournez, allez, traversez",
-   "dk": 10,
-   "ac": "calisma:u08-calisma#c,d"
+   "ad": "Tekrar: être mi, avoir mı, porter mı? (Çalışma kitabı B1)",
+   "not": "Elle est calme · Elle a les cheveux courts",
+   "ac": "calisma:u09-calisma#b1",
+   "dk": 10
   },
   {
-   "id": "b-sayi",
-   "tur": "dinleme",
-   "ad": "Sayı dinle",
-   "dk": 5,
-   "ac": "sayi"
+   "id": "b9-d2",
+   "tur": "alistirma",
+   "ad": "Tekrar: uyumu yap (Çalışma kitabı D2)",
+   "not": "erkek → grand, bavard · kadın → grande, bavarde",
+   "ac": "calisma:u09-calisma#d2",
+   "dk": 10
+  },
+  {
+   "id": "b9-kon",
+   "tur": "konusma",
+   "ad": "Claude ile konuş: aileni anlat (erkekler eril!)",
+   "not": "Her cevaba ikinci cümle: parce que…",
+   "ac": "claude:aile",
+   "dk": 15
+  },
+  {
+   "id": "b9-ser",
+   "tur": "kart",
+   "ad": "Serbest çalış: Ünite 9 kartları",
+   "ac": "serbest:9",
+   "dk": 15
   }
  ],
  "bolumler": [
