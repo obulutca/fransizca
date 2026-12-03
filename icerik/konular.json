@@ -1355,6 +1355,186 @@
    ]
   },
   {
+   "id": "ev",
+   "ad": "Ev ve ev işleri",
+   "ozet": "odalar, eşyalar; il y a, sur, au … étage",
+   "grup": "Ünite 10 · Genel A1",
+   "ders": [
+    {
+     "dosya": "u10-genel-a1.md",
+     "b": "b2",
+     "ad": "Konu 2 · Ev: odalar, eşyalar, ev işleri"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u10-calisma",
+     "bolum": "b1",
+     "ad": "B1. Ev: kelimeler"
+    },
+    {
+     "id": "u10-calisma",
+     "bolum": "b2",
+     "ad": "B2. Evde: cümleler"
+    }
+   ]
+  },
+  {
+   "id": "is_okul",
+   "ad": "İş ve okul",
+   "ozet": "meslek, şirket, maaş, iş arama",
+   "grup": "Ünite 10 · Genel A1",
+   "ders": [
+    {
+     "dosya": "u10-genel-a1.md",
+     "b": "b3",
+     "ad": "Konu 3 · İş ve okul; savoir mı, connaître mı?"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u10-calisma",
+     "bolum": "c1",
+     "ad": "C1. İş ve okul"
+    }
+   ]
+  },
+  {
+   "id": "savoir_connaitre",
+   "ad": "savoir mı, connaître mı?",
+   "ozet": "bilgi / beceri ↔ kişi / yer",
+   "grup": "Ünite 10 · Genel A1",
+   "ders": [
+    {
+     "dosya": "u10-genel-a1.md",
+     "b": "b3",
+     "ad": "Konu 3 · İş ve okul; savoir mı, connaître mı?"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u10-calisma",
+     "bolum": "c2",
+     "ad": "C2. savoir mı, connaître mı?"
+    }
+   ]
+  },
+  {
+   "id": "bos_zaman",
+   "ad": "Boş zaman, spor, tatil",
+   "ozet": "jouer au / du, faire du; sıklık zarfları",
+   "grup": "Ünite 10 · Genel A1",
+   "ders": [
+    {
+     "dosya": "u10-genel-a1.md",
+     "b": "b4",
+     "ad": "Konu 4 · Boş zaman, spor ve tatil; jouer au / du, faire du; ne sıklıkla?"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u10-calisma",
+     "bolum": "d1",
+     "ad": "D1. Boş zaman: jouer, faire"
+    },
+    {
+     "id": "u10-calisma",
+     "bolum": "d2",
+     "ad": "D2. Tatil ve sıklık"
+    }
+   ]
+  },
+  {
+   "id": "yemek",
+   "ad": "Yemek, sofra, alışveriş",
+   "ozet": "du / de la, restoran, ödeme",
+   "grup": "Ünite 10 · Genel A1",
+   "ders": [
+    {
+     "dosya": "u10-genel-a1.md",
+     "b": "b5",
+     "ad": "Konu 5 · Yemek, sofra ve alışveriş"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u10-calisma",
+     "bolum": "e1",
+     "ad": "E1. Yemek ve sofra"
+    },
+    {
+     "id": "u10-calisma",
+     "bolum": "e2",
+     "ad": "E2. Restoranda ve kasada"
+    }
+   ]
+  },
+  {
+   "id": "vucut_hava",
+   "ad": "Vücut, sağlık, hava",
+   "ozet": "avoir mal au, se sentir; mevsimler",
+   "grup": "Ünite 10 · Genel A1",
+   "ders": [
+    {
+     "dosya": "u10-genel-a1.md",
+     "b": "b6",
+     "ad": "Konu 6 · Vücut ve sağlık; hava ve mevsimler"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u10-calisma",
+     "bolum": "f",
+     "ad": "F. Vücut, sağlık, hava"
+    }
+   ]
+  },
+  {
+   "id": "aile_sehir",
+   "ad": "Aile, kimlik, şehir, ülkeler",
+   "ozet": "oncle, tante; quartier; milliyetler",
+   "grup": "Ünite 10 · Genel A1",
+   "ders": [
+    {
+     "dosya": "u10-genel-a1.md",
+     "b": "b7",
+     "ad": "Konu 7 · Aile, kimlik, şehir ve ülkeler"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u10-calisma",
+     "bolum": "g1",
+     "ad": "G1. Aile ve kimlik"
+    },
+    {
+     "id": "u10-calisma",
+     "bolum": "g2",
+     "ad": "G2. Şehir ve ülkeler"
+    }
+   ]
+  },
+  {
+   "id": "uzun_cevap",
+   "ad": "Uzun cevap",
+   "ozet": "cevap + parce que + par exemple",
+   "grup": "Ünite 10 · Genel A1",
+   "ders": [
+    {
+     "dosya": "u10-genel-a1.md",
+     "b": "b8",
+     "ad": "Konu 8 · Küçük kelimeler ve uzun cevap"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u10-calisma",
+     "bolum": "h",
+     "ad": "H. Kalıplar ve uzun cevap"
+    }
+   ]
+  },
+  {
    "id": "dinleme_sayi",
    "ad": "Dinlemede sayılar",
    "ozet": "fiyat, saat, tarih, telefon: sayı bitene kadar yazma",

@@ -1,396 +1,352 @@
 {
  "aciklama": "Çalış ekranının planı (Adım 10: gün yok, bölüm var). surum 2. durum: \"bekle\" (yeni ünite için \"geçelim\" bekleniyor; bekle listesi serbest öneri) ya da \"aktif\" (bolumler: [{id, ad, ozet, kart: [kart etiketi…], isler: [{id, tur, ad, ac, dk, not}]}]). Bölümler sırayla açılır; İlknur onaylı olarak erken açabilir, geri kilitleyebilir. Kilitli bölümün kart etiketleri yeni kart sırasına girmez. tur: ders | video | kelime | alistirma | kart | dinleme | konusma | odev | test. ac: ders:<dosya.md>#bN | calisma:<id>#a[,b] | kart:<etiket,…> | sinav:<id> | oku | sayi | telaffuz | serbest:<ünite> | kart | claude:<senaryo> = Claude konuşma projesini açar (aile, magaza, gecmis, yol, doktor, market, tcf1, tcf2 ya da boş = Başla); rapor eklenince biter.",
  "surum": 2,
- "unite": 9,
- "baslik": "Ünite 9 · İnsanları ve kıyafetleri anlatmak",
- "durum": "bekle",
- "bekle_baslik": "Genel A1 hazırlanıyor",
- "ozet": "Ünite 9 bitti. Değerlendirme İlerleme sekmesinde.",
- "not": "Bu arada istersen: Ünite 9 değerlendirmesindeki iki desen için kısa tekrar ve Claude ile bir konuşma.",
- "bekle": [
-  {
-   "id": "b-kart",
-   "tur": "kart",
-   "ad": "Kartlar: günlük tekrar + hata kartları",
-   "dk": 10,
-   "ac": "kart"
-  },
-  {
-   "id": "b9-b1",
-   "tur": "alistirma",
-   "ad": "Tekrar: être mi, avoir mı, porter mı? (Çalışma kitabı B1)",
-   "not": "Elle est calme · Elle a les cheveux courts",
-   "ac": "calisma:u09-calisma#b1",
-   "dk": 10
-  },
-  {
-   "id": "b9-d2",
-   "tur": "alistirma",
-   "ad": "Tekrar: uyumu yap (Çalışma kitabı D2)",
-   "not": "erkek → grand, bavard · kadın → grande, bavarde",
-   "ac": "calisma:u09-calisma#d2",
-   "dk": 10
-  },
-  {
-   "id": "b9-kon",
-   "tur": "konusma",
-   "ad": "Claude ile konuş: aileni anlat (erkekler eril!)",
-   "not": "Her cevaba ikinci cümle: parce que…",
-   "ac": "claude:aile",
-   "dk": 15
-  },
-  {
-   "id": "b9-ser",
-   "tur": "kart",
-   "ad": "Serbest çalış: Ünite 9 kartları",
-   "ac": "serbest:9",
-   "dk": 15
-  }
- ],
+ "unite": 10,
+ "baslik": "Ünite 10 · Genel A1: kelime ve konuşma",
+ "durum": "aktif",
+ "bekle_baslik": "Ünite 11 hazırlanıyor",
+ "ozet": "",
+ "not": "Bu ünite kelime ve konuşma ağırlıklı. Her bölümde önce videoyu izle, kelime tablosunu sesli oku, sonra Claude ile konuş. Konuşma işini raporu beklemeden ⏳ ile geçebilirsin.",
+ "bekle": [],
  "bolumler": [
   {
-   "id": "u9b1",
-   "ad": "Başlangıç: kelimeler ve Ünite 8 tekrarı",
-   "ozet": "yeni kelimeler, aynı sesli sonlar",
+   "id": "u10b1",
+   "ad": "Başlangıç: Ünite 9'dan kalan iki desen",
+   "ozet": "erkek mi kadın mı, être mi avoir mı",
    "kart": [
-    "duzelt9"
+    "tekrar10"
    ],
    "isler": [
     {
-     "id": "u9-1a",
+     "id": "u10-1a",
      "tur": "kelime",
-     "ad": "Yeni kelimeler (hepsine bir göz at, sesli dinle)",
-     "ac": "ders:u09-sifatlar-tanimlama.md#b0",
-     "dk": 25
+     "ad": "Ünitenin kelimeleri: genel bakış ve hatırlatma",
+     "ac": "ders:u10-genel-a1.md#b0",
+     "dk": 10
     },
     {
-     "id": "u9-1b",
+     "id": "u10-1b",
      "tur": "ders",
-     "ad": "Konu 1: Ünite 8'den kalan, aynı sesli sonlar",
-     "ac": "ders:u09-sifatlar-tanimlama.md#b1",
-     "dk": 15,
-     "not": "video + Kendini dene"
+     "ad": "Konu 1: erkek mi kadın mı, être mi avoir mı?",
+     "ac": "ders:u10-genel-a1.md#b1",
+     "dk": 20
     },
     {
-     "id": "u9-1c",
+     "id": "u10-1c",
      "tur": "alistirma",
      "ad": "Çalışma kitabı A",
-     "ac": "calisma:u09-calisma#a",
-     "dk": 10
+     "ac": "calisma:u10-calisma#a",
+     "dk": 15
     },
     {
-     "id": "u9-1d",
+     "id": "u10-1d",
      "tur": "kart",
-     "ad": "Tekrar kartları (Ü8 düzeltmeleri)",
-     "ac": "kart:duzelt9",
+     "ad": "Tekrar kartları (Ü9 düzeltmeleri)",
+     "ac": "kart:tekrar10",
      "dk": 5
     }
    ]
   },
   {
-   "id": "u9b2",
-   "ad": "Dış görünüş",
-   "ozet": "être grand, avoir les cheveux longs",
+   "id": "u10b2",
+   "ad": "Ev, odalar, ev işleri",
+   "ozet": "30 kelime · il y a, sur, sous, au … étage",
    "kart": [
-    "tanim"
+    "ev"
    ],
    "isler": [
     {
-     "id": "u9-2a",
+     "id": "u10-2a",
      "tur": "ders",
-     "ad": "Konu 2: insanları tanımlamak",
-     "ac": "ders:u09-sifatlar-tanimlama.md#b2",
-     "dk": 30,
-     "not": "önce video"
+     "ad": "Konu 2: ev",
+     "ac": "ders:u10-genel-a1.md#b2",
+     "dk": 30
     },
     {
-     "id": "u9-2b",
+     "id": "u10-2b",
      "tur": "alistirma",
      "ad": "Çalışma kitabı B1–B2",
-     "ac": "calisma:u09-calisma#b1,b2",
+     "ac": "calisma:u10-calisma#b1,b2",
      "dk": 20
     },
     {
-     "id": "u9-2c",
+     "id": "u10-2c",
      "tur": "kart",
-     "ad": "Dış görünüş kartları",
-     "ac": "kart:tanim",
+     "ad": "Ev kartları",
+     "ac": "kart:ev",
+     "dk": 10
+    },
+    {
+     "id": "u10-2d",
+     "tur": "dinleme",
+     "ad": "Hikâye: *Les trois petits cochons*",
+     "ac": "oku",
      "dk": 15
+    },
+    {
+     "id": "u10-2e",
+     "tur": "konusma",
+     "ad": "Claude ile konuş: kiralık daireye bakmak",
+     "ac": "claude:ev",
+     "dk": 15,
+     "not": "sen soru sor: kat, oda, kira, ısınma"
     }
    ]
   },
   {
-   "id": "u9b3",
-   "ad": "Karakter ve duygular",
-   "ozet": "zıt çiftler, un peu / très / trop",
+   "id": "u10b3",
+   "ad": "İş ve okul; savoir mı, connaître mı?",
+   "ozet": "30 kelime · savoir / connaître",
    "kart": [
-    "karakter"
+    "isokul"
    ],
    "isler": [
     {
-     "id": "u9-3a",
+     "id": "u10-3a",
      "tur": "ders",
-     "ad": "Konu 3: karakter ve duygular",
-     "ac": "ders:u09-sifatlar-tanimlama.md#b3",
-     "dk": 25,
-     "not": "önce video"
+     "ad": "Konu 3: iş, okul, savoir / connaître",
+     "ac": "ders:u10-genel-a1.md#b3",
+     "dk": 30
     },
     {
-     "id": "u9-3b",
+     "id": "u10-3b",
      "tur": "alistirma",
      "ad": "Çalışma kitabı C1–C2",
-     "ac": "calisma:u09-calisma#c1,c2",
-     "dk": 15
+     "ac": "calisma:u10-calisma#c1,c2",
+     "dk": 20
     },
     {
-     "id": "u9-3c",
+     "id": "u10-3c",
      "tur": "kart",
-     "ad": "Karakter kartları",
-     "ac": "kart:karakter",
+     "ad": "İş ve okul kartları",
+     "ac": "kart:isokul",
+     "dk": 10
+    },
+    {
+     "id": "u10-3d",
+     "tur": "konusma",
+     "ad": "Claude ile konuş: iş görüşmesi provası",
+     "ac": "claude:is",
      "dk": 15
     }
    ]
   },
   {
-   "id": "u9b4",
-   "ad": "Sıfat uyumu ve yeri",
-   "ozet": "heureuse, belle; une robe rouge, un vieil ami",
+   "id": "u10b4",
+   "ad": "Boş zaman, spor, tatil",
+   "ozet": "32 kelime · jouer au / du, faire du, sıklık",
    "kart": [
-    "uyum9"
+    "bos"
    ],
    "isler": [
     {
-     "id": "u9-4a",
+     "id": "u10-4a",
      "tur": "ders",
-     "ad": "Konu 4: düzensiz dişiller ve çoğullar",
-     "ac": "ders:u09-sifatlar-tanimlama.md#b4",
-     "dk": 25
+     "ad": "Konu 4: boş zaman ve tatil",
+     "ac": "ders:u10-genel-a1.md#b4",
+     "dk": 30
     },
     {
-     "id": "u9-4b",
-     "tur": "ders",
-     "ad": "Konu 5: sıfat önde mi arkada mı?",
-     "ac": "ders:u09-sifatlar-tanimlama.md#b5",
-     "dk": 20
-    },
-    {
-     "id": "u9-4c",
+     "id": "u10-4b",
      "tur": "alistirma",
      "ad": "Çalışma kitabı D1–D2",
-     "ac": "calisma:u09-calisma#d1,d2",
-     "dk": 15
+     "ac": "calisma:u10-calisma#d1,d2",
+     "dk": 20
     },
     {
-     "id": "u9-4d",
+     "id": "u10-4c",
+     "tur": "kart",
+     "ad": "Boş zaman kartları",
+     "ac": "kart:bos",
+     "dk": 10
+    },
+    {
+     "id": "u10-4d",
+     "tur": "dinleme",
+     "ad": "Hikâye: *Loisirs : programme d'hiver*",
+     "ac": "oku",
+     "dk": 10
+    },
+    {
+     "id": "u10-4e",
+     "tur": "konusma",
+     "ad": "Claude ile konuş: boş zamanın ve son tatilin",
+     "ac": "claude:bos",
+     "dk": 15
+    }
+   ]
+  },
+  {
+   "id": "u10b5",
+   "ad": "Yemek, sofra, alışveriş",
+   "ozet": "30 kelime · du / de la, helal, ödeme",
+   "kart": [
+    "yemek"
+   ],
+   "isler": [
+    {
+     "id": "u10-5a",
+     "tur": "ders",
+     "ad": "Konu 5: yemek ve alışveriş",
+     "ac": "ders:u10-genel-a1.md#b5",
+     "dk": 25
+    },
+    {
+     "id": "u10-5b",
      "tur": "alistirma",
      "ad": "Çalışma kitabı E1–E2",
-     "ac": "calisma:u09-calisma#e1,e2",
+     "ac": "calisma:u10-calisma#e1,e2",
      "dk": 15
     },
     {
-     "id": "u9-4e",
+     "id": "u10-5c",
      "tur": "kart",
-     "ad": "Uyum ve yer kartları",
-     "ac": "kart:uyum9",
+     "ad": "Yemek kartları",
+     "ac": "kart:yemek",
+     "dk": 10
+    },
+    {
+     "id": "u10-5d",
+     "tur": "konusma",
+     "ad": "Claude ile konuş: restoranda",
+     "ac": "claude:restoran",
+     "dk": 15
+    }
+   ]
+  },
+  {
+   "id": "u10b6",
+   "ad": "Vücut, sağlık, hava",
+   "ozet": "20 kelime · avoir mal au, se sentir, mevsimler",
+   "kart": [
+    "saglik"
+   ],
+   "isler": [
+    {
+     "id": "u10-6a",
+     "tur": "ders",
+     "ad": "Konu 6: vücut, sağlık, hava",
+     "ac": "ders:u10-genel-a1.md#b6",
+     "dk": 20
+    },
+    {
+     "id": "u10-6b",
+     "tur": "alistirma",
+     "ad": "Çalışma kitabı F",
+     "ac": "calisma:u10-calisma#f",
+     "dk": 15
+    },
+    {
+     "id": "u10-6c",
+     "tur": "kart",
+     "ad": "Sağlık ve hava kartları",
+     "ac": "kart:saglik",
+     "dk": 5
+    },
+    {
+     "id": "u10-6d",
+     "tur": "konusma",
+     "ad": "Claude ile konuş: doktorda",
+     "ac": "claude:doktor",
      "dk": 10
     }
    ]
   },
   {
-   "id": "u9b5",
-   "ad": "Kıyafet ve renkler",
-   "ozet": "porter / mettre; une robe noire",
+   "id": "u10b7",
+   "ad": "Aile, kimlik, şehir, ülkeler",
+   "ozet": "42 kelime · TCF görev 1",
    "kart": [
-    "kiyafet",
-    "renk"
+    "sehir"
    ],
    "isler": [
     {
-     "id": "u9-5a",
+     "id": "u10-7a",
      "tur": "ders",
-     "ad": "Konu 6: kıyafet ve renkler",
-     "ac": "ders:u09-sifatlar-tanimlama.md#b6",
-     "dk": 30,
-     "not": "iki video"
+     "ad": "Konu 7: aile, kimlik, şehir, ülkeler",
+     "ac": "ders:u10-genel-a1.md#b7",
+     "dk": 30
     },
     {
-     "id": "u9-5b",
+     "id": "u10-7b",
      "tur": "alistirma",
-     "ad": "Çalışma kitabı F1–F3",
-     "ac": "calisma:u09-calisma#f1,f2,f3",
+     "ad": "Çalışma kitabı G1–G2",
+     "ac": "calisma:u10-calisma#g1,g2",
      "dk": 20
     },
     {
-     "id": "u9-5c",
+     "id": "u10-7c",
      "tur": "kart",
-     "ad": "Kıyafet ve renk kartları",
-     "ac": "kart:kiyafet,renk",
-     "dk": 20
+     "ad": "Aile ve şehir kartları",
+     "ac": "kart:sehir",
+     "dk": 10
     },
     {
-     "id": "u9-5d",
+     "id": "u10-7d",
      "tur": "dinleme",
-     "ad": "Hikâye: *Cendrillon*",
-     "ac": "oku",
-     "dk": 15,
-     "not": "önce dinle, sonra oku"
-    }
-   ]
-  },
-  {
-   "id": "u9b6",
-   "ad": "Karşılaştırma",
-   "ozet": "plus / moins / aussi … que, meilleur",
-   "kart": [
-    "karsilastirma"
-   ],
-   "isler": [
-    {
-     "id": "u9-6a",
-     "tur": "ders",
-     "ad": "Konu 7: karşılaştırma",
-     "ac": "ders:u09-sifatlar-tanimlama.md#b7",
-     "dk": 25
-    },
-    {
-     "id": "u9-6b",
-     "tur": "alistirma",
-     "ad": "Çalışma kitabı G",
-     "ac": "calisma:u09-calisma#g",
-     "dk": 15
-    },
-    {
-     "id": "u9-6c",
-     "tur": "kart",
-     "ad": "Karşılaştırma kartları",
-     "ac": "kart:karsilastirma",
-     "dk": 5
-    },
-    {
-     "id": "u9-6d",
-     "tur": "konusma",
-     "ad": "Claude ile konuş: aileni anlat ve karşılaştır",
-     "ac": "claude:aile",
-     "dk": 15,
-     "not": "bitince \"rapor\" de, raporu Konuşma pratiği'ne ekle"
-    }
-   ]
-  },
-  {
-   "id": "u9b7",
-   "ad": "Kanada'da kış ve mağaza",
-   "ozet": "Je cherche…, Quelle taille ?, très / trop",
-   "kart": [
-    "magaza"
-   ],
-   "isler": [
-    {
-     "id": "u9-7a",
-     "tur": "ders",
-     "ad": "Konu 8: kışa göre giyinmek ve mağazada",
-     "ac": "ders:u09-sifatlar-tanimlama.md#b8",
-     "dk": 25
-    },
-    {
-     "id": "u9-7b",
-     "tur": "alistirma",
-     "ad": "Çalışma kitabı H",
-     "ac": "calisma:u09-calisma#h",
-     "dk": 15
-    },
-    {
-     "id": "u9-7c",
-     "tur": "dinleme",
-     "ad": "Hikâye: *Au magasin de vêtements*",
-     "ac": "oku",
-     "dk": 15
-    },
-    {
-     "id": "u9-7d",
-     "tur": "dinleme",
-     "ad": "Gerçek metin: *Avertissement de froid extrême*",
+     "ad": "Hikâye: *On visite un appartement*",
      "ac": "oku",
      "dk": 10
     },
     {
-     "id": "u9-7e",
-     "tur": "kart",
-     "ad": "Mağaza kartları",
-     "ac": "kart:magaza",
-     "dk": 5
-    },
-    {
-     "id": "u9-7f",
-     "tur": "konusma",
-     "ad": "Claude ile konuş: mağazada kışlık mont",
-     "ac": "claude:magaza",
-     "dk": 15,
-     "not": "Claude satıcı, sen müşteri"
-    }
-   ]
-  },
-  {
-   "id": "u9b8",
-   "ad": "Konuşma ve büyük tekrar",
-   "ozet": "ailenden birini 2 dakika anlat",
-   "isler": [
-    {
-     "id": "u9-8a",
-     "tur": "konusma",
-     "ad": "Konuşma: ailenden iki kişiyi anlat (kaydet, 2 dk)",
-     "ac": "ders:u09-sifatlar-tanimlama.md#b10",
-     "dk": 20,
-     "not": "iskelet derste"
-    },
-    {
-     "id": "u9-8b",
-     "tur": "alistirma",
-     "ad": "Çalışma kitabı I: büyük tablo",
-     "ac": "calisma:u09-calisma#i",
-     "dk": 20
-    },
-    {
-     "id": "u9-8c",
-     "tur": "kart",
-     "ad": "Serbest çalış: Ünite 9 kartları",
-     "ac": "serbest:9",
-     "dk": 15
-    },
-    {
-     "id": "u9-8d",
+     "id": "u10-7e",
      "tur": "konusma",
      "ad": "Claude ile konuş: TCF görev 1 (kendini tanıt)",
      "ac": "claude:tcf1",
-     "dk": 15,
-     "not": "sınav provası"
+     "dk": 15
     }
    ]
   },
   {
-   "id": "u9odev",
-   "ad": "Ödev",
+   "id": "u10b8",
+   "ad": "Uzun cevap ve büyük tekrar",
+   "ozet": "cevap + parce que + par exemple",
+   "kart": [
+    "kalip"
+   ],
    "isler": [
     {
-     "id": "u9-odev",
-     "tur": "odev",
-     "ad": "Ünite 9 ödevi",
-     "ac": "sinav:u09-odev",
-     "dk": 75,
-     "not": "süresiz · sessiz odada kaydet"
+     "id": "u10-8a",
+     "tur": "ders",
+     "ad": "Konu 8: küçük kelimeler ve uzun cevap",
+     "ac": "ders:u10-genel-a1.md#b8",
+     "dk": 20
+    },
+    {
+     "id": "u10-8b",
+     "tur": "alistirma",
+     "ad": "Çalışma kitabı H ve I (okuma)",
+     "ac": "calisma:u10-calisma#h,i",
+     "dk": 15
+    },
+    {
+     "id": "u10-8c",
+     "tur": "konusma",
+     "ad": "Çalışma kitabı J: Claude ile uzun cevap provası",
+     "ac": "calisma:u10-calisma#j",
+     "dk": 15
+    },
+    {
+     "id": "u10-8d",
+     "tur": "kart",
+     "ad": "Serbest çalış: Ünite 10 kartları",
+     "ac": "serbest:10",
+     "dk": 15
     }
    ]
   },
   {
-   "id": "u9test",
-   "ad": "Test",
+   "id": "u10bitis",
+   "ad": "A1 bitiş sınavı",
+   "ozet": "TCF düzeninde, Ünite 1–10",
    "isler": [
     {
-     "id": "u9-test",
+     "id": "u10-bitis",
      "tur": "test",
-     "ad": "Ünite 9 testi",
-     "ac": "sinav:u09-test",
-     "dk": 60,
-     "not": "TCF biçimi · süreli"
+     "ad": "A1 bitiş sınavı",
+     "ac": "sinav:a1-bitis",
+     "dk": 120,
+     "not": "sessiz bir oda, kulaklık; konuşma 2–3 Claude ile"
     }
    ]
   }
