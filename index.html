@@ -568,6 +568,8 @@ button.panel.kh-giris:hover{border-color:var(--accent)}
 .k-dlg .k-sec{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.k-dlg .k-sec input{margin-top:4px;flex:none}
 .k-dlg .k-kirmizi{background:var(--bad)}
 
+.k-dlg .k-ai{margin:8px 0 4px}
+
 </style>
 <div class="app">
   <div class="screen" id="screen"></div>
@@ -798,7 +800,7 @@ function makeQ(it){const c=byId[it.id];if(it.m==='mcfr'||it.m==='mcau')return {o
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='7446a57c2c';
+const AKV='55ac5c0e5a';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null;
 const AKLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const jget=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' · '+r.status);return r.json()};
@@ -1183,7 +1185,7 @@ function xKC(EX,st,b){const ts=b.gorevler,ti=Math.min(st.qi[b.id]||0,ts.length-1
        :yapilamadi?`<div class="fb no"><b>Yapılamadı</b><div class="small">${esc(rap.replace(/^YAPILAMADI:\s*/,''))}</div></div>`:''}</div>`,
     bilgi:kcVar(rap)?'Rapor eklendi. Sonraki adıma geçebilirsin.':'Claude ile konuş ve raporu ekle. İstersen raporu sonra ekleyip geçebilirsin; rapor eklenmeden '+(alis?'bölüm bitmez.':'teslim edilemez.'),
     dug:kcVar(rap)?`${!g.sinav||!A?'<button class="btn" id="kcGit">Yeniden konuş</button>':''}<button class="big-btn" id="kcNx">${son?svSon(EX,st):'Tâche suivante →'}</button>`
-      :`<button class="link small" id="kcYok">Yapamadım</button><button class="link small" id="kcSonra">Raporu sonra eklerim, geç →</button><button class="btn" id="kcEkle">📋 Raporu ekle</button><button class="big-btn" id="kcGit">🎙 Claude'da konuş</button>`});
+      :`<button class="link small" id="kcYok">Yapamadım</button><button class="link small" id="kcSonra">Raporu sonra eklerim, geç →</button><button class="btn" id="kcEkle">📋 Raporu ekle</button><button class="big-btn" id="kcGit">🎙 Konuşmayı başlat</button>`});
   const git=()=>konusGit({tur:'sinav',ex:EX.id,g:g.id,bolum:alis?b.id:null,sinavModu:!!g.sinav,baslik:EX.baslik+' · '+(g.ad||b.ad),mesaj:g.senaryo||g.konu});
   if($('kcGit'))$('kcGit').onclick=()=>{if(kcVar(rap)&&!confirm('Eklenmiş rapor yeni konuşmanın raporuyla değişecek. Devam?'))return;git()};
   if($('kcEkle'))$('kcEkle').onclick=()=>{AKLS.set('ak-konus-bekle',{tur:'sinav',ex:EX.id,g:g.id,bolum:alis?b.id:null,baslik:EX.baslik+' · '+(g.ad||b.ad),mesaj:g.senaryo||'',t:Date.now()});konusBekle(false)};
@@ -1652,6 +1654,16 @@ const KKISA={aile:'Ünite 9 · Ailemi anlatayım',magaza:'Ünite 9 · Mağazada 
 const kMesaj=m=>{m=String(m||'').trim()||'Başla';const k=KKISA[m];if(k){const s=KSENARYO.find(x=>x[0]===k);if(s)return s[1]}return m};
 const kBekle=()=>{const b=AKLS.get('ak-konus-bekle',null);return b&&Date.now()-b.t<24*3600e3?b:null};
 const kKopya=t=>{try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}};
+/* Konuşma ortağı: Claude ya da ChatGPT (Osman, 3 Aralık: Claude limiti bitince ChatGPT). Seçim cihazda: ak-konus-ai.
+   ChatGPT projesine metin dosyası eklenemiyor ve sesli mod proje dosyalarını okumayabiliyor: bu yüzden kısa durum metni
+   (kaynak/konusma/chatgpt-durum.md, gizli depo; araclar/konusma_durum.py yazar) her ChatGPT konuşmasının ilk mesajına konur. */
+const KGPTW='https://chatgpt.com/';
+const kAI=()=>AKLS.get('ak-konus-ai','claude')==='gpt'?'gpt':'claude',kAd=ai=>ai==='gpt'?'ChatGPT':'Claude';
+let KGPTD=null;
+async function kGptYukle(){if(KGPTD)return KGPTD;try{if(GH.ok()){const x=await GH.raw('kaynak/konusma/chatgpt-durum.md');if(x){KGPTD=x;AKLS.set('ak-gpt-durum',x)}}}catch(e){}
+  return KGPTD||(KGPTD=AKLS.get('ak-gpt-durum',null))}
+function kGptMesaj(m){return (KGPTD?KGPTD+'\n\n---\n\n':'')+'# Bu konuşmanın görevi\n\n'+String(m).replace(/proje bilgisindeki "İlknur'un durumu"/g,'yukarıdaki "İlknur\'un durumu"')+'\n\nŞimdi yalnız "Hazırım." yaz. Sesli modu ben açacağım; o zaman Fransızca başla.'}
+function kAc(ai,web){if(ai==='gpt')return window.open(KGPTW,'_blank','noopener');kAcClaude(web)}
 function kAcClaude(web){if(web||AKLS.get('ak-claude-yol','app')==='web')window.open(KWEB,'_blank','noopener');else location.href=KAPP}
 function kDialog(){let d=$('kdlg');if(!d){d=document.createElement('dialog');d.id='kdlg';d.className='k-dlg';document.body.appendChild(d);
   d.addEventListener('cancel',e=>e.preventDefault())}return d}
@@ -1662,40 +1674,51 @@ function kDurum(){try{if(!PLANJ){bgYukle();return ''}const tarih=new Date().toLo
   const D=bgDurum(),i=D.sira<0?D.B.length-1:D.sira,b=D.B[i],sonra=D.B.slice(i+1).filter(x=>!/(odev|test)$/.test(x.id)).map(x=>String(x.ad).replace(/[*_`]/g,''));
   return `Durum (uygulamadan, ${tarih}): Ünite ${PLANJ.unite}, bölüm ${i+1}/${D.B.length} ("${String(b.ad).replace(/[*_`]/g,'')}") üzerinde çalışıyor.`+(sonra.length?` Ünite ${PLANJ.unite}'un şu konularını henüz görmedi, kullanma: ${sonra.join(', ')}.`:'')+` Ayrıntı: proje bilgisindeki "İlknur'un durumu".`}catch(e){return ''}}
 function konusGit(o){o=Object.assign({tur:'genel'},o);o.mesaj=kMesaj(o.mesaj);{const du=kDurum();if(du)o.mesaj+='\n\n'+du}const d=kDialog(),sinav=o.sinavModu;
-  d.innerHTML=`<h2>🎙 Claude ile konuşma</h2>${o.baslik?`<p class="muted small">${esc(o.baslik)}</p>`:''}
-   <p>Şimdi Claude uygulamasına geçeceksin. Orada yapacakların:</p>
-   <ol class="k-adim">
+  kGptYukle().then(()=>{const b=$('kOk');if(b&&b.dataset.bek){b.disabled=false;delete b.dataset.bek;b.textContent='Anladım, ChatGPT\'yi aç'}});
+  const not=o.tur==='sinav'?'Rapor eklenmeden teslim edilmez. İstersen raporu sonra ekleyip devam edebilirsin.':o.tur==='plan'?'Rapor eklenince Çalış\'taki bu iş ✓ olur. İstersen raporu beklemeden sonraki bölüme geçebilirsin (işin yanındaki kutuya dokun): iş ⏳ "rapor bekleniyor" olarak kalır.':'Rapor eklenince düzeltmeler kartlara çevrilebilir.';
+  const ciz=ai=>{const gpt=ai==='gpt',hazir=!gpt||KGPTD||!GH.ok();
+   d.innerHTML=`<h2>🎙 Konuşma</h2>${o.baslik?`<p class="muted small">${esc(o.baslik)}</p>`:''}
+   <div class="seg k-ai" role="group" aria-label="Konuşma ortağı"><button data-ai="claude" aria-pressed="${!gpt}">Claude</button><button data-ai="gpt" aria-pressed="${gpt}">ChatGPT</button></div>
+   <p>Şimdi ${kAd(ai)} uygulamasına geçeceksin. Orada yapacakların:</p>
+   ${gpt?`<ol class="k-adim">
+    <li>ChatGPT açılır. <b>Projects → Fransızca Konuşma (İlknur)</b> → <b>yeni sohbet</b>.</li>
+    <li>Mesaj kutusuna <b>yapıştır</b> ve gönder (uzun bir mesaj: senin durumun ve görev panoda hazır). ChatGPT yalnız <b>"Hazırım."</b> yazar.</li>
+    <li><b>Aynı sohbette</b> ses düğmesine bas ve konuş${sinav?'. Bu bir <b>sınav</b>: ipucu yok, Türkçe yardım yok':''}. Her cevapta 2–3 cümle. 10–15 dakika.</li>
+    <li>Bitince <b>sesi kapat</b> ve <b>"rapor" yaz</b> (sesli değil, yazıyla).</li>
+    <li>Rapor bir <b>kod kutusunda</b> gelir: kutunun <b>Kopyala</b> düğmesine bas, <b>bu uygulamaya dön</b>, <b>Raporu ekle</b>'ye bas.</li></ol>`
+   :`<ol class="k-adim">
     <li><b>Fransızca Konuşma (İlknur)</b> projesi açılır. Açılmazsa: Claude'da <b>Projects → Fransızca Konuşma (İlknur)</b>.</li>
     <li>Projede <b>yeni sohbet</b> başlat. Mesaj kutusuna <b>yapıştır</b> (ilk mesaj panoda hazır) ve gönder.</li>
     <li><b>Ses düğmesine</b> bas ve konuş${sinav?'. Bu bir <b>sınav</b>: Claude ipucu vermez, Türkçe yardım etmez':''}. Kısa cevap verme; her cevapta 2–3 cümle söyle. 10–15 dakika.</li>
     <li>Bitince <b>"rapor"</b> de. Claude Türkçe raporu yazar.</li>
-    <li>Raporun altındaki <b>Kopyala</b> düğmesine bas ve <b>bu uygulamaya geri dön</b>. Ekranda <b>Raporu ekle</b> çıkacak; ona bas.</li></ol>
-   <div class="ak-note small">${o.tur==='sinav'?'Rapor eklenmeden teslim edilmez. İstersen raporu sonra ekleyip devam edebilirsin.':o.tur==='plan'?'Rapor eklenince Çalış\'taki bu iş ✓ olur. İstersen raporu beklemeden sonraki bölüme geçebilirsin (işin yanındaki kutuya dokun): iş ⏳ "rapor bekleniyor" olarak kalır.':'Rapor eklenince düzeltmeler kartlara çevrilebilir.'}</div>
-   <div class="k-dug"><button class="big-btn" id="kOk">Anladım, Claude'u aç</button><button class="btn" id="kNo">Vazgeç</button></div>`;
-  if(!d.open)d.showModal();
-  $('kNo').onclick=()=>d.close();
-  $('kOk').onclick=()=>{kKopya(o.mesaj);AKLS.set('ak-konus-bekle',Object.assign({},o,{t:Date.now()}));aktifIsaretle();kAcClaude();setTimeout(()=>konusBekle(true),300)}}
+    <li>Raporun altındaki <b>Kopyala</b> düğmesine bas ve <b>bu uygulamaya geri dön</b>. Ekranda <b>Raporu ekle</b> çıkacak; ona bas.</li></ol>`}
+   <div class="ak-note small">${not}${gpt?' Claude limitin bittiğinde ChatGPT\'yi seç; rapor aynı yere eklenir.':''}</div>
+   <div class="k-dug"><button class="big-btn" id="kOk" ${hazir?'':'disabled data-bek="1"'}>${hazir?`Anladım, ${kAd(ai)}'${gpt?'yi':'u'} aç`:'Hazırlanıyor…'}</button><button class="btn" id="kNo">Vazgeç</button></div>`;
+   d.querySelectorAll('[data-ai]').forEach(x=>x.onclick=()=>{AKLS.set('ak-konus-ai',x.dataset.ai);ciz(x.dataset.ai)});
+   $('kNo').onclick=()=>d.close();
+   $('kOk').onclick=()=>{const m=gpt?kGptMesaj(o.mesaj):o.mesaj;kKopya(m);AKLS.set('ak-konus-bekle',Object.assign({},o,{mesaj:m,ai,t:Date.now()}));aktifIsaretle();kAc(ai);setTimeout(()=>konusBekle(true),300)}};
+  ciz(kAI());if(!d.open)d.showModal()}
 // 2) Dönüşte (ya da Claude açıkken): raporu ekle
-function konusBekle(yeni){const b=kBekle();if(!b)return;const d=kDialog();
+function konusBekle(yeni){const b=kBekle();if(!b)return;const d=kDialog(),ai=b.ai==='gpt'?'gpt':'claude',AD=kAd(ai);
   const taslak=AKLS.get('ak-konus-taslak',null),tsk=taslak&&taslak.t===b.t?taslak.metin:null;
-  d.innerHTML=`<h2>Konuşma bitti mi?</h2><p class="muted small">${esc(b.baslik||'Claude ile konuşma')}</p>
+  d.innerHTML=`<h2>Konuşma bitti mi?</h2><p class="muted small">${esc(b.baslik||AD+' ile konuşma')} · ${AD}</p>
    ${tsk?`<div class="ak-note"><b>Kaydedilemeyen bir rapor bu cihazda duruyor.</b> İnternet bağlantısını kontrol et ve yeniden dene.<button class="big-btn" id="kTsk" style="width:100%;margin-top:8px">↻ Yeniden dene</button></div>`:''}
-   <p>Claude'da <b>"rapor"</b> de, raporu <b>Kopyala</b>, sonra buraya bas:</p>
+   <p>${ai==='gpt'?'ChatGPT\'de <b>sesi kapat</b>, <b>"rapor" yaz</b>, kod kutusundaki <b>Kopyala</b>\'ya bas, sonra buraya bas:':'Claude\'da <b>"rapor"</b> de, raporu <b>Kopyala</b>, sonra buraya bas:'}</p>
    <button class="big-btn" id="kPanoE" style="width:100%">📋 Raporu ekle</button><div class="small" id="kDS"></div>
    <details class="k-ek"><summary>Pano çalışmıyorsa: elle yapıştır</summary><textarea id="kDT" class="answer" rows="5" placeholder="Raporu buraya yapıştır"></textarea><button class="btn" id="kDK">Kaydet</button></details>
-   <div class="k-alt">${yeni?'':'<button class="link small" id="kYeni">Claude\'u yeniden aç</button>'}<button class="link small" id="kWeb">Claude uygulaması açılmadı: tarayıcıda aç</button><button class="link small" id="kKop">İlk mesajı yeniden kopyala</button><button class="link small" id="kSonra">Daha bitmedi (kapat)</button><button class="link small" id="kIptal">Konuşmaktan vazgeçtim</button></div>`;
+   <div class="k-alt">${yeni?'':`<button class="link small" id="kYeni">${AD}'${ai==='gpt'?'yi':'u'} yeniden aç</button>`}${ai==='gpt'?'':'<button class="link small" id="kWeb">Claude uygulaması açılmadı: tarayıcıda aç</button>'}<button class="link small" id="kKop">İlk mesajı yeniden kopyala</button><button class="link small" id="kSonra">Daha bitmedi (kapat)</button><button class="link small" id="kIptal">Konuşmaktan vazgeçtim</button></div>`;
   if(!d.open)d.showModal();
   const ekle=async t=>{const s=$('kDS');t=String(t||'').trim();
-    if(t.length<40||!/Konuşma raporu|Düzeltmeler/.test(t)){s.innerHTML='<span style="color:var(--warn)">Bu bir konuşma raporuna benzemiyor. Claude\'da raporun altındaki <b>Kopyala</b>\'ya bas (rapor "# Konuşma raporu" ile başlar), sonra yeniden dene.</span>';$('kPanoE').textContent='📋 Yeniden dene';return}
+    if(t.length<40||!/Konuşma raporu|Düzeltmeler/.test(t)){s.innerHTML=`<span style="color:var(--warn)">Bu bir konuşma raporuna benzemiyor. ${AD}\'da raporun ${ai==='gpt'?'kutusundaki':'altındaki'} <b>Kopyala</b>\'ya bas (rapor "Konuşma raporu" ile başlar), sonra yeniden dene.</span>`;$('kPanoE').textContent='📋 Yeniden dene';return}
     s.textContent='Kaydediliyor…';try{await konusRaporEkle(b,t);AKLS.del('ak-konus-taslak');d.close()}
     catch(e){AKLS.set('ak-konus-taslak',{t:b.t,metin:t});s.innerHTML=`<span style="color:var(--bad)">Kaydedilemedi: ${esc(e.message)}</span><br>Rapor bu cihazda saklandı; yeniden kopyalaman gerekmez. <button class="btn sm" id="kTekrar">↻ Yeniden dene</button>`;
       $('kTekrar').onclick=()=>ekle(t)}};
   if($('kTsk'))$('kTsk').onclick=()=>ekle(tsk);
   $('kPanoE').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){$('kDS').innerHTML='<span style="color:var(--warn)">Panoya erişilemedi (izin verilmedi). Yeniden dene ya da aşağıdan elle yapıştır.</span>';$('kPanoE').textContent='📋 Yeniden dene';d.querySelector('.k-ek').open=true;return}
-    if(!String(t||'').trim()){$('kDS').innerHTML='<span style="color:var(--warn)">Pano boş. Claude\'da raporun altındaki <b>Kopyala</b>\'ya bas, sonra yeniden dene.</span>';$('kPanoE').textContent='📋 Yeniden dene';return}ekle(t)};
+    if(!String(t||'').trim()){$('kDS').innerHTML=`<span style="color:var(--warn)">Pano boş. ${AD}\'da raporun ${ai==='gpt'?'kutusundaki':'altındaki'} <b>Kopyala</b>\'ya bas, sonra yeniden dene.</span>`;$('kPanoE').textContent='📋 Yeniden dene';return}ekle(t)};
   $('kDK').onclick=()=>ekle($('kDT').value);
-  if($('kYeni'))$('kYeni').onclick=()=>{kKopya(b.mesaj);kAcClaude()};
-  $('kWeb').onclick=()=>{AKLS.set('ak-claude-yol','web');kKopya(b.mesaj);kAcClaude(true)};
+  if($('kYeni'))$('kYeni').onclick=()=>{kKopya(b.mesaj);kAc(ai)};
+  if($('kWeb'))$('kWeb').onclick=()=>{AKLS.set('ak-claude-yol','web');kKopya(b.mesaj);kAcClaude(true)};
   $('kKop').onclick=()=>{kKopya(b.mesaj);toast('İlk mesaj kopyalandı')};
   $('kSonra').onclick=()=>d.close();
   $('kIptal').onclick=()=>{if(confirm('Bekleyen konuşma silinsin mi? (Rapor eklenmedi.)')){AKLS.del('ak-konus-bekle');d.close()}}}
@@ -1714,7 +1737,7 @@ async function konusKaydet(t,isId){t=konusDuzelt(t);const A=konusAyristir(t),d=n
 // Ders kutusu "> **Konuş**": görev metni senaryo olur
 function dersKonus(body){body.querySelectorAll('.ak-blok.konus').forEach(k=>{if(k.querySelector('.k-claude'))return;
   const ders=((document.querySelector('#screen h1')||{}).textContent||'').trim(),gorev=[...k.children].filter(x=>!x.classList.contains('ak-etiket')).map(x=>x.innerText.trim()).join('\n').slice(0,900);
-  const b=document.createElement('button');b.className='btn sm k-claude';b.textContent='🎙 Claude ile konuş';
+  const b=document.createElement('button');b.className='btn sm k-claude';b.textContent='🎙 Konuş (Claude / ChatGPT)';
   b.onclick=()=>konusGit({tur:'ders',baslik:ders+' · Konuş',mesaj:`Senaryo: ${ders} dersinin konuşma görevi. Görev:\n${gorev}\nBana bu görevi yaptır: sorular sor, ben anlatayım. Seviyem A1. Başlayalım.`});k.appendChild(b)})}
 /* Rapor metnini standart biçime getirir. Claude'un "Kopyala"sı markdown verir; ChatGPT'de seçip kopyalayınca # ve tablo işaretleri,
    ```json kutusu kaybolur (başlıklar düz satır, tablolar sekmeli, json çıplak). Standart metin aynen kalır. */
@@ -1762,7 +1785,7 @@ async function konusSil(ad,baslik,sonra){await bgPlanHazir();const isler=konusIs
 async function konusListe(){const L=await GH.list(KDIR).catch(()=>null);const md=(Array.isArray(L)?L:[]).filter(f=>/\.md$/.test(f.name)&&!AKLS.get('ak-konus-silinen',[]).includes(f.name)).sort((a,b)=>b.name.localeCompare(a.name));
   const out=[];for(const f of md){let t=AKLS.get('ak-konus:'+f.name,null);if(!t){try{t=await GH.raw(KDIR+'/'+f.name);if(t)AKLS.set('ak-konus:'+f.name,t)}catch(e){}}if(t)out.push({ad:f.name,t})}return out}
 async function iKonus(){const geri=()=>{AI={view:'ana'};render()};
-  $('screen').innerHTML=akTop('Konuşma pratiği',true)+`<div class="panel"><button class="big-btn" id="kAc" style="width:100%">🎙 Claude'da konuş</button>
+  $('screen').innerHTML=akTop('Konuşma pratiği',true)+`<div class="panel"><button class="big-btn" id="kAc" style="width:100%">🎙 Konuşmayı başlat (Claude / ChatGPT)</button>
     <ol class="small" style="margin:.6em 0 0;padding-left:1.2em">
      <li>Düğme Claude'u <b>Fransızca Konuşma (İlknur)</b> projesinde açar. Yeni sohbette <b>Başla</b> yaz ya da aşağıdan bir senaryo seç (ilk mesaj kopyalanır, yapıştır).</li>
      <li>Ses düğmesine bas, 10–15 dakika konuş. Bitince <b>"rapor"</b> de.</li>
@@ -1776,7 +1799,7 @@ async function iKonus(){const geri=()=>{AI={view:'ana'};render()};
   $('akbk').onclick=geri;
   const kopya=async t=>{try{await navigator.clipboard.writeText(t);toast('Kopyalandı')}catch(e){toast('Kopyalanamadı: '+e.message,true)}};
   $('kTal').onclick=async()=>{try{const t=await GH.raw('kaynak/konusma/proje-talimati.md');if(!t)throw new Error('talimat bulunamadı');kopya(t)}catch(e){toast(e.message,true)}};
-  $('kAc').onclick=()=>konusGit({baslik:'Serbest konuşma (Claude senaryoyu seçer)',mesaj:'Başla'});
+  $('kAc').onclick=()=>konusGit({baslik:'Serbest konuşma (senaryoyu Claude ya da ChatGPT seçer)',mesaj:'Başla'});
   $('screen').querySelectorAll('[data-ks]').forEach(b=>b.onclick=()=>konusGit({baslik:KSENARYO[+b.dataset.ks][0],mesaj:KSENARYO[+b.dataset.ks][1]}));
   const kaydet=async(t,s,btn)=>{if(t.length<40||!/Konuşma raporu|Düzeltmeler/.test(t)){s.innerHTML='<span style="color:var(--warn)">Bu bir konuşma raporuna benzemiyor. Claude\'da raporun tamamını kopyala (rapor "# Konuşma raporu" ile başlar).</span>';return}
     if(!konusAyristir(t).j)s.innerHTML='<span style="color:var(--warn)">Rapordaki json bloğu okunamadı; yine de kaydediyorum (düzeltmeler karta çevrilemez).</span>';
@@ -1808,7 +1831,7 @@ function iDraw(c,stale){const sev=c.seviye||{},res=(c.sonuclar||[]).slice().reve
    ${yol.length?`<section><h2>Yol haritası</h2><div class="ak-road">${yol.map(x=>`<div class="ak-step ${x.durum||''}"><b>${esc(x.ad)}</b><span>${esc(x.nclc||'')}</span><span class="muted small">${esc(x.tarih||'')}</span></div>`).join('')}</div></section>`:''}
    ${pend.length?`<section><h2>Değerlendirme bekleyen</h2><div class="list">${pend.map(x=>`<div class="item"><div><div class="t">${esc(x.m.baslik)}</div><div class="s">Teslim: ${new Date(x.s.gonderildi).toLocaleString('tr-TR')}</div></div></div>`).join('')}</div></section>`:''}
    ${(()=>{const o=AKLS.get('ak-konu-ozet',null);return `<button class="panel kh-giris" id="akkonu"><div class="grow"><div class="kind">Konu haritası</div><b>Hangi konu oturdu, hangisi zayıf?</b>${o?`<div class="kh-ozet kucuk">${['kirmizi','sari','yesil'].map(r=>`<span class="kh-oz ${r}"><span class="kh-nokta"></span>${o[r]||0} ${KRENK[r].toLowerCase()}</span>`).join('')}</div>`:'<div class="muted small">Her konu kırmızı, sarı ya da yeşil; zayıf konuya tek dokunuşla ders ve alıştırma.</div>'}</div><span class="muted">›</span></button>`})()}
-   <button class="panel kh-giris" id="akkonus"><div class="grow"><div class="kind">Konuşma pratiği</div><b>Claude ile sesli konuş, raporu ekle</b><div class="muted small">Senaryolar, kurulum ve önceki konuşmaların düzeltmeleri.</div></div><span class="muted">›</span></button>
+   <button class="panel kh-giris" id="akkonus"><div class="grow"><div class="kind">Konuşma pratiği</div><b>Claude ya da ChatGPT ile sesli konuş, raporu ekle</b><div class="muted small">Senaryolar, kurulum ve önceki konuşmaların düzeltmeleri.</div></div><span class="muted">›</span></button>
    ${res.length?`<section><div class="dg-bas"><h2>Sonuçlar</h2><button class="btn sm" id="akhata">Hata defteri</button></div><div class="list">${res.map(r=>`<button class="item" ${r.degerlendirme?`data-deg="${esc(r.degerlendirme)}"`:''}><div style="min-width:0"><div class="t">${esc(r.baslik)}</div><div class="s">${esc(r.tarih||'')}${r.karar?' · '+esc(r.karar):''}${r.not?' · '+esc(r.not):''}</div></div><b>${esc(String(r.puan))}${r.max?'<span class="muted small"> / '+r.max+'</span>':''}</b></button>`).join('')}</div></section>`:''}
    ${(c.zayif||[]).length?`<section><h2>Üzerinde çalışılacaklar</h2><div class="ak-md"><ul>${c.zayif.map(z=>`<li>${mdi(z)}</li>`).join('')}</ul></div></section>`:''}
    ${c.siradaki?`<section><h2>Sırada</h2><div class="ak-md">${mdr(c.siradaki)}</div></section>`:''}`;
@@ -1867,7 +1890,7 @@ function rHome(){
   const plan=bgPlanHtml();document.body.classList.add('genis');const dahaYeni=n?0:yeniHazir().length;
   $('screen').innerHTML=`<div class="top bg-top"><h1>Çalış</h1>${bgTarih()}<span class="grow"></span><button class="icon" id="gear" aria-label="Ayarlar">${I.gear}</button></div>
    <div class="bg-izgara"><div class="bg-sol">${ses?`<div class="resume"><div><b>Yarım kalan ${ses.kind==='test'?'test (Ünite '+ses.u+')':'oturum'}</b><div class="muted small">${ses.i} / ${ses.q.length} soru yapıldı</div></div><button class="big-btn" id="resume">Kaldığın yerden devam et</button></div>`:''}${plan}</div>
-   <div class="bg-sag"><div class="panel k-ana"><div><b>🎙 Konuşma pratiği</b><div class="muted small">${typeof kBekle==='function'&&kBekle()?'Bir konuşman rapor bekliyor: raporu Claude’da kopyala ve ekle.':'Claude ile sesli konuş (10–15 dk). Bitince raporu buraya eklersin.'}</div></div>
+   <div class="bg-sag"><div class="panel k-ana"><div><b>🎙 Konuşma pratiği</b><div class="muted small">${typeof kBekle==='function'&&kBekle()?'Bir konuşman rapor bekliyor: raporu Claude’da kopyala ve ekle.':'Claude ya da ChatGPT ile sesli konuş (10–15 dk). Bitince raporu buraya eklersin.'}</div></div>
      ${typeof kBekle==='function'&&kBekle()?'<button class="big-btn" id="konusrap">📋 Raporu ekle</button>':'<button class="big-btn" id="konusgo">Konuşma pratiği yap</button>'}<button class="link small" id="konussen">Senaryo seç · önceki konuşmalar ›</button></div>
    <div class="panel"><div><b>Kartlar</b><div class="count">${d+n}<span>kart · ~${mins} dk</span></div>
      <div class="muted small" style="margin-top:6px">${d} tekrar · ${n} yeni · Ünite ${P.set.units.join(', ')}</div></div>
@@ -1881,7 +1904,7 @@ function rHome(){
    <button class="link" id="stats">İlerleme ve kayıtlar ›</button></div></div>
    <div class="spacer"></div><div class="sync">${syncS==='on'?'Kayıtların cihazlar arası senkron':syncS==='error'?'Senkron hatası; bu cihazda kayıtlı':'Bu cihazda kayıtlı'}</div>`;
   $('gear').onclick=()=>{S={view:'settings'};render()};
-  if($('konusgo'))$('konusgo').onclick=()=>konusGit({baslik:'Serbest konuşma (Claude senaryoyu seçer)',mesaj:'Başla'});
+  if($('konusgo'))$('konusgo').onclick=()=>konusGit({baslik:'Serbest konuşma (senaryoyu Claude ya da ChatGPT seçer)',mesaj:'Başla'});
   if($('konusrap'))$('konusrap').onclick=()=>konusBekle(false);
   $('konussen').onclick=()=>{AI={view:'konus'};setTab('ilerleme')};
   $('stats').onclick=()=>{S={view:'stats'};render()};
@@ -2189,5 +2212,5 @@ document.addEventListener('keydown',e=>{if(tab!=='tekrar'||S.view!=='session'||e
 window.addEventListener('hashchange',()=>{if(/^#(tekrar|oku|ders|sinav|ilerleme)$/.test(location.hash)&&location.hash.slice(1)!==tab)setTab(location.hash.slice(1))});
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=7446a57c2c').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=55ac5c0e5a').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
