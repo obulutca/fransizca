@@ -800,7 +800,7 @@ function makeQ(it){const c=byId[it.id];if(it.m==='mcfr'||it.m==='mcau')return {o
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='4f459f7214';
+const AKV='13da125f86';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null;
 const AKLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const jget=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' · '+r.status);return r.json()};
@@ -1748,6 +1748,8 @@ function konusJson(t){const dene=s=>{for(const x of [s,s.replace(/[“”„]/g,
     const son=t.lastIndexOf('}');if(son>a){const j=dene(t.slice(a,son+1));if(j)return {j,a,b:son+1}}}
   return null}
 function konusDuzelt(ham){let t=String(ham||'').replace(/\r\n?/g,'\n').replace(/ /g,' ').replace(/^﻿/,'').trim();
+  // ChatGPT'nin mesaj "Kopyala" düğmesi markdown'ı kaçışlı verir: \# \| \`\`\` ve satır sonlarında \ . Bunlar JSON'da geçerli kaçış değil; güvenle açılır.
+  if(/\\[#|`]/.test(t))t=t.replace(/\\\n/g,'\n').replace(/\\$/,'').replace(/\\([#|`*_\[\]()>~+.!-])/g,'$1').trim();
   const st=/^#\s*Konuşma raporu[\s\S]*```json\s*([\s\S]*?)```\s*$/.exec(t);if(st){try{JSON.parse(st[1]);return t}catch(e){}}
   const J=konusJson(t);let g=J?t.slice(0,J.a):t;
   g=g.split('\n').filter(l=>!/^\s*(`{3,}|~{3,})\s*\w*\s*$/.test(l)&&!/^\s*(json|markdown|text|kopyala|kodu kopyala|copy code)\s*$/i.test(l)).join('\n');
@@ -2212,5 +2214,5 @@ document.addEventListener('keydown',e=>{if(tab!=='tekrar'||S.view!=='session'||e
 window.addEventListener('hashchange',()=>{if(/^#(tekrar|oku|ders|sinav|ilerleme)$/.test(location.hash)&&location.hash.slice(1)!==tab)setTab(location.hash.slice(1))});
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=4f459f7214').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=13da125f86').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
