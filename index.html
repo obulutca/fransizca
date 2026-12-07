@@ -802,7 +802,7 @@ function makeQ(it){const c=byId[it.id];if(it.m==='mcfr'||it.m==='mcau')return {o
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='2d65b3b82d';
+const AKV='7df750e61d';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null;
 const AKLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const jget=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' · '+r.status);return r.json()};
@@ -1700,9 +1700,11 @@ function konusGit(o){o=Object.assign({tur:'genel'},o);let bi=null;
    <p>Şimdi ${kAd(ai)} uygulamasına geçeceksin. Orada yapacakların:</p>
    ${gpt?`<ol class="k-adim">
     <li><b>Fransızca Konuşma (İlknur)</b> projesi açılır; projede <b>yeni sohbet</b> başlat. Açılmazsa: ChatGPT'de <b>Projects → Fransızca Konuşma (İlknur)</b>.</li>
+    <li>Mesaj kutusundaki model düğmesinde <b>Instant</b> yazsın; yazmıyorsa dokun ve <b>Instant</b>'ı seç. <span class="k-kirmizi">Önemli:</span> başka bir modelde ses düğmesi <b>yeni ve boş bir sohbet</b> açar; ChatGPT görevi görmez ve başka konu açar.</li>
     <li>Mesaj kutusuna <b>yapıştır</b> ve gönder (uzun bir mesaj: görev ve senin durumun panoda hazır).</li>
     <li><b>Kontrol et:</b> cevap <b>"Hazırım. Konu: ${esc(o.konu)}"</b> ile başlamalı. Başka bir konu yazıyorsa sesi açma: yeni sohbet aç, yeniden yapıştır.</li>
     <li>Doğruysa <b>aynı sohbette</b> ses düğmesine bas ve konuş${sinav?'. Bu bir <b>sınav</b>: ipucu yok, Türkçe yardım yok':''}. Her cevapta 2–3 cümle. 10–15 dakika.</li>
+    <li>Sesli ChatGPT konuyu bilmiyorsa (<i>Quel est le sujet ?</i> derse ya da başka konu açarsa) Türkçe söyle: <b>"Konumuz: ${esc(o.konu)}"</b>.</li>
     <li>Bitince <b>sesi kapat</b> ve <b>"rapor" yaz</b> (sesli değil, yazıyla).</li>
     <li>Rapor bir <b>kod kutusunda</b> gelir: kutunun <b>Kopyala</b> düğmesine bas, <b>bu uygulamaya dön</b>, <b>Raporu ekle</b>'ye bas.</li></ol>`
    :`<ol class="k-adim">
@@ -1758,7 +1760,9 @@ async function konusKaydet(t,isId){t=konusDuzelt(t);const A=konusAyristir(t),d=n
 function dersKonus(body){body.querySelectorAll('.ak-blok.konus').forEach(k=>{if(k.querySelector('.k-claude'))return;
   const ders=((document.querySelector('#screen h1')||{}).textContent||'').trim(),gorev=[...k.children].filter(x=>!x.classList.contains('ak-etiket')).map(x=>x.innerText.trim()).join('\n').slice(0,900);
   const b=document.createElement('button');b.className='btn sm k-claude';b.textContent='🎙 Konuş (Claude / ChatGPT)';
-  b.onclick=()=>konusGit({tur:'ders',baslik:ders+' · Konuş',konu:ders+' (dersin Konuş görevi)',mesaj:`Senaryo: ${ders} dersinin konuşma görevi. Görev:\n${gorev}\nBana bu görevi yaptır: sorular sor, ben anlatayım. Seviyem A1. Başlayalım.`});k.appendChild(b)})}
+  const st=k.querySelector('strong'),bas=String(st?st.textContent:'').replace(/\(.*?\)/g,'').replace(/:\s*$/,'').trim(),uni=ders.split('·')[0].trim(),
+    konu=bas?`${uni} · ${bas}`:`${ders} (dersin Konuş görevi)`;
+  b.onclick=()=>konusGit({tur:'ders',baslik:ders+' · Konuş',konu,mesaj:`Senaryo: ${ders} dersinin konuşma görevi${bas?` ("${bas}")`:''}. Görev:\n${gorev}\nBana bu görevi yaptır: görevdeki sırayla sorular sor, ben anlatayım; görevde bir rol varsa (ev sahibi, garson, doktor, işveren) o role geç. Seviyem A1. Başlayalım.`});k.appendChild(b)})}
 /* Rapor metnini standart biçime getirir. Claude'un "Kopyala"sı markdown verir; ChatGPT'de seçip kopyalayınca # ve tablo işaretleri,
    ```json kutusu kaybolur (başlıklar düz satır, tablolar sekmeli, json çıplak). Standart metin aynen kalır. */
 function konusJson(t){const dene=s=>{for(const x of [s,s.replace(/[“”„]/g,'"'),s.replace(/,\s*([}\]])/g,'$1')]){try{const j=JSON.parse(x);if(j&&Array.isArray(j.hatalar))return j}catch(e){}}return null};
@@ -2234,5 +2238,5 @@ document.addEventListener('keydown',e=>{if(tab!=='tekrar'||S.view!=='session'||e
 window.addEventListener('hashchange',()=>{if(/^#(tekrar|oku|ders|sinav|ilerleme)$/.test(location.hash)&&location.hash.slice(1)!==tab)setTab(location.hash.slice(1))});
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=2d65b3b82d').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=7df750e61d').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
