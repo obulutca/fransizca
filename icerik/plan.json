@@ -3,11 +3,58 @@
  "surum": 2,
  "unite": 10,
  "baslik": "Ünite 10 · Genel A1: kelime ve konuşma",
- "durum": "aktif",
- "bekle_baslik": "Ünite 11 hazırlanıyor",
- "ozet": "",
- "not": "Bu ünite kelime ve konuşma ağırlıklı. Her bölümde önce videoyu izle, kelime tablosunu sesli oku, sonra Claude ile konuş. Konuşma işini raporu beklemeden ⏳ ile geçebilirsin.",
- "bekle": [],
+ "durum": "bekle",
+ "bekle_baslik": "A2 hazırlanıyor",
+ "ozet": "Ünite 10 ve A1 bitti. A2 hazırlanıyor.",
+ "not": "Bu arada istersen: kartlar, A1 bitiş sınavındaki iki desen için kısa tekrar, bir konuşma ve TCF tanışma denemesi.",
+ "bekle": [
+  {
+   "id": "b-kart",
+   "tur": "kart",
+   "ad": "Kartlar: günlük tekrar + hata kartları",
+   "dk": 10,
+   "ac": "kart"
+  },
+  {
+   "id": "b10-c1",
+   "tur": "alistirma",
+   "ad": "Tekrar: avoir mı, être mi? (Ünite 7 çalışma kitabı Ç1)",
+   "not": "nous sommes allés · je n'ai jamais nagé",
+   "ac": "calisma:u07-calisma#c1",
+   "dk": 10
+  },
+  {
+   "id": "b10-b",
+   "tur": "alistirma",
+   "ad": "Tekrar: imparfait mı, passé composé mu? (Ünite 8 çalışma kitabı B)",
+   "not": "Quand j'étais petite, j'habitais à Istanbul.",
+   "ac": "calisma:u08-calisma#b",
+   "dk": 10
+  },
+  {
+   "id": "b10-kon",
+   "tur": "konusma",
+   "ad": "Konuş: görüşünü söyle (TCF görev 3 gibi)",
+   "not": "Pour moi, c'est mieux de… parce que… Par exemple…",
+   "ac": "claude:",
+   "dk": 15
+  },
+  {
+   "id": "b10-tcf",
+   "tur": "test",
+   "ad": "TCF tanışma denemesi",
+   "not": "Gerçek sınavın düzeni; puan değil, tanışma",
+   "ac": "sinav:deneme-tcf-1",
+   "dk": 60
+  },
+  {
+   "id": "b10-ser",
+   "tur": "kart",
+   "ad": "Serbest çalış: Ünite 10 kartları",
+   "ac": "serbest:10",
+   "dk": 15
+  }
+ ],
  "bolumler": [
   {
    "id": "u10b1",
