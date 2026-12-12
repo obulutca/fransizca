@@ -8,25 +8,29 @@
 <title>Fransızca Akademi</title>
 <script>try{var tm=localStorage.getItem('fr-tema');if(tm==='light'||tm==='dark')document.documentElement.dataset.theme=tm;if(localStorage.getItem('fr-efekt')==='off')document.documentElement.dataset.efekt='off'}catch(e){}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap">
 <script src="fsrs.js"></script>
 <style>
 :root{
   color-scheme:light;
-  --bg:#f5f9f9; --surface:#fff; --ink:#10363d; --muted:#48666c; --line:#dce7e7; --soft:#def3f2;
-  --accent:#10363d; --accent-ink:#fff; --hl:#c1efed; --good:#136760; --good-bg:#def3f2; --bad:#9e3425; --bad-bg:#ffdfd4; --warn:#744b00; --warn-bg:#ffebaa;
-  --fr:Georgia,"Times New Roman",serif; --ui:"Segoe UI",Arial,sans-serif;
-  --marka:#ff633d; --menu-vurgu:#ffdf76; --odak:#d04a23;
-  --kose:23px; --golge:0 2px 8px rgba(16,54,61,.06);
+  /* Kaset stüdyosu dili (Astra 6.3, 11 Ara 2026): krem kâğıt, mürekkep, kırmızı-turuncu vurgu, birim renkleri */
+  --bg:#faf7ee; --surface:#fffdf6; --ink:#22221f; --muted:#66645c; --line:#e3ddcc; --soft:#eae6da;
+  --accent:#de401e; --accent-ink:#fff; --hl:#fff1df; --good:#2d7a4b; --good-bg:#cfe6ca; --bad:#b53a1f; --bad-bg:#ffd8c5; --warn:#8a5a00; --warn-bg:#fff0c9;
+  --ui:"Helvetica Neue",Arial,Helvetica,sans-serif; --fr:var(--ui);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace; --el:"Caveat","Segoe Print",cursive;
+  --marka:#de401e; --menu-vurgu:#eae6da; --odak:#237490; --kenar:#ebe6d8;
+  --kose:18px; --golge:0 4px 0 #ebe6d8,0 5px 0 rgba(36,32,22,.12);
+  --u11:#ff542c; --u12:#6497dd; --u13:#ffbd25; --u14:#46ad8e; --u15:#ee8fb0; --u16:#ad96e2; --u17:#e6a34a; --u18:#6dbac8; --u19:#22221f;
   --gecis:200ms; --yay:linear(0,.22 10%,.73 25%,1.026 44%,1.05 56%,.99 84%,1);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e232b; --surface:#17353e; --ink:#f2f9f6; --muted:#b0cbca; --line:#36545d; --soft:#235058;
-  --accent:#aaeae4; --accent-ink:#10363d; --hl:#204153; --good:#b6eeea; --good-bg:#235058; --bad:#ffc1ad; --bad-bg:#613d37; --warn:#ffdf85; --warn-bg:#524324;
-  --odak:#ffab89; --golge:0 2px 8px rgba(0,0,0,.15); color-scheme:dark}}
+  --bg:#1b1915; --surface:#25221d; --ink:#f4f0e4; --muted:#aaa497; --line:#3a352d; --soft:#302c25;
+  --accent:#ff6a43; --accent-ink:#1b1915; --hl:#3b2a20; --good:#8fd3a3; --good-bg:#203a2a; --bad:#ffab8f; --bad-bg:#4a2a20; --warn:#f5c96a; --warn-bg:#3d3220;
+  --marka:#ff6a43; --menu-vurgu:#302c25; --odak:#7cc4dc; --kenar:#14120f; --golge:0 4px 0 #14120f,0 5px 0 rgba(0,0,0,.35); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0e232b; --surface:#17353e; --ink:#f2f9f6; --muted:#b0cbca; --line:#36545d; --soft:#235058;
-  --accent:#aaeae4; --accent-ink:#10363d; --hl:#204153; --good:#b6eeea; --good-bg:#235058; --bad:#ffc1ad; --bad-bg:#613d37; --warn:#ffdf85; --warn-bg:#524324;
-  --odak:#ffab89; --golge:0 2px 8px rgba(0,0,0,.15); color-scheme:dark}
+  --bg:#1b1915; --surface:#25221d; --ink:#f4f0e4; --muted:#aaa497; --line:#3a352d; --soft:#302c25;
+  --accent:#ff6a43; --accent-ink:#1b1915; --hl:#3b2a20; --good:#8fd3a3; --good-bg:#203a2a; --bad:#ffab8f; --bad-bg:#4a2a20; --warn:#f5c96a; --warn-bg:#3d3220;
+  --marka:#ff6a43; --menu-vurgu:#302c25; --odak:#7cc4dc; --kenar:#14120f; --golge:0 4px 0 #14120f,0 5px 0 rgba(0,0,0,.35); color-scheme:dark}
 @supports not (animation-timing-function:linear(0,1)){:root{--yay:cubic-bezier(.2,.7,.2,1)}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -39,7 +43,7 @@ h2{font-size:1rem;letter-spacing:-.015em;color:var(--ink);margin:0 0 8px;font-we
 .screen{flex:1;min-height:0;overflow-y:auto;padding-left:max(16px,calc((100% - var(--kol)) / 2),env(safe-area-inset-left,0px));padding-right:max(16px,calc((100% - var(--kol)) / 2),env(safe-area-inset-right,0px));padding-block:var(--ust) 20px;display:flex;flex-direction:column;gap:16px}
 .app.oturum .screen:not(.sv-ekran){padding-block-start:max(var(--ust),env(safe-area-inset-top,0px));padding-block-end:calc(20px + env(safe-area-inset-bottom,0px))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
-.top h1{font-size:clamp(1.65rem,4vw,2.25rem);line-height:1.1;letter-spacing:-.04em;margin:0;font-weight:750;overflow-wrap:anywhere}
+.top h1{font-size:clamp(2.1rem,5vw,3.25rem);line-height:.98;letter-spacing:-.055em;margin:0;font-weight:800;overflow-wrap:anywhere}
 .icon{border:0;background:none;width:40px;height:40px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);flex:none}
 .icon svg{width:22px;height:22px}
 .muted{color:var(--muted)} .small{font-size:.875rem}
@@ -180,7 +184,7 @@ body.genis .screen{--kol:980px}
 .nav-cubuk .nav-marka{justify-self:start;display:flex;align-items:center;gap:4px;padding:0;font-size:1.0625rem;font-weight:800;letter-spacing:-.045em;text-align:left}
 .nav-marka svg{width:29px;height:32px;flex:none}
 .nav-ust{display:none}
-.nav-cubuk .nav-arac{justify-self:end;display:flex;align-items:center;gap:6px;background:var(--menu-vurgu);color:#10363d;border-radius:99px;padding:0 11px}
+.nav-cubuk .nav-arac{justify-self:end;display:flex;align-items:center;gap:6px;background:var(--menu-vurgu);color:var(--ink);border-radius:99px;padding:0 11px}
 .nav-arac span{display:none}
 .nav-arac svg,.nav-alt svg{width:22px;height:22px;flex:none}
 .nav-alt{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;border-top:1px solid var(--line);background:var(--surface);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
@@ -188,7 +192,7 @@ body.genis .screen{--kol:980px}
 .nav-alt button:focus-visible,.arac-liste button:focus-visible,.item:focus-visible{outline-offset:-3px}
 .nav-ust button[aria-current="page"],.nav-alt button[aria-current="page"],.arac-liste button[aria-current="page"]{background:var(--soft);color:var(--ink);font-weight:750}
 .araclar{width:min(440px,100%);max-width:none;max-height:calc(100% - env(safe-area-inset-top,0px));margin:auto auto 0;padding:0;border:1px solid var(--line);border-radius:var(--kose) var(--kose) 0 0;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25);overflow-y:auto}
-.araclar::backdrop{background:rgba(14,35,43,.55)}
+.araclar::backdrop{background:rgba(33,25,20,.45)}
 .araclar[open]{animation:arac-giris 240ms var(--yay) both}
 .arac-ic{display:grid;gap:14px;padding:18px max(18px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
 .arac-ic h2{margin:0;font-size:1.35rem}
@@ -604,6 +608,19 @@ button.panel.kh-giris:hover{border-color:var(--accent)}
 .k-dlg .k-konu{margin:2px 0 8px;font-size:1.05rem}
 .k-dlg .k-soz{margin:6px 0 2px;padding:8px 10px;border-left:3px solid var(--accent,#3b6);background:rgba(127,127,127,.12);border-radius:6px;font-weight:600;line-height:1.4}
 
+/* ---- Kaset stüdyosu dili (Aşama 1b) ---- */
+.kind,.bg-b,.ak-toc-bas,.line .who{font-family:var(--mono);font-weight:700;letter-spacing:.07em;color:var(--accent)}
+.big-btn{border-radius:999px;min-height:54px;font-weight:700;background:var(--ink);color:var(--bg)}
+.btn{border-radius:999px}
+.bg-basla{border-radius:22px}
+.main{background:var(--ink);color:var(--bg)}
+.nav-marka{letter-spacing:-.05em}
+.nav-marka svg{color:var(--marka)}
+.nav-cubuk .nav-ust button[aria-current="page"]{background:var(--soft)}
+.el{font-family:var(--el);font-weight:700;letter-spacing:0}
+.screen a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.screen a:hover{color:var(--accent)}
+
 </style>
 <div class="app" id="app">
   <header class="nav" id="nav">
@@ -868,7 +885,7 @@ function makeQ(it){const c=byId[it.id];if(it.m==='mcfr'||it.m==='mcau')return {o
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='23499fc191';
+const AKV='05205c961d';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){yazmaHatasi(e);return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -2435,5 +2452,5 @@ document.addEventListener('keydown',e=>{if(tab!=='tekrar'||S.view!=='session'||e
 window.addEventListener('hashchange',()=>{const r=hashRota();if(r&&r!==rota){if(SEKMELER.includes(r))setTab(r);else rotaAc(r)}});
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=23499fc191').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=05205c961d').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
