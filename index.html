@@ -785,6 +785,7 @@ nav.ak-toc :is(a.on,.on a){background:var(--soft);font-weight:700}
       </div>
       <label class="arac-efekt"><input type="checkbox" id="efektKapat">Efektleri kapat</label>
       <!-- Aşama 6: eski sürüm 26 Aralık 2026'ya kadar eski/ adresinde; o gün bu bağlantı da kaldırılır -->
+      <a class="arac-eski arac-prova" href="prova/" target="_blank" rel="noopener">Yeni tasarım provası <small>Astra 5. tur · deneme, kayıt tutmaz</small></a>
       <a class="arac-eski" href="eski/">Eski görünüm <small>26 Aralık'a kadar · aynı ilerleme</small></a>
       <div class="nav-hedef" id="navHedef" hidden></div>
     </div>
@@ -2714,7 +2715,7 @@ window.FA=Object.freeze({...eski,dunya,cizKose,cizDersBasi,cizKartlar,cizKonusma
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='bf0ea0900d';
+const AKV='75737b5314';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){yazmaHatasi(e);return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -4736,5 +4737,5 @@ document.addEventListener('keydown',e=>{if(tab!=='tekrar'||S.view!=='session'||e
 window.addEventListener('hashchange',()=>{const r=hashRota();if(r&&r!==rota){if(SEKMELER.includes(r))setTab(r);else rotaAc(r)}});
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=bf0ea0900d').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=75737b5314').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
