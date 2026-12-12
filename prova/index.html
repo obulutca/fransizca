@@ -455,4 +455,151 @@ paint()
 
 
 }
-</script></body></html>
+</script><style>/* Astra, 12 Aralık 2026: Osman "renkleri gözden geçir" dedi; üç palet, Astra'nın favorisi B. */
+/* palet-a | A · Atelier | kaset stüdyosunun daha rafine, daha az sarı, derin kiremit vurgulu hâli */
+/* palet-b | B · Toronto Kışı (Astra'nın favorisi) | buz mavisi, soğuk beyaz, mürekkep laciverti; sakin ve modern */
+/* palet-c | C · Québec Ormanı | okaliptüs, koyu petrol, adaçayı; uzun okumaya uygun, yetişkin */
+/* A — Atelier */
+:root.palet-a {
+  --bg: #F8F4EB;
+  --paper: #FFFDF8;
+  --ink: #292520;
+  --mut: #615950;
+  --line: #DDD5C8;
+  --soft: #EFE8DC;
+  --red: #A5341B;
+  --on: #FFFFFF;
+  --pink: #FAE3D7;
+  --ok: #266344;
+  --leaf: #DCECDF;
+  --sky: #C7DFDA;
+  --shadow: 0 3px 0 #EAE3D7, 0 4px 0 #29252018;
+}
+
+:root.palet-a.dark {
+  --bg: #1C1A18;
+  --paper: #27231F;
+  --ink: #F6EFE5;
+  --mut: #CBC1B5;
+  --line: #494037;
+  --soft: #373029;
+  --red: #FF936F;
+  --on: #29150F;
+  --pink: #492A22;
+  --ok: #97D6A9;
+  --leaf: #233C30;
+  --sky: #293F45;
+  --shadow: 0 3px 0 #141210, 0 4px 0 #FFFFFF0D;
+}
+
+/* B — Toronto Kışı */
+:root.palet-b {
+  --bg: #F2F6FA;
+  --paper: #FFFFFF;
+  --ink: #17283C;
+  --mut: #45586C;
+  --line: #D2DEEB;
+  --soft: #E4EDF6;
+  --red: #2453A0;
+  --on: #FFFFFF;
+  --pink: #DCE9FE;
+  --ok: #126354;
+  --leaf: #D4EFE8;
+  --sky: #D3E6F5;
+  --shadow: 0 3px 0 #DFE8F2, 0 4px 0 #17283C14;
+}
+
+:root.palet-b.dark {
+  --bg: #101924;
+  --paper: #192634;
+  --ink: #EDF5FF;
+  --mut: #B7C9DC;
+  --line: #35495D;
+  --soft: #223446;
+  --red: #95C3FF;
+  --on: #10223D;
+  --pink: #223E60;
+  --ok: #81DFCB;
+  --leaf: #153F3D;
+  --sky: #233951;
+  --shadow: 0 3px 0 #0A111B, 0 4px 0 #FFFFFF0D;
+}
+
+/* C — Québec Ormanı */
+:root.palet-c {
+  --bg: #F5F6F0;
+  --paper: #FCFDF8;
+  --ink: #1D312D;
+  --mut: #4A5C55;
+  --line: #D6DED2;
+  --soft: #E5ECE2;
+  --red: #006257;
+  --on: #FFFFFF;
+  --pink: #D7EFE6;
+  --ok: #456224;
+  --leaf: #E6EFD1;
+  --sky: #CFE7D9;
+  --shadow: 0 3px 0 #E1E7DC, 0 4px 0 #1D312D14;
+}
+
+:root.palet-c.dark {
+  --bg: #141F1E;
+  --paper: #1D2C29;
+  --ink: #F2F7EB;
+  --mut: #B9CBC0;
+  --line: #394D46;
+  --soft: #293B36;
+  --red: #7DDCC1;
+  --on: #102D26;
+  --pink: #19473F;
+  --ok: #C0DC89;
+  --leaf: #364225;
+  --sky: #233F3B;
+  --shadow: 0 3px 0 #0D1715, 0 4px 0 #FFFFFF0D;
+}
+
+/* Sahne ile arayüzün renk bütünlüğü */
+:root:is(.palet-a,.palet-b,.palet-c) .hero {
+  color: var(--ink);
+}
+
+:root:is(.palet-a,.palet-b,.palet-c) .hero .k {
+  color: var(--ink);
+}
+
+:root:is(.palet-a,.palet-b,.palet-c) .hero .k::before {
+  background: var(--red);
+}
+
+:root:is(.palet-a,.palet-b,.palet-c) .hero .tabs {
+  background: var(--soft);
+}
+
+:root:is(.palet-a,.palet-b,.palet-c) .hero .tabs .picked,
+:root:is(.palet-a,.palet-b,.palet-c) .hero .round {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+:root:is(.palet-a,.palet-b,.palet-c) .line small {
+  color: var(--mut);
+  opacity: 1;
+}
+
+:root:is(.palet-a,.palet-b,.palet-c) svg [fill="#b2d9d6"] {
+  fill: var(--sky);
+}
+
+#palet-dug{position:fixed;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;font:600 13px/1 system-ui,sans-serif;
+ padding:9px 13px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 2px 8px #0002}
+#palet-kutu{position:fixed;right:10px;bottom:calc(128px + env(safe-area-inset-bottom));z-index:60;width:min(300px,calc(100vw - 20px));
+ background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 6px 24px #0003;font:14px/1.35 system-ui,sans-serif}
+#palet-kutu button{display:block;width:100%;text-align:left;padding:9px 10px;border:0;border-radius:9px;background:none;color:inherit;font:inherit}
+#palet-kutu button[aria-pressed=true]{background:var(--soft);font-weight:700}#palet-kutu small{display:block;color:var(--mut);font-weight:400}
+@media(min-width:900px){#palet-dug{bottom:16px}#palet-kutu{bottom:60px}}
+</style><script>(()=>{const P=[["", "Şimdiki", "Astra'nın 5. tur renkleri"], ["palet-a", "A · Atelier", "kaset stüdyosunun daha rafine, daha az sarı, derin kiremit vurgulu hâli"], ["palet-b", "B · Toronto Kışı (Astra'nın favorisi)", "buz mavisi, soğuk beyaz, mürekkep laciverti; sakin ve modern"], ["palet-c", "C · Québec Ormanı", "okaliptüs, koyu petrol, adaçayı; uzun okumaya uygun, yetişkin"]],r=document.documentElement,k='ak5palet';let s=localStorage.getItem(k)||'';
+const uy=()=>{P.forEach(p=>p[0]&&r.classList.toggle(p[0],p[0]===s))};uy();
+const d=document.createElement('button');d.id='palet-dug';d.textContent='Renk';const b=document.createElement('div');b.id='palet-kutu';b.hidden=true;
+const ciz=()=>{b.innerHTML='';P.forEach(p=>{const x=document.createElement('button');x.setAttribute('aria-pressed',p[0]===s);
+x.innerHTML=p[1]+'<small>'+p[2]+'</small>';x.onclick=()=>{s=p[0];localStorage.setItem(k,s);uy();ciz()};b.append(x)})};ciz();
+d.onclick=()=>{b.hidden=!b.hidden};document.body.append(b,d)})()</script></body></html>
