@@ -71,12 +71,6 @@ h2{font-size:1rem;letter-spacing:-.015em;color:var(--ink);margin:0 0 8px;font-we
 .bar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;flex:1}
 .bar>div{height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
 .kind{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.flip{perspective:1400px;cursor:pointer}
-.flip-in{display:grid;transition:transform 280ms var(--yay);transform-style:preserve-3d}
-.flip.on .flip-in{transform:rotateY(180deg)}
-.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--kose);box-shadow:var(--golge);padding:22px 20px;display:flex;flex-direction:column;gap:12px;min-height:280px}
-.face.front{justify-content:center;align-items:center;text-align:center}
-.face.back{transform:rotateY(180deg)}
 .hint{font-size:.8125rem;color:var(--muted)}
 .fr-big{font-family:var(--fr);font-size:2.4rem;line-height:1.1;text-wrap:balance;overflow-wrap:anywhere}
 .fr-mid{font-family:var(--fr);font-size:1.75rem;line-height:1.15;overflow-wrap:anywhere}
@@ -92,10 +86,6 @@ h2{font-size:1rem;letter-spacing:-.015em;color:var(--ink);margin:0 0 8px;font-we
 .say{border:1px solid var(--line);background:var(--soft);color:var(--accent);width:44px;height:44px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .say.sm{width:34px;height:34px}
 .say svg{width:20px;height:20px} .say.sm svg{width:16px;height:16px}
-.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.grades button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 6px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:1px}
-.grades button small{font-weight:500;color:var(--muted);font-size:.75rem;font-variant-numeric:tabular-nums}
-.grades .g1{color:var(--bad)} .grades .g3{color:var(--good)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--kose);box-shadow:var(--golge);padding:22px 20px;display:flex;flex-direction:column;gap:12px}
 .opts{display:flex;flex-direction:column;gap:8px}
 .opt{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 14px;text-align:left;font-size:1.0625rem;display:flex;gap:12px;align-items:center}
@@ -150,15 +140,6 @@ h2{font-size:1rem;letter-spacing:-.015em;color:var(--ink);margin:0 0 8px;font-we
 .steps button{border:0;background:none;border-radius:13px;min-height:44px;padding:8px 4px;font-weight:650;font-size:.875rem;color:var(--muted)}
 .steps button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .listen{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:24px 8px}
-.listen .t{font-family:var(--fr);font-size:2rem;line-height:1.1}
-.lines2{display:flex;flex-direction:column;gap:2px}
-.line{padding:8px 10px;border-radius:10px;cursor:pointer}
-.line .who{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
-.line .who.v-jessica,.line .who.v-siwis{color:var(--warn)}
-.line .f{font-family:var(--fr);font-size:1.375rem;line-height:1.35}
-.line .tr{font-size:.9375rem;color:var(--muted)}
-.line.on{background:var(--hl)}
-.gw{border-bottom:2px dotted var(--accent);cursor:help}
 .player{border-top:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:space-around;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
 .player button{border:0;background:none;width:48px;height:48px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
 .player button svg{width:24px;height:24px}
@@ -638,6 +619,29 @@ button.panel.kh-giris:hover{border-color:var(--accent)}
 .ak-vraf-giris .ok{grid-column:2;grid-row:1/4;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:18px}
 .ak-vraf-giris:hover{border-color:var(--accent)}
 .ak-vraf-giris:focus-visible{outline:3px solid var(--odak);outline-offset:3px}
+
+/* Kart oturumu ve Oku-Dinle */
+.screen:has(> :is(#kartOturumu,#okuBileseni)){--kol:1120px}
+#kartOturumu .fa-card :is(strong,small){white-space:pre-line;overflow-wrap:anywhere}
+#kartOturumu.yapi .fa-card strong{font-size:clamp(1.05rem,2.4vw,1.65rem);line-height:1.35}
+#kartOturumu .kart-puanlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#kartOturumu .kart-puanlar button{min-height:48px;padding-inline:4px;flex-direction:column;gap:2px}
+#kartOturumu .kart-puanlar small{font-size:.75rem;font-variant-numeric:tabular-nums;color:inherit}
+#kartOturumu .fa-cardlist{overflow-wrap:anywhere}
+#okuBileseni .fa-read{display:grid;gap:3px;overflow-wrap:anywhere;scroll-margin-block-end:72px}
+#okuBileseni .oku-kisi{font:700 .75rem var(--mono);color:var(--accent)}
+.oku-sozluk{background:var(--surface);border:1px solid var(--line);border-radius:var(--kose);padding:12px 16px}
+.oku-sozluk summary{font-weight:700;cursor:pointer}
+.oku-sozluk .seg{margin-top:8px}
+@media(max-width:759.98px){#kartOturumu .fa-card{min-height:clamp(220px,43dvh,305px)}}
+
+/* Çalışma kitabı */
+#calismaKitabi .ak-ex .t{font-weight:750;letter-spacing:-.025em}
+.sv-alistirma :is(.ak-kisa,.sv-sag,.sv-govde>.sv-soru){border-radius:var(--kose);background:var(--surface);border:1px solid var(--line);box-shadow:var(--golge)}
+.sv-alistirma :is(.sv-sag,.sv-govde>.sv-soru){padding:16px}
+.sv-alistirma .fb.ok{border-left:3px solid var(--good)}
+.sv-alistirma .fb.no{border-left:3px solid var(--bad)}
+.sv-alistirma :is(.btn,.big-btn,.sv-bolumler button){border-radius:999px}
 
 /* ders-tema.css */
 .fa-reader{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,29%);gap:26px clamp(24px,4vw,65px);align-items:start}
@@ -2494,7 +2498,7 @@ function cizKartlar(k,v,g={}){
  const x=v.kart;
  if(!x)return mount(k,box(title('Kartlar',v.baslik)+`<p>Bu tur tamamlandı.</p>`+btn('undo','Son kartı geri al')+btn('exit','Kapat')),a=>a==='undo'?g.geriAl?.():g.kapat?.());
  const rev=x.yon==='tr-fr',u=eski.UNITELER.find(z=>z.unite===+x.unite);
- let back=false,busy=false,start,skip=false;
+ let back=!!v.arka,busy=false,start,skip=false;
  const r=mount(k,stack(`<div class="fa-split"><div>${tag('Kartlar / '+v.kalan+' kaldı')}<h3>${E(v.baslik)}</h3></div>${btn('exit','Kapat')}</div>
  <div class="fa-trio">
  ${box('<h3>Bu tur</h3>'+map(v.liste,a=>`<div class="fa-pad ${a.fr===x.fr?'fa-now':''}">${article(rev?a.tr:a.fr,({yeni:'Yeni',tekrar:'Tekrar',bitti:'Bitti'})[a.durum])}</div>`),'fa-cardlist fa-sticky')}
@@ -2524,7 +2528,7 @@ function cizKartlar(k,v,g={}){
  }
  face();
  function choose(s){
-  if(!s||busy)return;
+   if(!s||busy||g.secilebilir?.()===false)return;
   busy=true;
   const d=s.id==='again'?-1:1;
   animate(card,[{transform:card.style.transform||'none'},{opacity:0,transform:`translateX(${d*105}%) rotate(${d*9}deg)`}],180);
@@ -2679,10 +2683,11 @@ function cizVideolar(k,v,g={}){
 }
 window.FA=Object.freeze({...eski,dunya,cizKose,cizDersBasi,cizKartlar,cizKonusma,cizSinav,cizIlerleme,cizOkuDinle,cizKopru,cizVideolar});
 })();
+
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='ac17a3e0a9';
+const AKV='4bba658b83';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){yazmaHatasi(e);return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -3097,7 +3102,7 @@ async function xRun(){const cizim=ekranCizim,EX=await exLoad(AS.id);if(cizim!==e
 const svSon=(EX,st)=>st.bi<EX.bolumler.length-1?'Section suivante →':'Terminer →';
 const svSeg=(n,i,ok)=>`<div class="sv-seg" aria-hidden="true">${Array.from({length:n},(_,k)=>`<i class="${k===i?'su':ok(k)?'ok':''}"></i>`).join('')}</div>`;
 function svCiz(EX,st,b,o){const sinav=EX.tur==='sinav',L=EX.bolumler.length;$('screen').classList.add('sv-ekran');
-  $('screen').innerHTML=`<div class="sv"><header class="sv-ust"><div class="sv-satir">
+  $('screen').innerHTML=`<div class="sv${EX.tur==='alistirma'?' sv-alistirma':''}"><header class="sv-ust"><div class="sv-satir">
      <div class="sv-bolum"><span class="kind">${esc(EX.baslik)}<span class="pc"> · Bölüm ${st.bi+1} / ${L}</span></span><b>${esc(b.ad)}${b.tr?` <span class="tr"><i>· </i>${esc(b.tr)}</span>`:''}</b></div>
      ${o.no?`<div class="sv-no">${o.no}</div>`:''}
      ${XDL?`<div class="sv-sure" id="akclk"><small>Temps restant</small><b>${fmtT((XDL-Date.now())/1000)}</b></div>`:''}
@@ -4101,7 +4106,8 @@ function rotaAc(r){
   setTab(sekmeBul(r),r);
 }
 function setTab(t,r=t){
-  stopAudio();tab=t;rota=r;
+  stopAudio();if(tab==='oku'&&R.view==='story')R.playing=false;
+  tab=t;rota=r;
   if(r==='yolum')yolDurak=null;
   try{localStorage.setItem('fr-pratik-tab',t)}catch(e){}
   try{history.replaceState(null,'',location.pathname+location.search+'#'+r)}catch(e){}
@@ -4327,24 +4333,55 @@ function rSettings(){const units=[...new Set(CARDS.map(c=>c.u))].sort();
 /* ================= TEKRAR: session ================= */
 function cur_(){return P.sess}
 function sTop(){const s=cur_(),p=Math.round(100*s.i/s.q.length);return `<div class="top"><button class="icon" id="quit" aria-label="Oturumu durdur">${I.x}</button><div class="bar"><div style="width:${p}%"></div></div><span class="muted small" style="font-variant-numeric:tabular-nums">${Math.min(s.i+1,s.q.length)}/${s.q.length}</span></div>`}
-function exBlock(c){return c.ex?`<div class="ex"><button class="say sm" data-say="${esc(c.ex)}" aria-label="Örneği dinle">${I.say}</button><div class="grow"><div class="t">${esc(c.ex)}</div><div class="s">${esc(c.ext)}</div></div></div>`:''}
-function backFace(c){if(c.tag==='yapi')return `<span class="kind">Cevap</span><div class="lines">${c.lines.map(l=>`<p>${esc(l)}</p>`).join('')}</div>`;
-  return `<div class="row"><div class="fr-mid grow">${esc(c.fr)}</div><button class="say" data-say="${esc(c.fr)}" aria-label="Dinle">${I.say}</button></div>
-   <div class="tr-big">${esc(c.tr)}</div>${c.en?`<div class="en">${esc(c.en)}</div>`:''}
-   <div class="meta">${c.pron?`<span>Okunuş: <b>${esc(c.pron)}</b></span>`:''}${c.parts?`<span>Heceler: <b>${esc(c.parts)}</b></span>`:''}</div>
-   ${c.note?`<div class="note">${esc(c.note)}</div>`:''}${exBlock(c)}`}
-function gradeBtns(id){const p=preview(id),now=Date.now();return `<div class="grades"><button class="g1" data-g="1">Bilemedim<small>${fmtIv(p[1]-now)}</small></button><button data-g="2">Zor<small>${fmtIv(p[2]-now)}</small></button><button class="g3" data-g="3">Bildim<small>${fmtIv(p[3]-now)}</small></button></div>`}
+function oturumKapat(){stopAudio();P.sess.u_t=Date.now();scheduleWrite();flush();S={view:'home'};render()}
+const KART_PUANLARI=[{id:'again',ad:'Bilemedim',puan:1,sonuc:'no'},{id:'hard',ad:'Zor',puan:2,sonuc:'near'},{id:'good',ad:'Bildim',puan:3,sonuc:'ok'}];
+function rKart(s,it,c){
+  const liste=new Map();
+  s.q.forEach((soru,i)=>{
+    const kart=byId[soru.id];if(!kart)return;
+    const onceki=liste.get(soru.id);
+    if(onceki&&(i<s.i||onceki.durum!=='bitti'))return;
+    liste.set(soru.id,{fr:kart.fr,tr:kart.tr,durum:i<s.i?'bitti':P.c[soru.id]?'tekrar':'yeni'});
+  });
+  const yapi=c.tag==='yapi',ornek=c.ex?{fr:c.ex,tr:c.ext}:null;
+  const okunus=yapi?'':[c.en,c.pron&&'Okunuş · '+c.pron,c.parts&&'Heceler · '+c.parts].filter(Boolean).join('\n');
+  $('screen').innerHTML=`<div id="kartOturumu"${yapi?' class="yapi"':''}></div>`;
+  const kap=$('kartOturumu');
+  window.FA.cizKartlar(kap,{baslik:P.c[it.id]?'Kart tekrarı':'Yeni kart',kalan:s.q.length-s.i,arka:S.flipped,
+    kart:{fr:c.fr,tr:yapi?c.lines.join('\n'):c.tr,okunus,not:c.note,ornek,etiket:c.tag,unite:c.u,yon:'fr-tr'},
+    liste:[...liste.values()],secenekler:KART_PUANLARI},{
+    cevir(){S.flipped=!S.flipped;if(S.phase==='q'){S.phase='a';puanlariGoster()}},
+    secilebilir:()=>S.phase==='a',
+    sec(id){const secenek=KART_PUANLARI.find(x=>x.id===id);
+      if(!secenek||!kap.isConnected||cur_()!==s||s.q[s.i]!==it)return;
+      answer(it,c,secenek.puan,secenek.sonuc,'',true);next()},
+    cal:sayCard,kapat:oturumKapat
+  });
+  const puanlar=kap.querySelectorAll('[data-fa^="choose:"]');
+  const puanKutusu=puanlar[0].parentElement;
+  puanKutusu.classList.add('kart-puanlar');puanKutusu.hidden=true;
+  const baglam=kap.querySelector('[data-fa="hear"]').closest('.fa-box');
+  baglam.hidden=true;
+  kap.querySelectorAll('[data-fa="undo"],[data-fa="hear"],[data-fa="talk"]').forEach(b=>b.hidden=true);
+  kap.querySelector('[data-fa="say"]').parentElement.hidden=yapi&&!hasAudio(c.fr);
+  kap.querySelector('.fa-deckcol>.fa-desk').textContent='Boşluk · çevir | 1–3 · değerlendir | ← Bilemedim | → Bildim';
+  function puanlariGoster(){
+    const p=preview(c.id),now=Date.now();
+    puanlar.forEach((b,i)=>{const sure=document.createElement('small');sure.textContent=fmtIv(p[KART_PUANLARI[i].puan]-now);b.append(sure)});
+    puanKutusu.hidden=false;baglam.hidden=!ornek&&!c.note;
+  }
+  if(S.phase==='a')puanlariGoster();
+  if(S.phase==='q'&&P.set.auto&&!S.played){S.played=true;
+    if(!yapi)setTimeout(()=>{if(kap.isConnected)sayCard(c.fr)},200)}
+}
 function fbBlock(c,ok,res,best,user){return `<div class="fb ${res==='ok'?'ok':res==='near'?'near':'no'}"><b>${res==='ok'?'Doğru':res==='near'?'Doğru · aksan farkı puan kaybettirmez':'Doğrusu'}</b><div class="row"><div class="fr-a grow">${esc(best)}</div><button class="say sm" data-say="${esc(best)}" aria-label="Dinle">${I.say}</button></div>${res!=='ok'&&user?`<div class="you">Sen: ${diffYou(user,best)}</div>`:''}${c.tr?`<div class="you">${esc(c.tr)}${c.en?' · '+esc(c.en):''}</div>`:''}</div>`}
 function rSession(){
   const s=cur_();if(!s||s.i>=s.q.length){S={view:'home'};return render()}
   const it=s.q[s.i],c=byId[it.id];if(!c){s.i++;return rSession()}
   if(!S.q||S.qi!==s.i){S.q=makeQ(it);S.qi=s.i;S.phase='q';S.res=null;S.played=false;S.flipped=false;S.sp=null}
+  if(it.m==='card')return rKart(s,it,c);
   let main='',bottom='',kind=TYPES[it.m]+(it.isNew?' · yeni':'');
-  if(it.m==='card'){
-    const front=c.tag==='yapi'?`<span class="kind">Soru</span><div class="tr-big">${esc(c.fr)}</div>`:`<span class="kind">${it.isNew?'Yeni kart':'Kart'}</span><div class="fr-big">${esc(c.fr)}</div><button class="say" data-say="${esc(c.fr)}" aria-label="Dinle">${I.say}</button>`;
-    main=`<div class="flip${S.flipped?' on':''}" id="flip" tabindex="0" role="button" aria-label="Kartı çevir"><div class="flip-in"><div class="face front">${front}<span class="hint">çevirmek için dokun</span></div><div class="face back">${backFace(c)}<span class="hint" style="text-align:center">geri çevirmek için dokun</span></div></div></div>`;
-    bottom=S.phase==='a'?gradeBtns(c.id):`<button class="big-btn" id="show">Çevir</button>`;
-  }else if(['mcfr','mctr','mcau','cloze'].includes(it.m)){
+  if(['mcfr','mctr','mcau','cloze'].includes(it.m)){
     const Q=S.q,isFr=it.m==='mctr'||it.m==='cloze';
     let prompt=it.m==='mcfr'?`<div class="row"><div class="fr-big grow">${esc(c.fr)}</div><button class="say" data-say="${esc(c.fr)}" aria-label="Dinle">${I.say}</button></div>`
       :it.m==='mctr'?`<div class="tr-big">${esc(c.tr)}</div>${c.en?`<div class="en">${esc(c.en)}</div>`:''}`
@@ -4373,11 +4410,7 @@ function rSession(){
     bottom=S.phase==='a'?`<button class="big-btn" id="go">Devam</button>`:`<div class="row"><button class="btn" id="skip">Bilmiyorum</button><button class="big-btn" id="chk" style="flex:1">Kontrol et</button></div>`;
   }
   $('screen').innerHTML=sTop()+main+'<div class="spacer"></div><div class="bottom" id="bot">'+bottom+'</div>';
-  $('quit').onclick=()=>{stopAudio();P.sess.u_t=Date.now();scheduleWrite();flush();S={view:'home'};render()};
-  const toggle=()=>{S.flipped=!S.flipped;$('flip').classList.toggle('on',S.flipped);if(S.phase!=='a'){S.phase='a';$('bot').innerHTML=gradeBtns(c.id);bindGrades(it,c)}};
-  if($('flip')){$('flip').onclick=e=>{if(e.target.closest('[data-say]'))return;toggle()};$('flip').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();toggle()}}}
-  if($('show'))$('show').onclick=toggle;
-  bindGrades(it,c);
+  $('quit').onclick=oturumKapat;
   if($('go'))$('go').onclick=next;
   if($('opts'))$('opts').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||S.phase==='a')return;const pick=S.q.opts[+b.dataset.o];const ok=pick===S.q.right;S.res={pick,res:ok?'ok':'no'};answer(it,c,ok?3:1,ok?'ok':'no',ok?'':pick);sayCard(it.m==='cloze'?c.ex:c.fr)};
   if($('bank')){$('bank').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||S.phase==='a')return;const k=+b.dataset.k;if(!S.q.built.includes(k)){S.q.built.push(k);rSession()}};
@@ -4392,9 +4425,8 @@ function rSession(){
     a.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();doCheck()}};
     $('keys').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.more){b.parentNode.innerHTML=['é','è','ê','ë','à','â','ç','î','ï','ô','û','ù','œ',"'"].map(k=>`<button data-key="${k}" tabindex="-1">${k}</button>`).join('');return}
       const k=b.dataset.key,s0=a.selectionStart==null?a.value.length:a.selectionStart;a.value=a.value.slice(0,s0)+k+a.value.slice(a.selectionEnd==null?s0:a.selectionEnd);a.focus();a.setSelectionRange(s0+1,s0+1)}}
-  if(S.phase==='q'&&P.set.auto&&!S.played){S.played=true;if((it.m==='card'||it.m==='mcfr')&&c.tag!=='yapi')setTimeout(()=>sayCard(c.fr),200);if(it.m==='mcau')setTimeout(()=>sayCard(c.fr),200);if(it.m==='dict')setTimeout(()=>sayCard(c.ask[0].a[0]),200)}
+  if(S.phase==='q'&&P.set.auto&&!S.played){S.played=true;if(it.m==='mcfr'||it.m==='mcau')setTimeout(()=>sayCard(c.fr),200);if(it.m==='dict')setTimeout(()=>sayCard(c.ask[0].a[0]),200)}
 }
-function bindGrades(it,c){document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;answer(it,c,g,g===1?'no':g===2?'near':'ok','',true);next()})}
 function answer(it,c,g,res,ans,noRender){const s=cur_();const due=grade(c.id,g);record(c.id,it.m,res,ans);
   if(g===1){s.miss++;if(!s.wrong.includes(c.id))s.wrong.push(c.id)}else s.ok++;
   if(s.kind!=='test'&&due<Date.now()+20*6e4){s.q.splice(Math.min(s.q.length,s.i+4),0,{id:c.id,m:pickMode(c,'relearn')})}
@@ -4450,31 +4482,61 @@ function rTask(){const T=TASKS.find(x=>x.id===R.id);if(!T){R={view:'lib'};return
     P.tc[k]=(P.tc[k]||0)+1;scheduleWrite();const n=P.tc[k];$('tc-'+gi+'-'+ii).textContent=n+' kez dinlendi'+(n>=3?' · bitti':'');
     const slow=!!b.dataset.slow,e1=(slow&&TIDX[`1.4|${it.v}|${it.t}`])||TIDX[`1.0|${it.v}|${it.t}`];if(!e1)return;playClip('t.mp3',e1[0],e1[1])}}
 function savePos(){const s=BOOK[R.i];P.rpos[s.title]={step:R.step,line:R.line,t:Date.now()};scheduleWrite();try{aktifIsaretle()}catch(e){}}
-function markGloss(text,gloss){let h=esc(text);gloss.forEach(([w])=>{const ew=esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp('(^|[^\\p{L}])('+ew+')(?=[^\\p{L}]|$)','iu'),(m,a,b)=>a+'<span class="gw" data-w="'+esc(w)+'">'+b+'</span>')});return h}
 function rStory(){const s=BOOK[R.i];let body='';const multi=Object.keys(s.speakers).filter(k=>s.speakers[k].label).length>0;
-  if(R.step===1)body=`<div class="listen"><div class="kind">1. adım · metne bakmadan dinle</div><div class="t">${esc(s.title)}</div><div class="muted">İki kez dinle. Ne anladığını kendine Türkçe anlat, sonra okumaya geç.${multi?' Bu bir diyalog: her kişinin sesi farklı.':''}</div><div class="muted small">${R.listens} kez dinlendi</div></div><button class="btn" id="toRead">Okuyarak dinle ›</button>`;
-  else if(R.step===2)body=`<div class="lines2" id="lines">${s.lines.map((l,j)=>{const sp=l[2]!=='n'?s.speakers[l[2]]:null;const prev=j?s.lines[j-1][2]:null;return `<div class="line${j===R.line&&R.playing?' on':''}" data-l="${j}">${sp&&sp.label&&prev!==l[2]?`<div class="who v-${sp.voice}">${esc(sp.label)}</div>`:''}<div class="f">${markGloss(l[0],s.gloss)}</div>${R.tr?`<div class="tr">${esc(l[1])}</div>`:''}</div>`}).join('')}</div><p class="muted small">Cümleye dokun: oradan çalar. Altı noktalı kelimeye dokun: anlamı çıkar.</p>`;
+  if(R.step===1)body=`<div class="listen"><div class="kind">1. adım · metne bakmadan dinle</div><div class="muted">İki kez dinle. Ne anladığını kendine Türkçe anlat, sonra okumaya geç.${multi?' Bu bir diyalog: her kişinin sesi farklı.':''}</div><div class="muted small" id="okuSayac"></div></div><button class="btn" id="toRead">Okuyarak dinle ›</button>`;
+  else if(R.step===2)body=`<div id="okuBileseni"></div>${s.gloss.length?`<details class="oku-sozluk" id="okuSozluk"><summary>Sözlük</summary><div class="seg">${s.gloss.map(([w],i)=>`<button data-soz="${i}" lang="fr">${esc(w)}</button>`).join('')}</div></details>`:''}`;
   else body=`<ol class="qs">${s.qs.map((q,j)=>`<li><div>${j+1}. ${esc(q[0])}</div><button class="btn" data-qa="${j}" style="align-self:flex-start">Cevabı göster</button><div class="a" id="qa${j}" hidden>${esc(q[1])}</div></li>`).join('')}</ol><button class="big-btn" id="fin">Bitirdim</button>`;
-  $('screen').innerHTML=`<div class="top"><button class="icon" id="bk" aria-label="Kitaplığa dön">${I.back}</button><div class="grow"><div style="font-family:var(--fr);font-size:1.4rem;line-height:1.1">${esc(s.title)}</div><div class="muted small">${esc(s.tr_title)}</div></div>${R.step===2?`<button class="btn" id="trb" aria-pressed="${R.tr}" style="padding:6px 10px">${R.tr?'TR gizle':'TR'}</button>`:''}</div>
+  $('screen').innerHTML=`<div class="top"><button class="icon" id="bk" aria-label="Kitaplığa dön">${I.back}</button><div class="grow">${R.step===2?'':`<div style="font-family:var(--fr);font-size:1.4rem;line-height:1.1">${esc(s.title)}</div>`}<div class="muted small">${esc(s.tr_title)}</div></div></div>
     <div class="steps" id="steps">${['Dinle','Oku','Sorular'].map((n,j)=>`<button data-st="${j+1}" aria-pressed="${R.step===j+1}">${j+1}. ${n}</button>`).join('')}</div>`+body;
-  $('playerSlot').innerHTML=R.step<3?`<div class="player"><button id="pRep" aria-label="Cümleyi tekrarla">${I.again}</button><button id="pPrev" aria-label="Önceki cümle">${I.prev}</button><button class="main" id="pPlay" aria-label="${R.playing?'Durdur':'Oynat'}">${R.playing?I.pause:I.play}</button><button id="pNext" aria-label="Sonraki cümle">${I.next}</button><button class="spd" id="pSpd" aria-label="Hız">${R.slow?'Yavaş':'Normal'}</button></div>`:'';
+  const dinle=R.step===1;
+  $('playerSlot').innerHTML=R.step<3?`<div class="player"><button id="pRep" aria-label="Cümleyi tekrarla">${I.again}</button><button id="pPrev" aria-label="Önceki cümle">${I.prev}</button>${dinle?'<button class="main" id="pPlay"></button>':''}<button id="pNext" aria-label="Sonraki cümle">${I.next}</button>${dinle?'<button class="spd" id="pSpd" aria-label="Hız"></button>':''}</div>`:'';
   $('bk').onclick=()=>{stopAudio();savePos();R={view:'lib'};render()};
-  $('steps').onclick=e=>{const b=e.target.closest('[data-st]');if(!b)return;stopAudio();R.playing=false;R.step=+b.dataset.st;R.line=0;savePos();if(R.step===3)try{okuBitti(s.title)}catch(e){}rStory()};
-  if($('toRead'))$('toRead').onclick=()=>{stopAudio();R.playing=false;R.step=2;R.line=0;savePos();rStory()};
-  if($('trb'))$('trb').onclick=()=>{R.tr=!R.tr;rStory()};
-  if($('lines'))$('lines').onclick=e=>{const w=e.target.closest('[data-w]');if(w){e.stopPropagation();const g=s.gloss.find(x=>x[0]===w.dataset.w);showSheet(`<div class="w">${esc(g[0])}</div><div class="tr-big">${esc(g[1])}</div><div class="row"><button class="btn grow" id="shSay">Dinle</button><button class="btn grow" id="shClose">Kapat</button></div>`,()=>sayStory(R.i,g[0],false));return}
-    const l=e.target.closest('[data-l]');if(l){R.line=+l.dataset.l;playFrom()}};
+  const adim=step=>{stopAudio();R.playing=false;R.step=step;R.line=0;savePos();if(step===3)try{okuBitti(s.title)}catch(e){}rStory()};
+  $('steps').onclick=e=>{const b=e.target.closest('[data-st]');if(b)adim(+b.dataset.st)};
+  if(dinle)$('toRead').onclick=()=>adim(2);
+  if($('okuSozluk'))$('okuSozluk').onclick=e=>{const b=e.target.closest('[data-soz]');if(!b)return;
+    const [fr,tr]=s.gloss[+b.dataset.soz];
+    showSheet(`<div class="w">${esc(fr)}</div><div class="tr-big">${esc(tr)}</div><div class="row"><button class="btn grow" id="shSay">Dinle</button><button class="btn grow" id="shClose">Kapat</button></div>`,()=>{if(R.playing)okuDurdur();sayStory(R.i,fr,false)})};
   document.querySelectorAll('[data-qa]').forEach(b=>b.onclick=()=>{$('qa'+b.dataset.qa).hidden=false;b.hidden=true});
   if($('fin'))$('fin').onclick=()=>{if(!P.read.includes(s.title))P.read.push(s.title);delete P.rpos[s.title];scheduleWrite();try{okuBitti(s.title)}catch(e){}R={view:'lib'};render()};
-  if($('pPlay')){$('pPlay').onclick=()=>{if(R.playing){stopAudio();R.playing=false;savePos();rStory()}else{if(R.step===1&&R.line===0)R.listens++;playFrom()}};
-    $('pRep').onclick=()=>{R.playing=false;hl();sayStory(R.i,s.lines[R.line][0],R.slow)};
-    $('pPrev').onclick=()=>{R.line=Math.max(0,R.line-1);playFrom()};
-    $('pNext').onclick=()=>{R.line=Math.min(s.lines.length-1,R.line+1);playFrom()};
-    $('pSpd').onclick=()=>{R.slow=!R.slow;$('pSpd').textContent=R.slow?'Yavaş':'Normal'}}
-  if(R.step===2&&R.line>0&&!R.playing)setTimeout(hl,50)}
-function hl(){document.querySelectorAll('.line').forEach(el=>el.classList.toggle('on',+el.dataset.l===R.line));const on=document.querySelector('.line.on');if(on)on.scrollIntoView({block:'center',behavior:kaydirma()})}
-function playFrom(){const s=BOOK[R.i];R.playing=true;const b=$('pPlay');if(b){b.innerHTML=I.pause;b.setAttribute('aria-label','Durdur')}hl();
-  sayStory(R.i,s.lines[R.line][0],R.slow,ok=>{if(!R.playing)return;if(!ok){R.playing=false;rStory();return}if(R.line<s.lines.length-1){R.line++;savePos();setTimeout(()=>{if(R.playing)playFrom()},450)}else{R.playing=false;R.line=0;savePos();rStory()}})}
+  if(R.step<3){
+    $('pRep').onclick=()=>{stopAudio();R.playing=false;okuOynatici(s,true);sayStory(R.i,s.lines[R.line][0],R.slow)};
+    $('pPrev').onclick=()=>okuSatir(Math.max(0,R.line-1));
+    $('pNext').onclick=()=>okuSatir(Math.min(s.lines.length-1,R.line+1));
+    if(dinle){$('pPlay').onclick=()=>R.playing?okuDurdur():okuCal();$('pSpd').onclick=okuYavas}
+    okuOynatici(s,R.line>0);
+  }
+}
+function okuCal(){if(R.step===1&&R.line===0)R.listens++;playFrom()}
+function okuDurdur(){stopAudio();R.playing=false;savePos();okuOynatici(BOOK[R.i])}
+function okuSatir(i){R.line=i;playFrom()}
+function okuYavas(){R.slow=!R.slow;okuOynatici(BOOK[R.i])}
+function okuOynatici(s,kaydir=false){
+  if(R.step===1){
+    const b=$('pPlay');b.innerHTML=R.playing?I.pause:I.play;b.setAttribute('aria-label',R.playing?'Durdur':'Oynat');
+    $('pSpd').textContent=R.slow?'Yavaş':'Normal';$('okuSayac').textContent=R.listens+' kez dinlendi';return;
+  }
+  const kap=$('okuBileseni'),odak=kap.contains(document.activeElement)?document.activeElement:null;
+  const odakSira=odak?[...kap.querySelectorAll(`[data-fa="${odak.dataset.fa}"]`)].indexOf(odak):-1;
+  window.FA.cizOkuDinle(kap,{baslik:s.title,tur:s.kind,satirlar:s.lines.map(([fr,tr])=>({fr,tr})),
+    simdiki:R.line,caliyor:R.playing,yavas:R.slow,ceviri:R.tr},{
+    cal:okuCal,durdur:okuDurdur,satir:okuSatir,yavas:okuYavas,ceviri(){R.tr=!R.tr;okuOynatici(s)}
+  });
+  kap.querySelectorAll('.fa-read').forEach((b,i)=>{
+    const kisi=s.lines[i][2],ad=s.speakers[kisi]?.label;
+    if(ad&&kisi!==s.lines[i-1]?.[2])b.insertAdjacentHTML('afterbegin',`<span class="oku-kisi">${esc(ad)}</span>`);
+  });
+  if(odakSira>=0)kap.querySelectorAll(`[data-fa="${odak.dataset.fa}"]`)[odakSira]?.focus({preventScroll:true});
+  if(kaydir&&!R.playing)kap.querySelector('.fa-now')?.scrollIntoView({block:'nearest'});
+}
+function playFrom(){const okuma=R,s=BOOK[R.i];R.playing=true;okuOynatici(s);
+  sayStory(R.i,s.lines[R.line][0],R.slow,ok=>{
+    if(R!==okuma||!R.playing)return;
+    if(!ok){R.playing=false;okuOynatici(s);return}
+    if(R.line<s.lines.length-1){R.line++;savePos();const tok=playTok;
+      setTimeout(()=>{if(R===okuma&&R.playing&&tok===playTok)playFrom()},450);
+    }else{R.playing=false;R.line=0;savePos();okuOynatici(s)}
+  })}
 function showSheet(h,onSay){$('sheetBody').innerHTML=h;$('sheet').hidden=false;if($('shClose'))$('shClose').onclick=hideSheet;if($('shSay')&&onSay)$('shSay').onclick=onSay}
 function hideSheet(){$('sheet').hidden=true}
 
@@ -4492,12 +4554,19 @@ $('efektKapat').onchange=e=>{
   try{localStorage.setItem('fr-efekt',kapali?'off':'on')}catch(e){}
 };
 document.addEventListener('keydown',e=>{if(tab!=='tekrar'||S.view!=='session'||e.target.tagName==='INPUT')return;
-  if(S.phase==='a'&&['1','2','3'].includes(e.key)){const g=document.querySelector(`[data-g="${e.key}"]`);if(g){g.click();return}}
-  if(S.phase==='q'&&['1','2','3','4'].includes(e.key)){const o=document.querySelector(`[data-o="${+e.key-1}"]`);if(o){o.click();return}}
-  if(e.key===' '||e.key==='Enter'){const b=$('show')||$('go')||$('chkb');if(b){e.preventDefault();b.click()}else if($('flip')){e.preventDefault();$('flip').click()}}
+  const kart=$('kartOturumu');
+  if(kart){
+    if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+    const i=['1','2','3'].indexOf(e.key),puan=i>=0?i:e.key==='ArrowLeft'?0:e.key==='ArrowRight'?2:-1;
+    if(puan>=0&&S.phase==='a'){e.preventDefault();if(!e.repeat)kart.querySelector(`[data-fa="choose:${puan}"]`).click();return}
+    if((e.key===' '||e.key==='Enter')&&!e.target.closest('button')){e.preventDefault();if(!e.repeat)kart.querySelector('[data-fa="flip"]').click();return}
+  }else{
+    if(S.phase==='q'&&['1','2','3','4'].includes(e.key)){const o=document.querySelector(`[data-o="${+e.key-1}"]`);if(o){o.click();return}}
+    if(e.key===' '||e.key==='Enter'){const b=$('go')||$('chkb');if(b){e.preventDefault();b.click()}}
+  }
   if(e.key==='r'||e.key==='R'){const it=P.sess.q[P.sess.i],c=byId[it.id];sayCard(it.m==='dict'?c.ask[0].a[0]:c.fr)}});
 window.addEventListener('hashchange',()=>{const r=hashRota();if(r&&r!==rota){if(SEKMELER.includes(r))setTab(r);else rotaAc(r)}});
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=ac17a3e0a9').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=4bba658b83').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
