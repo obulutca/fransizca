@@ -643,6 +643,22 @@ button.panel.kh-giris:hover{border-color:var(--accent)}
 .sv-alistirma .fb.no{border-left:3px solid var(--bad)}
 .sv-alistirma :is(.btn,.big-btn,.sv-bolumler button){border-radius:999px}
 
+/* Konuşma, sınav, ilerleme ve köprü */
+.ak-bilesen-ust h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#kPSon:empty,#kListe:empty{display:none}
+.k-kilavuz{scroll-margin-block:16px}
+.k-kilavuz .k-adim{padding-left:1.3em;margin:.4em 0 .8em}
+.k-kilavuz .k-adim li{margin:.35em 0}
+.k-kilavuz .k-dug{display:flex;flex-wrap:wrap;gap:8px}
+.k-kilavuz .k-dug .big-btn{width:auto}
+.k-kilavuz .k-soz{margin:6px 0 2px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--soft);border-radius:6px;font-weight:600}
+#akSinav:focus{outline:none}
+#akSinav .ak-opt[aria-pressed=true] .ak-let{background:var(--accent);color:var(--accent-ink)}
+#akSinav .ak-opt>span:last-child{min-width:0;overflow-wrap:anywhere}
+.yol-onizleme-icerik>.ak-kopru{margin-block:12px}
+.ak-ilerleme-alt :is(.dg-sonuc,.hd-satir,.kh-detay,.kh-konu){border-radius:var(--kose);box-shadow:var(--golge)}
+.ak-ilerleme-alt :is(.btn,.big-btn){border-radius:999px}
+
 /* ders-tema.css */
 .fa-reader{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,29%);gap:26px clamp(24px,4vw,65px);align-items:start}
 .fa-reader>.fa-headslot,.fa-reader .fa-root.fa-head{display:contents}
@@ -2571,18 +2587,19 @@ const attempts=new WeakMap();
 function cizSinav(k,v,g={}){
  // Soru numarası 1 tabanlı. Yeni denemede farklı oturum anahtarı verin.
  const n=+v.simdiki, key=[v.baslik,v.bolum.ad,v.oturum??''].join('|');
+ const end=Number.isFinite(v.sure_sn)?Date.now()+v.sure_sn*1000:Infinity;
  let state=attempts.get(k);
  if(!state||state.key!==key){
-  state={key,used:new Set(),end:Date.now()+v.sure_sn*1000,done:false};attempts.set(k,state);
+  state={key,used:new Set(),end,done:false};attempts.set(k,state);
  }
- state.end=Math.min(state.end,Date.now()+v.sure_sn*1000);
+ state.end=Math.min(state.end,end);
  const answers={...v.cevaplar},flags=new Set(v.isaretli||[]);
  const nav=()=>`<div class="fa-navgrid">${rep(v.soruSayisi,j=>{
   const m=j+1,flag=flags.has(m),ok=answers[m]!=null;
   return btn('go:'+m,m,(flag?'fa-flag ':'')+(ok?'fa-green':''),`aria-label="Soru ${m}${ok?', cevaplandı':''}${flag?', işaretli':''}" ${n===m?'aria-current="step"':''}`);
  })}</div>`;
  const used=()=>v.dinleme?.hak===0||!v.dinleme?.kalan||state.used.has(n);
- const r=mount(k,stack(`<div class="fa-split"><div>${tag(v.baslik)}<h3 lang="fr">${E(v.bolum.ad)}</h3><small>${E(v.bolum.tr)}</small></div><time class="fa-clock" aria-label="Kalan süre"></time></div>
+ const r=mount(k,stack(`<div class="fa-split"><div>${tag(v.baslik)}<h3 lang="fr">${E(v.bolum.ad)}</h3><small>${E(v.bolum.tr)}</small></div>${Number.isFinite(state.end)?'<time class="fa-clock" aria-label="Kalan süre"></time>':''}</div>
  <div class="fa-cols fa-exam">
  ${box(`<div class="fa-split"><b>Soru ${n} / ${v.soruSayisi}</b>${v.dinleme?btn('play',used()?'Dinleme hakkı bitti':'▷ Bir kez dinle','fa-solid',used()?'disabled':''):''}</div>
  <div class="fa-question" lang="fr">${v.soruHTML}</div>
@@ -2627,7 +2644,9 @@ function cizSinav(k,v,g={}){
   $(r,'time').textContent=[Math.floor(s/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');
   if(!s)finish();
  }
- timer=setInterval(tick,500);instances.get(k).clear=()=>clearInterval(timer);tick();
+ const stop=()=>clearInterval(timer);
+ if(Number.isFinite(state.end)){timer=setInterval(tick,500);instances.get(k).clear=stop;tick()}
+ return stop;
 }
 function cizIlerleme(k,v,g={}){
  const bars=(a,skills)=>map(a,x=>{
@@ -2658,9 +2677,10 @@ function cizOkuDinle(k,v,g={}){
 }
 function cizKopru(k,v,g={}){
  const total=v.isler.reduce((n,x)=>n+Number(x.dk),0);
- mount(k,`<div class="fa-cols"><div class="fa-stack">${title('Ünite '+v.eski+'  ┄┄  Ünite '+v.yeni,'Kişisel köprü')}<p>${Math.floor(total/60)} sa ${total%60} dk · Teslim tarihi ve puan yok.</p><p>${v.isler.every(x=>x.bitti)?'Köprü tamamlandı.':'Köprü bitince Ünite '+E(v.yeni)+' açılır.'}</p>
+ const durum=v.isler.length&&v.isler.every(x=>x.bitti)?'Köprü tamamlandı.':v.acik?'Ünite '+E(v.yeni)+' erken açıldı.':'Köprü bitince Ünite '+E(v.yeni)+' açılır.';
+ mount(k,`<div class="fa-cols"><div class="fa-stack">${title('Ünite '+v.eski+'  ┄┄  Ünite '+v.yeni,'Kişisel köprü')}<p>${Math.floor(total/60)} sa ${total%60} dk · Teslim tarihi ve puan yok.</p><p>${durum}</p>
  ${box('<div class="fa-road">'+map(v.isler,(x,i)=>`<div>${row('task:'+i,x.ad,x.tur+' · '+x.dk+' dk'+(x.bitti?' · Tamamlandı':''))}</div>`)+'</div>')}</div>
- <div class="fa-stack">${eski.sahne(v.yeni,1)}${box('<h3>Bu çalışmalar neden burada?</h3>'+map(v.eksikler,x=>`<div><b>${E(x.konu)}</b><p>${E(x.not)}</p></div>`))}</div></div>`,(a,i)=>g.is?.(i));
+ <div class="fa-stack">${eski.UNITELER.some(u=>u.unite===Number(v.yeni))?eski.sahne(v.yeni,1):''}${box('<h3>Bu çalışmalar neden burada?</h3>'+map(v.eksikler,x=>`<div><b>${E(x.konu)}</b><p>${E(x.not)}</p></div>`))}</div></div>`,(a,i)=>g.is?.(i));
 }
 function cizVideolar(k,v,g={}){
  const all=[];
@@ -2687,8 +2707,8 @@ window.FA=Object.freeze({...eski,dunya,cizKose,cizDersBasi,cizKartlar,cizKonusma
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='4bba658b83';
-let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null;
+const AKV='557763365a';
+let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){yazmaHatasi(e);return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const jget=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' · '+r.status);return r.json()};
@@ -2713,7 +2733,7 @@ const wc=s=>(String(s||'').match(/\S+/g)||[]).filter(kelimeMi).length;   // TCF:
 const LET='ABCD';
 const FRB=/([\p{L}\p{N}'’)\]*_»]) ([;:!?»])(?=\s|$|[*_])/gu;   // Fransızca: ; : ! ? » öncesindeki boşluk bölünmesin
 const frb=s=>String(s||'').replace(FRB,'$1\u00a0$2').replace(FRB,'$1\u00a0$2').replace(/« /g,'«\u00a0');   // iki kez: « Oui » : gibi bitişik durumlar
-function akStop(){if(AKT){clearInterval(AKT);AKT=null}akIlerDur()}
+function akStop(){if(AKT){clearInterval(AKT);AKT=null}if(XASTRA){XASTRA();XASTRA=null}akIlerDur()}
 function akWide(){document.body.classList.toggle('genis',['ders','sinav','ilerleme'].includes(tab))}
 I.kulak='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>';
 
@@ -3037,6 +3057,7 @@ function dersBloklar(body){
 /* =============== SINAVLAR =============== */
 let SIDXA=null;const EXC={};
 const xKey=id=>'ak-x-'+id;
+async function sinavIndex(){return SIDXA||(SIDXA=await jget('icerik/sinavlar/index.json'))}
 async function exLoad(id){if(!EXC[id])EXC[id]=jget('icerik/sinavlar/'+id+'.json');return EXC[id]}
 function xState(id){return AKLS.get(xKey(id),null)}
 function xSave(st){const now=Date.now(),on=AKLS.get(xKey(st.id),null);st.ansT=st.ansT||{};
@@ -3056,7 +3077,7 @@ function xDurum(m){const st=xState(m.id),res=(AKCACHE().sonuclar||[]).find(r=>r.
   if(u)return {k:'warn',t:(u.bitti?'Bitti, teslim bekliyor':'Devam ediyor')+' · '+cihazda(u.ad)};return {k:'',t:'Başlanmadı'}}
 async function A_sinav(){akStop();akWide();const cizim=ekranCizim;
   if(AS.view==='kos')return xRun();if(AS.view==='giris')return xIntro();if(AS.view==='son')return xEnd();
-  if(!SIDXA){$('screen').innerHTML=akTop('Sınavlar')+'<p class="muted">Yükleniyor…</p>';try{SIDXA=await jget('icerik/sinavlar/index.json')}catch(e){if(cizim===ekranCizim)$('screen').innerHTML=akTop('Sınavlar')+`<p class="muted">Yüklenemedi (${esc(e.message)}).</p>`;return}}
+  if(!SIDXA){$('screen').innerHTML=akTop('Sınavlar')+'<p class="muted">Yükleniyor…</p>';try{await sinavIndex()}catch(e){if(cizim===ekranCizim)$('screen').innerHTML=akTop('Sınavlar')+`<p class="muted">Yüklenemedi (${esc(e.message)}).</p>`;return}}
   if(cizim!==ekranCizim)return;
   const ku=await uKilit(),grp=k=>SIDXA.filter(m=>(m.tur||'sinav')===k&&!(ku&&m.unite===ku));
   if(cizim!==ekranCizim)return;
@@ -3091,10 +3112,11 @@ function xTimer(EX,st,b){if(EX.tur!=='sinav'||!b.sure)return null;if(!st.son[b.i
 function xNextSection(EX,st,msg){stopAudio();akRecStop();if(msg)toast(msg);if(st.bi<EX.bolumler.length-1){st.bi++;xSave(st);render()}else{st.bitti=Date.now();xSave(st);AS={view:'son',id:EX.id};render()}}
 /* Sınav çerçevesi (bilgisayarlı TCF'ye benzer): menü gizli; üstte bölüm, soru no ve kalan süre; ortada soru; altta bilgi ve düğmeler.
    Yazılar sınavdaki gibi Fransızca (Question, Temps restant, Suivant), açıklamalar Türkçe. */
-let XDL=null,XOTO=null;
+let XDL=null;const XOTO=new Set();
 async function xRun(){const cizim=ekranCizim,EX=await exLoad(AS.id);if(cizim!==ekranCizim)return;const st=xState(EX.id);if(!st){AS={view:'giris',id:EX.id};return render()}
   const b=EX.bolumler[st.bi];XDL=xTimer(EX,st,b);
   if(XDL&&XDL<=Date.now())return xNextSection(EX,st,'Süre doldu: '+b.ad+' kapandı.');
+  if(EX.tur==='sinav'&&['co','ce'].includes(b.tip)&&b.sorular?.length&&window.FA?.cizSinav)return xAstraCiz(EX,st,b,XDL);
   const R={co:xCO,ce:xCE,kisa:xKisa,ee:xEE,eo:xEO,kc:xKC}[b.tip]||xKisa;R(EX,st,b);
   if(XDL)AKT=setInterval(()=>{const r=(XDL-Date.now())/1000,c=$('akclk');if(c){c.querySelector('b').textContent=fmtT(r);c.classList.toggle('az',r<60)}if(r<=0){akStop();xNextSection(EX,st,'Süre doldu: '+b.ad+' kapandı.')}},500);
   $('akq').onclick=()=>{stopAudio();akRecStop();AS={view:'giris',id:EX.id};render()};
@@ -3114,7 +3136,7 @@ function svCiz(EX,st,b,o){const sinav=EX.tur==='sinav',L=EX.bolumler.length;$('s
    <footer class="sv-alt"><div class="bilgi">${o.bilgi||''}</div><div class="sv-dug" id="akeob">${o.dug||''}</div></footer></div>`}
 function bindNext(EX,st){const n=$('aknext');if(n)n.onclick=()=>{if(EX.tur==='sinav'&&!confirm('Bu bölümü bitirirsen geri dönemezsin. Devam?'))return;akStop();xNextSection(EX,st)}}
 function optsHtml(it,cur,dis){return `<div class="ak-opts" role="radiogroup">${it.secenekler.map((o,i)=>`<button class="ak-opt" role="radio" aria-checked="${cur===i}" data-opt="${i}" ${dis?'disabled':''}><span class="ak-let">${LET[i]}</span><span>${mdi(frb(o))}</span></button>`).join('')}</div>`}
-function playItem(EX,it,slow,done){ctx();Promise.resolve().then(()=>{const e=(slow&&EX.sesIndex[it.id+'~y'])||EX.sesIndex[it.id];if(!e){toast('Bu kaydın sesi yok',true);return done&&done(false)}playClip('icerik/ses/e-'+EX.id+'.mp3',e[0],e[1],done)})}
+function playItem(EX,it,slow,done){ctx();Promise.resolve().then(()=>{const e=(slow&&EX.sesIndex?.[it.id+'~y'])||EX.sesIndex?.[it.id];if(!e){toast('Bu kaydın sesi yok',true);return done&&done(false)}playClip('icerik/ses/e-'+EX.id+'.mp3',e[0],e[1],done)})}
 function fbOk(it,v){return Array.isArray(it.dogru)?it.dogru.some(a=>norm(String(v||''))===norm(a)||loose(String(v||''))===loose(a)):v===it.dogru}
 function fb(it,v){if(it.dogru==null)return '';const ok=fbOk(it,v);
   return `<div class="fb ${ok?'ok':'no'}"><b>${ok?'Doğru':'Yanlış'}</b>${ok?'':`<div>Doğrusu: ${Array.isArray(it.dogru)?esc(it.dogru[0]):LET[it.dogru]+') '+mdi(it.secenekler[it.dogru])}</div>`}${it.aciklama?`<div class="small">${mdi(it.aciklama)}</div>`:''}</div>`}
@@ -3127,10 +3149,71 @@ function optsBagla(EX,st,it){document.querySelectorAll('[data-opt]').forEach(x=>
   if(EX.tur==='alistirma')return render();document.querySelectorAll('[data-opt]').forEach(y=>y.setAttribute('aria-checked',y===x));const p=document.querySelector('.sv-pills .cur');if(p)p.classList.add('done')})}
 /* --- Dinleme (CO): kayıt bir kez, soru kayıttan sonra --- */
 let XCALAN=null;
+const xCOAnahtar=(EX,st,it)=>JSON.stringify([EX.id,st.basla,it.id]);
+// Yarım kalan kayıt için mevcut tek telafi hakkı.
+function xCOTelafi(EX,st,it){const key=xCOAnahtar(EX,st,it);
+  if(!it.ses||st.faz[it.id]==='cevap'||!(st.dinle[it.id]>=1)||XCALAN===key)return;
+  st.kesik=st.kesik||{};
+  if(!st.kesik[it.id]){st.kesik[it.id]=Date.now();st.dinle[it.id]=0;XOTO.add(key);toast('Kayıt yarıda kesilmişti: bir kez daha dinleyebilirsin.')}
+  else st.faz[it.id]='cevap';
+  xSave(st)}
+function xCODinle(EX,st,it,max,slow,basladi){const id=it.id,key=xCOAnahtar(EX,st,it);
+  if((st.dinle[id]||0)>=max)return;
+  st.dinle[id]=(st.dinle[id]||0)+1;XCALAN=key;xSave(st);basladi();
+  playItem(EX,it,slow,ok=>{akIlerDur();XCALAN=null;const s=xState(EX.id);
+    if(!s||s.basla!==st.basla||s.bi!==st.bi||s.bitti)return;
+    if(ok){s.faz[id]='cevap';XOTO.delete(key)}else{s.dinle[id]--;XOTO.add(key)}
+    xSave(s);if(tab==='sinav'&&AS.view==='kos'&&AS.id===EX.id)render()})}
+function xAstraCiz(EX,st,b,bitis){const cizim=ekranCizim,sc=$('screen'),FA=window.FA,qs=b.sorular;
+  const qi=Math.min(st.qi[b.id]||0,qs.length-1),it=qs[qi],no=qi+1,key=xCOAnahtar(EX,st,it),sesli=b.tip==='co'&&it.ses;
+  if(sesli)xCOTelafi(EX,st,it);
+  const kapali=sesli&&st.faz[it.id]!=='cevap',kalan=sesli?Math.max(0,1-(st.dinle[it.id]||0)):0;
+  const otomatik=kapali&&kalan>0&&!XOTO.has(key);
+  const etkin=()=>cizim===ekranCizim&&tab==='sinav'&&AS.view==='kos'&&AS.id===EX.id;
+  const sureVar=()=>!bitis||Date.now()<bitis;
+  const cevaplar={},isaretli=[];
+  qs.forEach((q,i)=>{if(st.ans[q.id]!=null)cevaplar[i+1]=st.ans[q.id];if(st.isaretli?.[q.id])isaretli.push(i+1)});
+  const soruHTML=(b.talimat&&qi===0?`<div class="ak-note">${mdi(b.talimat)}</div>`:'')+
+    (kapali?`<div class="sv-bekle"><b>Écoutez le document.</b><div id="akCOBilgi" role="status">${otomatik?'Kayıt 2 saniye içinde başlıyor…':XCALAN===key?'Dinleniyor…':'Kayıt bir kez çalınır.'}</div><p>Soru ve şıklar kayıt bitince açılır.</p></div>`:'')+
+    (it.metin?`<div class="ak-doc sv-belge">${mdr(frb(it.metin))}</div>`:'')+
+    (kapali?'':`<p class="sv-soru">${mdi(frb(it.soru))}</p><div class="ak-opts">${it.secenekler.map((o,i)=>`<button class="ak-opt" data-sik="${i}"><span class="ak-let">${LET[i]}</span><span>${mdi(frb(o))}</span></button>`).join('')}</div>`);
+  sc.innerHTML=`<div class="top sv-astra-ust"><span class="muted small grow">Bölüm ${st.bi+1} / ${EX.bolumler.length}</span><button class="icon" id="akq" aria-label="Sınavdan çık" title="Çık">${I.x}</button></div><div id="akSinav" tabindex="-1"></div>`;
+  const kap=$('akSinav');let oto;
+  $('akq').onclick=()=>{if(XCALAN===key)XCALAN=null;stopAudio();akRecStop();AS={view:'giris',id:EX.id};render()};
+  const git=n=>{
+    if(!etkin()||!sureVar()||n===no||n<1||n>qs.length)return;
+    if(XCALAN===key)return toast('Kayıt bitince başka soruya geçebilirsin.');
+    st.qi[b.id]=n-1;xSave(st);render()};
+  const dinle=()=>{
+    if(!etkin()||!sureVar()||!kapali)return;
+    xCODinle(EX,st,it,1,false,()=>{
+      $('akCOBilgi').textContent='Dinleniyor…';
+      const dug=kap.querySelector('[data-fa="play"]');dug.disabled=true;dug.textContent='Dinleniyor…';
+    })};
+  const durdur=FA.cizSinav(kap,{baslik:EX.baslik,bolum:b,oturum:JSON.stringify([EX.id,st.basla,b.id]),simdiki:no,
+    soruSayisi:qs.length,soruHTML,cevaplar,isaretli,sure_sn:bitis?Math.max(0,(bitis-Date.now())/1000):null,
+    dinleme:sesli?{hak:1,kalan:kapali&&!otomatik?kalan:0}:null},{
+    git,dinle,
+    cevap(n,sik){if(!etkin()||!sureVar()||kapali||n!==no)return;st.ans[it.id]=sik;xSave(st)},
+    isaretle(n){if(!etkin()||!sureVar()||n!==no)return;st.isaretli=st.isaretli||{};if(st.isaretli[it.id])delete st.isaretli[it.id];else st.isaretli[it.id]=true;xSave(st)},
+    bolumuBitir(){if(!etkin())return;if(XCALAN===key)XCALAN=null;akStop();xNextSection(EX,st,sureVar()?null:'Süre doldu: '+b.ad+' kapandı.')}
+  });
+  if(!etkin()){durdur?.();return}
+  const play=kap.querySelector('[data-fa="play"]');
+  if(otomatik){play.textContent='Kayıt başlayacak';oto=setTimeout(dinle,2000)}
+  else if(kapali&&XCALAN===key)play.textContent='Dinleniyor…';
+  const tus=e=>{
+    if(!etkin()||!sureVar()||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||
+       kap.querySelector('dialog[open]')||e.target.closest?.('a,input,textarea,[contenteditable]'))return;
+    if(/^[1-4]$/.test(e.key)){e.preventDefault();kap.querySelector(`[data-sik="${Number(e.key)-1}"]`)?.click()}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();git(no+(e.key==='ArrowLeft'?-1:1))}
+  };
+  document.addEventListener('keydown',tus);
+  XASTRA=()=>{durdur?.();clearTimeout(oto);document.removeEventListener('keydown',tus)};
+  kap.focus({preventScroll:true})
+}
 function xCO(EX,st,b){const sinav=EX.tur==='sinav',qs=b.sorular,qi=Math.min(st.qi[b.id]||0,qs.length-1),it=qs[qi],max=sinav?1:(it.dinleme||3);
-  // Kayıt çalarken sayfa kapandıysa soru kilitli kalmasın: bir kez daha dinletilir (teslimde "kesik" olarak görünür); ikinci kesintide soru açılır.
-  if(sinav&&it.ses&&(st.faz[it.id]||'dinle')==='dinle'&&(st.dinle[it.id]||0)>=max&&XCALAN!==it.id){st.kesik=st.kesik||{};
-    if(!st.kesik[it.id]){st.kesik[it.id]=Date.now();st.dinle[it.id]=max-1;XOTO=it.id;toast('Kayıt yarıda kesilmişti: bir kez daha dinleyebilirsin.')}else st.faz[it.id]='cevap';xSave(st)}
+  if(sinav)xCOTelafi(EX,st,it);
   const n=st.dinle[it.id]||0,faz=st.faz[it.id]||(it.ses?'dinle':'cevap'),showQ=!sinav||faz==='cevap'||!it.ses,cur=st.ans[it.id];
   const e=it.ses&&EX.sesIndex&&EX.sesIndex[it.id],sure=e?e[1]*8/48000:0;
   let ust='';
@@ -3146,15 +3229,15 @@ function xCO(EX,st,b){const sinav=EX.tur==='sinav',qs=b.sorular,qi=Math.min(st.q
       (showQ?`<p class="sv-soru">${mdi(frb(it.soru))}</p>${optsHtml(it,cur,false)}${EX.tur==='alistirma'&&cur!=null?fb(it,cur):''}`:''),
     bilgi:sinav?(showQ?'Cevabını seç, sonra <b>Suivant</b>. Dinleme bölümünde önceki sorulara dönülmez.':'Kayıt bir kez çalınır; soru kayıt bittikten sonra gelir.'):`Ödev: kaydı en fazla ${max} kez dinleyebilirsin; yavaş ses de var.`,
     dug:`${!sinav&&qi?'<button class="btn" id="akpv">‹ Précédent</button>':''}<button class="big-btn" id="akqn" ${showQ?'':'disabled'}>${qi<qs.length-1?'Suivant →':svSon(EX,st)}</button>`});
-  const doPlay=slow=>{if((st.dinle[it.id]||0)>=max)return;st.dinle[it.id]=(st.dinle[it.id]||0)+1;XCALAN=it.id;xSave(st);const p=$('akplay');
+  const doPlay=slow=>xCODinle(EX,st,it,max,slow,()=>{const p=$('akplay');
     if(sinav){if(p)p.hidden=true;$('akls').textContent='Dinleniyor… Kayıt bitince soru gelecek.';$('akkulak').classList.add('calar');svIlerle(sure)}else{if(p){p.disabled=true;p.classList.add('on')}$('akls').textContent='Dinleniyor…'}
-    playItem(EX,it,slow,ok=>{akIlerDur();XCALAN=null;if(!ok){st.dinle[it.id]--;XOTO=it.id;xSave(st)}else{st.faz[it.id]='cevap';xSave(st)}if(AS.view==='kos')render()})};
+  });
   if($('akplay'))$('akplay').onclick=()=>doPlay(false);if($('akslow'))$('akslow').onclick=()=>doPlay(true);
   optsBagla(EX,st,it);
   if($('akpv'))$('akpv').onclick=()=>{stopAudio();st.qi[b.id]=qi-1;xSave(st);render()};
   $('akqn').onclick=()=>{stopAudio();if(qi<qs.length-1){st.qi[b.id]=qi+1;xSave(st);render()}else{if(sinav&&!confirm('Dinleme bölümü bitiyor. Devam?'))return;akStop();xNextSection(EX,st)}};
   // Sınavda kayıt kendiliğinden başlar (ses çalınamadıysa bir daha kendiliğinden denemez; "Kaydı başlat" düğmesi kalır)
-  if(sinav&&it.ses&&faz==='dinle'&&n===0&&XOTO!==it.id){$('akls').textContent='Kayıt 2 saniye içinde başlıyor…';setTimeout(()=>{if(AS.view==='kos'&&$('akplay')&&!(st.dinle[it.id]))doPlay(false)},2000)}}
+  if(sinav&&it.ses&&faz==='dinle'&&n===0&&!XOTO.has(xCOAnahtar(EX,st,it))){$('akls').textContent='Kayıt 2 saniye içinde başlıyor…';setTimeout(()=>{if(AS.view==='kos'&&$('akplay')&&!(st.dinle[it.id]))doPlay(false)},2000)}}
 /* --- Okuma (CE): belge ve soru aynı ekranda (PC'de yan yana); numaralarla istediğin soruya git --- */
 function xCE(EX,st,b){const sinav=EX.tur==='sinav',qs=b.sorular,qi=Math.min(st.qi[b.id]||0,qs.length-1),it=qs[qi],cur=st.ans[it.id],son=qi>=qs.length-1;
   const soru=`<p class="sv-soru">${mdi(frb(it.soru))}</p>${optsHtml(it,cur,false)}${EX.tur==='alistirma'&&cur!=null?fb(it,cur):''}`;
@@ -3421,6 +3504,15 @@ function bgBolumlerHtml(D,baslik=true){
       ${a?`<ol class="bg-isler">${b.isler.map((it,j)=>isSatir(it,j+1,D,siradaki)).join('')}</ol>`:''}</section>`};
   return `${baslik||kilitli?`<div class="yol-ust">${baslik?'<div class="bg-b">Bölümler</div>':''}${kilitli?`<button class="link small" data-yhepsi="1">Hepsini aç</button>`:''}</div>`:''}
     <div class="yol">${B.map(bolum).join('')}</div>`}
+function bgKopruHtml(D){return D?.aktif&&yolKopruVar(D.B)&&!D.tamam[0]&&window.FA?.cizKopru?'<div class="ak-kopru"></div>':''}
+function bgKopruCiz(kap,D){if(!kap)return;const b=D.B[0],yeni=Number(PLANJ.unite);
+  const eksikler=[
+    [b.ad,[b.ozet,b.not].filter(Boolean).join(' · ')],
+    ...b.isler.map(it=>[it.ad,[it.not,it.aciklama].filter(Boolean).join(' · ')])
+  ].filter(([,not])=>not).map(([konu,not])=>({konu:bgDuzMetin(konu),not:bgDuzMetin(not)}));
+  window.FA.cizKopru(kap,{eski:yeni-1,yeni,acik:D.acik[1],eksikler,isler:b.isler.map(it=>({
+    ad:bgDuzMetin(it.ad),tur:ISTUR[it.tur]||it.tur||'',dk:Number(it.dk)||0,bitti:D.bitti(it)
+  }))},{is:i=>{const it=b.isler[i];if(it)bgIsiAc(it,D.aktif)}})}
 function bgPlanHtml(D,sahneli=false){
   if(!D)return '';
   if(!D.aktif){const L=PLANJ.bekle||[];
@@ -3431,7 +3523,7 @@ function bgPlanHtml(D,sahneli=false){
   const durumNotu=siradaki?'':bolBitti===B.length
     ?`<div class="ak-note ok"><b>Ünitenin bütün bölümleri bitti.</b> Değerlendirmeden sonra "geçelim" ile sonraki ünite açılır.</div>`
     :`<div class="ak-note">Açık bölümlerin hepsi bitti. Sıradaki bölümün kilidini aşağıdan açabilirsin.</div>`;
-  const hatirlatmalar=bgHatirlatmalarHtml(D),bolumler=bgBolumlerHtml(D);
+  const hatirlatmalar=bgHatirlatmalarHtml(D),bolumler=bgKopruHtml(D)+bgBolumlerHtml(D);
   if(sahneli)return `${hatirlatmalar}${durumNotu}${bolumler}`;
   const sIs=siradaki,y=sIs&&bgYarim(sIs);
   const ustBtn=sIs?`<button class="bg-basla" data-ac="${esc(sIs.id)}"><span class="o">▶</span><span><b>${y?'Kaldığın yerden devam et':'Devam et'}</b><small>${esc(B[sira].ad)} · ${ISTUR[sIs.tur]?ISTUR[sIs.tur]+' · ':''}${mdi(sIs.ad)}${y?' ('+esc(y)+')':sIs.dk?' (≈ '+sIs.dk+' dk)':''}</small></span></button>`:durumNotu;
@@ -3479,7 +3571,7 @@ function A_yolum(){
   const ekran=$('screen'),baslik=akTop('Yolum');
   if(!PLANJ){ekran.innerHTML=baslik+'<p class="muted">Yükleniyor…</p>';return}
   const D=bgDurum(),simdiki=Number(PLANJ.unite);
-  if(!yolSahneVar(simdiki)){ekran.innerHTML=baslik+bgPlanHtml(D);bgBagla(D);return}
+  if(!yolSahneVar(simdiki)){ekran.innerHTML=baslik+bgPlanHtml(D);bgKopruCiz(ekran.querySelector('.ak-kopru'),D);bgBagla(D);return}
   ekran.innerHTML=baslik+'<div id="yolHat"></div><div id="yolOnizleme"></div>';
   const FA=window.FA,kap=$('yolOnizleme'),bitenler=FA.UNITELER.filter(u=>u.unite<simdiki).map(u=>u.unite);
   const yuzde=D.B.length?Math.round(D.tamam.filter(Boolean).length/D.B.length*100):0;
@@ -3489,11 +3581,11 @@ function A_yolum(){
     let bolumlerHTML='';
     if(durum==='simdiki'){
       const not=PLANJ.not?`<div class="bg-not">${mdi(PLANJ.not)}</div>`:'';
-      const icerik=D.aktif?not+bgHatirlatmalarHtml(D)+bgBolumlerHtml(D,false):bgPlanHtml(D);
+      const icerik=D.aktif?not+bgHatirlatmalarHtml(D)+bgKopruHtml(D)+bgBolumlerHtml(D,false):bgPlanHtml(D);
       bolumlerHTML=`<div class="yol-onizleme-icerik">${icerik}</div>`;
     }
     FA.cizOnizleme(kap,unite,{durum,yuzde,bolumlerHTML});
-    if(durum==='simdiki')bgBagla(D);
+    if(durum==='simdiki'){bgKopruCiz(kap.querySelector('.ak-kopru'),D);bgBagla(D)}
   };
   FA.cizHat($('yolHat'),{simdiki,yuzde,bitenler,kopruler:true},{durak:unite=>{
     onizle(unite);kap.scrollIntoView({block:'nearest',behavior:kaydirma()});
@@ -3501,7 +3593,7 @@ function A_yolum(){
   onizle(yolDurak??simdiki);
 }
 function bgGunlerHtml(){return ''}
-function bgAc(it){const a=it.ac||'';let m;const ts=kartEtiket(a);
+function bgAc(it,secim){const a=it.ac||'';let m;const ts=kartEtiket(a);
   if(ts){const cs=etiketKartlari(ts);if(!cs.length)return toast('Bu bölümün kartı yok',true);
     const yeni=cs.filter(c=>!P.c[c.id]),eski=cs.filter(c=>P.c[c.id]),q=[...yeni.map(c=>({id:c.id,m:'card',isNew:true})),...eski.map(c=>({id:c.id,m:pickMode(c)}))];
     return startSession('practice',q)}
@@ -3514,13 +3606,13 @@ function bgAc(it){const a=it.ac||'';let m;const ts=kartEtiket(a);
   if((m=/^sinav:(.+)$/.exec(a))){AS={view:'giris',id:m[1]};return setTab('sinav')}
   if((m=/^calisma:([^#]+)(?:#(.+))?$/.exec(a))){if(m[2]){const s=xState(m[1]),bs=m[2].split(',').map(x=>x.trim());return calismaAc(m[1],bs.find(b=>!(s&&calBitti(s,b)))||bs[0])}
     AS={view:'giris',id:m[1]};return setTab('sinav')}   // alıştırma: bölüm (#a) verilmişse "Cevapları kontrol et" ile kendiliğinden biter
-  if((m=/^claude:(.*)$/.exec(a)))return konusGit({tur:'plan',id:it.id,baslik:String(it.ad).replace(/[*_`]/g,''),mesaj:m[1]});   // biter: yalnız rapor eklenince
+  if((m=/^claude:(.*)$/.exec(a)))return konusGit({tur:'plan',id:it.id,baslik:String(it.ad).replace(/[*_`]/g,''),mesaj:m[1]},secim);   // biter: yalnız rapor eklenince
   if(a==='oku'){const i=BOOK.findIndex(x=>yalin(it.ad).includes(yalin(x.title)));if(i<0){R={view:'lib'};return setTab('oku')}
     const pos=P.rpos[BOOK[i].title]||{};ctx();pack('s'+i+'.mp3');R={view:'story',i,step:pos.step||1,line:pos.line||0,playing:false,tr:false,slow:false,listens:0};return setTab('oku')}
   toast('Bu iş henüz bir ekrana bağlanmadı',true)}
-function bgIsiAc(it,aktif){
+function bgIsiAc(it,aktif,secim){
   if(aktif&&!bgOto(it)){const k=bgKayit();k.acik={id:it.id};k.acikT=k.t=Date.now();AKLS.set('ak-bugun',k);senkPlanla()}
-  bgAc(it)}
+  bgAc(it,secim)}
 function bgBagla(D){if(!D)return;const hepsi=D.aktif?D.B.flatMap(b=>b.isler):(PLANJ.bekle||[]);
   const kaydet=k=>{k.t=Date.now();AKLS.set('ak-bugun',k);senkPlanla(1500);render()};
   $('screen').querySelectorAll('[data-bit]').forEach(x=>x.onclick=()=>{const k=bgKayit(),id=x.dataset.bit,it=hepsi.find(i=>i.id===id);k.geri=k.geri||{};k.gectiGeri=k.gectiGeri||{};
@@ -3720,10 +3812,16 @@ function hkBagla(kok,hatalarAl,yeniden){kok.onclick=e=>{const b=e.target.closest
   if(e.target.closest('#hkHepsi')){const ev=AI.evalId;hatalarAl(ev).forEach(h=>hkEkle(ev,h));toast('Hepsi kartlara eklendi');yeniden();return}
   const p=e.target.closest('[data-pdf]');if(p){AI={view:'deg',yol:p.dataset.pdf};render()}}}
 /* Hata defteri: bütün soru soru değerlendirmelerin hataları, konuya göre */
+async function iDegKayitlari(c){const kayitlar=[];
+  for(const r of (c.sonuclar||[]).filter(r=>/\.json$/i.test(r.degerlendirme||''))){
+    let D=AKLS.get('ak-deg:'+r.id,null);
+    try{const t=await GH.raw(r.degerlendirme);if(t){D=JSON.parse(t);AKLS.set('ak-deg:'+r.id,D)}}catch(e){}
+    if(D)kayitlar.push({D,r})
+  }
+  return kayitlar}
 async function iHata(){$('screen').innerHTML=akTop('Hata defteri',true)+'<p class="muted">Yükleniyor…</p>';$('akbk').onclick=()=>{AI={view:'ana'};render()};
-  const c=AKCACHE(),liste=(c.sonuclar||[]).filter(r=>/\.json$/i.test(r.degerlendirme||''));const H={};let hepsi=[];
-  for(const r of liste){let D=AKLS.get('ak-deg:'+r.id,null);try{const t=await GH.raw(r.degerlendirme);if(t){D=JSON.parse(t);AKLS.set('ak-deg:'+r.id,D)}}catch(e){}
-    if(D)H[r.id]={D,r}}
+  const H={};let hepsi=[];
+  for(const {D,r} of await iDegKayitlari(AKCACHE()))H[r.id]={D,r};
   if(tab!=='ilerleme'||AI.view!=='hata')return;
   Object.values(H).forEach(({D,r})=>(D.hatalar||[]).forEach(h=>hepsi.push({h,ev:r.id,kaynak:r.baslik})));
   const konular={};hepsi.forEach(x=>{(konular[x.h.konu||'Diğer']=konular[x.h.konu||'Diğer']||[]).push(x)});
@@ -3744,12 +3842,10 @@ hkYukle();
 let KONUJ=null;
 const KRENK={yesil:'Oturmuş',sari:'Tekrar et',kirmizi:'Zayıf',yok:'Ölçülmedi'};
 function konuSkor(q){if(q.max!=null&&q.max>0&&q.puan!=null)return Math.max(0,Math.min(1,q.puan/q.max));return q.durum==='ok'?1:q.durum==='yari'?.5:0}
-async function konuVeri(){
+async function konuVeri(degerlendirmeler=iDegKayitlari(AKCACHE())){
   if(!KONUJ)KONUJ=(await jget('icerik/konular.json')).konular;
-  const c=AKCACHE(),olay=[];
-  for(const r of (c.sonuclar||[]).filter(r=>/\.json$/i.test(r.degerlendirme||''))){let D=AKLS.get('ak-deg:'+r.id,null);
-    try{const t=await GH.raw(r.degerlendirme);if(t){D=JSON.parse(t);AKLS.set('ak-deg:'+r.id,D)}}catch(e){}
-    if(!D)continue;const items=[];
+  const olay=[];
+  for(const {D,r} of await degerlendirmeler){const items=[];
     (D.bolumler||[]).forEach(b=>(b.sorular||[]).forEach(q=>{if(q.konu)items.push({konu:q.konu,s:konuSkor(q),q,bolum:b.ad})}));
     olay.push({id:r.id,baslik:r.baslik||D.baslik,tarih:Date.parse(D.tarih||r.tarih||'')||0,items,tur:'deg'})}
   // bu cihazdaki alıştırma cevapları (yalnız "Cevapları kontrol et" denmiş olanlar)
@@ -3874,16 +3970,16 @@ function kDurum(bi){try{if(!PLANJ){bgYukle();return ''}const tarih=new Date().to
   if(PLANJ.durum!=='aktif')return `Durum (uygulamadan, ${tarih}): Ünite ${PLANJ.unite} bitti; yeni ünite henüz başlamadı.`;
   const D=bgDurum(),i=bi!=null&&bi>=0?bi:(D.sira<0?D.B.length-1:D.sira),b=D.B[i];
   return `Durum (uygulamadan, ${tarih}): Ünite ${PLANJ.unite}, bölüm ${i+1}/${D.B.length} ("${String(b.ad).replace(/[*_`]/g,'')}") üzerinde çalışıyor. Dilbilgisi ve kelimelerde bildiklerini kullan; GÖREV her şeyden önce gelir.`}catch(e){return ''}}
-function konusGit(o){o=Object.assign({tur:'genel'},o);let bi=null;
+function konusGit(o,secim){o=Object.assign({tur:'genel'},o);let bi=null;
   if(!o.mesaj||o.mesaj==='Başla'){const s=kSerbest();o.mesaj=s.mesaj;o.konu=s.konu;bi=s.bi;o.baslik='Serbest konuşma · '+s.konu}
   else{const k=KKISA[o.mesaj];o.mesaj=kMesaj(o.mesaj);if(!o.konu)o.konu=k||String(o.baslik||'Konuşma').replace(/^.*·\s*/,'').replace(/^Claude ile konuş:\s*/,'')}
   if(o.tur==='plan'&&PLANJ){const B=yolBolumler();bi=B.findIndex(b=>b.isler.some(x=>x.id===o.id))}
-  o.durum=kDurum(bi);const d=kDialog(),sinav=o.sinavModu;
-  kGptYukle().then(()=>{const b=$('kOk');if(b&&b.dataset.bek){b.disabled=false;delete b.dataset.bek;b.textContent='Anladım, ChatGPT\'yi aç'}});
+  o.durum=kDurum(bi);const d=secim?.kap||kDialog(),sinav=o.sinavModu,duet=secim?.yer==='duet';
+  kGptYukle().then(()=>{const b=d.querySelector('#kOk');if(b&&b.dataset.bek){b.disabled=false;delete b.dataset.bek;b.textContent='Anladım, ChatGPT\'yi aç'}});
   const not=o.tur==='sinav'?'Rapor eklenmeden teslim edilmez. İstersen raporu sonra ekleyip devam edebilirsin.':o.tur==='plan'?'Rapor eklenince Çalış\'taki bu iş ✓ olur. İstersen raporu beklemeden sonraki bölüme geçebilirsin (işin yanındaki kutuya dokun): iş ⏳ "rapor bekleniyor" olarak kalır.':'Rapor eklenince düzeltmeler kartlara çevrilebilir.';
   const ciz=ai=>{const gpt=ai==='gpt',hazir=true;
-   d.innerHTML=`<h2>🎙 Konuşma</h2><p class="k-konu">Konu: <b>${esc(o.konu)}</b></p>
-   <div class="seg k-ai" role="group" aria-label="Konuşma ortağı"><button data-ai="claude" aria-pressed="${!gpt}">Claude</button><button data-ai="gpt" aria-pressed="${gpt}">ChatGPT</button></div>
+   d.innerHTML=`<h2>🎙 ${duet?'Claude Duet · Deneme':'Konuşma'}</h2><p class="k-konu">Konu: <b>${esc(o.konu)}</b></p>
+   ${secim?(duet?'<p>Claude Duet erişimin varsa deneme modunu seç.</p>':''):`<div class="seg k-ai" role="group" aria-label="Konuşma ortağı"><button data-ai="claude" aria-pressed="${!gpt}">Claude</button><button data-ai="gpt" aria-pressed="${gpt}">ChatGPT</button></div>`}
    <p>Şimdi ${kAd(ai)} uygulamasına geçeceksin. Orada yapacakların:</p>
    ${gpt?`<ol class="k-adim">
     <li><b>Fransızca Konuşma (İlknur)</b> projesi açılır. Açılmazsa: ChatGPT'de <b>Projects → Fransızca Konuşma (İlknur)</b>.</li>
@@ -3902,9 +3998,12 @@ function konusGit(o){o=Object.assign({tur:'genel'},o);let bi=null;
    <div class="ak-note small">${not}${gpt?' Claude limitin bittiğinde ChatGPT\'yi seç; rapor aynı yere eklenir.':''}</div>
    <div class="k-dug"><button class="big-btn" id="kOk" ${hazir?'':'disabled data-bek="1"'}>${hazir?`Anladım, ${kAd(ai)}'${gpt?'yi':'u'} aç`:'Hazırlanıyor…'}</button><button class="btn" id="kNo">Vazgeç</button></div>`;
    d.querySelectorAll('[data-ai]').forEach(x=>x.onclick=()=>{AKLS.set('ak-konus-ai',x.dataset.ai);ciz(x.dataset.ai)});
-   $('kNo').onclick=()=>d.close();
-   $('kOk').onclick=()=>{const m=ai==='gpt'?kSoz(o):kIlkMesaj(o,ai);kKopya(m);AKLS.set('ak-konus-bekle',Object.assign({},o,{mesaj:m,ai,t:Date.now()}));aktifIsaretle();kAc(ai);setTimeout(()=>konusBekle(true),300)}};
-  ciz(kAI());if(!d.open)d.showModal()}
+   d.querySelector('#kNo').onclick=()=>{if(secim){d.hidden=true;secim.odak?.focus()}else d.close()};
+   d.querySelector('#kOk').onclick=()=>{const m=ai==='gpt'?kSoz(o):kIlkMesaj(o,ai);kKopya(m);AKLS.set('ak-konus-bekle',Object.assign({},o,{mesaj:m,ai,t:Date.now()}));aktifIsaretle();kAc(ai);
+     if(secim){d.hidden=true;secim.basladi()}
+     setTimeout(()=>konusBekle(true),300)}};
+  if(secim){const ai=secim.yer==='chatgpt'?'gpt':'claude';AKLS.set('ak-konus-ai',ai);ciz(ai);d.hidden=false;d.scrollIntoView({block:'nearest'});d.focus({preventScroll:true})}
+  else{ciz(kAI());if(!d.open)d.showModal()}}
 // 2) Dönüşte (ya da Claude açıkken): raporu ekle
 function konusBekle(yeni){const b=kBekle();if(!b)return;const d=kDialog(),ai=b.ai==='gpt'?'gpt':'claude',AD=kAd(ai);
   const taslak=AKLS.get('ak-konus-taslak',null),tsk=taslak&&taslak.t===b.t?taslak.metin:null;
@@ -3999,34 +4098,60 @@ async function konusSil(ad,baslik,sonra){await bgPlanHazir();const isler=konusIs
     d.close();toast('Rapor silindi');sonra()}}
 async function konusListe(){const L=await GH.list(KDIR).catch(()=>null);const md=(Array.isArray(L)?L:[]).filter(f=>/\.md$/.test(f.name)&&!AKLS.get('ak-konus-silinen',[]).includes(f.name)).sort((a,b)=>b.name.localeCompare(a.name));
   const out=[];for(const f of md){let t=AKLS.get('ak-konus:'+f.name,null);if(!t){try{t=await GH.raw(KDIR+'/'+f.name);if(t)AKLS.set('ak-konus:'+f.name,t)}catch(e){}}if(t)out.push({ad:f.name,t})}return out}
+function konusOzet({ad,t}){const A=konusAyristir(t),saat=/-(\d\d)(\d\d)(?:\d\d)?\.md$/.exec(ad);
+  const nclc=A.j?.nclc;
+  return {ad,baslik:A.baslik.replace(/^Konuşma raporu\s*·\s*/,''),tarih:ad.slice(0,10)+(saat?' · '+saat[1]+':'+saat[2]:''),
+    ozet:[A.hatalar.length+' düzeltme',A.j?.sure_dk?A.j.sure_dk+' dk':''].filter(Boolean).join(' · '),
+    nclc:typeof nclc==='number'||typeof nclc==='string'?nclc:(/\bNCLC\s*[:≈]?\s*(\d+(?:\s*[–-]\s*\d+)?)/i.exec(A.govde)||[])[1]}}
+function iKonusAc(ad,geri){AI={view:'konusr',ad,geri};render()}
 async function iKonus(){const cizim=ekranCizim,geri=()=>{AI={view:'ana'};if(rota==='konusma')setTab('ilerleme');else render()};
-  $('screen').innerHTML=akTop('Konuşma pratiği',true)+`<div class="panel"><button class="big-btn" id="kAc" style="width:100%">🎙 Konuşmayı başlat (Claude / ChatGPT)</button>
-    <ol class="small" style="margin:.6em 0 0;padding-left:1.2em">
-     <li>Düğme Claude'u <b>Fransızca Konuşma (İlknur)</b> projesinde açar. Yeni sohbette <b>Başla</b> yaz ya da aşağıdan bir senaryo seç (ilk mesaj kopyalanır, yapıştır).</li>
-     <li>Ses düğmesine bas, 10–15 dakika konuş. Bitince <b>"rapor"</b> de.</li>
-     <li>Raporu kopyala, buraya dön, <b>Raporu panodan ekle</b>'ye bas. Konuşmayı Çalış'taki bir işten başlattıysan o iş ✓ olur.</li></ol>
-    <button class="big-btn" id="kPano" style="width:100%;margin-top:.6em">📋 Raporu panodan ekle</button><div class="small" id="kPSon"></div></div>
-   <section><h2>Senaryolar</h2><div class="list">${KSENARYO.map((s,i)=>`<button class="item" data-ks="${i}"><div style="min-width:0"><div class="t">${esc(s[0])}</div><div class="s">${esc(s[1])}</div></div><span class="btn sm">Konuş</span></button>`).join('')}</div></section>
+  $('screen').innerHTML=`<div class="top ak-bilesen-ust"><button class="icon" id="akbk" aria-label="Geri">${I.back}</button><h1>Konuşma pratiği</h1></div>
+   <div id="akKonusma"></div><div class="small" id="kPSon" role="status"></div>
+   <section class="panel k-kilavuz" id="kKilavuz" tabindex="-1" hidden></section>
    <details class="panel"><summary><b>Elle yapıştır</b> (pano çalışmazsa)</summary><textarea id="kRap" class="answer" rows="6" placeholder="Claude'un yazdığı raporu buraya yapıştır"></textarea>
     <div class="row"><button class="btn" id="kKay">Kaydet</button><span class="small" id="kSon"></span></div></details>
-   <details class="panel"><summary><b>Kurulum</b> (yapıldı, 26 Kasım)</summary><p class="small">Proje Osman'ın Claude hesabında kurulu. Talimat değişirse: <button class="btn sm" id="kTal">Talimatı kopyala</button> → claude.ai'de proje → Instructions → Edit → eskisinin yerine yapıştır.</p></details>
-   <section><h2>Önceki konuşmalar</h2><div id="kListe" class="list"><p class="muted small">Yükleniyor…</p></div></section>`;
+   <details class="panel"><summary><b>Kurulum</b> (yapıldı, 26 Kasım)</summary><p class="small">Proje Osman'ın Claude hesabında kurulu. Talimat değişirse: <button class="btn sm" id="kTal">Talimatı kopyala</button> → claude.ai'de proje → Instructions → Edit → eskisinin yerine yapıştır.</p>
+     <ol class="small"><li>Bir senaryo seç ve yer seçiminin ardından açılan yönergeyi izle.</li><li>Sesli konuş, bitince raporu kopyala ve buraya dön.</li><li>Raporu eklediğinde Çalış planından başladığın iş tamamlanır.</li></ol></details>
+   <div id="kListe"></div>`;
   $('akbk').onclick=geri;
   const kopya=async t=>{try{await navigator.clipboard.writeText(t);toast('Kopyalandı')}catch(e){toast('Kopyalanamadı: '+e.message,true)}};
   $('kTal').onclick=async()=>{try{const t=await GH.raw('kaynak/konusma/proje-talimati.md');if(!t)throw new Error('talimat bulunamadı');kopya(t)}catch(e){toast(e.message,true)}};
-  $('kAc').onclick=()=>konusGit({mesaj:'Başla'});
-  $('screen').querySelectorAll('[data-ks]').forEach(b=>b.onclick=()=>konusGit({baslik:KSENARYO[+b.dataset.ks][0],mesaj:KSENARYO[+b.dataset.ks][1]}));
   const kaydet=async(t,s,btn)=>{if(t.length<40||!/Konuşma raporu|Düzeltmeler/.test(t)){s.innerHTML='<span style="color:var(--warn)">Bu bir konuşma raporuna benzemiyor. Claude\'da raporun tamamını kopyala (rapor "# Konuşma raporu" ile başlar).</span>';return}
     if(!konusAyristir(t).j)s.innerHTML='<span style="color:var(--warn)">Rapordaki json bloğu okunamadı; yine de kaydediyorum (düzeltmeler karta çevrilemez).</span>';
-    btn.disabled=true;try{const kb=kBekle(),r=await konusKaydet(t,kb&&kb.tur==='plan'?kb.id:null);if(kb&&kb.tur!=='sinav')AKLS.del('ak-konus-bekle');toast(r.ayni?'Bu rapor zaten kayıtlıydı; ikinci kez eklenmedi.':'Rapor kaydedildi');AI={view:'konusr',ad:r.ad};render()}
-    catch(e){s.innerHTML=`<span style="color:var(--bad)">Kaydedilemedi: ${esc(e.message)}</span>`;btn.disabled=false}};
+    btn.disabled=true;try{await konusRaporEkle(kBekle()||{tur:'genel'},t)}
+    catch(e){s.innerHTML=`<span style="color:var(--bad)">Kaydedilemedi: ${esc(e.message)}</span>`}
+    finally{btn.disabled=false}};
   $('kKay').onclick=()=>kaydet($('kRap').value.trim(),$('kSon'),$('kKay'));
-  $('kPano').onclick=async()=>{if(kBekle())return konusBekle(false);let t='';try{t=(await navigator.clipboard.readText()||'').trim()}catch(e){$('kPSon').innerHTML='<span style="color:var(--warn)">Panoya erişilemedi; aşağıdaki "Elle yapıştır"ı kullan.</span>';return}
-    kaydet(t,$('kPSon'),$('kPano'))};
-  const L=await konusListe();if(cizim!==ekranCizim)return;
-  $('kListe').innerHTML=L.length?L.map(x=>{const A=konusAyristir(x.t);return `<div class="k-kayit"><button class="item" data-kr="${esc(x.ad)}"><div style="min-width:0"><div class="t">${esc(A.baslik.replace(/^Konuşma raporu\s*·\s*/,''))}</div><div class="s">${A.hatalar.length} düzeltme${A.j&&A.j.sure_dk?' · '+A.j.sure_dk+' dk':''} · ${esc(x.ad.slice(11,13)+':'+x.ad.slice(13,15))}</div></div><span class="muted">›</span></button><button class="icon" data-ksil="${esc(x.ad)}" aria-label="Raporu sil" title="Raporu sil">🗑</button></div>`}).join(''):'<p class="muted small">Henüz rapor yok.</p>';
-  $('kListe').onclick=e=>{const s=e.target.closest('[data-ksil]');if(s){const x=L.find(y=>y.ad===s.dataset.ksil);return konusSil(x.ad,konusAyristir(x.t).baslik,()=>render())}const b=e.target.closest('[data-kr]');if(b){AI={view:'konusr',ad:b.dataset.kr};render()}}}
-async function iKonusRapor(){const cizim=ekranCizim,ad=AI.ad,geri=()=>{AI={view:'konus'};render()};let t=AKLS.get('ak-konus:'+ad,null);
+  const kap=$('akKonusma'),durum=$('kPSon');
+  const panoEkle=async()=>{if(kBekle())return konusBekle(false);
+    const btn=kap.querySelector('[data-fa="add"]');let t='';
+    try{t=(await navigator.clipboard.readText()||'').trim()}catch(e){durum.innerHTML='<span style="color:var(--warn)">Panoya erişilemedi; aşağıdaki "Elle yapıştır"ı kullan.</span>';return}
+    if(cizim===ekranCizim)kaydet(t,durum,btn)};
+  let raporlar=[],D=null;
+  const ciz=()=>{
+    if(cizim!==ekranCizim)return;
+    const acik=kap.querySelector('dialog[open]');if(acik){acik.addEventListener('close',ciz,{once:true});return}
+    const plan=(D?.aktif?D.B.filter((_,i)=>D.acik[i]).flatMap(b=>b.isler):PLANJ?.bekle||[]).filter(konusIs);
+    const gorevler=plan.map(it=>{const mesaj=it.ac.slice(7).trim();return {id:'plan:'+it.id,
+      ad:bgDuzMetin(it.ad),senaryo:mesaj?kMesaj(mesaj):bgDuzMetin(it.not||'Serbest konuşma'),
+      sure_dk:it.dk||15,bitti:!!D?.bitti(it),it}});
+    KSENARYO.forEach(([ad,senaryo],i)=>gorevler.push({id:'senaryo:'+i,ad,senaryo,sure_dk:15,
+      bitti:plan.some(it=>KKISA[it.ac.slice(7)]===ad&&D?.bitti(it))||raporlar.some(r=>r.baslik===ad)}));
+    window.FA.cizKonusma(kap,{gorevler,raporlar,bekleyenRapor:!!kBekle()},{
+      raporEkle:panoEkle,raporAc:i=>iKonusAc(raporlar[i].ad),
+      baslat(id,yer){const g=gorevler.find(x=>x.id===id),secim={yer,kap:$('kKilavuz'),basladi:ciz,odak:kap.querySelector(`[data-fa="${g?'start:'+gorevler.indexOf(g):'free'}"]`)};
+        if(g?.it)return bgIsiAc(g.it,D?.aktif,secim);
+        konusGit(g?{baslik:g.ad,mesaj:g.senaryo}:{mesaj:'Başla'},secim)}
+    })};
+  ciz();
+  await Promise.all([
+    bgPlanHazir().then(p=>{if(p&&cizim===ekranCizim){D=bgDurum();ciz()}}),
+    konusListe().then(L=>{if(cizim!==ekranCizim)return;raporlar=L.map(konusOzet);ciz();
+      const liste=$('kListe');if(!raporlar.length)return;
+      liste.innerHTML=`<details class="panel"><summary><b>Raporları sil</b></summary><div class="list">${raporlar.map((x,i)=>`<div class="k-kayit"><div class="grow">${esc(x.baslik)} <span class="muted small">${esc(x.tarih)}</span></div><button class="icon" data-ksil="${i}" aria-label="Raporu sil" title="Raporu sil">🗑</button></div>`).join('')}</div></details>`;
+      liste.onclick=e=>{const b=e.target.closest('[data-ksil]');if(b){const r=raporlar[+b.dataset.ksil];konusSil(r.ad,r.baslik,()=>render())}}})
+  ])}
+async function iKonusRapor(){const cizim=ekranCizim,ad=AI.ad,donus=AI.geri||'konus',geri=()=>{AI={view:donus};render()};let t=AKLS.get('ak-konus:'+ad,null);
   if(!t){try{t=await GH.raw(KDIR+'/'+ad);if(t)AKLS.set('ak-konus:'+ad,t)}catch(e){}}
   if(cizim!==ekranCizim)return;
   if(!t){$('screen').innerHTML=akTop('Konuşma raporu',true)+'<p class="muted">Rapor bulunamadı.</p>';$('akbk').onclick=geri;return}
@@ -4035,25 +4160,60 @@ async function iKonusRapor(){const cizim=ekranCizim,ad=AI.ad,geri=()=>{AI={view:
    ${A.hatalar.length?`<section><div class="dg-bas"><h2>Kartlara çevir</h2><button class="btn sm" id="hkHepsi">Hepsini karta ekle</button></div><div class="hd-liste">${A.hatalar.map(h=>hataSatir(ev,h)).join('')}</div></section>`:''}<button class="btn" id="kSilB">🗑 Bu raporu sil</button>`;
   $('akbk').onclick=geri;$('kSilB').onclick=()=>konusSil(ad,A.baslik,geri);hkBagla($('screen'),()=>A.hatalar,()=>render())}
 async function A_ilerleme(){akStop();akWide();
+  $('screen').classList.toggle('ak-ilerleme-alt',['bag','deg','hata','konu','konusr'].includes(AI.view)||!GH.ok()&&AI.view==='ana');
   if(AI.view==='konus')return iKonus();if(AI.view==='konusr')return iKonusRapor();
   if(AI.view==='bag'||!GH.ok())return iBag();if(AI.view==='deg')return iDeg();if(AI.view==='hata')return iHata();if(AI.view==='konu')return iKonu();
-  const c=AKCACHE();iDraw(c,true);
-  try{const t=await GH.raw('ilerleme.json');if(t){const j=JSON.parse(t);AKLS.set('ak-ilerleme',j);if(tab==='ilerleme'&&AI.view==='ana')iDraw(j,false)}}catch(e){if(tab==='ilerleme'&&AI.view==='ana'){const n=$('akist');if(n)n.textContent='Güncellenemedi: '+e.message}}}
+  const cizim=ekranCizim;let c=AKCACHE(),hata='';
+  iDraw(c,true);
+  const katalog=sinavIndex().catch(()=>null);
+  try{const t=await GH.raw('ilerleme.json');if(t){c=JSON.parse(t);AKLS.set('ak-ilerleme',c)}}catch(e){hata='Güncellenemedi: '+e.message}
+  await katalog;
+  if(cizim===ekranCizim&&tab==='ilerleme'&&AI.view==='ana'){const guncelle=iDraw(c,false);if(hata)$('akist').textContent=hata;return guncelle}}
+function iKonuOzet(o){return o?`<div class="kh-ozet kucuk">${['kirmizi','sari','yesil'].map(r=>`<span class="kh-oz ${r}"><span class="kh-nokta"></span>${o[r]||0} ${KRENK[r].toLowerCase()}</span>`).join('')}</div>`:
+  '<div class="muted small">Her konu kırmızı, sarı ya da yeşil; zayıf konuya tek dokunuşla ders ve alıştırma.</div>'}
 function iDraw(c,stale){const sev=c.seviye||{},res=(c.sonuclar||[]).slice().reverse(),yol=c.yol||[],nc=c.nclc||[];
   const pend=(SIDXA||[]).map(m=>({m,s:xState(m.id)})).filter(x=>x.s&&x.s.gonderildi&&!(c.sonuclar||[]).some(r=>r.id===x.m.id));
-  $('screen').innerHTML=`<div class="top"><h1 class="grow">İlerleme</h1><button class="icon" id="akset" aria-label="Bağlantı">${I.gear}</button></div>
-   <div class="muted small" id="akist">${stale?'Güncelleniyor…':(c.guncelleme?'Son güncelleme: '+esc(c.guncelleme):'')}</div>
-   ${c.hedef?`<div class="panel"><div class="kind">Hedef</div><div><b>${esc(c.hedef)}</b></div>${sev.etiket?`<div><div class="row"><span class="grow">${esc(sev.etiket)} seviyesi</span><b>%${sev.yuzde||0}</b></div><div class="ak-bar"><span style="width:${Math.min(100,sev.yuzde||0)}%"></span></div>${sev.not?`<div class="muted small">${mdi(sev.not)}</div>`:''}</div>`:''}</div>`:'<p class="muted">Henüz ilerleme kaydı yok.</p>'}
-   ${nc.length?`<section><h2>Beceriler (tahmini NCLC)</h2><div class="ak-grid">${nc.map(x=>`<div class="ak-skill"><div class="muted small">${esc(x.beceri)}</div><div class="ak-big">${esc(x.deger)}</div><div class="small muted">${mdi(x.not||'')}</div></div>`).join('')}</div></section>`:''}
-   ${yol.length?`<section><h2>Yol haritası</h2><div class="ak-road">${yol.map(x=>`<div class="ak-step ${x.durum||''}"><b>${esc(x.ad)}</b><span>${esc(x.nclc||'')}</span><span class="muted small">${esc(x.tarih||'')}</span></div>`).join('')}</div></section>`:''}
+  const cizim=ekranCizim,seviye={};
+  for(const ad of ['A1','A2'])if(sev[ad]!=null&&Number.isFinite(Number(sev[ad])))seviye[ad]=Number(sev[ad]);
+  if(sev.etiket&&seviye[sev.etiket]==null)seviye[sev.etiket]=Number(sev.yuzde)||0;
+  const beceriler=nc.flatMap(x=>{
+    const nclc=typeof x.deger==='number'?x.deger:Number(/\d+(?:[.,]\d+)?/.exec(String(x.deger??''))?.[0].replace(',','.'));
+    return Number.isFinite(nclc)?[{ad:x.beceri,nclc}]:[]});
+  $('screen').innerHTML=`<div class="top ak-bilesen-ust"><h1>İlerleme</h1><div class="muted small grow" id="akist" role="status">${stale?'Güncelleniyor…':(c.guncelleme?'Son güncelleme: '+esc(c.guncelleme):'')}</div><button class="icon" id="akset" aria-label="Bağlantı">${I.gear}</button></div>
+   <div id="akIlerleme"></div>
+   ${sev.not?`<div class="muted small">${mdi(sev.not)}</div>`:''}
    ${pend.length?`<section><h2>Değerlendirme bekleyen</h2><div class="list">${pend.map(x=>`<div class="item"><div><div class="t">${esc(x.m.baslik)}</div><div class="s">Teslim: ${new Date(x.s.gonderildi).toLocaleString('tr-TR')}</div></div></div>`).join('')}</div></section>`:''}
-   ${(()=>{const o=AKLS.get('ak-konu-ozet',null);return `<button class="panel kh-giris" id="akkonu"><div class="grow"><div class="kind">Konu haritası</div><b>Hangi konu oturdu, hangisi zayıf?</b>${o?`<div class="kh-ozet kucuk">${['kirmizi','sari','yesil'].map(r=>`<span class="kh-oz ${r}"><span class="kh-nokta"></span>${o[r]||0} ${KRENK[r].toLowerCase()}</span>`).join('')}</div>`:'<div class="muted small">Her konu kırmızı, sarı ya da yeşil; zayıf konuya tek dokunuşla ders ve alıştırma.</div>'}</div><span class="muted">›</span></button>`})()}
+   <button class="panel kh-giris" id="akkonu"><div class="grow"><div class="kind">Konu haritası</div><b>Hangi konu oturdu, hangisi zayıf?</b><div id="akKonuOzet">${iKonuOzet(AKLS.get('ak-konu-ozet',null))}</div></div><span class="muted">›</span></button>
    <button class="panel kh-giris" id="akkonus"><div class="grow"><div class="kind">Konuşma pratiği</div><b>Claude ya da ChatGPT ile sesli konuş, raporu ekle</b><div class="muted small">Senaryolar, kurulum ve önceki konuşmaların düzeltmeleri.</div></div><span class="muted">›</span></button>
-   ${res.length?`<section><div class="dg-bas"><h2>Sonuçlar</h2><button class="btn sm" id="akhata">Hata defteri</button></div><div class="list">${res.map(r=>`<button class="item" ${r.degerlendirme?`data-deg="${esc(r.degerlendirme)}"`:''}><div style="min-width:0"><div class="t">${esc(r.baslik)}</div><div class="s">${esc(r.tarih||'')}${r.karar?' · '+esc(r.karar):''}${r.not?' · '+esc(r.not):''}</div></div><b>${esc(String(r.puan))}${r.max?'<span class="muted small"> / '+r.max+'</span>':''}</b></button>`).join('')}</div></section>`:''}
+   <div><button class="btn sm" id="akhata">Hata defterini aç</button></div>
    ${(c.zayif||[]).length?`<section><h2>Üzerinde çalışılacaklar</h2><div class="ak-md"><ul>${c.zayif.map(z=>`<li>${mdi(z)}</li>`).join('')}</ul></div></section>`:''}
    ${c.siradaki?`<section><h2>Sırada</h2><div class="ak-md">${mdr(c.siradaki)}</div></section>`:''}`;
-  $('akset').onclick=()=>{AI={view:'bag'};render()};if($('akhata'))$('akhata').onclick=()=>{AI={view:'hata'};render()};$('akkonu').onclick=()=>{AI={view:'konu'};render()};$('akkonus').onclick=()=>{AI={view:'konus'};render()};
-  $('screen').onclick=e=>{const b=e.target.closest('[data-deg]');if(b){const r=(c.sonuclar||[]).find(x=>x.degerlendirme===b.dataset.deg);AI={view:'deg',yol:b.dataset.deg,pdf:r&&r.pdf,evalId:r&&r.id};render()}}}
+  $('akset').onclick=()=>{AI={view:'bag'};render()};$('akhata').onclick=()=>{AI={view:'hata'};render()};$('akkonu').onclick=()=>{AI={view:'konu'};render()};$('akkonus').onclick=()=>{AI={view:'konus'};render()};
+  const kap=$('akIlerleme');
+  const ciz=(konular=[],raporlar=[],kayitlar=[])=>{
+    if(cizim!==ekranCizim||!kap.isConnected)return;
+    const hatalar=kayitlar.flatMap(({D,r})=>(D.hatalar||[]).map(h=>({h,ev:r.id})));
+    window.FA.cizIlerleme(kap,{hedef:c.hedef||'Henüz ilerleme kaydı yok.',seviye,beceriler,konular,
+      yol:yol.map(x=>({ad:[x.ad,x.nclc].filter(Boolean).join(' · '),tarih:x.tarih||'—'})),
+      sonuclar:res.map(r=>({baslik:r.baslik,tarih:[r.tarih,r.karar,r.not].filter(Boolean).join(' · '),puan:sayi(r.puan)||'—',max:sayi(r.max)||'—'})),
+      konusmalar:raporlar,
+      hatalar:hatalar.map(({h,ev})=>({konu:h.konu||'Diğer',yanlis:bgDuzMetin(h.yazdigin||''),dogru:bgDuzMetin(h.dogrusu||''),neden:bgDuzMetin(h.neden||''),kartVar:hkVar(hkId(ev,h))}))
+    },{
+      sonucAc(i){const r=res[i];if(r.degerlendirme){AI={view:'deg',yol:r.degerlendirme,pdf:r.pdf,evalId:r.id};render()}},
+      konusmaAc:i=>iKonusAc(raporlar[i].ad,'ana'),
+      kartYap(i){const {h,ev}=hatalar[i];if(h.kart){hkEkle(ev,h);toast('Karta eklendi: tekrar sırasına girdi')}}
+    });
+    kap.querySelectorAll('[data-fa^="card:"]').forEach((dug,i)=>{if(!hatalar[i].h.kart&&!dug.disabled)dug.hidden=true});
+  };
+  ciz();
+  if(stale)return;
+  const kayitlar=iDegKayitlari(c);
+  return Promise.all([konuVeri(kayitlar).catch(()=>({})),konusListe(),kayitlar]).then(([M,L,D])=>{
+    const konular=Object.values(M).filter(m=>m.oran!=null).sort((a,b)=>a.oran-b.oran).slice(0,6)
+      .map(m=>({ad:m.k.ad,guc:Math.round(m.oran*100)}));
+    ciz(konular,L.map(konusOzet),D);
+    if(cizim===ekranCizim&&kap.isConnected)$('akKonuOzet').innerHTML=iKonuOzet(AKLS.get('ak-konu-ozet',null));
+  })}
 async function iDeg(){$('screen').innerHTML=akTop('Değerlendirme',true)+'<p class="muted">Yükleniyor…</p>';$('akbk').onclick=()=>{AI={view:'ana'};render()};
   try{if(/\.pdf$/i.test(AI.yol)){const bl=await GH.blob(AI.yol);if(!bl)throw new Error('dosya yok');const u=URL.createObjectURL(new Blob([bl],{type:'application/pdf'}));
       $('screen').innerHTML=akTop('Değerlendirme',true)+`<p><a class="big-btn" style="display:block;text-align:center;text-decoration:none" href="${u}" target="_blank" rel="noopener">PDF'i aç</a></p><iframe class="ak-pdf" src="${u}" title="Değerlendirme"></iframe>`}
@@ -4106,7 +4266,7 @@ function rotaAc(r){
   setTab(sekmeBul(r),r);
 }
 function setTab(t,r=t){
-  stopAudio();if(tab==='oku'&&R.view==='story')R.playing=false;
+  stopAudio();if(tab==='sinav')XCALAN=null;if(tab==='oku'&&R.view==='story')R.playing=false;
   tab=t;rota=r;
   if(r==='yolum')yolDurak=null;
   try{localStorage.setItem('fr-pratik-tab',t)}catch(e){}
@@ -4135,7 +4295,7 @@ function render(gecis=false){
   if(oturum)$('araclar').close();
   $('playerSlot').innerHTML='';akStop();
   if(!['ders','sinav','ilerleme'].includes(tab))document.body.classList.remove('genis');
-  ekran.onclick=null;ekran.onscroll=null;ekran.classList.remove('sv-ekran','gecis');ekran.scrollTop=0;
+  ekran.onclick=null;ekran.onscroll=null;ekran.classList.remove('sv-ekran','gecis','ak-ilerleme-alt');ekran.scrollTop=0;
   navHedef();temaIsaretle();
   if(tab==='ders')A_ders();else if(tab==='sinav')A_sinav();else if(tab==='ilerleme')A_ilerleme();else if(tab==='tekrar')({home:etkin==='yolum'?A_yolum:rHome,session:rSession,done:rDone,settings:rSettings,stats:rStats,test:rTestPick,free:rFree,num:rNumPick,numq:rNumQ})[S.view]();else ({lib:rLib,story:rStory,task:rTask})[R.view]();
   if(yolKaydirma)ekran.scrollTop=yolKaydirma;
@@ -4197,6 +4357,7 @@ function rHome(){
   if(d+n)$('start').onclick=()=>startSession('daily',buildDaily());
   if($('dahayeni'))$('dahayeni').onclick=()=>{const g=dayKey(Date.now());P.ek={day:g,n:(P.ek&&P.ek.day===g?P.ek.n:0)+15};scheduleWrite();render()};
   if(sahneli)bgSahneCiz($('calisGiris'),D);
+  bgKopruCiz($('screen').querySelector('.ak-kopru'),D);
   bgBagla(D);rotaBolumuneGit();
 }
 const FREE_MODES=[['mix','Karışık',null],['card','Kart çevirme',['card']],['mc','Çoktan seçmeli',['mcfr','mctr','mcau','cloze']],['type','Yazma',['type']],['dict','Dikte',['dict']],['build','Cümle kurma',['build']],['speak','Telaffuz',['speak']]];
@@ -4568,5 +4729,5 @@ document.addEventListener('keydown',e=>{if(tab!=='tekrar'||S.view!=='session'||e
 window.addEventListener('hashchange',()=>{const r=hashRota();if(r&&r!==rota){if(SEKMELER.includes(r))setTab(r);else rotaAc(r)}});
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=4bba658b83').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=557763365a').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
