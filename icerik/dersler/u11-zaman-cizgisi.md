@@ -177,6 +177,45 @@ Kanada'da sağlık hizmeti alacağın yerler ve klinikte karşılaşacağın ki�
 
 ## Konu 1 · Az önce: venir de + mastar {#venir-de}
 
+> **Hedef**
+>
+> Arkadaşına kliniği az önce aradığını söyle.
+>
+> *Je viens d'appeler la clinique.* — Kliniği az önce aradım.
+
+> **Ön hazırlık**
+>
+> - *appeler la clinique* · aple la klinik · kliniği aramak
+> - *ouvrir le dossier* · uvrir lö dosye · dosyayı açmak
+> - *confirmer le rendez-vous* · koⁿfirme lö raⁿdevu · randevuyu doğrulamak
+> - *Je viens de m'inscrire.* · jö vyeⁿ dö meⁿskrir · Az önce kayıt yaptırdım.
+
+> **Fark et**
+>
+> *Je viens d'appeler la clinique.* Arama ne zaman?
+> A) Az önce bitti.
+> B) Birazdan başlayacak.
+> Yanıt: A — Viens d'appeler, aramanın henüz bittiğini gösterir.
+>
+> *Je vais appeler la clinique.* Arama yapıldı mı?
+> A) Evet, aradım.
+> B) Hayır, arayacağım.
+> Yanıt: B — Vais ile ardından gelen mastar yakın geleceği anlatır.
+>
+> *Je viens d'Ottawa.* Burada ne anlatıyorum?
+> A) Bir işi az önce bitirdiğimi.
+> B) Ottawa'dan geldiğimi.
+> Yanıt: B — Ottawa bir yer adı olduğu için burada venir nereden geldiğimi anlatır.
+
+> **Özet**
+>
+> - Az önce biten iş için venir fiilini kişiye göre çek.
+> - Ardına de ve mastar getir, ünlüden önce d' kullan.
+> - *Je viens d'arriver.* — Az önce geldim.
+
+<!-- fa6-kitap: c23 c1 c10 c13 c21; c2 c3 c4 c5 c6; c7 c8 c9 c11 c12; c14 c15 c16 c17 c18; c19 c20 c22 c24 c25 -->
+
+
 > **Video**
 >
 > [French Grammar you need to know! Venir de / Être en train de / Être sur le point de](https://www.youtube.com/watch?v=yAJv36ZGtYM) · 34:08 · uzun bir ders: bugün yalnız ilk bölümü, *venir de* kısmını izle; *en train de* kısmı Konu 2'de.
@@ -272,6 +311,45 @@ Kanada'da sağlık hizmeti alacağın yerler ve klinikte karşılaşacağın ki�
 > **Az önce ne yaptın? (1 dakika):** Bugün az önce yaptığın beş işi söyle: *Je viens de…* Sonra Claude'la konuş: Claude senin arkadaşın, telefonda "Ne yaptın az önce?" diye soruyor; her cevapta bir ayrıntı ekle (*Je viens d'appeler la clinique parce que…*).
 
 ## Konu 2 · Şu anda: être en train de + mastar {#en-train-de}
+
+> **Hedef**
+>
+> Klinik görevlisine şu anda hangi işle uğraştığını söyle.
+>
+> *Je suis en train de remplir le formulaire.* — Şu anda formu dolduruyorum.
+
+> **Ön hazırlık**
+>
+> - *le formulaire* · lö formüler · form
+> - *remplir le formulaire* · raⁿplir lö formüler · formu doldurmak
+> - *lire le formulaire* · lir lö formüler · formu okumak
+> - *en train d'écrire* · aⁿ treⁿ dekrir · yazmakta
+
+> **Fark et**
+>
+> *Je suis en train de lire le formulaire.* Formla ne yapıyorum?
+> A) Şu anda okuyorum.
+> B) Okumayı bitirdim.
+> Yanıt: A — Suis en train de lire, okumanın hâlâ sürdüğünü gösterir.
+>
+> *Elle n'est pas en train d'écrire.* Hangisini kesin biliyoruz?
+> A) Birazdan yazacak.
+> B) Şu anda yazmıyor.
+> Yanıt: B — Olumsuzluk est fiilini çevreler ve yalnızca o andaki eylemi anlatır.
+>
+> *Je vais à Ottawa en train.* Buradaki en train ne demek?
+> A) Trenle.
+> B) Bir işi yaparken.
+> Yanıt: A — Bu cümlede en train ulaşım aracını bildirir ve ardından de ile bir mastar gelmez.
+
+> **Özet**
+>
+> - Devam eden işi vurgulamak için être fiilini kişiye göre çek.
+> - Ardına en train de ve mastar getir.
+> - *Elle est en train d'écrire un courriel.* — Şu anda bir e-posta yazıyor.
+
+<!-- fa6-kitap: d14 d1 d9 d10 d13; d2 d3 d4 d5 d6; d7 d8 d11 d12 d15; d16 d17 d18 d19 d20 -->
+
 
 > **Video**
 >
@@ -454,6 +532,45 @@ Hat çekmiyorsa *Je vous entends mal.* — Sizi iyi duyamıyorum, de. Sonra *Pou
 
 ## Konu 3 · Zaman çizgisi: az önce, şu anda, birazdan {#zaman-cizgisi}
 
+> **Hedef**
+>
+> Telefonda bir sonraki işini ve ne zaman yapacağını bildir.
+>
+> *Je vais rappeler dans cinq minutes.* — Beş dakika sonra geri arayacağım.
+
+> **Ön hazırlık**
+>
+> - *je viens de signer* · jö vyeⁿ dö sinye · az önce imzaladım
+> - *en train de lire* · aⁿ treⁿ dö lir · okumakta
+> - *je vais rappeler* · jö ve raple · geri arayacağım
+> - *tout à l'heure* · tu ta lör · az önce veya birazdan
+
+> **Fark et**
+>
+> *J'ai appelé tout à l'heure.* Arama hangi tarafta?
+> A) Gelecekte.
+> B) Geçmişte.
+> Yanıt: B — J'ai appelé geçmişteki bir aramayı anlattığı için tout à l'heure burada az önce anlamına gelir.
+>
+> *Je vais appeler tout à l'heure.* Aynı ifade bu kez ne demek?
+> A) Birazdan.
+> B) Az önce.
+> Yanıt: A — Vais appeler yapılacak bir işe işaret eder.
+>
+> *Je suis en train de remplir le formulaire.* Hangi anda konuşuyorum?
+> A) Formu doldururken.
+> B) Formu doldurmaya başlamadan önce.
+> Yanıt: A — Suis en train de, konuşma anıyla eylemin aynı zamana denk geldiğini gösterir.
+
+> **Özet**
+>
+> - *Je viens de signer.* — Az önce imzaladım.
+> - *Je suis en train de lire.* — Şu anda okuyorum.
+> - *Je vais prendre rendez-vous.* — Randevu alacağım.
+
+<!-- fa6-kitap: f11 f12 f1 f2 f3; f4 f5 f6 f7 f8; f9 f10 f13 f14 f15; f16 f17 f18 f19 f20 -->
+
+
 > **Video**
 >
 > [Learn French: know the futur proche with Aller under 5 minutes](https://www.youtube.com/watch?v=S80DXgd-i2s) · 4:34 · A1'den bildiğin *aller* + mastar; sonra 10 dakikalık zaman videosunda 5:18 (*passé récent*) ve 7:14 (*futur proche*) bölümlerini art arda izle: zaman çizgisini görürsün.
@@ -554,6 +671,45 @@ Hat çekmiyorsa *Je vous entends mal.* — Sizi iyi duyamıyorum, de. Sonra *Pou
 > **Günün zaman çizgisi (1,5 dakika):** Claude'a bugünü anlat: az önce ne yaptın (*venir de*), şu anda ne yapıyorsun (*être en train de*), birazdan ne yapacaksın (*aller* + mastar). Sonra dünü iki cümleyle ekle: bir olay (*passé composé*), bir durum (*imparfait*). Claude yardımcı fiil ve dişil uyumu (*je suis allée*) kontrol etsin.
 
 ## Konu 4 · depuis, pendant, il y a, dans {#depuis}
+
+> **Hedef**
+>
+> Görevliye ne kadar zamandır beklediğini söyle.
+>
+> *J'attends depuis une heure.* — Bir saattir bekliyorum.
+
+> **Ön hazırlık**
+>
+> - *une heure* · ün ör · bir saat
+> - *pendant la pause* · paⁿdaⁿ la poz · mola boyunca
+> - *il y a vingt minutes* · il ya veⁿ minüt · yirmi dakika önce
+> - *dans cinq minutes* · daⁿ seⁿk minüt · beş dakika sonra
+
+> **Fark et**
+>
+> *J'attends depuis une heure.* Bekleme bitti mi?
+> A) Evet, tam bir saat sürdü.
+> B) Hayır, hâlâ bekliyorum.
+> Yanıt: B — Şimdiki zamanla kullanılan depuis, bekleyişin şimdiye kadar sürdüğünü anlatır.
+>
+> *J'ai attendu pendant une heure.* Bir saat neyi ölçüyor?
+> A) Beklemenin süresini.
+> B) Bekleme bittikten sonra geçen zamanı.
+> Yanıt: A — Pendant burada tamamlanmış bekleyişin ne kadar sürdüğünü gösterir.
+>
+> *Je suis arrivée il y a une heure.* Saat şimdi on ise ne zaman geldim?
+> A) Saat on birde.
+> B) Saat dokuzda.
+> Yanıt: B — Il y a bir saat geriye götürürken dans bir saat ileriye götürür.
+
+> **Özet**
+>
+> - Depuis başlangıçtan bugüne süren durumu, pendant bir işin süresini anlatır.
+> - Il y a geçmişteki, dans gelecekteki bir noktayı şimdiye göre gösterir.
+> - *Le médecin va arriver dans cinq minutes.* — Doktor beş dakika sonra gelecek.
+
+<!-- fa6-kitap: g21 g1 g2 g3 g4; g5 g6 g7 g8 g9; g10 g11 g12 g13 g14; g15 g16 g17 g18 g19; g20 g22 g23 g24 g25 -->
+
 
 > **Video**
 >
