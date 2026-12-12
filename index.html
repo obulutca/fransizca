@@ -870,6 +870,16 @@ nav.ak-toc :is(a.on,.on a){background:var(--soft);font-weight:700}
   :root:not([data-efekt=off]) .fa6-ders button:active{transform:scale(.97)}
 }
 @keyframes fa6-gir{from{transform:translateY(7px);opacity:0}}
+@media (max-width: 759px) {
+  .fa6-ders .fa6-iz:has(> button:nth-child(7)) {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+  .fa6-ders .fa6-iz button {
+    min-height: 44px;
+  }
+}
 
 /* Astra 5. tur: menü ve Faz 1 ekranları */
 :root {
@@ -1278,6 +1288,32 @@ body .screen.fa5-session-screen {--kol:1080px}
 }
 /* Faz 2: adım başlığı kutunun ilk etiketini tekrar etmesin */
 .fa6-ders .fa6-kagit article>blockquote:first-child>p:first-child:has(>strong:only-child){display:none}
+/* Astra Faz 5: Kaset açık temada kontrast (küçük metinde en az 4,5:1) */
+:root[data-theme="light"] {
+  --bad: #a9311a;
+}
+:root[data-theme="light"]:not([data-renk]) {
+  --accent: #c63818;
+  --good: #25683f;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bad: #a9311a;
+  }
+  :root:not([data-theme]):not([data-renk]) {
+    --accent: #c63818;
+    --good: #25683f;
+  }
+}
+/* Astra Faz 5: Okudum'dan sonra tamamlanma paneli */
+.fa6-ders .fa6-bitti{margin-top:22px;padding:16px;border-radius:var(--kose);background:var(--good-bg);color:var(--good)}
+.fa6-ders .fa6-bitti strong{display:block;font-size:17px}
+.fa6-ders .fa6-bitti .fa6-setler{margin:10px 0 0}
+/* Astra Faz 5: telefonda kartpostal sözlükten önce */
+@media (max-width:759px){.fa5-side #calisPosta{order:-1}}
+.ak-bag-giris{padding:22px}
+.ak-bag-giris h2{margin-top:0}
+@media(max-width:759px){.fa6-ders .fa6-iz button{display:flex;align-items:center}.fa6-ders .fa6-iz button:after{flex:1}}
 
 </style>
 <div class="app" id="app">
@@ -2635,7 +2671,7 @@ function cizDersBasi(k,v,g={}){
  const u=eski.UNITELER.find(x=>x.unite===Number(v.unite));
  const unlocked=new Set();
  const menu=()=>stack(`<h3>İçindekiler</h3><div>${map(v.bolumler,(a,i)=>row('go:'+i,(a.bitti?'✓ ':'')+a.ad))}</div><h3>Sahnenin sözlüğü</h3><div>${map(v.sozluk,(a,i)=>`<div>${listen(a.fr,'word:'+i)}<small>${E(a.okunus)} · ${E(a.tr)}</small></div>`)}</div>`);
- const r=mount(k,`<div class="fa-banner">${tag('A2 / ÜNİTE '+v.unite)}<div class="fa-script" lang="fr">${E(u.fr)}</div><h2>${E(v.baslik)}</h2><p>${E(v.ozet)}</p>${eski.sahne(v.unite,1)}</div>
+ const r=mount(k,`<div class="fa-banner">${tag('A2 / ÜNİTE '+v.unite)}<div class="fa-script" lang="fr">${E(u.fr)}</div><h2>${E(v.baslik)}</h2><p>${E(v.ozet)}</p>${window.FA5?.uniteSahnesi?window.FA5.uniteSahnesi(v.unite):eski.sahne(v.unite,1)}</div>
  <aside class="fa-side fa-sticky fa-desk">${box(menu())}</aside>
  ${btn('menu','İçindekiler · Sözlük','fa-phone fa-float fa-solid')}`,(a,i)=>{
   if(a==='menu')sheet(r,'Ders rehberi',menu());
@@ -2903,7 +2939,12 @@ const klinik=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" widt
 </g>
 </svg>`;
 
-const sehirler=[['Paris · 11ᵉ',"Je viens d’acheter du pain.",'Az önce ekmek aldım.'],['Montréal','Je viens de sortir du dépanneur.','Mahalle bakkalından az önce çıktım.'],['Kadıköy','Je viens de prendre le ferry.','Vapura az önce bindim.'],['Au bureau','Je viens d’envoyer un courriel.','Az önce e-posta gönderdim.'],['À la maison','Je viens de nourrir les chats.','Kedilere az önce mama verdim.']];
+const sehirler=[
+['Paris · 11ᵉ',["Je viens d’acheter du pain.",'Az önce ekmek aldım.'],["Je suis en train d’acheter du pain.",'Şu anda ekmek alıyorum.'],["Je vais acheter du pain.",'Ekmek alacağım.']],
+['Montréal',['Je viens de sortir du dépanneur.','Mahalle bakkalından az önce çıktım.'],['Je suis en train de payer au dépanneur.','Şu anda bakkalda ödeme yapıyorum.'],['Je vais passer au dépanneur.','Bakkala uğrayacağım.']],
+['Kadıköy',['Je viens de prendre le ferry.','Vapura az önce bindim.'],['Je suis en train de traverser le Bosphore.','Şu anda Boğaz’ı geçiyorum.'],['Je vais prendre le ferry.','Vapura bineceğim.']],
+['Au bureau',['Je viens d’envoyer un courriel.','Az önce e-posta gönderdim.'],['Je suis en train d’écrire un courriel.','Şu anda bir e-posta yazıyorum.'],['Je vais envoyer un courriel.','Bir e-posta göndereceğim.']],
+['À la maison',['Je viens de nourrir les chats.','Kedilere az önce mama verdim.'],['Je suis en train de nourrir les chats.','Şu anda kedilere mama veriyorum.'],['Je vais nourrir les chats.','Kedilere mama vereceğim.']]];
 function kartpostalResmi(n){
 let shapes=[
 '<path fill="#789a93" d="M0 90h36V70h48v21h30V77h61v35H0z"/><path fill="#37525a" d="M169 115Q194 86 201 20Q207 85 234 115H218Q200 80 184 115ZM186 76h31v5h-31zM194 55h14v3h-14z"/><path fill="#f5cd94" d="M248 36h157v100H248z"/><path fill="#364d51" d="M227 40l34-30h139v30zM269 47h21v19h-21zM315 47h21v19h-21zM364 47h21v19h-21zM261 81h139v49H261z"/><path fill="#fdf0cd" d="M250 70h150v22H238z"/><path fill="#d25231" d="M253 70h13l-8 22h-17zM280 70h13l-4 22h-16zM307 70h13v22h-16zM335 70h13l5 22h-16zM362 70h13l8 22h-16z"/><circle cx="85" cy="101" r="39" fill="#df7937"/><circle cx="32" cy="109" r="46" fill="#ac4725"/>',
@@ -2978,6 +3019,7 @@ function sahneCiz(kap, {unite, kayitlar, resim, fr, tr, secim}, cal) {
     }
     dugmeler.forEach((b, i) => b.setAttribute('aria-pressed', i === an));
     sesGuncelle();
+    if (klinikMi) document.dispatchEvent(new CustomEvent('fa5-an', {detail: an}));
   };
   dugmeler.forEach((b, i) => b.onclick = () => {
     if (i === an) return;
@@ -2989,9 +3031,12 @@ function sahneCiz(kap, {unite, kayitlar, resim, fr, tr, secim}, cal) {
 }
 
 function kartpostalCiz(kap) {
-  let sira = 0;
+  let sira = 0, an = Math.max(0, Number(document.querySelector('.fa5-scene[data-an]')?.dataset.an) || 0);
+  // Astra Faz 5: kartpostal sahnedeki anı (az önce / şu anda / birazdan) izler
+  const izle = e => { if (!kap.isConnected) return document.removeEventListener('fa5-an', izle); an = e.detail; goster(); };
+  document.addEventListener('fa5-an', izle);
   const goster = () => {
-    const [yer, fr, tr] = sehirler[sira];
+    const [yer, ...anlar] = sehirler[sira], [fr, tr] = anlar[Math.min(an, anlar.length - 1)];
     kap.innerHTML = `<div class="fa5-box fa5-post">${kartpostalResmi(sira)}<div class="fa5-hand">${html(yer)}</div>
       <span class="fa5-stamp" aria-hidden="true">A2 / 0${sira + 1}</span>
       <div class="fa5-copy">${etiket('Aynı kalıp, başka şehir')}<h3 lang="fr">${html(fr)}</h3><p>${html(tr)}</p>
@@ -3180,7 +3225,7 @@ function bolum(d,n){
   const metin=p=>p.map(x=>x.md).join("\n\n").trim();
   const ekle=(k,md)=>{if(!a[k].ana.length&&md)a[k].ana.push({md,keys:[]})};
   const sade=k=>metin(a[k].ana).replace(/^ *> ?/gm,"").split("\n").slice(1).filter(x=>x.trim()&&!x.includes("{{"));
-  ekle(0,sade(8)[0]?.replace(/^\*\*(.+?)\*\*.*/,"$1")||b.ad);
+  ekle(0,sade(8)[0]?.replace(/^\*\*(.+?)\*\*.*/,"$1"));
   const ham=satir.slice(ilk,son).map(s=>s.replace(/^ *> ?/,""));
   const t=ham.findIndex(s=>/^\s*\|?\s*Fransızca\s*\|/i.test(s));
   if(t>=0){
@@ -3234,7 +3279,9 @@ function cizKonu(kap,v,g){
     p.showModal();
     p.scrollTop=0;
   }
+  let sonSet=0;
   function setAc(j){
+    sonSet=j;
     const hedef=bul(".fa6-set"),k=document.createElement("div");
     hedef.replaceChildren(k);
     root.querySelectorAll(".fa6-setler button").forEach((e,r)=>e.setAttribute("aria-pressed",String(j===r)));
@@ -3274,7 +3321,7 @@ function cizKonu(kap,v,g){
         body.before(nav);
       }
     }
-    if(set)setAc(0);
+    if(set)setAc(Math.min(sonSet,x.setler.length-1));
     bul("h1").focus({preventScroll:true});
     root.scrollIntoView({block:"start"});
     g.adimKaydet?.(x.id);
@@ -3323,7 +3370,7 @@ window.FA7SAHNE=Object.freeze({"12": {"svg": "<svg xmlns=\"http://www.w3.org/200
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='b511f29baa';
+const AKV='13d82fde26';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){yazmaHatasi(e);return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -3629,6 +3676,17 @@ function dersAdimli({sc,un,md,hs,n,adimlar,yer,sesDosya,ses,cizim,gorunumAc}){
     return alt>=sinir.top&&alt<=Math.min(sinir.bottom,cubuk.top)+8;
   };
   const takip=dersTakip(dosya,kap,hs,isaret,n);
+  // Astra Faz 5: Okudum'dan sonra kalıcı tamamlanma durumu ve iki yol
+  const bitisGoster=()=>{
+    const kagit=kap.querySelector('.fa6-kagit');if(!kagit||kagit.querySelector('.fa6-bitti'))return;
+    const sonraki=hs.findIndex((x,k)=>k>n&&dersKonuMu(x));
+    const d=document.createElement('div');d.className='fa6-bitti';d.setAttribute('role','status');
+    d.innerHTML=`<strong>Bölüm tamamlandı ✓</strong><div class="fa6-setler"><button type="button" class="fa6-btn" data-bitti="calis">Çalış masasına dön</button>${sonraki>=0?`<button type="button" class="fa6-btn fa6-ana" data-bitti="sonraki">Sonraki konu ›</button>`:''}</div>`;
+    d.onclick=e=>{const b=e.target.closest('[data-bitti]');if(!b)return;stopAudio();
+      if(b.dataset.bitti==='calis')return setTab('tekrar');gorunumAc(hs[sonraki].id)};
+    kagit.append(d);d.scrollIntoView({block:'nearest',behavior:kaydirma()});
+    const ileri=kap.querySelector('[data-fa6="ileri"]');if(ileri)ileri.textContent='Okundu ✓';
+  };
   window.FA6.cizKonu(kap,{md,n,unite,baslangicAdim,bolumler,araclar,sozluk},{
     md:metin=>mdr(dersOn(metin)),
     async bagla(article){
@@ -3648,7 +3706,7 @@ function dersAdimli({sc,un,md,hs,n,adimlar,yer,sesDosya,ses,cizim,gorunumAc}){
     },
     adimBitti(){stopAudio()},
     async konuBitti(){
-      if(dersOkundu(dosya,h,n,AKLS.get('ak-dersz',{})))return toast('Bu bölümü okudun.');
+      if(dersOkundu(dosya,h,n,AKLS.get('ak-dersz',{})))return bitisGoster();
       const d=takip(sonGoruldu());
       if(!d.e)return toast('Özetin sonuna kadar kaydır, sonra Okudum’a dokun.',true);
       if(!d.ok){
@@ -3656,7 +3714,7 @@ function dersAdimli({sc,un,md,hs,n,adimlar,yer,sesDosya,ses,cizim,gorunumAc}){
         return toast(`Bölümü okuduğunu işaretlemek için ${kalan} saniye daha derste kal.`,true);
       }
       await bgIsaretle(it=>dBag(dosya,h,n).includes(it.ac));
-      if(cizim===ekranCizim)toast('Bölümü okudun.');
+      if(cizim===ekranCizim){toast('Bölümü okudun.');bitisGoster()}
     },
     git(id){
       if(id==='konus'){
@@ -4330,7 +4388,7 @@ function bgDurum(){const k=bgKayit(),B=yolBolumler(),aktif=!!(PLANJ&&PLANJ.durum
 /* Köprü: plandaki ilk bölüm kopru:true ise yeni ünite, köprü bitene (ya da İlknur sonraki bölümü erken açana) kadar
    Dersler ve Sınavlar'da kilitli görünür. Dönüş: kilitli ünite numarası ya da 0. */
 const yolKopruVar=B=>B.length>1&&B[0].kopru;
-async function uKilit(){try{if(!await bgPlanHazir()||PLANJ.durum!=='aktif'||!yolKopruVar(yolBolumler()))return 0;return bgDurum().acik[1]?0:(PLANJ.unite||0)}catch(e){return 0}}
+async function uKilit(){try{if(!await bgPlanHazir()||PLANJ.durum!=='aktif'||!yolKopruVar(yolBolumler()))return 0;return bgDurum().acik.slice(1).some(Boolean)?0:(PLANJ.unite||0)}catch(e){return 0}}
 const KILITNOT='Önce Çalış ekranındaki köprü bölümünü bitir; bitince açılır.';
 function kapaliEtiketler(){try{if(!PLANJ||PLANJ.durum!=='aktif')return null;const D=bgDurum(),ac=new Set(),kap=new Set();
   D.B.forEach((b,i)=>(b.kart||[]).forEach(t=>(D.acik[i]?ac:kap).add(t)));ac.forEach(t=>kap.delete(t));return kap.size?{u:PLANJ.unite,t:kap}:null}catch(e){return null}}
@@ -5202,8 +5260,23 @@ const KOLCUT={
   zaman:'Az önceyi, şu anı ve biraz sonrayı üç farklı kalıpla anlat.',
   tcf3:'Görüşünü bir gerekçe ve örnekle savun, ardından itiraza yanıt ver.'
 };
+// Görevin iletişim amacına göre seçilmiş kalıplar (Astra Faz 5). Sesleri Ü11 dersinin Piper dizininde.
+const KIFADE={u:11,
+  tcf3:[['À mon avis, le téléphone est plus pratique.','Bence telefon daha kullanışlı.'],
+    ['Je préfère le téléphone parce que je peux poser une question.','Telefonu tercih ederim çünkü soru sorabiliyorum.'],
+    ['Par exemple, je peux demander quels documents apporter.','Mesela hangi belgeleri getirmem gerektiğini sorabilirim.'],
+    ['Je comprends, mais pour un rendez-vous simple, je préfère voir les heures disponibles en ligne.','Anlıyorum ama basit bir randevuda boş saatleri internette görmeyi tercih ederim.']],
+  klinik:[["J'appelle au sujet de mon rendez-vous.",'Randevumla ilgili arıyorum.'],
+    ['Je voudrais déplacer mon rendez-vous. Avez-vous une place vendredi matin ?','Randevumu değiştirmek istiyorum. Cuma sabahı boş yeriniz var mı?'],
+    ["Pourriez-vous répéter l'heure, s'il vous plaît ?",'Saati tekrar edebilir misiniz, lütfen?'],
+    ["Donc, vendredi à onze heures quinze, c'est bien ça ?",'Yani cuma saat 11.15, doğru mu?']],
+  zaman:[["Je viens d'appeler la clinique.",'Kliniği az önce aradım.'],
+    ['Je suis en train de remplir le formulaire.','Şu anda formu dolduruyorum.'],
+    ['Je vais rappeler dans cinq minutes.','Beş dakika sonra geri arayacağım.'],
+    ["J'attends depuis une heure.",'Bir saattir bekliyorum.']]};
 async function kHazirIfadeler(kap,g){
-  const FA5=window.FA5,metin=g.senaryo;
+  const FA5=window.FA5,metin=g.senaryo,secili=Object.hasOwn(KIFADE,g.konu)&&Array.isArray(KIFADE[g.konu])?KIFADE[g.konu]:null;
+  if(secili)return kHazirSecili(kap,secili);
   const senaryo=[...metin.matchAll(/[“«]([^”»]+)[”»]|\(([^)]+)\)/g)].flatMap(m=>(m[1]||m[2]).split(/\s*[,/]\s*/));
   const kartlar=CARDS.filter(c=>c.u===g.unite&&c.tag!=='yapi'&&c.tag!=='hata');
   const adaylar=[...new Set([...senaryo,...kartlar.flatMap(c=>[c.ex,c.fr])].filter(Boolean).map(akSesAnahtari))];
@@ -5225,6 +5298,20 @@ async function kHazirIfadeler(kap,g){
   kap.querySelectorAll('[data-ifade]').forEach(b=>b.onclick=()=>{
     const fr=ifadeler[Number(b.dataset.ifade)],k=klip(fr);
     if(k)playClip(dosya,k[0],k[1]);else sayCard(fr);
+  });
+}
+async function kHazirSecili(kap,liste){
+  const FA5=window.FA5;let ix={},dosya;
+  try{const u=(await dersIndex()).uniteler.find(u=>Number(u.u)===KIFADE.u&&u.ses);if(u){ix=await akIndex(u.ses);dosya='icerik/ses/'+u.ses+'.mp3'}}catch(e){}
+  if(!kap.isConnected)return;
+  const klip=fr=>{const f=akSesAnahtari(fr);return ix[f]||ix[f.replace(/’/g,"'")]||ix[f.replace(/'/g,'’')]};
+  kap.innerHTML=`<h2>Faydalı ifadeler</h2><div class="fa5-box fa5-list">${liste.map(([fr,tr],i)=>`<div class="fa5-item">
+    <span class="fa5-grow"><b lang="fr">${esc(fr)}</b><small>${esc(tr)}</small></span>${klip(fr)||hasAudio(fr)?`<button class="fa5-round" data-ifade="${i}" aria-label="Dinle · ${esc(fr)}">${FA5.simge('audio')}</button>`:''}
+  </div>`).join('')}</div>`;
+  kap.hidden=false;
+  kap.querySelectorAll('[data-ifade]').forEach(b=>b.onclick=()=>{
+    const fr=liste[Number(b.dataset.ifade)][0],k=klip(fr);
+    if(k&&dosya)playClip(dosya,k[0],k[1]);else sayCard(fr);
   });
 }
 function iKonusHazir(g){
@@ -5491,6 +5578,14 @@ async function iDeg(){
   }catch(e){if(cizim===ekranCizim)goster(`<p class="fa5-note">Açılamadı: ${esc(e.message)}</p>`)}
 }
 function iBag(){const c=GH.cfg()||{owner:'obulutca',repo:'fransizca-calisma'};
+  // Astra Faz 5: bağlı olmayan cihazda önce sade bir açıklama; teknik form "Cihazı bağla"nın arkasında
+  if(AI.view!=='bag'&&!c.token){
+    $('screen').innerHTML=akTop('İlerleme')+`<div class="fa5-box ak-bag-giris"><h2>İlerlemen burada</h2>
+      <p class="muted">Sonuçların, hata defterin ve konuşma raporların gizli kayıt deponda durur. Görmek için bu cihazı bir kez bağla.</p>
+      <button class="big-btn" id="akbagla">Cihazı bağla</button></div>`;
+    $('akbagla').onclick=()=>{AI={view:'bag'};render()};
+    return;
+  }
   $('screen').innerHTML=akTop('Bağlantı',GH.ok())+`<p class="muted">Teslimlerin, değerlendirmelerin ve ilerleme kaydın <b>gizli GitHub deponda</b> durur. Uygulama oraya yalnızca bu anahtarla erişir. Anahtar bu cihazda saklanır; her cihazda (bilgisayar, telefon) bir kez girmen gerekir.</p>
    <div class="set"><label for="akown">Kullanıcı</label><input class="answer" id="akown" value="${esc(c.owner||'obulutca')}" autocapitalize="off" autocomplete="off"></div>
    <div class="set"><label for="akrep">Depo</label><input class="answer" id="akrep" value="${esc(c.repo||'fransizca-calisma')}" autocapitalize="off" autocomplete="off"></div>
@@ -6079,5 +6174,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=b511f29baa').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=13d82fde26').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
