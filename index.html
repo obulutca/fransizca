@@ -3414,7 +3414,7 @@ window.FA5 = Object.freeze({simge, baslik, satir, ibre, beceriListesi, sahneCiz,
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='19e26bf0e7';
+const AKV='7f6b0e3916';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){yazmaHatasi(e);return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -5027,10 +5027,10 @@ function iBekleyen(c){
     .filter(x=>x.s?.gonderildi&&!(c.sonuclar||[]).some(r=>r.id===x.m.id));
 }
 function iDraw(c,stale,{hatalar,raporlar}={}){
-  const sv=c.seviye||{},seviye=['A1','A2'].map(ad=>{
-    const n=sv[ad]??(sv.etiket===ad?sv.yuzde:null);
-    return ad+' '+(n!=null&&Number.isFinite(Number(n))?'%'+Math.round(Number(n)):'—');
-  });
+  // ilerleme.json'da seviye iki biçimde olabilir: {A1:100, A2:8} ya da {etiket:"A1 ✓", yuzde:100} (asıl kayıt bu)
+  const sv=c.seviye||{},yuz=n=>n!=null&&n!==''&&Number.isFinite(Number(n))?' %'+Math.round(Number(n)):'';
+  const ayri=['A1','A2','B1','B2'].filter(ad=>sv[ad]!=null);
+  const seviye=ayri.length?ayri.map(ad=>ad+yuz(sv[ad])):sv.etiket?[String(sv.etiket)+yuz(sv.yuzde)]:[];
   const eklenen=hatalar?.filter(({h,ev})=>hkVar(hkId(ev,h))).length;
   const kayitlar=[
     {view:'hata',ad:'Hata defteri',ikon:'book',alt:hatalar?`${hatalar.length} kayıt · Kartlarda ${eklenen}`:'Kayıtlar yükleniyor…'},
@@ -5682,5 +5682,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=19e26bf0e7').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=7f6b0e3916').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
