@@ -663,18 +663,14 @@ button.panel.kh-giris:hover{border-color:var(--accent)}
 
 /* Kart oturumu ve Oku-Dinle */
 .screen:has(> :is(#kartOturumu,#okuBileseni)){--kol:1120px}
-#kartOturumu .fa-card :is(strong,small){white-space:pre-line;overflow-wrap:anywhere}
-#kartOturumu.yapi .fa-card strong{font-size:clamp(1.05rem,2.4vw,1.65rem);line-height:1.35}
 #kartOturumu .kart-puanlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 #kartOturumu .kart-puanlar button{min-height:48px;padding-inline:4px;flex-direction:column;gap:2px}
 #kartOturumu .kart-puanlar small{font-size:.75rem;font-variant-numeric:tabular-nums;color:inherit}
-#kartOturumu .fa-cardlist{overflow-wrap:anywhere}
 #okuBileseni .fa-read{display:grid;gap:3px;overflow-wrap:anywhere;scroll-margin-block-end:72px}
 #okuBileseni .oku-kisi{font:700 .75rem var(--mono);color:var(--accent)}
 .oku-sozluk{background:var(--surface);border:1px solid var(--line);border-radius:var(--kose);padding:12px 16px}
 .oku-sozluk summary{font-weight:700;cursor:pointer}
 .oku-sozluk .seg{margin-top:8px}
-@media(max-width:759.98px){#kartOturumu .fa-card{min-height:clamp(220px,43dvh,305px)}}
 
 /* Çalışma kitabı */
 #calismaKitabi .ak-ex .t{font-weight:750;letter-spacing:-.025em}
@@ -1648,68 +1644,9 @@ if(!document.getElementById('fa-bilesen-css')){
   letter-spacing:-.025em
 }
 
-/* Çalış */
-
-.fa-root .fa-hero{
-  display:grid;
-  grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
-  grid-template-areas:"title deck" "info deck";
-  gap:22px clamp(20px,4vw,70px);
-  align-content:center
-}
-.fa-root .fa-title{
-  grid-area:title;
-  align-self:end;
-  font:800 clamp(52px,6.8vw,104px)/.95 var(--ui);
-  letter-spacing:-.078em;
-  margin:0
-}
-.fa-root .fa-name{
-  display:block
-}
-.fa-root .fa-info{
-  grid-area:info;
-  align-self:start;
-  display:grid;
-  gap:12px;
-  justify-items:start;
-  min-width:0
-}
-.fa-root .fa-heading{
-  font:750 clamp(28px,2.8vw,44px)/1.04 var(--ui);
-  margin:0;
-  letter-spacing:-.052em
-}
-.fa-root .fa-lock{
-  background:color-mix(in srgb,var(--u13) 23%,var(--surface));
-  border-inline-start:4px solid var(--u13);
-  padding:12px 15px;
-  border-radius:10px;
-  font-size:15px
-}
-.fa-root .fa-go{
-  background:var(--accent);
-  color:var(--accent-ink);
-  min-height:56px;
-  font-size:19px;
-  padding:0 27px;
-  gap:26px;
-  margin-top:7px
-}
 .fa-root .fa-next{
   font-size:14px;
   color:var(--muted)
-}
-.fa-root .fa-deck{
-  grid-area:deck;
-  align-self:center;
-  min-width:0;
-  padding:9px
-}
-.fa-root .fa-picture{
-  overflow:hidden;
-  border-radius:calc(var(--kose) - 7px);
-  background:var(--soft)
 }
 
 /* Toronto çizimlerinin ışığı */
@@ -1739,55 +1676,6 @@ if(!document.getElementById('fa-bilesen-css')){
   }
 }
 
-/* Kayıt seçici */
-
-.fa-root .fa-controls{
-  display:flex;
-  align-items:center;
-  padding:12px 8px 0;
-  gap:4px;
-  flex-wrap:wrap
-}
-.fa-root .fa-choice{
-  padding:0 14px;
-  font-size:14px;
-  border:1px solid var(--line)
-}
-.fa-root .fa-choice[aria-pressed=true]{
-  color:var(--surface);
-  background:var(--ink);
-  border-color:var(--ink)
-}
-.fa-root .fa-counter{
-  margin-inline-start:auto;
-  font:700 12px var(--mono);
-  color:var(--muted)
-}
-.fa-root .fa-record{
-  display:flex;
-  gap:12px;
-  justify-content:space-between;
-  align-items:center;
-  padding:16px 12px 12px;
-  min-height:103px
-}
-.fa-root .fa-fr{
-  font:750 clamp(20px,1.8vw,28px)/1.13 var(--ui);
-  letter-spacing:-.035em
-}
-.fa-root .fa-tr{
-  font-size:15px;
-  color:var(--muted);
-  margin-top:6px
-}
-.fa-root .fa-play{
-  background:var(--ink);
-  color:var(--surface);
-  height:50px;
-  width:50px;
-  flex:none;
-  padding:0
-}
 .fa-root .fa-icon{
   display:block;
   width:22px;
@@ -1930,103 +1818,23 @@ if(!document.getElementById('fa-bilesen-css')){
   flex:0 1 70px
 }
 
-/* Durak önizlemesi */
-
-.fa-root .fa-preview{
-  display:grid;
-  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
-  align-items:center;
-  padding:20px;
-  gap:22px
-}
-.fa-root .fa-details{
-  display:grid;
-  gap:9px;
-  min-width:0
-}
-.fa-root .fa-status{
-  font:700 12px/1.3 var(--mono);
-  padding:7px 12px;
-  border-radius:99px;
-  background:var(--soft)
-}
-.fa-root .fa-finished{
-  background:var(--good-bg);
-  color:var(--good)
-}
-.fa-root .fa-place{
-  display:flex;
-  align-items:baseline;
-  flex-wrap:wrap;
-  gap:8px 16px
-}
-.fa-root .fa-place .fa-script{
-  font-size:34px;
-  box-shadow:inset 0 -.28em color-mix(in srgb,var(--fa-u) 35%,transparent)
-}
-.fa-root .fa-note{
-  font-size:15px;
-  color:var(--muted)
-}
-.fa-root .fa-sections{
-  grid-column:1/-1;
-  border-top:1px solid var(--line);
-  padding-top:16px;
-  min-width:0
-}
-.fa-root .fa-sub{
-  font:750 23px/1.2 var(--ui);
-  letter-spacing:-.04em;
-  margin:0 0 14px
-}
 
 /* Masaüstü etkileşimleri */
 
 @media(hover:hover){
-  .fa-root .fa-go:hover,.fa-root .fa-play:hover{
-    transform:translateY(-2px)
-  }
   .fa-root .fa-stop:hover .fa-dot{
     outline:2px solid var(--ink);
     outline-offset:3px
   }
-  .fa-root .fa-choice:hover{
-    border-color:var(--ink)
-  }
 }
 @media(min-width:760px) and (max-width:980px){
-  .fa-root .fa-choice{
-    padding:0 9px;
-    font-size:13px
-  }
-  .fa-root .fa-counter{display:none}
   .fa-root .fa-names{font-size:12px}
 }
 
 /* Telefon */
 
 @media(max-width:759.98px){
-  .fa-root .fa-hero{
-    grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"title" "deck" "info";
-    gap:20px
-  }
-  .fa-root .fa-title{
-    font-size:clamp(36px,9.8vw,66px);
-    line-height:1;
-    letter-spacing:-.067em
-  }
-  .fa-root .fa-name{display:inline}
-  .fa-root .fa-info{gap:10px}
-  .fa-root .fa-go{width:100%;min-height:54px}
   .fa-root .fa-next{justify-self:center;text-align:center}
-  .fa-root .fa-deck{padding:7px}
-  .fa-root .fa-controls{padding:10px 2px 0}
-  .fa-root .fa-choice{flex:1;padding:0 5px;font-size:13px}
-  .fa-root .fa-counter{display:none}
-  .fa-root .fa-record{padding:14px 7px 10px;gap:8px}
-  .fa-root .fa-play{height:44px;width:44px}
-  .fa-root .fa-tr{font-size:14px}
   .fa-root .fa-track{padding:18px 14px}
   .fa-root .fa-stops{
     display:flex;
@@ -2069,13 +1877,6 @@ if(!document.getElementById('fa-bilesen-css')){
     --fa-x:0px;
     --fa-y:-30px
   }
-  .fa-root .fa-preview{
-    grid-template-columns:minmax(0,1fr);
-    padding:12px;
-    gap:16px
-  }
-  .fa-root .fa-details,.fa-root .fa-sections{padding-inline:5px}
-  .fa-root .fa-place .fa-script{font-size:30px}
   .fa-root .fa-label{font-size:12px}
 }
 
@@ -2572,128 +2373,6 @@ const dugme=(sinif,etiket,icerik,ek='')=>`
     aria-label="${esc(etiket)}"
     ${ek}>${icerik}</button>`;
 
-/* Çalış ekranı */
-
-function cizGiris(kap,veri,geri={}){
-  const u=bilgi(veri.unite);
-  const kayitlar=Array.isArray(veri.kayitlar)?veri.kayitlar:[];
-
-  kap.innerHTML=`
-  <section class="fa-root" aria-label="Çalış">
-    <div class="fa-hero">
-
-      <h1 class="fa-title">
-        <span lang="fr">Bonjour,</span>
-        <span class="fa-name">${esc(veri.ad)}!</span>
-      </h1>
-
-      <div class="fa-deck fa-paper">
-        <div class="fa-picture">
-          ${sahne(u.unite,0)}
-        </div>
-
-        ${kayitlar.length?`
-          <div class="fa-controls"
-            role="group" aria-label="Kayıt seç">
-
-            ${kayitlar.map((k,i)=>dugme(
-              'fa-choice',
-              k.etiket,
-              esc(k.etiket),
-              `aria-pressed="${i===0}"`
-            )).join('')}
-
-            <span class="fa-counter" aria-hidden="true"></span>
-          </div>
-
-          <div class="fa-record"
-            aria-live="polite"
-            aria-atomic="true"></div>
-        `:''}
-      </div>
-
-      <div class="fa-info">
-        <div class="fa-label">
-          A2 / ÜNİTE ${u.unite} · BÖLÜM ${esc(veri.bolumNo)} / ${esc(veri.bolumSayi)}
-        </div>
-
-        <h2 class="fa-heading">${esc(veri.bolumAdi)}</h2>
-
-        ${veri.kilitNotu?
-          `<div class="fa-lock">${esc(veri.kilitNotu)}</div>`:''}
-
-        ${dugme(
-          'fa-go',
-          'Devam et',
-          'Devam et'+simge('M4 12h16m-7-7 7 7-7 7')
-        )}
-
-        ${veri.sonrakiIs?
-          `<div class="fa-next">${esc(veri.sonrakiIs)}</div>`:''}
-      </div>
-
-    </div>
-  </section>`;
-
-  kap.querySelector('.fa-go').addEventListener(
-    'click',()=>geri.devam?.()
-  );
-
-  if(!kayitlar.length)return;
-
-  const dugmeler=kap.querySelectorAll('.fa-choice');
-  const alan=kap.querySelector('.fa-record');
-  let secili=-1;
-
-  function sec(i){
-    if(secili===i)return;
-
-    if(secili!==-1){
-      kap.querySelector('.fa-picture').innerHTML=
-        sahne(u.unite,i,secili);
-    }
-
-    secili=i;
-
-    dugmeler.forEach((d,j)=>
-      d.setAttribute('aria-pressed',String(i===j))
-    );
-
-    const k=kayitlar[i];
-
-    kap.querySelector('.fa-counter').textContent=
-      String(i+1).padStart(2,'0')+
-      ' / '+
-      String(kayitlar.length).padStart(2,'0');
-
-    alan.innerHTML=`
-      <div class="fa-move fa-rise">
-        <div class="fa-fr" lang="fr">${esc(k.fr)}</div>
-        <div class="fa-tr">${esc(k.tr)}</div>
-      </div>
-
-      ${k.sesVar?dugme(
-        'fa-play',
-        'Fransızca kaydı dinle · '+k.etiket,
-        `<svg class="fa-icon" viewBox="0 0 24 24"
-          aria-hidden="true">
-          <path d="M6 3 21 12 6 21Z"
-            fill="currentColor" stroke="none"/>
-        </svg>`
-      ):''}`;
-
-    alan.querySelector('.fa-play')?.addEventListener(
-      'click',()=>geri.cal?.(k,i)
-    );
-  }
-
-  dugmeler.forEach((d,i)=>
-    d.addEventListener('click',()=>sec(i))
-  );
-
-  sec(0);
-}
-
 /* Yolum ekranı */
 
 function cizHat(kap,veri,geri={}){
@@ -2785,78 +2464,12 @@ function cizHat(kap,veri,geri={}){
   );
 }
 
-/* Durak önizlemesi
-   bolumlerHTML yalnızca uygulamanın ürettiği güvenilir HTML olmalı.
-*/
-
-function cizOnizleme(kap,unite,veri,geri={}){
-  const u=bilgi(unite);
-  const s=veri.durum;
-
-  const rozet=s==='simdiki'?
-    'Şimdiki durak · %'+yuzde(veri.yuzde):
-    s==='bitti'?'Tamamlandı':'Gelecek durak';
-
-  kap.innerHTML=`
-  <section class="fa-root" aria-label="${u.tr} durağı">
-
-    <div class="fa-preview fa-paper fa-move fa-rise"
-         style="--fa-u:var(--u${u.unite})">
-
-      <div class="fa-picture">
-        ${sahne(u.unite,1)}
-      </div>
-
-      <div class="fa-details">
-
-        <div class="fa-top">
-          <span class="fa-label">A2 / ÜNİTE ${u.unite}</span>
-          <span class="fa-status ${s==='bitti'?'fa-finished':''}">
-            ${rozet}
-          </span>
-        </div>
-
-        <div class="fa-place">
-          <span class="fa-script" lang="fr">${esc(u.fr)}</span>
-          <h2 class="fa-heading">${u.tr}</h2>
-        </div>
-
-        <div>${esc(u.dilbilgisi)}</div>
-
-        ${u.kanada?`
-          <div>
-            <b>Kanada'da:</b> ${esc(u.kanada)}
-          </div>
-        `:''}
-
-        ${s==='gelecek'?`
-          <div class="fa-note">
-            Bu durak, sen ve Osman 'geçelim' deyince hazırlanır.
-          </div>
-        `:''}
-
-      </div>
-
-      ${s==='simdiki'?`
-        <div class="fa-sections">
-          <h3 class="fa-sub">Ünitenin bölümleri</h3>
-          ${veri.bolumlerHTML??''}
-        </div>
-      `:''}
-
-    </div>
-
-  </section>`;
-}
-
 /* Uygulamanın kullanacağı tek global nesne */
 
 window.FA=Object.freeze({
   UNITELER,
   sahne,
-  cizGiris,
-  cizHat,
-  cizOnizleme
+  cizHat
 });
 
 })();
@@ -2918,10 +2531,8 @@ if(!document.getElementById('fa-iki-css')){
 .fa-v2 h2{font:800 clamp(32px,4vw,56px)/1.02 var(--ui);letter-spacing:-.06em}
 .fa-v2 h3{font:750 23px/1.14 var(--ui);letter-spacing:-.04em}
 .fa-v2 small{display:block;color:var(--muted);font:400 14px/1.5 var(--ui)}
-.fa-v2 .fa-stack,.fa-v2 .fa-cols,.fa-v2 .fa-trio{display:grid;gap:16px;align-content:start;min-width:0}
-.fa-v2 :is(.fa-stack,.fa-cols,.fa-trio)>*{min-width:0}
-.fa-v2 .fa-cols,.fa-v2 .fa-trio{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);align-items:start;gap:var(--fa-gap)}
-.fa-v2 .fa-trio{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr)}
+.fa-v2 .fa-stack,.fa-v2 .fa-cols{display:grid;gap:16px;align-content:start;min-width:0}
+.fa-v2 .fa-cols{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);align-items:start;gap:var(--fa-gap)}
 .fa-v2 .fa-box{padding:var(--fa-gap)}
 .fa-v2 .fa-split,.fa-v2 .fa-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .fa-v2 .fa-split{justify-content:space-between}
@@ -2937,8 +2548,6 @@ if(!document.getElementById('fa-iki-css')){
 .fa-v2 .fa-meter{height:9px;border-radius:6px;background:var(--soft);overflow:hidden}
 .fa-v2 .fa-meter i{display:block;height:100%;background:var(--good);border-radius:inherit}
 .fa-v2 .fa-green{color:var(--good);background:var(--good-bg)}
-.fa-v2 .fa-red{color:var(--bad);background:var(--bad-bg)}
-.fa-v2 .fa-pad{padding:12px 15px;border-radius:12px}
 .fa-v2 .fa-sheet{width:min(480px,92%);max-height:84dvh;padding:22px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--kose);margin:auto;overscroll-behavior:contain}
 .fa-v2 .fa-sheet::backdrop{background:color-mix(in srgb,var(--u19) 55%,transparent)}
 .fa-v2 .fa-sheet>.fa-split{margin-bottom:15px}
@@ -2949,14 +2558,6 @@ if(!document.getElementById('fa-iki-css')){
 :root[data-theme=dark] .fa-world{${night}}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fa-world{${night}}}
 .fa-v2 .fa-banner{display:grid;gap:14px;align-content:start}
-.fa-v2 .fa-tape{background:var(--surface);border:1px solid var(--line);border-radius:var(--kose);box-shadow:var(--golge);position:relative;isolation:isolate;margin:6px 10px 22px}
-.fa-v2 .fa-tape:before,.fa-v2 .fa-tape:after{content:"";position:absolute;inset:6px 10px -11px;background:var(--fa-unit);border-radius:var(--kose);z-index:-1}
-.fa-v2 .fa-tape:after{inset:6px 20px -19px;background:var(--soft);z-index:-2}
-.fa-v2 .fa-card{background:var(--surface);width:100%;border-radius:var(--kose);min-height:360px;display:grid;align-content:space-between;justify-items:center;text-align:center;padding:24px 14px;touch-action:pan-y;user-select:none}
-.fa-v2 .fa-deckcol{overflow-x:clip;padding:5px}
-.fa-v2 .fa-card strong{font-size:clamp(26px,3.2vw,46px);letter-spacing:-.05em;line-height:1.1}
-.fa-v2 .fa-stamp{border:2px solid var(--ink);border-radius:50%;padding:12px 20px;transform:rotate(-6deg);background:color-mix(in srgb,var(--fa-unit) 32%,var(--surface));font:700 22px var(--el)}
-.fa-v2 .fa-center{text-align:center}
 .fa-v2 .fa-exam{grid-template-columns:minmax(0,1fr) 324px}
 .fa-v2 .fa-navgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:4px}
 .fa-v2 .fa-navgrid .fa-btn{padding:0;border-radius:9px;position:relative}
@@ -2977,14 +2578,11 @@ if(!document.getElementById('fa-iki-css')){
 .fa-v2 .fa-cover span{z-index:1;border-radius:30px;padding:12px 18px;background:var(--ink);color:var(--surface);font:700 14px var(--mono)}
 .fa-v2 .fa-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr));gap:18px}
 @media(max-width:759.98px){
- .fa-v2 .fa-cols,.fa-v2 .fa-trio{grid-template-columns:minmax(0,1fr)}
+ .fa-v2 .fa-cols{grid-template-columns:minmax(0,1fr)}
  .fa-v2 .fa-sticky{position:static;max-height:none;overflow:visible;padding:0}
  .fa-v2 .fa-desk{display:none}
  .fa-v2 .fa-phone{display:inline-flex}
- .fa-v2 .fa-deckcol{grid-row:1}
- .fa-v2 .fa-cardlist{grid-row:3}
  .fa-v2 .fa-phone.fa-dock{display:block;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
- .fa-v2 .fa-card{min-height:305px}
  .fa-v2 .fa-dock{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:3}
  .fa-v2 .fa-sheet{width:100%;max-width:none;margin:auto 0 0;border-radius:var(--kose) var(--kose) 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom))}
  .fa-v2 .fa-clock{font-size:19px}
@@ -3033,19 +2631,6 @@ function dunya(id,durum=0){
  return `<svg xmlns="http://www.w3.org/2000/svg" class="fa-world" viewBox="0 0 480 244" role="img" aria-label="${worlds[j][1]}"><g stroke="${K}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${rect(-3,-3,486,250,'var(--fa-air)')+dot(58+t*32,62-8*t,37,'var(--fa-disc)')+rep(10,i=>rect(i*49,121-i%3*20,50,96+i%3*20,'var(--fa-fog)'))+rect(-2,201,484,47,j===1?C:'#dfc6a1')+scene[j]()}</g></svg>`;
 }
 
-function cizKose(k,v={},g={}){
- const d=new Date();
- let i=Math.max(0,v.id?worlds.findIndex(x=>x[0]===v.id):Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)%6);
- function draw(show=false){
-  const [id,place,ask,f,t]=worlds[i];
-  mount(k,box(tag('Aynı kalıp / başka şehir')+dunya(id,i%3)+`<div class="fa-script">${place}</div><p>${ask}</p>`+(show?`<div>${listen(f,'say')}<small>${t}</small></div>`:btn('show','Örneği karşılaştır','fa-solid'))+btn('next','Başka bir yer →')),(a)=>{
-   if(a==='say')g.cal?.(f);
-   if(a==='next'){i=(i+1)%6;draw()}
-   if(a==='show')draw(true);
-  });
- }
- draw();
-}
 function cizDersBasi(k,v,g={}){
  const u=eski.UNITELER.find(x=>x.unite===Number(v.unite));
  const unlocked=new Set();
@@ -3063,79 +2648,6 @@ function cizDersBasi(k,v,g={}){
   }
   if(a==='word')g.cal?.(v.sozluk[i].fr);
  },'fa-head');
-}
-function cizKartlar(k,v,g={}){
- const x=v.kart;
- if(!x)return mount(k,box(title('Kartlar',v.baslik)+`<p>Bu tur tamamlandı.</p>`+btn('undo','Son kartı geri al')+btn('exit','Kapat')),a=>a==='undo'?g.geriAl?.():g.kapat?.());
- const rev=x.yon==='tr-fr',u=eski.UNITELER.find(z=>z.unite===+x.unite);
- let back=!!v.arka,busy=false,start,skip=false;
- const r=mount(k,stack(`<div class="fa-split"><div>${tag('Kartlar / '+v.kalan+' kaldı')}<h3>${E(v.baslik)}</h3></div>${btn('exit','Kapat')}</div>
- <div class="fa-trio">
- ${box('<h3>Bu tur</h3>'+map(v.liste,a=>`<div class="fa-pad ${a.fr===x.fr?'fa-now':''}">${article(rev?a.tr:a.fr,({yeni:'Yeni',tekrar:'Tekrar',bitti:'Bitti'})[a.durum])}</div>`),'fa-cardlist fa-sticky')}
- <div class="fa-stack fa-deckcol">
- <div class="fa-tape" style="--fa-unit:var(--u${u?.unite||11})">${btn('flip','','fa-card','aria-label="Kartı çevir"')}</div>
- <div class="fa-dock fa-stack"><div class="fa-actions">${map(v.secenekler,(s,i)=>btn('choose:'+i,E(s.ad),s.id==='good'?'fa-main':''))}</div>
- <div class="fa-actions">${btn('undo','↶ Geri al')}${btn('say','▷ Dinle')}</div></div>
- <small class="fa-desk fa-center">Boşluk · çevir &nbsp; ← tekrar &nbsp; → bildim</small></div>
- ${box(tag(x.etiket||'Bağlam')+'<h3>Bir cümlede</h3>'+ (x.ornek?'<div>'+listen(x.ornek.fr,'example')+'<small>'+E(x.ornek.tr)+'</small></div>':'')+
- (x.not?`<p>${E(x.not)}</p>`:'')+btn('hear','Hikâyede dinle')+btn('talk','Konuşmada kullan')+'<div data-extra></div>')}
- </div>`),(a,i)=>{
-  if(a==='flip'&&!skip&&!busy){
-   back=!back;face();animate(card,[{transform:'perspective(700px) rotateY(85deg)'},{transform:'none'}]);g.cevir?.();
-  }
-  if(a==='choose')choose(v.secenekler[i]);
-  if(a==='undo'&&!busy)g.geriAl?.();
-  if(a==='exit')g.kapat?.();
-  if(a==='say'||a==='example')g.cal?.(a==='say'?x.fr:x.ornek.fr);
-  if(a==='hear'){if(g.hikaye)g.hikaye(x);else g.cal?.(x.ornek?.fr||x.fr)}
-  if(a==='talk'){if(g.konus)g.konus(x);else $(r,'[data-extra]').textContent='Bu ifadeyi kullanarak bir arkadaşına az önce ne yaptığını söyle. Ardından aynı şeyi yarın için planla.'}
- });
- const card=$(r,'.fa-card');
- function face(){
-  const french=rev===back;
-  card.innerHTML=`<span class="fa-stamp">${E(u?.fr||x.etiket)}</span><strong lang="${french?'fr':'tr'}">${E(french?x.fr:x.tr)}</strong><small>${back?E(x.okunus):'Dokun ve çevir'}</small>`;
-  card.setAttribute('aria-label',(french?x.fr:x.tr)+' · Kartı çevir');
- }
- face();
- function choose(s){
-   if(!s||busy||g.secilebilir?.()===false)return;
-  busy=true;
-  const d=s.id==='again'?-1:1;
-  animate(card,[{transform:card.style.transform||'none'},{opacity:0,transform:`translateX(${d*105}%) rotate(${d*9}deg)`}],180);
-  const finish=()=>{busy=false;card.style.transform='';if(k.contains(r)&&instances.get(k)?.root===r)g.sec?.(s.id)};
-  if(motion())setTimeout(finish,175);else finish();
- }
- const side=right=>choose(v.secenekler.find(s=>s.id===(right?'good':'again'))||v.secenekler[right?1:0]);
- card.onpointerdown=e=>{if(!busy){start=e.clientX;card.setPointerCapture(e.pointerId)}};
- card.onpointermove=e=>{if(start!=null&&motion()){const dx=e.clientX-start;card.style.transform=`translateX(${dx}px) rotate(${dx/19}deg)`}};
- card.onpointercancel=()=>{start=null;card.style.transform=''};
- card.onpointerup=e=>{
-  if(start==null)return;
-  const dx=e.clientX-start;start=null;
-  if(Math.abs(dx)>62){skip=true;setTimeout(()=>skip=false,300);side(dx>0)}
-  else{animate(card,[{transform:card.style.transform||'none'},{transform:'none'}]);card.style.transform=''}
- };
- r.onkeydown=e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();side(e.key==='ArrowRight')}
-  if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();card.click()}
- };
- card.focus({preventScroll:true});
-}
-function cizKonusma(k,v,g={}){
- const r=mount(k,`<div class="fa-cols"><div class="fa-stack">${title('Konuşma / Sesli prova','Söz sende.')}
- ${dunya('sosyal',1)}${btn('free','Serbest konuşma','fa-main')}
- ${map(v.gorevler,(x,i)=>box(tag(x.sure_dk+' dk'+(x.bitti?' · Çalışıldı':''))+`<h3>${E(x.ad)}</h3><p>${E(x.senaryo)}</p>`+btn('start:'+i,'Göreve başla','fa-solid')))}</div>
- <div class="fa-stack">${box('<h3>'+ (v.bekleyenRapor?'Raporunu bekliyoruz':'Konuşma raporu')+'</h3><p>Görüşmenin sonunda raporunu kopyala ve buraya ekle.</p>'+btn('add','Raporu ekle','fa-solid'))}
- ${box('<h3>Geçmiş konuşmalar</h3>'+ (map(v.raporlar,(x,i)=>row('report:'+i,x.baslik,x.tarih+' · '+x.ozet+(x.nclc?' · NCLC '+x.nclc:'')))||'İlk raporun burada görünecek.'))}</div></div>`,(a,i,t)=>{
-  if(a==='add')g.raporEkle?.();
-  if(a==='report')g.raporAc?.(i);
-  if(a==='free'||a==='start'){
-   const id=a==='free'?null:v.gorevler[i].id;
-   const d=sheet(r,'Nerede konuşmak istersin?',stack('<p>Bir açılış cümlesi düşün. Karşı tarafa soracağın tek bir soruyu hazırla.</p>'+btn('soon','Uygulama içinde · Yakında','','disabled')+btn('where:0','Claude')+btn('where:1','ChatGPT')+btn('where:2','Claude Duet · Deneme')));
-   d.querySelectorAll('[data-fa^="where"]').forEach((el,j)=>el.onclick=()=>{d.close();g.baslat?.(id,['claude','chatgpt','duet'][j])});
-  }
- });
 }
 const attempts=new WeakMap();
 function cizSinav(k,v,g={}){
@@ -3202,22 +2714,6 @@ function cizSinav(k,v,g={}){
  if(Number.isFinite(state.end)){timer=setInterval(tick,500);instances.get(k).clear=stop;tick()}
  return stop;
 }
-function cizIlerleme(k,v,g={}){
- const bars=(a,skills)=>map(a,x=>{
-  const n=skills?x.nclc:x.guc;
-  return stack(`<div class="fa-split"><b>${E(x.ad)}</b><span>${skills?E(n)+' / 7':'%'+E(n)}</span></div>`+meter(skills?n*100/7:n));
- });
- mount(k,stack(title('İlerleme',v.hedef)+`<div class="fa-cols"><div class="fa-stack">
- ${box('<h3>Dört beceri</h3>'+bars(v.beceriler,true)+'<small>Her beceri kendi hızında gelişir. Bunlar çalışma tahminleri.</small>')}
- ${box('<h3>Konu haritası</h3>'+bars(v.konular,false))}
- </div><div class="fa-stack">${box('<h3>Yolun</h3>'+bars(Object.entries(v.seviye).map(([ad,guc])=>({ad,guc})),false)+`<div class="fa-road">${map(v.yol,x=>`<div>${E(x.ad)} · ${E(x.tarih)}</div>`)}</div><small>Tarihler planlama içindir. Kendi hızında ilerleyebilirsin.</small>`)}
- ${box('<h3>Sonuçlar · Soru soru</h3>'+map(v.sonuclar,(x,i)=>row('result:'+i,x.baslik,x.tarih+' · '+x.puan+' / '+x.max))+'<h3>Konuşmalar</h3>'+map(v.konusmalar,(x,i)=>row('talk:'+i,x.baslik,x.tarih)))}</div></div>
- <h3>Hata defteri</h3>${map(v.hatalar,(x,i)=>box(tag(x.konu)+`<div class="fa-cols"><div class="fa-red fa-pad">Yanıtın · ${E(x.yanlis)}</div><div class="fa-green fa-pad">Doğrusu · ${E(x.dogru)}</div></div><p>${E(x.neden)}</p>`+btn('card:'+i,x.kartVar?'Kartlarında':'Karta dönüştür','',x.kartVar?'disabled':'')))||'<p>Burada henüz bir kayıt yok.</p>'}`),(a,i,t)=>{
-  if(a==='result')g.sonucAc?.(i);
-  if(a==='talk')g.konusmaAc?.(i);
-  if(a==='card'){t.disabled=true;t.textContent='Kartlarında';g.kartYap?.(i)}
- });
-}
 function cizOkuDinle(k,v,g={}){
  const controls=`<div class="fa-actions">${btn('play',v.caliyor?'Durdur':'▷ Dinle','fa-main')}${btn('slow',v.yavas?'Yavaş':'Normal','',`aria-pressed="${!!v.yavas}"`)}${btn('tr','Çeviri','',`aria-pressed="${!!v.ceviri}"`)}</div>`;
  const r=mount(k,`<div class="fa-cols">${box(title(v.tur,v.baslik)+map(v.satirlar,(x,i)=>btn('line:'+i,`<span lang="fr">${E(x.fr)}${v.ceviri?`<small lang="tr">${E(x.tr)}</small>`:''}</span>`,'fa-row fa-read '+(v.simdiki===i?'fa-now':''),v.simdiki===i?'aria-current="true"':'')))}
@@ -3255,7 +2751,7 @@ function cizVideolar(k,v,g={}){
  });
  r.querySelectorAll('img').forEach(im=>{im.onerror=()=>im.remove();if(im.complete&&!im.naturalWidth)im.remove()});
 }
-window.FA=Object.freeze({...eski,dunya,cizKose,cizDersBasi,cizKartlar,cizKonusma,cizSinav,cizIlerleme,cizOkuDinle,cizKopru,cizVideolar});
+window.FA=Object.freeze({...eski,cizDersBasi,cizSinav,cizOkuDinle,cizKopru,cizVideolar});
 })();
 
 // Astra 5. tur: klinik, kartpostallar ve Faz 1 ekranları.
@@ -3827,7 +3323,7 @@ window.FA7SAHNE=Object.freeze({"12": {"svg": "<svg xmlns=\"http://www.w3.org/200
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='69296f4ee7';
+const AKV='b511f29baa';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){yazmaHatasi(e);return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -6583,5 +6079,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=69296f4ee7').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=b511f29baa').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
