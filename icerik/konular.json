@@ -1535,6 +1535,116 @@
    ]
   },
   {
+   "id": "venir_de",
+   "ad": "Az önce: venir de + mastar",
+   "ozet": "je viens d'appeler; ünlüden önce d'",
+   "grup": "Ünite 11 · Zaman çizgisi",
+   "ders": [
+    {
+     "dosya": "u11-zaman-cizgisi.md",
+     "b": "b3",
+     "ad": "Konu 1 · Az önce: venir de + mastar {#venir-de}"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u11-calisma",
+     "bolum": "c",
+     "ad": "C. Az önce: venir de + mastar"
+    }
+   ]
+  },
+  {
+   "id": "en_train_de",
+   "ad": "Şu anda: être en train de",
+   "ozet": "je suis en train de remplir…",
+   "grup": "Ünite 11 · Zaman çizgisi",
+   "ders": [
+    {
+     "dosya": "u11-zaman-cizgisi.md",
+     "b": "b4",
+     "ad": "Konu 2 · Şu anda: être en train de + mastar {#en-train-de}"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u11-calisma",
+     "bolum": "d",
+     "ad": "D. Şu anda: être en train de + mastar"
+    }
+   ]
+  },
+  {
+   "id": "zaman_cizgisi",
+   "ad": "Az önce, şu anda, birazdan",
+   "ozet": "venir de / être en train de / aller + mastar; planlar için je vais",
+   "grup": "Ünite 11 · Zaman çizgisi",
+   "ders": [
+    {
+     "dosya": "u11-zaman-cizgisi.md",
+     "b": "b6",
+     "ad": "Konu 3 · Zaman çizgisi: az önce, şu anda, birazdan {#zaman-cizgisi}"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u11-calisma",
+     "bolum": "f",
+     "ad": "F. Zaman çizgisi"
+    }
+   ]
+  },
+  {
+   "id": "depuis_pendant",
+   "ad": "depuis / pendant / il y a / dans",
+   "ozet": "depuis + şimdiki zaman; il y a = önce; dans = sonra",
+   "grup": "Ünite 11 · Zaman çizgisi",
+   "ders": [
+    {
+     "dosya": "u11-zaman-cizgisi.md",
+     "b": "b7",
+     "ad": "Konu 4 · depuis, pendant, il y a, dans {#depuis}"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u11-calisma",
+     "bolum": "g",
+     "ad": "G. depuis, pendant, il y a, dans"
+    }
+   ]
+  },
+  {
+   "id": "randevu_iletisim",
+   "ad": "Randevu, telefon, e-posta",
+   "ozet": "le créneau, rappeler, raccrocher, envoyer une confirmation",
+   "grup": "Ünite 11 · Zaman çizgisi",
+   "ders": [
+    {
+     "dosya": "u11-zaman-cizgisi.md",
+     "b": "b2",
+     "ad": "Yeni kelimeler 1: randevu ve resmî işlemler {#kelime-randevu}"
+    },
+    {
+     "dosya": "u11-zaman-cizgisi.md",
+     "b": "b5",
+     "ad": "Yeni kelimeler 2: telefon, e-posta, iletişim {#kelime-iletisim}"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u11-calisma",
+     "bolum": "b",
+     "ad": "B. Randevu, belgeler, klinik: kelimeler"
+    },
+    {
+     "id": "u11-calisma",
+     "bolum": "e",
+     "ad": "E. Telefon, e-posta, zaman ifadeleri"
+    }
+   ]
+  },
+  {
    "id": "dinleme_sayi",
    "ad": "Dinlemede sayılar",
    "ozet": "fiyat, saat, tarih, telefon: sayı bitene kadar yazma",

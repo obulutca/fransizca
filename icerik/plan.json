@@ -1,353 +1,63 @@
 {
  "aciklama": "Çalış ekranının planı (Adım 10: gün yok, bölüm var). surum 2. durum: \"bekle\" (yeni ünite için \"geçelim\" bekleniyor; bekle listesi serbest öneri) ya da \"aktif\" (bolumler: [{id, ad, ozet, kart: [kart etiketi…], isler: [{id, tur, ad, ac, dk, not}]}]). Bölümler sırayla açılır; İlknur onaylı olarak erken açabilir, geri kilitleyebilir. Kilitli bölümün kart etiketleri yeni kart sırasına girmez. tur: ders | video | kelime | alistirma | kart | dinleme | konusma | odev | test. ac: ders:<dosya.md>#bN | calisma:<id>#a[,b] | kart:<etiket,…> | sinav:<id> | oku | sayi | telaffuz | serbest:<ünite> | kart | claude:<senaryo> = Claude konuşma projesini açar (aile, magaza, gecmis, yol, doktor, market, tcf1, tcf2 ya da boş = Başla); rapor eklenince biter. kopru: true olan ilk bölüm köprüdür (kaynak/a2/KOPRU.md); bitmeden ünite Dersler ve Sınavlar'da kilitli görünür.",
  "surum": 2,
- "unite": 11,
- "baslik": "Ünite 11 · Zaman çizgisi: az önce, şu anda, birazdan",
+ "unite": 12,
+ "baslik": "Ünite 12 · Emir kipi: yönlendir, uyar, rica et",
  "durum": "aktif",
- "ozet": "A2'nin ilk ünitesi. Önce köprü, sonra Ünite 11.",
- "not": "Önce **köprü** bölümünü bitir (A1 tekrarı); bitince Ünite 11 açılır. İstersen erken de açabilirsin.",
+ "ozet": "Toplu taşıma, şehir hizmetleri ve kurallar; olumsuz ve dönüşlü emir, kibar rica. Önce köprü.",
+ "not": "Önce **köprü** (Ünite 11'den üç ders: plan, tarih, mesajdaki saat); bitince Ünite 12 açılır. Ortada yarım kalan **TCF tanışma denemesi** var.",
  "bolumler": [
   {
    "id": "kopru",
+   "ad": "Köprü: Ünite 11'den 12'ye",
+   "ozet": "plan için je vais, tarihte le, mesajda doğru saat",
    "kopru": true,
-   "ad": "Köprü: A1'den A2'ye",
-   "ozet": "kartlar, iki tekrar, görüş bildirme, TCF tanışma denemesi",
    "kart": [],
    "isler": [
     {
-     "id": "b-kart",
+     "id": "b12-kart",
      "tur": "kart",
      "ad": "Kartlar: günlük tekrar + hata kartları",
-     "dk": 10,
-     "ac": "kart"
-    },
-    {
-     "id": "b10-c1",
-     "tur": "alistirma",
-     "ad": "Tekrar: avoir mı, être mi? (Ünite 7 çalışma kitabı Ç1)",
-     "not": "nous sommes allés · je n'ai jamais nagé",
-     "ac": "calisma:u07-calisma#c1",
+     "ac": "kart",
      "dk": 10
     },
     {
-     "id": "b10-b",
-     "tur": "alistirma",
-     "ad": "Tekrar: imparfait mı, passé composé mu? (Ünite 8 çalışma kitabı B)",
-     "not": "Quand j'étais petite, j'habitais à Istanbul.",
-     "ac": "calisma:u08-calisma#b",
-     "dk": 10
-    },
-    {
-     "id": "b10-kon",
-     "tur": "konusma",
-     "ad": "Konuş: görüşünü söyle (TCF görev 3 gibi)",
-     "not": "Pour moi, c'est mieux de… parce que… Par exemple…",
-     "ac": "claude:tcf3",
-     "dk": 15
-    },
-    {
-     "id": "b10-tcf",
-     "tur": "test",
-     "ad": "TCF tanışma denemesi",
-     "not": "Gerçek sınavın düzeni; puan değil, tanışma",
-     "ac": "sinav:deneme-tcf-1",
-     "dk": 60
-    },
-    {
-     "id": "b10-ser",
-     "tur": "kart",
-     "ad": "Serbest çalış: Ünite 10 kartları",
-     "ac": "serbest:10",
-     "dk": 15
-    }
-   ]
-  },
-  {
-   "id": "u11b1",
-   "ad": "Tekrar ve kelimeler: randevu",
-   "ozet": "A1'den kalan iki desen; randevu, belgeler, klinik",
-   "kart": [
-    "tekrar11",
-    "randevu",
-    "klinik"
-   ],
-   "isler": [
-    {
-     "id": "u11-1a",
+     "id": "b12-ders",
      "tur": "ders",
-     "ad": "Giriş ve tekrar: A1'den kalan iki desen",
-     "ac": "ders:u11-zaman-cizgisi.md#tekrar",
+     "ad": "Ünite 11'den üç ders: plan, tarih, mesajdaki saat",
+     "ac": "ders:u12-emir-kipi.md#tekrar",
      "dk": 20
     },
     {
-     "id": "u11-1b",
+     "id": "b12-k",
      "tur": "alistirma",
-     "ad": "Çalışma kitabı A",
-     "ac": "calisma:u11-calisma#a",
-     "dk": 15
-    },
-    {
-     "id": "u11-1c",
-     "tur": "kelime",
-     "ad": "Yeni kelimeler 1: randevu ve resmî işlemler",
-     "ac": "ders:u11-zaman-cizgisi.md#kelime-randevu",
-     "dk": 25
-    },
-    {
-     "id": "u11-1d",
-     "tur": "alistirma",
-     "ad": "Çalışma kitabı B",
-     "ac": "calisma:u11-calisma#b",
-     "dk": 15
-    },
-    {
-     "id": "u11-1e",
-     "tur": "kart",
-     "ad": "Tekrar, randevu ve klinik kartları",
-     "ac": "kart:tekrar11,randevu,klinik",
-     "dk": 15
-    }
-   ]
-  },
-  {
-   "id": "u11b2",
-   "ad": "Az önce: venir de",
-   "ozet": "venir de + mastar",
-   "kart": [
-    "venirde"
-   ],
-   "isler": [
-    {
-     "id": "u11-2a",
-     "tur": "ders",
-     "ad": "Konu 1: venir de + mastar (video ve ders)",
-     "ac": "ders:u11-zaman-cizgisi.md#venir-de",
-     "dk": 30
-    },
-    {
-     "id": "u11-2b",
-     "tur": "alistirma",
-     "ad": "Çalışma kitabı C",
-     "ac": "calisma:u11-calisma#c",
-     "dk": 15
-    },
-    {
-     "id": "u11-2c",
-     "tur": "kart",
-     "ad": "venir de kartları",
-     "ac": "kart:venirde",
-     "dk": 5
-    }
-   ]
-  },
-  {
-   "id": "u11b3",
-   "ad": "Şu anda: être en train de",
-   "ozet": "être en train de + mastar",
-   "kart": [
-    "entrain"
-   ],
-   "isler": [
-    {
-     "id": "u11-3a",
-     "tur": "ders",
-     "ad": "Konu 2: être en train de (video ve ders)",
-     "ac": "ders:u11-zaman-cizgisi.md#en-train-de",
-     "dk": 25
-    },
-    {
-     "id": "u11-3b",
-     "tur": "alistirma",
-     "ad": "Çalışma kitabı D",
-     "ac": "calisma:u11-calisma#d",
-     "dk": 15
-    },
-    {
-     "id": "u11-3c",
-     "tur": "kart",
-     "ad": "en train de kartları",
-     "ac": "kart:entrain",
-     "dk": 5
-    }
-   ]
-  },
-  {
-   "id": "u11b4",
-   "ad": "Kelimeler: telefon, e-posta",
-   "ozet": "telefon, e-posta, zaman ifadeleri, kalıplar",
-   "kart": [
-    "iletisim",
-    "zaman",
-    "kalip"
-   ],
-   "isler": [
-    {
-     "id": "u11-4a",
-     "tur": "kelime",
-     "ad": "Yeni kelimeler 2: telefon, e-posta, iletişim",
-     "ac": "ders:u11-zaman-cizgisi.md#kelime-iletisim",
-     "dk": 25
-    },
-    {
-     "id": "u11-4b",
-     "tur": "alistirma",
-     "ad": "Çalışma kitabı E",
-     "ac": "calisma:u11-calisma#e",
-     "dk": 15
-    },
-    {
-     "id": "u11-4c",
-     "tur": "kart",
-     "ad": "Telefon, e-posta ve kalıp kartları",
-     "ac": "kart:iletisim,zaman,kalip",
-     "dk": 15
-    }
-   ]
-  },
-  {
-   "id": "u11b5",
-   "ad": "Zaman çizgisi",
-   "ozet": "az önce, şu anda, birazdan; geçmişle birlikte",
-   "kart": [
-    "cizgi",
-    "yapi"
-   ],
-   "isler": [
-    {
-     "id": "u11-5a",
-     "tur": "ders",
-     "ad": "Konu 3: zaman çizgisi",
-     "ac": "ders:u11-zaman-cizgisi.md#zaman-cizgisi",
+     "ad": "Çalışma kitabı K: köprü alıştırması (mesajlar, planlar, tarihler)",
+     "ac": "calisma:u12-calisma#k",
      "dk": 20
     },
     {
-     "id": "u11-5b",
+     "id": "b12-a",
      "tur": "alistirma",
-     "ad": "Çalışma kitabı F",
-     "ac": "calisma:u11-calisma#f",
+     "ad": "Çalışma kitabı A: Ünite 11'den iki desen",
+     "ac": "calisma:u12-calisma#a",
      "dk": 15
     },
     {
-     "id": "u11-5c",
-     "tur": "kart",
-     "ad": "Zaman çizgisi kartları",
-     "ac": "kart:cizgi",
-     "dk": 5
-    },
-    {
-     "id": "u11-5d",
-     "tur": "konusma",
-     "ad": "Claude ile konuş: az önce, şu anda, birazdan",
-     "ac": "claude:zaman",
-     "dk": 15
-    }
-   ]
-  },
-  {
-   "id": "u11b6",
-   "ad": "depuis, pendant, il y a, dans",
-   "ozet": "ne zamandır, ne kadar, ne zaman önce, ne zaman sonra",
-   "kart": [
-    "depuis"
-   ],
-   "isler": [
-    {
-     "id": "u11-6a",
-     "tur": "ders",
-     "ad": "Konu 4: depuis, pendant, il y a, dans",
-     "ac": "ders:u11-zaman-cizgisi.md#depuis",
-     "dk": 30
-    },
-    {
-     "id": "u11-6b",
-     "tur": "alistirma",
-     "ad": "Çalışma kitabı G",
-     "ac": "calisma:u11-calisma#g",
-     "dk": 20
-    },
-    {
-     "id": "u11-6c",
-     "tur": "kart",
-     "ad": "depuis / pendant / il y a / dans kartları",
-     "ac": "kart:depuis",
-     "dk": 5
-    }
-   ]
-  },
-  {
-   "id": "u11b7",
-   "ad": "Kanada'da hayat: klinik",
-   "ozet": "randevu değiştirmek; telefon, telesekreter, e-posta",
-   "kart": [
-    "gorus"
-   ],
-   "isler": [
-    {
-     "id": "u11-7a",
-     "tur": "ders",
-     "ad": "Kanada'da hayat: klinik randevusunu değiştirmek",
-     "ac": "ders:u11-zaman-cizgisi.md#klinik",
-     "dk": 20
-    },
-    {
-     "id": "u11-7b",
+     "id": "b12-sayi",
      "tur": "dinleme",
-     "ad": "Hikâye: *Ayşe déplace son rendez-vous* (ve klinik mesajları, kaplumbağa)",
-     "ac": "oku",
-     "dk": 15
+     "ad": "Dinlemede sayılar: saat ve tarih",
+     "ac": "sayi",
+     "dk": 10
     },
     {
-     "id": "u11-7c",
-     "tur": "alistirma",
-     "ad": "Çalışma kitabı H (okuma, dinleme, e-posta)",
-     "ac": "calisma:u11-calisma#h",
-     "dk": 20
-    },
-    {
-     "id": "u11-7d",
+     "id": "b12-kon",
      "tur": "konusma",
-     "ad": "Çalışma kitabı J: Claude ile klinik randevusu (TCF görev 2)",
-     "ac": "calisma:u11-calisma#j",
-     "dk": 15
-    }
-   ]
-  },
-  {
-   "id": "u11b8",
-   "ad": "Görüş köşesi",
-   "ozet": "Pour moi … parce que … Par exemple …",
-   "kart": [],
-   "isler": [
-    {
-     "id": "u11-8a",
-     "tur": "ders",
-     "ad": "Görüş köşesi: internetten mi, telefonla mı?",
-     "ac": "ders:u11-zaman-cizgisi.md#gorus",
+     "ad": "Konuş: planların ve tarihler (je vais + mastar)",
+     "ac": "claude:plan",
      "dk": 15
     },
     {
-     "id": "u11-8b",
-     "tur": "konusma",
-     "ad": "Claude ile konuş: görüşünü savun (TCF görev 3)",
-     "ac": "claude:tcf3",
-     "dk": 15
-    },
-    {
-     "id": "u11-8e",
-     "tur": "alistirma",
-     "ad": "Çalışma kitabı I: klinikte ve telefonda, karışık tekrar",
-     "ac": "calisma:u11-calisma#i",
-     "dk": 20
-    },
-    {
-     "id": "u11-8c",
-     "tur": "ders",
-     "ad": "Telaffuz, dinleme ve formül özeti",
-     "ac": "ders:u11-zaman-cizgisi.md#ozet",
-     "dk": 15
-    },
-    {
-     "id": "u11-8d",
+     "id": "b12-ser",
      "tur": "kart",
      "ad": "Serbest çalış: Ünite 11 kartları",
      "ac": "serbest:11",
@@ -356,29 +66,372 @@
    ]
   },
   {
-   "id": "u11o",
+   "id": "u12b1",
+   "ad": "Kelimeler: toplu taşıma, bilet, aktarma",
+   "ozet": "metro, otobüs, PRESTO, peron, aktarma",
+   "kart": [
+    "tekrar12",
+    "ulasim"
+   ],
+   "isler": [
+    {
+     "id": "u12-1a",
+     "tur": "kelime",
+     "ad": "Yeni kelimeler 1: toplu taşıma, bilet, aktarma",
+     "ac": "ders:u12-emir-kipi.md#kelime-ulasim",
+     "dk": 25
+    },
+    {
+     "id": "u12-1b",
+     "tur": "alistirma",
+     "ad": "Çalışma kitabı B",
+     "ac": "calisma:u12-calisma#b",
+     "dk": 15
+    },
+    {
+     "id": "u12-1c",
+     "tur": "kart",
+     "ad": "Toplu taşıma kartları",
+     "ac": "kart:tekrar12,ulasim",
+     "dk": 15
+    },
+    {
+     "id": "u12-izle-1",
+     "tur": "izle",
+     "ad": "İzle ve dinle: Paris'te toplu taşıma",
+     "ac": "izle:u12-izle-1",
+     "dk": 20
+    }
+   ]
+  },
+  {
+   "id": "u12b2",
+   "ad": "Emir kipi: hatırlatma ve düzensizler",
+   "ozet": "tourne, prenez, allons; sois, aie, sache; vas-y",
+   "kart": [
+    "emir1",
+    "emir"
+   ],
+   "isler": [
+    {
+     "id": "u12-2a",
+     "tur": "ders",
+     "ad": "Konu 1: emir kipi (video ve ders)",
+     "ac": "ders:u12-emir-kipi.md#emir",
+     "dk": 30
+    },
+    {
+     "id": "u12-2b",
+     "tur": "alistirma",
+     "ad": "Çalışma kitabı C",
+     "ac": "calisma:u12-calisma#c",
+     "dk": 15
+    },
+    {
+     "id": "u12-2c",
+     "tur": "kart",
+     "ad": "Emir kartları",
+     "ac": "kart:emir1,emir",
+     "dk": 10
+    },
+    {
+     "id": "u12-izle-2",
+     "tur": "izle",
+     "ad": "İzle ve dinle: Paris'te işe gidiş: bisiklet, metro, otobüs",
+     "ac": "izle:u12-izle-2",
+     "dk": 20
+    }
+   ]
+  },
+  {
+   "id": "u12b3",
+   "ad": "Olumsuz emir: ne … pas",
+   "ozet": "Ne prends pas ce bus. N'oublie pas ta carte.",
+   "kart": [
+    "emirneg"
+   ],
+   "isler": [
+    {
+     "id": "u12-3a",
+     "tur": "ders",
+     "ad": "Konu 2: olumsuz emir (video ve ders)",
+     "ac": "ders:u12-emir-kipi.md#olumsuz-emir",
+     "dk": 25
+    },
+    {
+     "id": "u12-3b",
+     "tur": "alistirma",
+     "ad": "Çalışma kitabı D",
+     "ac": "calisma:u12-calisma#d",
+     "dk": 20
+    },
+    {
+     "id": "u12-3c",
+     "tur": "kart",
+     "ad": "Olumsuz emir kartları",
+     "ac": "kart:emirneg",
+     "dk": 5
+    }
+   ]
+  },
+  {
+   "id": "u12b4",
+   "ad": "Dönüşlü emir",
+   "ozet": "Dépêche-toi. Ne t'inquiète pas. Asseyez-vous.",
+   "kart": [
+    "emirdon"
+   ],
+   "isler": [
+    {
+     "id": "u12-4a",
+     "tur": "ders",
+     "ad": "Konu 3: dönüşlü emir (video ve ders)",
+     "ac": "ders:u12-emir-kipi.md#donuslu-emir",
+     "dk": 25
+    },
+    {
+     "id": "u12-4b",
+     "tur": "alistirma",
+     "ad": "Çalışma kitabı E",
+     "ac": "calisma:u12-calisma#e",
+     "dk": 20
+    },
+    {
+     "id": "u12-4c",
+     "tur": "kart",
+     "ad": "Dönüşlü emir kartları",
+     "ac": "kart:emirdon",
+     "dk": 5
+    },
+    {
+     "id": "u12-4d",
+     "tur": "konusma",
+     "ad": "Claude ile konuş: arkadaşına telefonda yol tarifi",
+     "ac": "claude:tarif",
+     "dk": 15
+    }
+   ]
+  },
+  {
+   "id": "u12ara",
+   "ad": "Ara durak: TCF tanışma denemesi",
+   "ozet": "köprüde yarım kalmıştı; kaldığın yerden bitir",
+   "kart": [],
+   "isler": [
+    {
+     "id": "u12-tcf",
+     "tur": "test",
+     "ad": "TCF tanışma denemesi (yarım kalan)",
+     "ac": "sinav:deneme-tcf-1",
+     "dk": 60,
+     "not": "Ünite 11 köprüsünde başlayıp yarım bıraktın. Açınca kaldığın yerden devam eder."
+    }
+   ]
+  },
+  {
+   "id": "u12b5",
+   "ad": "Kelimeler: şehir hizmetleri ve kurallar",
+   "ozet": "kütüphane, belediye, toplum merkezi; Interdit de…, Ne pas…",
+   "kart": [
+    "sehir"
+   ],
+   "isler": [
+    {
+     "id": "u12-5a",
+     "tur": "kelime",
+     "ad": "Yeni kelimeler 2: şehir hizmetleri ve kurallar",
+     "ac": "ders:u12-emir-kipi.md#kelime-sehir",
+     "dk": 25
+    },
+    {
+     "id": "u12-5b",
+     "tur": "alistirma",
+     "ad": "Çalışma kitabı F",
+     "ac": "calisma:u12-calisma#f",
+     "dk": 15
+    },
+    {
+     "id": "u12-5c",
+     "tur": "kart",
+     "ad": "Şehir kartları",
+     "ac": "kart:sehir",
+     "dk": 10
+    },
+    {
+     "id": "u12-izle-3",
+     "tur": "izle",
+     "ad": "İzle ve dinle: Montréal'de Mont-Royal caddesinde yürüyüş",
+     "ac": "izle:u12-izle-3",
+     "dk": 20
+    }
+   ]
+  },
+  {
+   "id": "u12b6",
+   "ad": "Kibar rica ve yazılı talimat",
+   "ozet": "Pouvez-vous… ? Veuillez… Merci de… N'oubliez pas de…",
+   "kart": [
+    "rica"
+   ],
+   "isler": [
+    {
+     "id": "u12-6a",
+     "tur": "ders",
+     "ad": "Konu 4: kibar rica ve yazılı talimat (video ve ders)",
+     "ac": "ders:u12-emir-kipi.md#rica",
+     "dk": 30
+    },
+    {
+     "id": "u12-6b",
+     "tur": "alistirma",
+     "ad": "Çalışma kitabı G",
+     "ac": "calisma:u12-calisma#g",
+     "dk": 20
+    },
+    {
+     "id": "u12-6c",
+     "tur": "kart",
+     "ad": "Rica kartları",
+     "ac": "kart:rica",
+     "dk": 5
+    },
+    {
+     "id": "u12-izle-4",
+     "tur": "izle",
+     "ad": "İzle ve dinle: Kafede kibarca kahve istemek",
+     "ac": "izle:u12-izle-4",
+     "dk": 15
+    },
+    {
+     "id": "u12-6d",
+     "tur": "konusma",
+     "ad": "Claude ile konuş: belediyede kursa kayıt (TCF görev 2)",
+     "ac": "claude:kayit",
+     "dk": 15
+    }
+   ]
+  },
+  {
+   "id": "u12b7",
+   "ad": "Kanada'da hayat: yol tarifi mesajı",
+   "ozet": "arkadaşına metro ve otobüsle nasıl geleceğini yaz",
+   "kart": [
+    "tarif",
+    "yapi"
+   ],
+   "isler": [
+    {
+     "id": "u12-7a",
+     "tur": "ders",
+     "ad": "Kanada'da hayat: arkadaşına yol tarifi mesajı",
+     "ac": "ders:u12-emir-kipi.md#yol-mesaji",
+     "dk": 20
+    },
+    {
+     "id": "u12-7b",
+     "tur": "dinleme",
+     "ad": "Hikâyeler: *Le Rat de ville et le Rat des champs* ve diğer ikisi (sorularıyla)",
+     "ac": "oku",
+     "dk": 20
+    },
+    {
+     "id": "u12-7c",
+     "tur": "alistirma",
+     "ad": "Çalışma kitabı H (dinleme, okuma, mesaj)",
+     "ac": "calisma:u12-calisma#h",
+     "dk": 20
+    },
+    {
+     "id": "u12-izle-5",
+     "tur": "izle",
+     "ad": "İzle ve dinle: Montréal'de OPUS kartının sonu: telefonla ödeme",
+     "ac": "izle:u12-izle-5",
+     "dk": 15
+    },
+    {
+     "id": "u12-7d",
+     "tur": "konusma",
+     "ad": "Çalışma kitabı J: Claude ile yol tarifi (TCF görev 2)",
+     "ac": "calisma:u12-calisma#j",
+     "dk": 15
+    }
+   ]
+  },
+  {
+   "id": "u12b8",
+   "ad": "Görüş köşesi: araba mı, toplu taşıma mı?",
+   "ozet": "Pour moi… parce que… Par exemple… Oui, mais…",
+   "kart": [
+    "gorus"
+   ],
+   "isler": [
+    {
+     "id": "u12-8a",
+     "tur": "ders",
+     "ad": "Görüş köşesi",
+     "ac": "ders:u12-emir-kipi.md#gorus",
+     "dk": 15
+    },
+    {
+     "id": "u12-izle-6",
+     "tur": "izle",
+     "ad": "İzle ve dinle: Sokak röportajı: toplu taşıma hakkında ne düşünüyorsunuz?",
+     "ac": "izle:u12-izle-6",
+     "dk": 15
+    },
+    {
+     "id": "u12-8b",
+     "tur": "konusma",
+     "ad": "Claude ile konuş: araba mı toplu taşıma mı? (TCF görev 3)",
+     "ac": "claude:ulasim",
+     "dk": 15
+    },
+    {
+     "id": "u12-8c",
+     "tur": "alistirma",
+     "ad": "Çalışma kitabı I: kelime tekrarı",
+     "ac": "calisma:u12-calisma#i",
+     "dk": 20
+    },
+    {
+     "id": "u12-8d",
+     "tur": "ders",
+     "ad": "Telaffuz, dinleme ve formül özeti",
+     "ac": "ders:u12-emir-kipi.md#ozet",
+     "dk": 15
+    },
+    {
+     "id": "u12-8e",
+     "tur": "kart",
+     "ad": "Serbest çalış: Ünite 12 kartları",
+     "ac": "serbest:12",
+     "dk": 15
+    }
+   ]
+  },
+  {
+   "id": "u12o",
    "ad": "Ödev",
    "isler": [
     {
-     "id": "u11-odev",
+     "id": "u12-odev",
      "tur": "odev",
-     "ad": "Ünite 11 ödevi",
-     "ac": "sinav:u11-odev",
+     "ad": "Ünite 12 ödevi",
+     "ac": "sinav:u12-odev",
      "dk": 75
     }
    ]
   },
   {
-   "id": "u11t",
+   "id": "u12t",
    "ad": "Test",
    "isler": [
     {
-     "id": "u11-test",
+     "id": "u12-test",
      "tur": "test",
-     "ad": "Ünite 11 testi",
-     "ac": "sinav:u11-test",
-     "dk": 60,
-     "not": "sessiz bir oda, kulaklık"
+     "ad": "Ünite 12 testi",
+     "ac": "sinav:u12-test",
+     "dk": 60
     }
    ]
   }

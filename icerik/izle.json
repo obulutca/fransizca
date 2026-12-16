@@ -1,0 +1,547 @@
+{
+ "videolar": [
+  {
+   "id": "u12-izle-1",
+   "u": 12,
+   "baslik": "Paris'te toplu taşıma",
+   "kanal": "Easy French · Super Easy French 155",
+   "yt": "Kw6SlbImmkY",
+   "sure": "7:57",
+   "seviye": "A2",
+   "neden": "Sokakta çekilmiş, **yavaş Fransızca** bir video: metro, otobüs, bilet. Ekranda Fransızca ve İngilizce altyazı var. Bu bölümün kelimelerini gerçek konuşmada duyacaksın.",
+   "nasil": [
+    "Önce aşağıdaki soruları oku: neyi dinleyeceğini bil.",
+    "1. izleyiş: yalnız Fransızca altyazıya bak (İngilizceyi elinle kapat). Her kelimeyi anlamak zorunda değilsin; ana fikri yakala.",
+    "2. izleyiş: soruları cevapla, takıldığın yerde 10 saniye geri sar.",
+    "Sevdiğin bir cümleyi durdurup sesli tekrar et."
+   ],
+   "dinle": [
+    "*le métro, la ligne, la station, le quai* — metro, hat, istasyon, peron",
+    "*le ticket, la carte, valider* — bilet, kart, okutmak",
+    "Paris'te kart *Navigo*; Toronto'da *PRESTO*, Montréal'de *OPUS*"
+   ],
+   "sorular": [
+    {
+     "t": "secme",
+     "s": "À Paris, quel est le moyen de transport le plus utilisé ?",
+     "o": [
+      "le bus",
+      "le métro",
+      "le tram",
+      "le vélo"
+     ],
+     "d": 1,
+     "a": "0:36 · « Le moyen de transport le plus utilisé est le métro. »",
+     "tr": "Paris'te en çok kullanılan ulaşım aracı hangisi?"
+    },
+    {
+     "t": "secme",
+     "s": "Combien coûte un ticket ?",
+     "o": [
+      "1,90 €",
+      "2,10 €",
+      "2,50 €",
+      "3,10 €"
+     ],
+     "d": 1,
+     "a": "1:23 · « Un ticket coûte 2,10 €. » Virgülle söylenen fiyat: deux euros dix.",
+     "tr": "Bir bilet kaç para?"
+    },
+    {
+     "t": "dy",
+     "s": "Hélène paye en espèces à la machine.",
+     "d": false,
+     "a": "1:51 · Elle paye en carte (kartla öder). En espèces = nakit.",
+     "tr": "Hélène otomatta nakit ödüyor."
+    },
+    {
+     "t": "secme",
+     "s": "Pourquoi Hélène peut s'asseoir dans le métro ?",
+     "o": [
+      "Elle est fatiguée.",
+      "Il n'y a pas beaucoup de monde.",
+      "Elle descend au prochain arrêt."
+     ],
+     "d": 1,
+     "a": "2:18 · « … parce qu'il n'y a pas beaucoup de monde. »",
+     "tr": "Hélène metroda neden oturabiliyor?"
+    },
+    {
+     "t": "dy",
+     "s": "On prend le métro, puis le bus : on peut utiliser le même ticket.",
+     "d": false,
+     "a": "2:53 · « Attention : si vous prenez le métro puis le bus, il faut utiliser un autre ticket. »",
+     "tr": "Metrodan sonra otobüse binince aynı bilet geçerli."
+    },
+    {
+     "t": "yaz",
+     "s": "Pourquoi le bus va prendre un peu de temps ? Il y a des ___.",
+     "k": [
+      "embouteillages"
+     ],
+     "a": "3:30 · « Il y a des embouteillages » = trafik sıkışıklığı var.",
+     "tr": "Otobüs neden biraz uzun sürecek?"
+    },
+    {
+     "t": "secme",
+     "s": "À la fin, comment la jeune femme rentre chez elle ?",
+     "o": [
+      "en métro",
+      "à vélo (Vélib')",
+      "en bus",
+      "à pied"
+     ],
+     "d": 1,
+     "a": "6:29 · « Comme il fait beau, elle décide de prendre un Vélib' pour rentrer chez elle. »",
+     "tr": "Sonunda genç kadın eve nasıl dönüyor?"
+    }
+   ]
+  },
+  {
+   "id": "u12-izle-2",
+   "u": 12,
+   "baslik": "Paris'te işe gidiş: bisiklet, metro, otobüs",
+   "kanal": "Easy French · Super Easy French 115",
+   "yt": "iVUUm9J8Lu8",
+   "sure": "8:22",
+   "seviye": "A2+ · sokak röportajı",
+   "neden": "Paris'te sokakta insanlara soruyorlar: **en çok hangi aracı kullanıyorsunuz?** Doğal hızda kısa cevaplar. Sorular yalnız ilk 4 dakikadan.",
+   "nasil": [
+    "Önce aşağıdaki soruları oku: neyi dinleyeceğini bil.",
+    "1. izleyiş: yalnız Fransızca altyazıya bak (İngilizceyi elinle kapat). Her kelimeyi anlamak zorunda değilsin; ana fikri yakala.",
+    "2. izleyiş: soruları cevapla, takıldığın yerde 10 saniye geri sar.",
+    "Sevdiğin bir cümleyi durdurup sesli tekrar et."
+   ],
+   "dinle": [
+    "*le métro, le bus, le RER, à pied, à vélo* — metro, otobüs, banliyö treni, yürüyerek, bisikletle",
+    "*principalement, de temps en temps, surtout* — çoğunlukla, ara sıra, özellikle",
+    "*plus rapide, plus sympa* — daha hızlı, daha keyifli"
+   ],
+   "sorular": [
+    {
+     "t": "secme",
+     "s": "Le premier homme utilise surtout…",
+     "o": [
+      "le métro",
+      "la voiture",
+      "le vélo",
+      "le train"
+     ],
+     "d": 0,
+     "a": "0:17 · « Métro principalement, le bus de temps en temps. »",
+     "tr": "İlk adam en çok neyi kullanıyor?"
+    },
+    {
+     "t": "secme",
+     "s": "Le RER, c'est quoi ?",
+     "o": [
+      "un réseau de bus",
+      "le réseau express régional",
+      "une ligne de tram",
+      "un vélo en libre-service"
+     ],
+     "d": 1,
+     "a": "0:30 · « Le RER, c'est le réseau express régional » (Paris ve çevresinin banliyö treni)."
+    },
+    {
+     "t": "secme",
+     "s": "Quand cette personne va en province (hors de Paris), elle prend surtout…",
+     "o": [
+      "le train",
+      "la voiture",
+      "le bus",
+      "le vélo"
+     ],
+     "d": 0,
+     "a": "0:56 · « Si je vais en province, j'utilise le train ; en dernier recours, l'avion. »",
+     "tr": "Paris dışına giderken en çok neye biniyor?"
+    },
+    {
+     "t": "dy",
+     "s": "L'homme de Marseille se déplace surtout à pied ou à vélo.",
+     "d": true,
+     "a": "1:04 · « À pied ou à vélo… je suis marseillais. »",
+     "tr": "Marsilyalı adam çoğunlukla yürüyor ya da bisiklete biniyor."
+    },
+    {
+     "t": "secme",
+     "s": "Le premier métro est à quelle heure, à peu près ?",
+     "o": [
+      "5 h",
+      "5 h 30",
+      "6 h",
+      "6 h 30"
+     ],
+     "d": 1,
+     "a": "2:08 · « Cinq heures et demie » = 5.30.",
+     "tr": "İlk metro yaklaşık saat kaçta?"
+    },
+    {
+     "t": "secme",
+     "s": "Entre le métro et le bus, la femme préfère le métro. Pourquoi ?",
+     "o": [
+      "Il est moins cher.",
+      "Il est plus rapide et plus sympa.",
+      "Il est plus calme."
+     ],
+     "d": 1,
+     "a": "3:40 · « Plus rapide, plus sympa… il se passe toujours quelque chose dans le métro. »",
+     "tr": "Kadın neden metroyu tercih ediyor?"
+    },
+    {
+     "t": "yaz",
+     "s": "À toi ! Donne un conseil à une amie : « ___ le métro, c'est plus rapide ! » (prendre, tu)",
+     "tr": "Sıra sende: arkadaşına öneri ver (emir kipi).",
+     "k": [
+      "prends",
+      "Prends"
+     ],
+     "a": "Videodaki kadın metroyu « plus rapide » buluyor. Arkadaşına emir kipiyle: *Prends le métro !*"
+    }
+   ],
+   "son": 248
+  },
+  {
+   "id": "u12-izle-3",
+   "u": 12,
+   "baslik": "Montréal'de Mont-Royal caddesinde yürüyüş",
+   "kanal": "Wandering French · Quebec Comprehensible Input",
+   "yt": "MTWbvhBFaeM",
+   "son": 350,
+   "sure": "8:57",
+   "seviye": "A2+",
+   "neden": "**Québec Fransızcası**: metrodan çıkıp caddede dükkânları geziyoruz (kitapçı, bar, kahvaltı yeri). Kanada'da duyacağın aksana kulağını alıştırır.",
+   "nasil": [
+    "Önce aşağıdaki soruları oku: neyi dinleyeceğini bil.",
+    "1. izleyiş: yalnız Fransızca altyazıya bak (İngilizceyi elinle kapat). Her kelimeyi anlamak zorunda değilsin; ana fikri yakala.",
+    "2. izleyiş: soruları cevapla, takıldığın yerde 10 saniye geri sar.",
+    "Sevdiğin bir cümleyi durdurup sesli tekrar et."
+   ],
+   "dinle": [
+    "*la station de métro, la rue, l'avenue, la librairie* — metro istasyonu, sokak, cadde, kitapçı",
+    "Québec aksanı: *tu* bazen *tsu*, *dire* bazen *dzire* gibi duyulur",
+    "yön sözcükleri: *à droite, à gauche, en face, juste à côté*"
+   ],
+   "sorular": [
+    {
+     "t": "secme",
+     "s": "Pour aller sur l'avenue du Mont-Royal, on prend…",
+     "o": [
+      "le bus",
+      "le métro",
+      "un taxi",
+      "un vélo"
+     ],
+     "d": 1,
+     "a": "0:17 · « C'est facile, on prend le métro. »",
+     "tr": "Mont-Royal caddesine gitmek için neye biniyoruz?"
+    },
+    {
+     "t": "dy",
+     "s": "Les stations Place-d'Armes et Mont-Royal sont sur la même ligne.",
+     "d": true,
+     "a": "0:26 · « C'est sur la même ligne » (turuncu hat).",
+     "tr": "İki istasyon aynı hatta."
+    },
+    {
+     "t": "secme",
+     "s": "La carte OPUS, c'est la carte pour…",
+     "o": [
+      "la bibliothèque",
+      "le bus et le métro",
+      "le café",
+      "la banque"
+     ],
+     "d": 1,
+     "a": "1:07 · « La carte OPUS, c'est la carte à puce pour le bus et le métro à Montréal. » Toronto'da bunun adı PRESTO."
+    },
+    {
+     "t": "secme",
+     "s": "Pourquoi elle aime les librairies d'occasion ? Les livres sont…",
+     "o": [
+      "neufs et chers",
+      "moins chers, et il y a plus de choix",
+      "seulement en anglais"
+     ],
+     "d": 1,
+     "a": "3:21 · « C'est moins cher que des livres neufs et… il y a plus de choix. »",
+     "tr": "İkinci el kitapçıları neden seviyor?"
+    },
+    {
+     "t": "secme",
+     "s": "Au Québec, le « déjeuner », c'est…",
+     "o": [
+      "le repas du matin",
+      "le repas de midi",
+      "le repas du soir"
+     ],
+     "d": 0,
+     "a": "4:49 · « Le déjeuner au Canada, c'est le repas du matin. » Québec'te: déjeuner = kahvaltı, dîner = öğle yemeği, souper = akşam yemeği.",
+     "tr": "Québec'te « déjeuner » hangi öğün?"
+    },
+    {
+     "t": "yaz",
+     "s": "Le Stade olympique a été construit pour les Jeux olympiques de quelle année ?",
+     "k": [
+      "1976",
+      "mille neuf cent soixante-seize",
+      "mil neuf cent soixante-seize"
+     ],
+     "a": "5:37 · « … pour les Jeux olympiques de Montréal en 1976. »",
+     "tr": "Olimpiyat Stadı hangi yılın oyunları için yapıldı?"
+    }
+   ]
+  },
+  {
+   "id": "u12-izle-4",
+   "u": 12,
+   "baslik": "Kafede kibarca kahve istemek",
+   "kanal": "Easy French · Super Easy French 75",
+   "yt": "MBK7K1Xw3Lc",
+   "sure": "4:40",
+   "seviye": "A2",
+   "neden": "Kibar rica gerçek hayatta nasıl duyuluyor? Kafede sipariş: *je voudrais…, s'il vous plaît, est-ce que je peux…?*",
+   "nasil": [
+    "Önce aşağıdaki soruları oku: neyi dinleyeceğini bil.",
+    "1. izleyiş: yalnız Fransızca altyazıya bak (İngilizceyi elinle kapat). Her kelimeyi anlamak zorunda değilsin; ana fikri yakala.",
+    "2. izleyiş: soruları cevapla, takıldığın yerde 10 saniye geri sar.",
+    "Sevdiğin bir cümleyi durdurup sesli tekrar et."
+   ],
+   "dinle": [
+    "*je voudrais…, s'il vous plaît* — … istiyorum, lütfen",
+    "*sur place ou à emporter ?* — burada mı, götürmek için mi?",
+    "*c'est combien ?, l'addition* — ne kadar?, hesap"
+   ],
+   "sorular": [
+    {
+     "t": "secme",
+     "s": "Au début, où la cliente veut s'installer ? Pourquoi ?",
+     "o": [
+      "En terrasse, parce qu'il fait beau.",
+      "Au comptoir, parce qu'elle est pressée.",
+      "En salle, parce qu'il fait froid."
+     ],
+     "d": 1,
+     "a": "0:36 · « Au comptoir, s'il vous plaît, je suis pressée. » Pressée = acelesi var.",
+     "tr": "Müşteri nereye oturmak istiyor, neden?"
+    },
+    {
+     "t": "secme",
+     "s": "Combien coûte le café viennois ?",
+     "o": [
+      "3,50 €",
+      "5,50 €",
+      "4,80 €",
+      "2,50 €"
+     ],
+     "d": 1,
+     "a": "0:50 · « Il est à 5,50. » Sonra fikrini değiştirip cappuccino istiyor.",
+     "tr": "Viyana kahvesi kaç para?"
+    },
+    {
+     "t": "yaz",
+     "s": "Pour payer, elle demande : « Je pourrais avoir ___, s'il vous plaît ? »",
+     "k": [
+      "l'addition",
+      "l addition"
+     ],
+     "a": "1:00 · « Je pourrais avoir l'addition, s'il vous plaît ? » L'addition = hesap.",
+     "tr": "Hesabı istemek için ne diyor?"
+    },
+    {
+     "t": "secme",
+     "s": "« Vous payez par carte ou ___ ? »",
+     "o": [
+      "en espèces",
+      "en euros",
+      "en ligne"
+     ],
+     "d": 0,
+     "a": "1:02 · « Par carte ou en espèces ? » En espèces = nakit.",
+     "tr": "Kartla mı, … mı?"
+    },
+    {
+     "t": "secme",
+     "s": "En France, si on commande « un café », on reçoit…",
+     "o": [
+      "un café au lait",
+      "un espresso",
+      "un café allongé",
+      "un cappuccino"
+     ],
+     "d": 1,
+     "a": "2:28 · Fransa'da « un café » = espresso. Kanada'da « un café » genelde filtre kahvedir.",
+     "tr": "Fransa'da « un café » isteyince ne gelir?"
+    },
+    {
+     "t": "dy",
+     "s": "Tous les cafés parisiens proposent du café à emporter.",
+     "d": false,
+     "a": "3:46 · « Tous les cafés parisiens ne proposent pas de café à emporter. » À emporter = götürmek için.",
+     "tr": "Paris'teki bütün kafelerde götürmek için kahve var."
+    }
+   ]
+  },
+  {
+   "id": "u12-izle-5",
+   "u": 12,
+   "baslik": "Montréal'de OPUS kartının sonu: telefonla ödeme",
+   "kanal": "Radio-Canada Info",
+   "yt": "JUEo6a49cfE",
+   "sure": "2:49",
+   "seviye": "B1 · zorlayıcı",
+   "neden": "Gerçek bir **Kanada haberi**: Montréal'de toplu taşımada kart yerine telefonla ödeme. Hız normal, haber dili; hepsini anlamak gerekmiyor. Tek hedef: **ne değişiyor ve ne zaman?**",
+   "nasil": [
+    "Önce soruları oku.",
+    "1. izleyiş: altyazıyı aç (CC → Français). Yalnız sayıları ve tarihleri yakala.",
+    "2. izleyiş: soruları cevapla.",
+    "Anlamadığın bir kelimeyi deftere yaz; kartlarda ara."
+   ],
+   "dinle": [
+    "*le cellulaire, le cell* — Québec'te cep telefonu (Fransa'da *le portable*)",
+    "*la carte OPUS, l'application Chrono, les valideurs* — kart, uygulama, kart okuyucular",
+    "*recharger sa carte, payer* — kartı yüklemek, ödemek"
+   ],
+   "sorular": [
+    {
+     "t": "secme",
+     "s": "Dans quelles villes peut-on déjà payer le transport avec son cellulaire ?",
+     "o": [
+      "New York, Vancouver, Toronto",
+      "Paris, Lyon, Marseille",
+      "Québec, Ottawa, Halifax"
+     ],
+     "d": 0,
+     "a": "0:01 · « New York, Vancouver, Toronto… » Toronto'da da var!",
+     "tr": "Hangi şehirlerde telefonla ödeme zaten var?"
+    },
+    {
+     "t": "yaz",
+     "s": "Une femme dit : c'est utile pour une personne qui ___ souvent sa carte.",
+     "k": [
+      "perd"
+     ],
+     "a": "0:14 · « Pour une personne qui perd beaucoup sa carte. » Perdre = kaybetmek.",
+     "tr": "Kim için faydalı? Kartını sık … biri için."
+    },
+    {
+     "t": "secme",
+     "s": "Montréal va faire la même chose en quelle année ?",
+     "o": [
+      "2024",
+      "2025",
+      "2026",
+      "2027"
+     ],
+     "d": 2,
+     "a": "0:10 · « Montréal emboîte le pas en 2026. »",
+     "tr": "Montréal bunu hangi yıl yapacak?"
+    },
+    {
+     "t": "secme",
+     "s": "Comment s'appelle l'application ?",
+     "o": [
+      "OPUS",
+      "Chrono",
+      "PRESTO",
+      "STM"
+     ],
+     "d": 1,
+     "a": "0:31 · « … grâce à l'application Chrono. » OPUS kartın adı."
+    },
+    {
+     "t": "dy",
+     "s": "Pour l'instant, tout le monde peut utiliser la nouvelle application.",
+     "d": false,
+     "a": "0:57 · Şimdilik yalnız deneme aşamasında, birkaç kişi ve yalnız Android'de.",
+     "tr": "Şu an herkes yeni uygulamayı kullanabiliyor."
+    }
+   ]
+  },
+  {
+   "id": "u12-izle-6",
+   "u": 12,
+   "baslik": "Sokak röportajı: toplu taşıma hakkında ne düşünüyorsunuz?",
+   "kanal": "Easy French 8 (Nice)",
+   "yt": "YbYP90CfZts",
+   "son": 245,
+   "sure": "4:20",
+   "seviye": "B1 · zorlayıcı",
+   "neden": "Nice'te sokakta soruyorlar: **« Que pensez-vous des transports en commun ? »** İnsanlar görüş bildiriyor, neden söylüyor. TCF görev 3'ten önce kulağını görüşe alıştırır. Hepsini anlamak gerekmiyor.",
+   "nasil": [
+    "Önce soruları oku.",
+    "1. izleyiş: Fransızca altyazıya bak; her konuşmacının **evet mi hayır mı** dediğini yakala.",
+    "2. izleyiş: soruları cevapla.",
+    "Bir görüş cümlesini sesli tekrar et: *Je pense que c'est une belle réussite.*"
+   ],
+   "dinle": [
+    "*Que pensez-vous de… ?* — … hakkında ne düşünüyorsunuz?",
+    "*je pense que…, je trouve que…, c'est trop cher* — bence…, …buluyorum, çok pahalı",
+    "*le tram, le bus, les vélos bleus (vélos en libre-service)*"
+   ],
+   "sorular": [
+    {
+     "t": "secme",
+     "s": "Quelle question pose le journaliste ?",
+     "o": [
+      "Que pensez-vous des transports en commun ?",
+      "Où habitez-vous ?",
+      "Avez-vous une voiture ?"
+     ],
+     "d": 0,
+     "a": "0:17 · « Que pensez-vous des transports en commun ? »"
+    },
+    {
+     "t": "secme",
+     "s": "Dans quelle ville sont les interviews ?",
+     "o": [
+      "Paris",
+      "Nice",
+      "Lyon",
+      "Montréal"
+     ],
+     "d": 1,
+     "a": "0:17 · « … bien faits à Nice ? »"
+    },
+    {
+     "t": "dy",
+     "s": "Le premier homme pense qu'il faut plus de policiers dans les trams.",
+     "d": true,
+     "a": "0:17 · « Il devrait y avoir un peu plus de policiers dans les trams. »",
+     "tr": "İlk adam tramvaylarda daha çok polis olmalı diyor."
+    },
+    {
+     "t": "secme",
+     "s": "Le deuxième homme ne prend pas beaucoup le tram. Son transport, c'est…",
+     "o": [
+      "sa moto",
+      "son vélo",
+      "sa voiture",
+      "le bus"
+     ],
+     "d": 0,
+     "a": "0:34 · « Mon transport en commun, c'est ma moto. »"
+    },
+    {
+     "t": "yaz",
+     "s": "Complète l'opinion : « Je ___ qu'ils ont fait un bel effort, c'est une belle réussite. »",
+     "k": [
+      "pense"
+     ],
+     "a": "1:20 · « Je pense qu'ils ont fait un bel effort, c'est une belle réussite. » Görüş kalıbı: je pense que…"
+    },
+    {
+     "t": "secme",
+     "s": "Le jeune homme se déplace en skate. Pourquoi ? Le tram est…",
+     "o": [
+      "trop lent",
+      "trop cher",
+      "trop loin"
+     ],
+     "d": 1,
+     "a": "1:48 · « Le tram, c'est trop cher… du coup, le skate. Ça fait du sport en plus ! »"
+    }
+   ]
+  }
+ ]
+}
