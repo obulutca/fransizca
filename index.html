@@ -3424,7 +3424,7 @@ window.FA7SAHNE=Object.freeze({"12": {"svg": "<svg xmlns=\"http://www.w3.org/200
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='5613bf245a';
+const AKV='cc35b9b4ee';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){yazmaHatasi(e);return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -3555,7 +3555,9 @@ async function A_dersAc(){const cizim=ekranCizim,un=DIDX.uniteler.find(u=>u.ders
   $('screen').innerHTML=akTop((un.etiket||('Ünite '+un.u))+' · '+un.baslik,true)+'<p class="muted">Yükleniyor…</p>';$('akbk').onclick=dersKapat;
   let md,ku;try{[md,ku]=await Promise.all([tget('icerik/dersler/'+un.ders),uKilit()])}catch(e){if(cizim===ekranCizim)$('screen').insertAdjacentHTML('beforeend',`<p class="muted">${esc(e.message)}</p>`);return}
   if(cizim!==ekranCizim)return;
-  if(ku&&ku===Number(un.u)){toast(KILITNOT,true);return dersKapat()}
+  // Köprü bölümünün kendi dersi (ör. #tekrar) yeni ünitenin dersinde durur: kilit ona uygulanmaz
+  const kopruDers=()=>{const g=String(AD.git||'').replace(/^#/,'');return !!g&&(yolBolumler()[0]?.isler||[]).some(it=>it.ac==='ders:'+un.ders+'#'+g)};
+  if(ku&&ku===Number(un.u)&&!kopruDers()){toast(KILITNOT,true);return dersKapat()}
   const body=document.createElement('article');body.className='ak-md ak-ders-md';body.innerHTML=mdr(dersOn(md));
   const hs=[...body.querySelectorAll('h2')];hs.forEach((h,i)=>{h.id='b'+i;const m=DERS_BOLUM_KIMLIGI.exec(h.textContent);if(m){h.dataset.k=m[1];h.innerHTML=h.innerHTML.replace(DERS_BOLUM_KIMLIGI,'')}});
   const sc=$('screen'),fa=window.FA,fa6=window.FA6,sahneli=fa?.cizDersBasi&&fa.UNITELER?.some(u=>u.unite===Number(un.u));
@@ -6473,5 +6475,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=5613bf245a').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=cc35b9b4ee').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
