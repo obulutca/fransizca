@@ -10,9 +10,6 @@
    "seviye": "A2",
    "neden": "Sokakta çekilmiş, **yavaş Fransızca** bir video: metro, otobüs, bilet. Ekranda Fransızca ve İngilizce altyazı var. Bu bölümün kelimelerini gerçek konuşmada duyacaksın.",
    "nasil": [
-    "Önce aşağıdaki soruları oku: neyi dinleyeceğini bil.",
-    "1. izleyiş: yalnız Fransızca altyazıya bak (İngilizceyi elinle kapat). Her kelimeyi anlamak zorunda değilsin; ana fikri yakala.",
-    "2. izleyiş: soruları cevapla, takıldığın yerde 10 saniye geri sar.",
     "Sevdiğin bir cümleyi durdurup sesli tekrar et."
    ],
    "dinle": [
@@ -107,9 +104,6 @@
    "seviye": "A2+ · sokak röportajı",
    "neden": "Paris'te sokakta insanlara soruyorlar: **en çok hangi aracı kullanıyorsunuz?** Doğal hızda kısa cevaplar. Sorular yalnız ilk 4 dakikadan.",
    "nasil": [
-    "Önce aşağıdaki soruları oku: neyi dinleyeceğini bil.",
-    "1. izleyiş: yalnız Fransızca altyazıya bak (İngilizceyi elinle kapat). Her kelimeyi anlamak zorunda değilsin; ana fikri yakala.",
-    "2. izleyiş: soruları cevapla, takıldığın yerde 10 saniye geri sar.",
     "Sevdiğin bir cümleyi durdurup sesli tekrar et."
    ],
    "dinle": [
@@ -212,9 +206,6 @@
    "seviye": "A2+",
    "neden": "**Québec Fransızcası**: metrodan çıkıp caddede dükkânları geziyoruz (kitapçı, bar, kahvaltı yeri). Kanada'da duyacağın aksana kulağını alıştırır.",
    "nasil": [
-    "Önce aşağıdaki soruları oku: neyi dinleyeceğini bil.",
-    "1. izleyiş: yalnız Fransızca altyazıya bak (İngilizceyi elinle kapat). Her kelimeyi anlamak zorunda değilsin; ana fikri yakala.",
-    "2. izleyiş: soruları cevapla, takıldığın yerde 10 saniye geri sar.",
     "Sevdiğin bir cümleyi durdurup sesli tekrar et."
    ],
    "dinle": [
@@ -302,9 +293,6 @@
    "seviye": "A2",
    "neden": "Kibar rica gerçek hayatta nasıl duyuluyor? Kafede sipariş: *je voudrais…, s'il vous plaît, est-ce que je peux…?*",
    "nasil": [
-    "Önce aşağıdaki soruları oku: neyi dinleyeceğini bil.",
-    "1. izleyiş: yalnız Fransızca altyazıya bak (İngilizceyi elinle kapat). Her kelimeyi anlamak zorunda değilsin; ana fikri yakala.",
-    "2. izleyiş: soruları cevapla, takıldığın yerde 10 saniye geri sar.",
     "Sevdiğin bir cümleyi durdurup sesli tekrar et."
    ],
    "dinle": [
@@ -392,9 +380,7 @@
    "seviye": "B1 · zorlayıcı",
    "neden": "Gerçek bir **Kanada haberi**: Montréal'de toplu taşımada kart yerine telefonla ödeme. Hız normal, haber dili; hepsini anlamak gerekmiyor. Tek hedef: **ne değişiyor ve ne zaman?**",
    "nasil": [
-    "Önce soruları oku.",
-    "1. izleyiş: altyazıyı aç (CC → Français). Yalnız sayıları ve tarihleri yakala.",
-    "2. izleyiş: soruları cevapla.",
+    "İlk dinlemede yalnız sayıları ve tarihleri yakala.",
     "Anlamadığın bir kelimeyi deftere yaz; kartlarda ara."
    ],
    "dinle": [
@@ -456,7 +442,8 @@
      "a": "0:57 · Şimdilik yalnız deneme aşamasında, birkaç kişi ve yalnız Android'de.",
      "tr": "Şu an herkes yeni uygulamayı kullanabiliyor."
     }
-   ]
+   ],
+   "altyazi": "cc"
   },
   {
    "id": "u12-izle-6",
@@ -469,9 +456,7 @@
    "seviye": "B1 · zorlayıcı",
    "neden": "Nice'te sokakta soruyorlar: **« Que pensez-vous des transports en commun ? »** İnsanlar görüş bildiriyor, neden söylüyor. TCF görev 3'ten önce kulağını görüşe alıştırır. Hepsini anlamak gerekmiyor.",
    "nasil": [
-    "Önce soruları oku.",
-    "1. izleyiş: Fransızca altyazıya bak; her konuşmacının **evet mi hayır mı** dediğini yakala.",
-    "2. izleyiş: soruları cevapla.",
+    "İlk dinlemede her konuşmacının **evet mi hayır mı** dediğini yakala.",
     "Bir görüş cümlesini sesli tekrar et: *Je pense que c'est une belle réussite.*"
    ],
    "dinle": [

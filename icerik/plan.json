@@ -1,5 +1,5 @@
 {
- "aciklama": "Çalış ekranının planı (Adım 10: gün yok, bölüm var). surum 2. durum: \"bekle\" (yeni ünite için \"geçelim\" bekleniyor; bekle listesi serbest öneri) ya da \"aktif\" (bolumler: [{id, ad, ozet, kart: [kart etiketi…], isler: [{id, tur, ad, ac, dk, not}]}]). Bölümler sırayla açılır; İlknur onaylı olarak erken açabilir, geri kilitleyebilir. Kilitli bölümün kart etiketleri yeni kart sırasına girmez. tur: ders | video | kelime | alistirma | kart | dinleme | konusma | odev | test. ac: ders:<dosya.md>#bN | calisma:<id>#a[,b] | kart:<etiket,…> | sinav:<id> | oku | sayi | telaffuz | serbest:<ünite> | kart | claude:<senaryo> = Claude konuşma projesini açar (aile, magaza, gecmis, yol, doktor, market, tcf1, tcf2 ya da boş = Başla); rapor eklenince biter. kopru: true olan ilk bölüm köprüdür (kaynak/a2/KOPRU.md); bitmeden ünite Dersler ve Sınavlar'da kilitli görünür.",
+ "aciklama": "Çalış ekranının planı (Adım 10: gün yok, bölüm var). surum 2. durum: \"bekle\" (yeni ünite için \"geçelim\" bekleniyor; bekle listesi serbest öneri) ya da \"aktif\" (bolumler: [{id, ad, ozet, kart: [kart etiketi…], isler: [{id, tur, ad, ac, dk, not}]}]). Bölümler sırayla açılır; İlknur onaylı olarak erken açabilir, geri kilitleyebilir. Kilitli bölümün kart etiketleri yeni kart sırasına girmez. tur: ders | video | kelime | alistirma | kart | dinleme | konusma | odev | test. ac: ders:<dosya.md>#bN | calisma:<id>#a[,b] | kart:<etiket,…> | sinav:<id> | oku | sayi | telaffuz | serbest:<ünite> | kart | claude:<senaryo> = Claude konuşma projesini açar (aile, magaza, gecmis, yol, doktor, market, tcf1, tcf2 ya da boş = Başla); rapor eklenince biter; claude:s12a … = hazırlıksız konuşma (akademi.js KSURPRIZ, ünitede dört kez, konu planda yazılmaz). yeniden:<sınav>#<görev> = değerlendirilmiş metni en az iki gün sonra yeniden yazma. kopru: true olan ilk bölüm köprüdür (kaynak/a2/KOPRU.md); bitmeden ünite Dersler ve Sınavlar'da kilitli görünür.",
  "surum": 2,
  "unite": 12,
  "baslik": "Ünite 12 · Emir kipi: yönlendir, uyar, rica et",
@@ -209,6 +209,13 @@
      "ad": "Claude ile konuş: arkadaşına telefonda yol tarifi",
      "ac": "claude:tarif",
      "dk": 15
+    },
+    {
+     "id": "u12-yz",
+     "tur": "yeniden",
+     "ad": "Yeniden yaz: kliniğe e-posta (Ünite 11 testinden)",
+     "ac": "yeniden:u11-test#ee1",
+     "dk": 15
     }
    ]
   },
@@ -247,6 +254,13 @@
      "ad": "İzle ve dinle: Montréal'de Mont-Royal caddesinde yürüyüş",
      "ac": "izle:u12-izle-3",
      "dk": 20
+    },
+    {
+     "id": "u12-hz1",
+     "tur": "konusma",
+     "ad": "Hazırlıksız konuşma 1 (10 dakika)",
+     "ac": "claude:s12a",
+     "dk": 10
     }
    ]
   },
@@ -292,6 +306,13 @@
      "ad": "Claude ile konuş: belediyede kursa kayıt (TCF görev 2)",
      "ac": "claude:kayit",
      "dk": 15
+    },
+    {
+     "id": "u12-hz2",
+     "tur": "konusma",
+     "ad": "Hazırlıksız konuşma 2 (10 dakika)",
+     "ac": "claude:s12b",
+     "dk": 10
     }
    ]
   },
@@ -333,11 +354,11 @@
      "dk": 15
     },
     {
-     "id": "u12-7d",
+     "id": "u12-hz3",
      "tur": "konusma",
-     "ad": "Çalışma kitabı J: Claude ile yol tarifi (TCF görev 2)",
-     "ac": "calisma:u12-calisma#j",
-     "dk": 15
+     "ad": "Hazırlıksız konuşma 3 (10 dakika)",
+     "ac": "claude:s12c",
+     "dk": 10
     }
    ]
   },
@@ -371,13 +392,6 @@
      "dk": 15
     },
     {
-     "id": "u12-8c",
-     "tur": "alistirma",
-     "ad": "Çalışma kitabı I: kelime tekrarı",
-     "ac": "calisma:u12-calisma#i",
-     "dk": 20
-    },
-    {
      "id": "u12-8d",
      "tur": "ders",
      "ad": "Telaffuz, dinleme ve formül özeti",
@@ -385,11 +399,11 @@
      "dk": 15
     },
     {
-     "id": "u12-8e",
-     "tur": "kart",
-     "ad": "Serbest çalış: Ünite 12 kartları",
-     "ac": "serbest:12",
-     "dk": 15
+     "id": "u12-hz4",
+     "tur": "konusma",
+     "ad": "Hazırlıksız konuşma 4 (10 dakika)",
+     "ac": "claude:s12d",
+     "dk": 10
     }
    ]
   },
