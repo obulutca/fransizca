@@ -5,7 +5,7 @@
  "baslik": "Ünite 12 · Emir kipi: yönlendir, uyar, rica et",
  "durum": "aktif",
  "ozet": "Toplu taşıma, şehir hizmetleri ve kurallar; olumsuz ve dönüşlü emir, kibar rica. Önce köprü.",
- "not": "Önce **köprü** (Ünite 11'den üç ders: plan, tarih, mesajdaki saat); bitince Ünite 12 açılır. Ortada yarım kalan **TCF tanışma denemesi** var.",
+ "not": "Önce **köprü** (Ünite 11'den üç ders: plan, tarih, mesajdaki saat); bitince Ünite 12 açılır. Sonunda **bitiş sınavı**: TCF düzeninde, geçince ünite biter.",
  "bolumler": [
   {
    "id": "kopru",
@@ -213,22 +213,6 @@
    ]
   },
   {
-   "id": "u12ara",
-   "ad": "Ara durak: TCF tanışma denemesi",
-   "ozet": "köprüde yarım kalmıştı; kaldığın yerden bitir",
-   "kart": [],
-   "isler": [
-    {
-     "id": "u12-tcf",
-     "tur": "test",
-     "ad": "TCF tanışma denemesi (yarım kalan)",
-     "ac": "sinav:deneme-tcf-1",
-     "dk": 60,
-     "not": "Ünite 11 köprüsünde başlayıp yarım bıraktın. Açınca kaldığın yerden devam eder."
-    }
-   ]
-  },
-  {
    "id": "u12b5",
    "ad": "Kelimeler: şehir hizmetleri ve kurallar",
    "ozet": "kütüphane, belediye, toplum merkezi; Interdit de…, Ne pas…",
@@ -424,16 +408,17 @@
   },
   {
    "id": "u12t",
-   "ad": "Test",
+   "ad": "Bitiş sınavı",
    "isler": [
     {
      "id": "u12-test",
      "tur": "test",
-     "ad": "Ünite 12 testi",
+     "ad": "Ünite 12 bitiş sınavı (TCF düzeni)",
      "ac": "sinav:u12-test",
-     "dk": 60
+     "dk": 75
     }
-   ]
+   ],
+   "ozet": "küçük bir TCF Canada; 56 / 80 ve her beceride 10 / 20 ile ünite geçilir"
   }
  ]
 }

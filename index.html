@@ -931,6 +931,34 @@ nav.ak-toc :is(a.on,.on a){background:var(--soft);font-weight:700}
   }
 }
 
+/* Sonuç raporu (akademi.js → degHtml): üstte sonuç, altta adım adım; soru soru ayrıntı kapalı */
+.rp{display:grid;gap:28px;max-width:820px}
+.rp h2{margin:0 0 10px;font-size:1.125rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rp p{margin:0}.rp-bolum{min-width:0}
+.rp-ust{display:flex;gap:24px;align-items:center;padding:22px 24px;border-radius:16px;background:var(--good-bg);color:var(--ink)}
+.rp-ust.telafi{background:var(--warn-bg)}.rp-ust.kaldi{background:var(--bad-bg)}
+.rp-ust h2{font-size:1.75rem;line-height:1.15;margin:0 0 6px}.rp-ust .ak-md{max-width:none}.rp-ust .ak-md p{margin:0}
+.rp-puan{display:grid;justify-items:end;flex:none;font-size:.875rem;font-variant-numeric:tabular-nums}.rp-puan b{font-size:2.5rem;line-height:1}
+.rp-beceriler{display:grid;gap:14px}
+.rp-beceri{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 5.5rem;gap:4px 14px;align-items:center}
+.rp-ad{font-weight:650}.rp-beceri>b{text-align:right;font-variant-numeric:tabular-nums}.rp-beceri small{font-weight:400;color:var(--muted)}
+.rp-cubuk{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.rp-cubuk i{display:block;height:100%;border-radius:99px;background:var(--warn)}
+.rp-beceri.iyi i{background:var(--good)}.rp-beceri.zayif i{background:var(--bad)}
+.rp-not{grid-column:2/-1;font-size:.875rem;color:var(--muted)}.rp-beceriler+p{margin-top:12px}
+.rp ul,.rp ol{margin:0}.rp-iyi{list-style:none;padding:0;display:grid;gap:8px}.rp-iyi li{padding-left:28px;position:relative}.rp-iyi li::before{content:"✓";position:absolute;left:4px;color:var(--good);font-weight:800}
+.rp-desen{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}.rp-desen:first-of-type{border-top:0;padding-top:4px}
+.rp-desen h3{margin:2px 0 6px;font-size:1rem}.rp-no{width:30px;height:30px;border-radius:99px;display:grid;place-items:center;background:var(--warn-bg);font-weight:800}
+.rp-kural{margin-top:8px!important;padding:10px 12px;border-radius:10px;background:var(--surface)}
+.rp-adim{padding-left:1.4em;display:grid;gap:8px}.rp-adim li::marker{font-weight:800}
+.rp-devir{list-style:none;padding:0;margin-top:10px!important;display:grid;gap:10px}.rp-devir small{display:block;color:var(--muted);font-size:.875rem}
+.rp-detaylar{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.rp-detay+.rp-detay{border-top:1px solid var(--line)}
+.rp-detay>summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;cursor:pointer;list-style:none}.rp-detay>summary::-webkit-details-marker{display:none}
+.rp-detay>summary small{display:block;color:var(--muted);font-weight:400}.rp-detay>summary::after{content:"";width:8px;height:8px;flex:none;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.rp-detay[open]>summary::after{transform:rotate(225deg)}.rp-ic{display:grid;gap:12px;padding:4px 16px 16px}.rp-detay .hd-liste{border-width:1px 0 0;border-radius:0}
+@media(max-width:560px){.rp{gap:24px}.rp-ust{align-items:flex-start;flex-direction:column-reverse;gap:14px;padding:18px}.rp-puan{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+ .rp-beceri{grid-template-columns:minmax(0,1fr) auto}.rp-cubuk,.rp-not{grid-column:1/-1}.rp-ad{grid-row:1}.rp-beceri>b{grid-row:1;grid-column:2}}
+
 /* Harf önerisi balonu (bilesenler-yazim.js) */
 .yazim-oneri{position:fixed;z-index:1000;display:flex;align-items:center;gap:4px;padding:4px;max-width:calc(100vw - 16px);background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px #0003}
 .yazim-oneri button{min-height:36px;padding:4px 12px;border:0;border-radius:8px;background:var(--hl);color:var(--ink);font-size:1.0625rem;font-weight:650}
@@ -3941,7 +3969,7 @@ window.FA7SAHNE=Object.freeze({"12": {"svg": "<svg xmlns=\"http://www.w3.org/200
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='58d7d33b0f';
+const AKV='b83eea164c';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){yazmaHatasi(e);return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -5448,21 +5476,41 @@ function hataSatir(evalId,h,kaynak){const id=hkId(evalId,h),var_=hkVar(id);
     ${h.neden?`<div class="small muted">${mdi(h.neden)}</div>`:''}
     ${h.kart?(var_?'<div class="small hd-eklendi">✓ Kartlarda</div>':`<button class="btn sm" data-hk="${esc(evalId)}|${esc(h.id)}">Karta ekle</button>`):''}</div>`}
 function degHtml(D,evalId,pdf){
-  const bol=D.bolumler.map(b=>`<section class="dg-bolum"><div class="dg-bas"><h2>${esc(b.ad)}</h2><b>${sayi(b.puan)}${b.max?' / '+sayi(b.max):''}</b></div>
-    ${b.not?`<div class="small muted">${mdi(b.not)}</div>`:''}
-    ${b.metin?`<details class="dg-metin"><summary>Senin metnin</summary><div class="ak-doc">${mdr(frb(b.metin))}</div></details>`:''}
-    <div class="dg-liste">${b.sorular.map(q=>{const d=DRM[q.durum]||DRM.bos;return `<div class="dg-q ${d[1]}"><span class="dg-isaret">${d[0]}</span>
+  // Önce cevap: geçtim mi, neredeyim, neye dikkat, şimdi ne yapacağım. Ayrıntı kapalı bölümlerde (Osman, 19 Aralık 2026: "daha anlaşılır")
+  const odev=/-odev$/.test(evalId||D.id||''),karar=String(D.karar||''),yuz=+(/%(\d+)/.exec(karar)||[])[1]||(D.max?Math.round(100*D.puan/D.max):null);   // karardaki yüzdeyle aynı görünsün
+  const telafi=/^Telafi/.test(karar),kaldi=/^(Kaldı|Kısa tekrar|Tekrar)/.test(karar),zayif=(/^Telafi \(%\d+, (.+)\)/.exec(karar)||[])[1];
+  const baslik=kaldi?'Bu sefer olmadı':telafi?'Çok az kaldı':odev?'Ödevin tamam':/^Geçti/.test(karar)?'Geçtin':'Sonucun';
+  const altyazi=kaldi?'Önce kısa bir tekrar, sonra yeni sorularla bir daha.':telafi?`Yalnız ${esc(zayif||'zayıf kalan')} bölümünü yeni sorularla tekrarlayacaksın.`:'';
+  const liste=x=>Array.isArray(x)?x:x?[x]:[],onc=D.onceki,B=Object.entries(D.beceriler||{});
+  const beceri=B.length?`<section class="rp-bolum"><h2>Beceri beceri neredesin?</h2><div class="rp-beceriler">${B.map(([ad,p])=>{const o=onc?.beceriler?.[ad],n=D.nclc?.[ad],fark=o==null?0:p-o;
+      return `<div class="rp-beceri ${p<10?'zayif':p>=16?'iyi':''}"><span class="rp-ad">${esc(ad)}</span><span class="rp-cubuk" aria-hidden="true"><i style="width:${Math.min(100,p*5)}%"></i></span>
+       <b>${sayi(p)}<small> / 20</small></b><span class="rp-not">${[p<10?'Önce buna çalış':p>=16?'Güçlü':'Yolunda',n?'NCLC ≈ '+esc(n):'',o!=null?`önceki ${sayi(o)}${Math.abs(fark)>=1?fark>0?' ↑':' ↓':''}`:''].filter(Boolean).join(' · ')}</span></div>`}).join('')}</div>
+      ${onc&&B.some(([ad])=>onc.beceriler[ad]!=null)?`<p class="small muted">Önceki: ${esc(onc.baslik)}. Sınavlar giderek zorlaştığı için küçük farklar önemli değil.</p>`:''}</section>`:'';
+  const TR={'Compréhension orale':'Dinleme','Compréhension écrite':'Okuma','Structure de la langue':'Dil yapısı','Vocabulaire':'Kelime','Expression écrite':'Yazma','Expression orale':'Konuşma','Dictée':'Dikte',
+    "Entretien avec l'examinateur":'Sınav görüşmesi (Claude)',"Expression orale · avec l'examinateur":'Sınav görüşmesi (Claude)','Conversation avec Claude':'Claude ile konuşma','Expression orale · Tâches 1 et 2':'Konuşma · görev 1 ve 2','Expression orale · Tâche 3':'Konuşma · görev 3'};
+  const soru=q=>{const d=DRM[q.durum]||DRM.bos;return `<div class="dg-q ${d[1]}"><span class="dg-isaret">${d[0]}</span>
       <div class="dg-ic"><div class="dg-soru"><b>${esc(q.no||'')}</b> ${mdi(q.soru||'')}</div>
        ${q.durum==='ok'?`<div class="dg-cevap">${mdi(String(q.cevap??''))}</div>`:`<div class="dg-cevap"><span class="hd-yanlis">${mdi(String(q.cevap??'—'))}</span> <span class="hd-ok">→ ${mdi(String(q.dogru??''))}</span></div>`}
        ${q.neden?`<div class="small muted">${mdi(q.neden)}</div>`:''}</div>
-      <span class="dg-puan">${q.max!=null?sayi(q.puan)+' / '+sayi(q.max):''}</span></div>`}).join('')}</div></section>`).join('');
-  return `<div class="panel dg-sonuc"><div class="kind">${esc(D.tarih||'')}</div><div class="row"><div class="grow"><div class="ak-big">${sayi(D.puan)}<span class="muted small"> / ${sayi(D.max)}</span></div><div class="muted">${esc(D.karar||'')}</div></div></div>
-     ${D.ozet?`<div class="ak-md">${mdr(D.ozet)}</div>`:''}</div>
-   ${(D.desenler||[]).map(x=>`<div class="ak-blok dikkat"><p class="ak-etiket">${esc(x.baslik)}</p><p>${mdi(x.aciklama||'')}</p>${x.kural?`<p class="ak-formul"><code>${esc(x.kural)}</code></p>`:''}</div>`).join('')}
-   ${bol}
-   ${(D.hatalar||[]).length?`<section><div class="dg-bas"><h2>Hata defterine giden hatalar</h2><button class="btn sm" id="hkHepsi">Hepsini karta ekle</button></div><div class="hd-liste">${D.hatalar.map(h=>hataSatir(evalId,h)).join('')}</div></section>`:''}
-   ${D.sirada?`<section><h2>Sırada</h2><div class="ak-md">${mdr(D.sirada)}</div></section>`:''}
-   ${pdf?`<p class="small"><button class="link" data-pdf="${esc(pdf)}">Eski değerlendirme belgesini (PDF) aç</button></p>`:''}`}
+      <span class="dg-puan">${q.max!=null?sayi(q.puan)+' / '+sayi(q.max):''}</span></div>`};
+  const bol=(D.bolumler||[]).map(b=>{const S_=b.sorular||[],ok=S_.filter(q=>q.durum==='ok'),bak=S_.filter(q=>q.durum!=='ok');
+    return `<details class="rp-detay"><summary><span class="grow"><b>${esc(TR[b.ad]||b.ad)}</b><small>${bak.length?bak.length+' yere bak':S_.length?'hepsi doğru':''}</small></span><b>${sayi(b.puan)}${b.max?' / '+sayi(b.max):''}</b></summary><div class="rp-ic">
+    ${b.not?`<div class="ak-md small">${mdr(b.not)}</div>`:''}
+    ${b.metin?`<details class="dg-metin"><summary>Senin metnin</summary><div class="ak-doc">${mdr(frb(b.metin))}</div></details>`:''}
+    ${bak.length?`<div class="dg-liste">${bak.map(soru).join('')}</div>`:''}
+    ${ok.length?`<details class="dg-metin"><summary>${ok.length} doğru cevabını göster</summary><div class="dg-liste">${ok.map(soru).join('')}</div></details>`:''}</div></details>`}).join('');
+  const iyi=liste(D.iyi),devir=liste(D.devir),des=D.desenler||[];
+  return `<div class="rp"><div class="rp-ust ${kaldi?'kaldi':telafi?'telafi':''}"><div class="grow"><h2>${baslik}</h2>${altyazi?`<p>${altyazi}</p>`:''}${D.ozet?`<div class="ak-md">${mdr(D.ozet)}</div>`:''}</div>
+     <div class="rp-puan"><b>${yuz==null?sayi(D.puan):'%'+yuz}</b><span>${sayi(D.puan)}${D.max?' / '+sayi(D.max):''} puan</span><span>${D.tarih?esc(new Date(D.tarih+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long'})):''}</span></div></div>
+   ${beceri}
+   ${iyi.length?`<section class="rp-bolum"><h2>Bunları iyi yapıyorsun</h2><ul class="rp-iyi">${iyi.map(x=>`<li>${mdi(x)}</li>`).join('')}</ul></section>`:''}
+   ${des.length?`<section class="rp-bolum"><h2>${des.length===1?'Bir şeye dikkat':`Dikkat edeceğin ${des.length} şey`}</h2>${des.map((x,i)=>`<div class="rp-desen"><span class="rp-no">${i+1}</span><div><h3>${esc(x.baslik)}</h3><p>${mdi(x.aciklama||'')}</p>${x.kural?`<p class="rp-kural"><b>Kendine sor:</b> ${mdi(x.kural)}</p>`:''}</div></div>`).join('')}</section>`:''}
+   ${D.sirada&&D.sirada.length?`<section class="rp-bolum"><h2>Şimdi ne yapacaksın?</h2>${Array.isArray(D.sirada)?`<ol class="rp-adim">${D.sirada.map(x=>`<li>${mdi(x)}</li>`).join('')}</ol>`:`<div class="ak-md">${mdr(D.sirada)}</div>`}</section>`:''}
+   ${devir.length?`<section class="rp-bolum"><h2>Yanında taşıdıkların</h2><p class="muted small">Bunlar düzelene kadar her ünitede karşına çıkacak. Üst üste iki sınavda doğru yapınca listeden düşer.</p>
+     <ul class="rp-devir">${devir.map(x=>`<li><b>${esc(x.baslik)}</b>${x.durum==='izleniyor'?' <span class="ak-chip">bir kez düzeldi</span>':''}${x.nerede?.length?`<small>Nerede: ${x.nerede.map(y=>mdi(y)).join(' · ')}</small>`:''}</li>`).join('')}</ul></section>`:''}
+   <section class="rp-bolum"><h2>Soru soru</h2><div class="rp-detaylar">${bol}</div></section>
+   ${(D.hatalar||[]).length?`<section class="rp-bolum"><div class="dg-bas"><h2>Hata defterine giden ${D.hatalar.length} hata</h2><button class="btn sm" id="hkHepsi">Hepsini karta ekle</button></div><div class="rp-detaylar"><details class="rp-detay"><summary><span class="grow"><b>Hataları gör</b><small>istediğini tek tek karta ekleyebilirsin</small></span></summary><div class="hd-liste">${D.hatalar.map(h=>hataSatir(evalId,h)).join('')}</div></details></div></section>`:''}
+   ${pdf?`<p class="small"><button class="link" data-pdf="${esc(pdf)}">Eski değerlendirme belgesini (PDF) aç</button></p>`:''}</div>`}
 function hkBagla(kok,hatalarAl,yeniden){kok.onclick=e=>{const b=e.target.closest('[data-hk]');if(b){const [ev,hid]=b.dataset.hk.split('|'),h=hatalarAl(ev).find(x=>x.id===hid);if(h){hkEkle(ev,h);toast('Karta eklendi: tekrar sırasına girdi');yeniden()}return}
   if(e.target.closest('#hkHepsi')){const ev=AI.evalId;hatalarAl(ev).forEach(h=>hkEkle(ev,h));toast('Hepsi kartlara eklendi');yeniden();return}
   const p=e.target.closest('[data-pdf]');if(p)iAc({view:'deg',yol:p.dataset.pdf,geri:'deg'})}}
@@ -7063,5 +7111,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=58d7d33b0f').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=b83eea164c').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>

@@ -23,7 +23,7 @@ Yaklaşık **3 saat** ayır. Tekrara 15 dakika, iki kelime bölümüne 25 dakika
 >
 > **2. Tarih: *le* + sayı + ay.** *mon rendez-vous au 14 juillet*, *je veux venir à 10 juin* dedin. Fransızcada tarihin önünde edat yoktur, *le* vardır: *le 14 juillet* — 14 Temmuz'da. İngilizcedeki *on July 14th* gibi düşün: *on* yerine *le*.
 >
-> **3. Mesajda hangi saat?** Testte dört dinleme sorusunun üçünde aynı tuzak vardı. Mesajda iki saat ya da iki tarih geçiyordu (eski randevu ve yeni öneri, kapanış saati ve geri arama saati). Sen ya ilk duyduğun ya da son duyduğun sayıyı seçtin. Çözüm: soruyu dinlemeden *önce* oku ve sorudaki fiili mesajda bekle. Soru *nouvel horaire* diyorsa mesajda *nous vous proposons…* gelir. *Rappeler* diyorsa mesajda *rappelez…* gelir. Cevap bu fiilden hemen sonraki sayıdır.
+> **3. Mesajda hangi saat?** Testte dört dinleme sorusunun üçünde aynı tuzak vardı. Mesajda iki saat ya da iki tarih geçiyordu (eski randevu ve yeni öneri, kapanış saati ve geri arama saati). Sen ya ilk duyduğun ya da son duyduğun sayıyı seçtin. Sınavda soru kayıttan *sonra* gelir, yani neyin sorulacağını dinlerken bilemezsin. Çözüm: sayıyı tek başına değil, **yanındaki fiille birlikte** tut ve kâğıda iki kısa not al. *annulé* 16, *proposons* 18 gibi. Soru gelince fiili eşleştir: *nouvel horaire* diyorsa *nous vous proposons…* yanındaki sayı, *rappeler* diyorsa *rappelez…* yanındaki sayı.
 
 > **Çözümlü örnek**
 >
@@ -43,7 +43,7 @@ Yaklaşık **3 saat** ayır. Tekrara 15 dakika, iki kelime bölümüne 25 dakika
 >
 > **3. Mesaj: «Bonjour Madame Kaya, votre rendez-vous du 16 juin est annulé. Nous vous proposons le 18 juin à 11 h 15.»** Soru: *Quel est le nouvel horaire ?* — Yeni saat ne?
 >
-> 1. Soruyu önce oku → *nouvel horaire* = yeni saat.
+> 1. Soru kayıttan sonra geldi → *nouvel horaire* = yeni saat. Notundaki hangi fiil yeni saati veriyor?
 > 2. Mesajda iki tarih var → *du 16 juin* (eski, *annulé* = iptal) ve *le 18 juin* (öneri).
 > 3. İşaret fiil → *Nous vous proposons* = size öneriyoruz. Yeni bilgi bundan sonra gelir.
 > 4. Sonuç → *Le 18 juin à 11 h 15.* (✗ 16 Haziran: o eski randevu)
