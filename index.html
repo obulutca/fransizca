@@ -931,6 +931,13 @@ nav.ak-toc :is(a.on,.on a){background:var(--soft);font-weight:700}
   }
 }
 
+/* Harf önerisi balonu (bilesenler-yazim.js) */
+.yazim-oneri{position:fixed;z-index:1000;display:flex;align-items:center;gap:4px;padding:4px;max-width:calc(100vw - 16px);background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px #0003}
+.yazim-oneri button{min-height:36px;padding:4px 12px;border:0;border-radius:8px;background:var(--hl);color:var(--ink);font-size:1.0625rem;font-weight:650}
+.yazim-oneri button:hover,.yazim-oneri button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.yazim-oneri kbd{padding:0 6px;color:var(--muted);font:600 .75rem/1 inherit;font-family:inherit}
+@media(pointer:coarse){.yazim-oneri button{min-height:44px;padding:6px 16px}.yazim-oneri kbd{display:none}}
+
 /* Astra 5. tur: menü ve Faz 1 ekranları */
 :root {
   --fa5-sky:#b2d9d6;
@@ -1712,7 +1719,7 @@ function speakScore(target,texts){if(!texts||!texts.length||!texts[0])return nul
 const CODE={'e/':'é','e\\':'è','e^':'ê','e:':'ë','a\\':'à','a^':'â','u\\':'ù','u^':'û','i^':'î','i:':'ï','o^':'ô','c,':'ç'};
 function applyCodes(s){return String(s).replace(/([aeiouc])([\/\\^,:])/gi,(m,a,b)=>{const r=CODE[a.toLowerCase()+b];if(!r)return m;return a!==a.toLowerCase()?r.toUpperCase():r})}
 function norm(s){s=applyCodes(s);return String(s).normalize('NFC').toLowerCase().replace(/[’‘`´]/g,"'").replace(/…/g,'').replace(/\s+([?!:;,.])/g,'$1').replace(/[.!?;:,]+$/,'').replace(/\s+/g,' ').trim()}
-function loose(s){return norm(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe').replace(/['\-]/g,' ').replace(/[?!:;,.«»]/g,'').replace(/\s+/g,' ').trim()}
+function loose(s){return norm(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe').replace(/ı/g,'i').replace(/['\-]/g,' ').replace(/[?!:;,.«»]/g,'').replace(/\s+/g,' ').trim()}
 function check(u,c,answers){if(['sayi','sayi3'].includes(c.tag)&&u.trim()===c.tr)return {res:'ok',best:answers[0]};
   for(const a of answers)if(norm(u)===norm(a))return {res:'ok',best:a};for(const a of answers)if(loose(u)===loose(a))return {res:'near',best:a};return {res:'no',best:answers[0]}}
 function diffYou(u,e){const A=[...u],B=[...e],n=A.length,m=B.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
@@ -1750,6 +1757,124 @@ function makeQ(it){const c=byId[it.id];if(it.m==='mcfr'||it.m==='mcau')return {o
   return {}}
 
 /* ================= routing ================= */
+/* Harf önerisi (19 Aralık 2026, Osman: "İlknur yazsın, düzeltme önerisi çıksın").
+   İngilizce klavyede düz harfle yazılan kelimenin doğru yazımı, kelimenin altında önerilir: fatiguee → fatiguée, aradi → aradı.
+   Sınırlar: yalnız bütün harfleri yazılmış kelime (tamamlama yok), dilbilgisi yok (parle / parlé: seçim onun), testte kapalı (data-yazim="yok").
+   Liste: icerik/yazim.json (araclar/yazim_listesi.py). Tab kesin öneriyi alır ve önceki kelimelerde eksik kalan harfleri de tamamlar; düz yazımı da doğru olan kelimede ↓ (Tab yanlışlıkla değiştirmesin). */
+const Yazim=(()=>{
+  const ALAN='#ans,.ak-in,.dene-in,#akta,#kapiT,.hs-yaz input,input[name="cevap"]',HEP_FR='#ans,#akta,#kapiT,[lang="fr"]';
+  let L=null,yuk=null,B=null,tm=0,yaziliyor=false;const gec=new Set();
+  const kok=s=>s.toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const yukle=()=>yuk||(yuk=jget('icerik/yazim.json').then(d=>{L={};for(const k of ['fr','tr'])L[k]={v:new Map(Object.entries(d[k].v).map(([a,b])=>[a,b.split(' ')])),d:new Set(d[k].d.split(' '))};return L}).catch(()=>{yuk=null}));
+  const alan=e=>e instanceof Element&&e.matches(ALAN)&&!e.closest('[data-yazim="yok"]')&&!e.disabled&&!e.readOnly?e:null;
+  // Alanın dili: belliyse o; değilse beklenen cevap (uygulamanın zaten gösterdiği alıştırma) ve yazılanların hangi listede olduğu
+  function dil(el){
+    if(el.dataset.dil)return el.dataset.dil;
+    if(el.matches(HEP_FR))return 'fr';if(el.lang==='tr')return 'tr';
+    let bek='';try{bek=el.dataset.c?JSON.parse(el.dataset.c).join(' '):''}catch(e){}
+    if(/[ıİğĞşŞ]/.test(bek))return 'tr';
+    let fr=0,tr=0;for(const w of (bek+' '+el.value).match(/\p{L}+/gu)||[]){const k=kok(w);if(L.fr.v.has(k)||L.fr.d.has(k))fr++;if(L.tr.v.has(k)||L.tr.d.has(k))tr++}
+    return tr>fr?'tr':'fr';
+  }
+  // İmlecin hemen solundaki kelime (ardından en çok bir boşluk ya da noktalama yazılmış olabilir)
+  function kelime(el){
+    const p=el.selectionStart;if(p==null||p!==el.selectionEnd)return null;
+    const m=/(\p{L}+)([\s.,!?;:'’-]?)$/u.exec(el.value.slice(Math.max(0,p-40),p));
+    if(!m||(!m[2]&&/^\p{L}/u.test(el.value.slice(p))))return null;
+    const bas=p-m[2].length-m[1].length;if(/\p{L}$/u.test(el.value.slice(0,bas)))return null;      // 40 harften uzun dizi
+    return {w:m[1],bas,son:p-m[2].length,bitti:!!m[2]};
+  }
+  const bicim=(h,w,d)=>{const y=d==='tr'?'tr':'fr';if(w.length>1&&w===w.toLocaleUpperCase(y)&&w!==w.toLocaleLowerCase(y))return h.toLocaleUpperCase(y);
+    return w[0]!==w[0].toLocaleLowerCase(y)?h[0].toLocaleUpperCase(y)+h.slice(1):h};
+  function bul(w,d){
+    const s=L[d].v.get(kok(w));if(!s)return null;
+    const kucuk=w.toLocaleLowerCase(d==='tr'?'tr':'fr').normalize('NFC'),duz=/^[a-z]+$/i.test(w);
+    if(kucuk!==kok(w)&&s.includes(kucuk))return null;        // doğru yazmış
+    const ozel=s.filter(h=>h!==kok(w));
+    return {belirsiz:duz&&s.includes(kok(w)),sec:ozel.map(h=>bicim(h,w,d)).filter(h=>h!==w)};
+  }
+  function kapat(){clearTimeout(tm);if(B){B.kutu.remove();B=null}}
+  function yer(el,i,j){
+    const c=getComputedStyle(el),m=document.createElement('div'),cok=el.tagName==='TEXTAREA';
+    for(const k of ['fontFamily','fontSize','fontWeight','fontStyle','lineHeight','letterSpacing','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','boxSizing','textAlign'])m.style[k]=c[k];
+    Object.assign(m.style,{position:'fixed',left:0,top:0,visibility:'hidden',borderStyle:'solid',whiteSpace:cok?'pre-wrap':'pre',overflowWrap:'break-word'});
+    if(cok)m.style.width=(el.clientWidth+parseFloat(c.borderLeftWidth)+parseFloat(c.borderRightWidth))+'px';
+    m.textContent=el.value.slice(0,i);const s=document.createElement('span');s.textContent=el.value.slice(i,j);m.append(s,cok?el.value.slice(j,j+200):'');document.body.append(m);
+    const r=el.getBoundingClientRect(),a=s.getBoundingClientRect(),q=-el.scrollTop+r.top;
+    const o={x:r.left+a.left-el.scrollLeft,ust:cok?Math.max(r.top,q+a.top):r.top,alt:cok?Math.min(r.bottom,q+a.bottom):r.bottom,disarda:cok&&(q+a.bottom<=r.top||q+a.top>=r.bottom)};m.remove();return o;
+  }
+  function ciz(){
+    const {kutu,sec,k,belirsiz}=B;kutu.replaceChildren();
+    sec.forEach((h,i)=>{const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.lang=B.d;b.textContent=h;if(sec.length>1||belirsiz)b.setAttribute('aria-pressed',i===k);
+      b.onpointerdown=b.onmousedown=e=>e.preventDefault();b.onclick=e=>{e.stopPropagation();if(B&&gecerli())koy(i);kapat()};kutu.append(b)});
+    const t=document.createElement('kbd');t.textContent=belirsiz?'↓':'Tab';kutu.append(t);konumla();
+  }
+  function konumla(){
+    const {el,kutu,parca}=B;
+    // Telefonda klavye açıkken görünen alanın altı visualViewport'tur: aşağıda yer yoksa kelimenin üstüne
+    const s=parca[parca.length-1],r=el.getBoundingClientRect(),p=yer(el,s.bas,s.son),g=kutu.offsetWidth,y=kutu.offsetHeight,vv=window.visualViewport,son=vv?vv.offsetTop+vv.height:innerHeight;
+    kutu.style.left=Math.max(8,Math.min(p.x-8,innerWidth-g-8))+'px';kutu.style.top=(p.alt+4+y>son?p.ust-y-4:p.alt+4)+'px';
+    kutu.style.visibility=p.disarda||r.bottom<0||r.top>son?'hidden':'';
+  }
+  // Öneri açıkken imleç, metin ya da alan değiştiyse uygulanmaz
+  const gecerli=()=>{const {el,p,parca}=B;return alan(el)&&el.selectionStart===p&&el.selectionEnd===p&&parca.every(x=>el.value.slice(x.bas,x.son)===x.yazi)};
+  // execCommand: tarayıcının geri alma (Ctrl+Z) geçmişi korunur ve alanın kendi input olayı çalışır. Sondan başa: konumlar kaymaz
+  function koy(i){
+    const b=B,{el,parca}=b;let p=b.p;yaziliyor=true;
+    try{el.focus({preventScroll:true});for(const x of [...parca].reverse()){
+      if(B!==b||document.activeElement!==el)return;         // alanın kendi dinleyicisi odağı değiştirdiyse dur
+      const h=x.sec[parca.length>1?0:i];p+=h.length-(x.son-x.bas);el.setSelectionRange(x.bas,x.son);
+      if(!document.execCommand('insertText',false,h)){el.setRangeText(h,x.bas,x.son,'end');el.dispatchEvent(new Event('input',{bubbles:true}))}
+      x.yazi=h;x.son=x.bas+h.length;
+    }
+    el.setSelectionRange(p,p);b.p=p;b.k=i}finally{yaziliyor=false}
+  }
+  // Son ~300 karakterdeki önceki kelimelerden yazımı kesin olanlar (seçim gerektirenler yalnız yazılırken önerilir)
+  function oncekiler(el,son,d){
+    const bas=Math.max(0,son-300),l=[];
+    for(const m of el.value.slice(bas,son).matchAll(/\p{L}+/gu)){
+      const b=bas+m.index;if((b===bas&&bas>0)||gec.has(kok(m[0])))continue;
+      const o=bul(m[0],d);if(o&&!o.belirsiz&&o.sec.length===1)l.push({bas:b,son:b+m[0].length,yazi:m[0],sec:o.sec});
+    }
+    return l;
+  }
+  function bak(el,hepsi){
+    kapat();if(!L||!alan(el)||document.activeElement!==el)return;
+    const x=kelime(el),p=el.selectionStart;
+    if(!x&&(!hepsi||p==null||p!==el.selectionEnd||/\p{L}$/u.test(el.value.slice(0,p))))return;
+    const d=dil(el);let o=x&&bul(x.w,d);if(o&&(!o.sec.length||gec.has(kok(x.w))))o=null;
+    if(!o&&!hepsi){tm=setTimeout(()=>bak(el,true),600);return}
+    const secim=o&&(o.belirsiz||o.sec.length>1),parca=secim?[]:oncekiler(el,x?x.bas:p,d);
+    if(o)parca.push({bas:x.bas,son:x.son,yazi:x.w,sec:o.sec});if(!parca.length)return;
+    const kutu=document.createElement('div');kutu.className='yazim-oneri';kutu.setAttribute('role','group');kutu.setAttribute('aria-label','Harf önerisi');
+    (el.closest('dialog')||document.body).append(kutu);
+    const ad=parca.map(y=>y.sec[0]);
+    B={el,kutu,d,p:el.selectionStart,parca,sec:secim?o.sec:[(ad.length>3?'… ':'')+ad.slice(-3).join(' · ')],belirsiz:!!secim&&o.belirsiz,k:-1};ciz();
+  }
+  document.addEventListener('focusin',e=>{if(alan(e.target)){gec.clear();yukle()}});
+  document.addEventListener('focusout',kapat);
+  document.addEventListener('input',e=>{if(yaziliyor)return;const el=alan(e.target);kapat();if(!el||e.isComposing)return;
+    const x=kelime(el);if(!x){tm=setTimeout(()=>yukle().then(()=>bak(el,true)),600);return}
+    if(L&&x.bitti)bak(el);else tm=setTimeout(()=>yukle().then(()=>bak(el)),250)});
+  document.addEventListener('keydown',e=>{
+    if(!B||e.target!==B.el||e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return;
+    const tus=B.belirsiz?'ArrowDown':'Tab';
+    if(e.key===tus&&!e.shiftKey){
+      if(!gecerli()){kapat();return}
+      if(B.k+1>=B.sec.length){kapat();return}                // son seçenekten sonra tuş normal işini yapar
+      e.preventDefault();e.stopPropagation();koy(B.k+1);if(B&&B.sec.length>1)ciz();else kapat();
+    }else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();B.parca.forEach(x=>gec.add(kok(x.yazi)));kapat()}
+    else if(/^(Arrow|Home|End|Enter|Page|Tab)/.test(e.key))kapat();
+  },true);
+  document.addEventListener('pointerdown',e=>{if(B&&!B.kutu.contains(e.target))kapat()},true);
+  // Telefonda klavye açılınca sayfa kayar ve boyut değişir: balon kapanmaz, kelimeyi izler
+  const izle=()=>{if(B){if(alan(B.el)&&B.el.isConnected)konumla();else kapat()}};
+  addEventListener('scroll',izle,true);addEventListener('resize',izle);
+  if(window.visualViewport)for(const o of ['resize','scroll'])visualViewport.addEventListener(o,izle);
+  addEventListener('load',()=>setTimeout(yukle,4000));        // bağlantısız çalışmada da hazır olsun
+  return {yukle,bul:(w,d)=>bul(w,d),dil,kapat};
+})();
+
 // bilesenler.js
 (() => {
 'use strict';
@@ -3816,7 +3941,7 @@ window.FA7SAHNE=Object.freeze({"12": {"svg": "<svg xmlns=\"http://www.w3.org/200
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='66361bb16d';
+const AKV='58d7d33b0f';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){yazmaHatasi(e);return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -4365,13 +4490,13 @@ async function A_videoRafi(){
   }else if(!videolar.length)sc.insertAdjacentHTML('beforeend','<p class="muted">Video bulunamadı.</p>');
 }
 function deneSecenek(s){const out=[];(function g(t){const m=/\(([a-zà-ÿ]{1,3})\)/i.exec(t);if(!m){out.push(t);return}g(t.slice(0,m.index)+m[1]+t.slice(m.index+m[0].length));g(t.slice(0,m.index)+t.slice(m.index+m[0].length))})(s);return out}
-const deneNorm=(s,aksan)=>{s=String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+([?!:;])/g,'$1').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
-  return aksan?s:s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe')};
+const deneNorm=(s,aksan)=>{s=applyCodes(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s+([?!:;])/g,'$1').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
+  return aksan?s:s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe').replace(/ı/g,'i')};
 function deneKontrol(inp){const cv=JSON.parse(inp.dataset.c),v=inp.value,g=inp.parentNode.querySelector('.dene-geri'),q=inp.closest('li')||inp.parentNode;
   if(!v.trim()){q.classList.remove('ok','no');g.textContent='';return}aktifIsaretle();
   const tum=cv.flatMap(deneSecenek),tam=tum.some(a=>deneNorm(a,true)===deneNorm(v,true)),yakin=tum.some(a=>deneNorm(a)===deneNorm(v));
   q.classList.toggle('ok',yakin);q.classList.toggle('no',!yakin);
-  g.innerHTML=yakin?(tam?'✓ Doğru':'✓ Doğru · aksanlara bak: <b>'+esc(cv[0])+'</b>'):'Doğrusu: <b>'+esc(cv[0])+'</b>'}
+  g.innerHTML=yakin?(tam?'✓ Doğru':'✓ Doğru · yazımı: <b>'+esc(cv[0])+'</b>'):'Doğrusu: <b>'+esc(cv[0])+'</b>'}
 function dersBloklar(body,baglam){
   body.querySelectorAll('blockquote').forEach(bq=>{if(!/^\s*Fark et/i.test(bq.firstElementChild?.textContent||''))return;
     bq.querySelectorAll('p').forEach(p=>{const m=p.innerHTML.match(/^([\s\S]*?)\nA\) ([^\n]*)\nB\) ([^\n]*)\nYanıt: ([\s\S]*)$/);if(!m)return;
@@ -4620,7 +4745,7 @@ function xKisaSorular(EX,st,sorular){
   return sorular.map((it,i)=>{const n=st.dinle?.[it.id]||0,max=xKisaDinleme(EX,it);
     return `<div class="card ak-q ak-kisa"><div class="ak-soru"><span class="ak-no">${i+1}.</span> ${mdi(it.soru||'')}</div>
      ${it.ses?`<div class="row"><button class="say" data-play="${esc(it.id)}" ${n>=max?'disabled':''} aria-label="Dinle">${I.say}</button><span class="muted small" data-dinleme-sayisi>${n} / ${max} dinleme</span></div>`:''}
-     ${it.secenekler?optsHtml(it,st.ans[it.id],false).replace(/data-opt="/g,`data-for="${esc(it.id)}" data-opt="`):`<input class="answer ak-in" data-in="${esc(it.id)}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(st.ans[it.id]||'')}" placeholder="${esc(it.ipucu||'Cevabın')}">`}
+     ${it.secenekler?optsHtml(it,st.ans[it.id],false).replace(/data-opt="/g,`data-for="${esc(it.id)}" data-opt="`):`<input class="answer ak-in" data-in="${esc(it.id)}" ${EX.tur==='sinav'?'data-yazim="yok"':Array.isArray(it.dogru)&&/[ıİğĞşŞ]/.test(it.dogru.join(' '))?'data-dil="tr"':''} autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(st.ans[it.id]||'')}" placeholder="${esc(it.ipucu||'Cevabın')}">`}
      ${EX.tur==='alistirma'&&st.ans[it.id]!=null&&st.ans[it.id]!==''&&st.chk?.[it.id]?fb(it,st.ans[it.id]):''}</div>`}).join('');
 }
 function xKisaBagla(kap,EX,sorular,guncelle){
@@ -4690,7 +4815,7 @@ function xEE(EX,st,b){const sinav=EX.tur==='sinav',ts=b.gorevler,ti=Math.min(st.
        <div class="sv-kural"><b>Kelimeler nasıl sayılır? (TCF kuralı)</b>İki boşluk arasındaki her şey 1 kelime.
         <ul><li><span class="f">c'est-à-dire</span> → 1 · <span class="f">l'école</span> → 1</li><li><span class="f">Je ne sais pas</span> → 4</li><li>Tek başına duran ! ? : sayılmaz.</li></ul></div></div>
       <div class="sv-editor"><div class="sv-harfler" aria-label="Fransızca harfler"><span>Harf ekle:</span>${HARFLER.map(h=>`<button type="button" data-harf="${h}">${h}</button>`).join('')}</div>
-       <textarea id="akta" spellcheck="false" autocapitalize="sentences" aria-label="Metnin" placeholder="Metnini buraya yaz…">${esc(v)}</textarea>
+       <textarea id="akta" ${sinav?'data-yazim="yok"':''} spellcheck="false" autocapitalize="sentences" aria-label="Metnin" placeholder="Metnini buraya yaz…">${esc(v)}</textarea>
        <div class="sv-kelimeler" id="akgor" hidden></div>
        <div class="sv-sayac"><div class="sv-sayac-ust"><span class="n" id="akn">0</span><span>mots</span><span class="ak-chip" id="akdurum" hidden></span></div>
         ${OL?`<div class="sv-olcek" aria-hidden="true"><div class="bolge" style="left:${yz(MIN)};width:calc(${yz(MAX||OL)} - ${yz(MIN)})"></div><div class="dolu" id="akdolu"></div>${MIN?`<span class="et" style="left:${yz(MIN)}">${MIN}</span>`:''}${MAX?`<span class="et" style="left:${yz(MAX)}">${MAX}</span>`:''}</div>`:''}
@@ -5426,7 +5551,7 @@ async function iHata(){
     const form=detay.querySelector('form');
     if(form)form.onsubmit=e=>{
       e.preventDefault();
-      const dogru=norm(form.elements.cevap.value)===norm(secili.dogru);
+      const dogru=loose(form.elements.cevap.value)===loose(secili.dogru);
       form.querySelector('[role="status"]').textContent=dogru?'Doğru ✓':'Bir daha dene. Doğru biçim yukarıda.';
     };
     const kart=detay.querySelector('[data-hata-kart]');
@@ -6573,7 +6698,7 @@ function rSettings(){
      <div class="muted small">Ses yolu</div><div class="seg" id="sm">${[['auto','Otomatik'],['el','Yedek'],['wa','Web Audio']].map(([k,l])=>`<button data-m="${k}" aria-pressed="${audioPref()===k}">${l}</button>`).join('')}</div><div class="muted small">Otomatikte ses gelmezse Yedek'i dene. Bu ayar sadece bu cihazda geçerli.</div></div>
    <div class="set"><label>Mikrofon ve telaffuz</label><div class="muted small">Telaffuz soruları için mikrofon izni gerekir. Düğmeye bas, izin sorulursa "İzin ver" de, sonra "bonjour" de.</div>
      <div class="row"><button class="btn grow" id="mictest">Mikrofon izni ver ve test et</button><button class="btn" id="micperm">İzinler</button></div><div class="diag" id="micdiag" hidden></div></div>
-   <p class="muted small">Aksan hatası puan kaybettirmez. Klavyede yoksa e/ = é, e\\ = è, e^ = ê, a\\ = à, c, = ç yazabilirsin.</p></div></section>
+   <p class="muted small">Düz harflerle yazman yeter: aksan ve Türkçe harf eksikliği puan kaybettirmez. Yazarken doğru yazımı altında çıkar; Tab ile ya da dokunarak alırsın (testte çıkmaz).</p></div></section>
    ${bolum("ayarBag","Bağlantı","swap")}${senkAyarHtml()}</div></section>
    ${bolum("ayarIleri","Gelişmiş","tools")}${kapiAyarHtml()}
    ${STANDALONE?`<div class="set"><label>Kayıtlarım</label><div class="muted small">Eşitleme açıkken telefon ve bilgisayar kendiliğinden aynı kalır. Yedek almak ya da elle taşımak için dışa aktar, öbür cihazda içe aktar.</div>
@@ -6938,5 +7063,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=66361bb16d').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=58d7d33b0f').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
