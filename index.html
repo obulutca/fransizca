@@ -3981,7 +3981,7 @@ window.FA7SAHNE=Object.freeze({"12": {"svg": "<svg xmlns=\"http://www.w3.org/200
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='225d38da91';
+const AKV='49fd50c57b';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){yazmaHatasi(e);return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -5284,7 +5284,7 @@ function kartlariCalis(cs,bolumIsi='ders:'+AD.dosya){
   if(!cs.length)return toast('Bu bölümün kartı yok',true);
   const s=kayitliTur('sb'),onceki=s?.kind==='practice'&&s.bolumIsi===bolumIsi?new Set(s.q.map(k=>k.id)):null;
   if(onceki?.size===cs.length&&cs.every(c=>onceki.has(c.id)))return kartOturumunaDon(s);
-  const yeni=cs.filter(c=>!P.c[c.id]),eski=cs.filter(c=>P.c[c.id]),q=[...yeni.map(c=>({id:c.id,m:'card',isNew:true})),...eski.map(c=>({id:c.id,m:pickMode(c)}))];
+  const yeni=cs.filter(c=>!P.c[c.id]),eski=cs.filter(c=>P.c[c.id]),q=[...yeni.map(c=>({id:c.id,m:'card',isNew:true})),...uretimSinirla(eski.map(c=>({id:c.id,m:pickMode(c)})))];
   return startSession('practice',q,{bolumIsi});
 }
 function bgAc(it,secim){const a=it.ac||'';let m;const ts=kartEtiket(a);
@@ -6666,11 +6666,19 @@ function dueList(){const e=endOfToday();return pool().filter(c=>{const r=P.c[c.i
 function yeniHazir(){const kap=typeof kapaliEtiketler==='function'?kapaliEtiketler():null,asc=P.set.order==='asc';
   return pool().filter(c=>!P.c[c.id]&&!(kap&&c.u===kap.u&&kap.t.has(c.tag))).sort((a,b)=>(asc?a.u-b.u:b.u-a.u)||a.ord-b.ord)}
 function newList(){return yeniHazir().slice(0,newLeft())}
-// Yazdıran sorular çevirmekten yavaş: turda en çok URETIM_TAVAN tane, tur da 60 değil 45 kart. Süre aynı kalsın, tekrar yığını büyümesin.
-const TUR_KART=45,URETIM_TAVAN=18;
-function buildDaily(secim){const due=secim==='yeni'?[]:dueList(),nw=secim==='tekrar'?[]:newList().slice(0,25);const q=[];let ni=0,ur=0;
-  due.slice(0,TUR_KART).forEach((c,i)=>{let m=pickMode(c);if(URETIM.includes(m)&&++ur>URETIM_TAVAN)m=pickMode(c,{only:['card','mcfr','mctr','mcau','speak']});q.push({id:c.id,m});if(i%3===2&&ni<nw.length)q.push({id:nw[ni++].id,m:'card',isNew:true})});
-  while(ni<nw.length)q.push({id:nw[ni++].id,m:'card',isNew:true});return q}
+// Yazdıran soru sayısı başarıya göre artar (19 Aralık 2026, Osman: kademeli): 45 kartlık turda 10'dan başlar; son 40 yazılı cevabın %40'ı doğruysa
+// artmaya başlar, %70'te 18 olur, düşerse yine azalır. Aynı soru yanlıştan sonra bir saat içinde yeniden gelirse (ikinci şans) sayılmaz.
+const TUR_KART=45,URETIM_ILK=10,URETIM_TAVAN=18;
+function uretimSayisi(){const son={},r=[];for(const l of P.log||[]){if(!URETIM.includes(l.m))continue;const k=l.id+' '+l.m,o=son[k];son[k]=l;if(o&&o.r==='no'&&l.t-o.t<36e5)continue;r.push(l.r!=='no')}
+  const s=r.slice(-40);if(s.length<20)return URETIM_ILK;
+  return Math.max(URETIM_ILK,Math.min(URETIM_TAVAN,Math.round(URETIM_ILK+(s.filter(Boolean).length/s.length-.4)/.3*(URETIM_TAVAN-URETIM_ILK))))}
+// Fazla yazılı soruyu tanıma ya da söylemeye çevirir; kalanlar tura dağılır. n yoksa sınır turun boyuyla orantılı.
+function uretimSinirla(q,n){n=n??Math.max(2,Math.round(q.length*uretimSayisi()/TUR_KART));
+  shuffle(q.filter(x=>URETIM.includes(x.m))).slice(n).forEach(x=>{x.m=pickMode(byId[x.id],{only:['card','mcfr','mctr','mcau','speak']})});return q}
+function buildDaily(secim){const due=secim==='yeni'?[]:dueList(),nw=secim==='tekrar'?[]:newList().slice(0,25);const q=[],yazili=uretimSayisi();let ni=0;
+  // az yazılı soru = daha hızlı tur: yerine birkaç kart fazla gelir
+  due.slice(0,TUR_KART+URETIM_TAVAN-yazili).forEach((c,i)=>{q.push({id:c.id,m:pickMode(c)});if(i%3===2&&ni<nw.length)q.push({id:nw[ni++].id,m:'card',isNew:true})});
+  while(ni<nw.length)q.push({id:nw[ni++].id,m:'card',isNew:true});return uretimSinirla(q,yazili)}
 // Günlük oturum yarımken telaffuz / serbest / test başlarsa günlük oturum P.sd'de saklanır; Bugün'den ya da "devam et"ten geri gelir
 const sessCanli=s=>!!(s&&s.q&&s.i<s.q.length&&!(s.kind==='daily'&&s.day!==dayKey(Date.now())));
 // Ayrı turları değiştirirken günlük, telaffuz ve bölüm sırasını koru.
@@ -6720,7 +6728,7 @@ function rKartlar(){
   ['tekrar','yeni'].forEach(secim=>$('kart-'+secim).onclick=()=>{
     const q=buildDaily(secim);if(q.length)startSession('daily',q);
   });
-  $('kart-hata').onclick=()=>{if(hatalar.length)startSession('practice',hatalar.map(c=>({id:c.id,m:pickMode(c)})))};
+  $('kart-hata').onclick=()=>{if(hatalar.length)startSession('practice',uretimSinirla(hatalar.map(c=>({id:c.id,m:pickMode(c)}))))};
   $('kart-sec').onclick=()=>{S={view:'free'};render()};
   if(dahaYeni)$('dahayeni').onclick=()=>{
     const g=dayKey(Date.now());P.ek={day:g,n:(P.ek&&P.ek.day===g?P.ek.n:0)+15};scheduleWrite();render();
@@ -6756,7 +6764,7 @@ function rFree(){const units=[...new Set(CARDS.map(c=>c.u))].sort();const F=S.f|
   $('fw').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;F.which=b.dataset.w;upd()};
   $('fn').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;F.n=+b.dataset.n;upd()};
   $('fgo').onclick=()=>{const {cs,mode}=list();const pick=shuffle(cs).slice(0,F.n);
-    if(pick.length)startSession('practice',pick.map(c=>({id:c.id,m:mode?pickMode(c,{only:mode.filter(m=>eligible(c,m))}):(P.c[c.id]?pickMode(c):'card')})),{cfg:JSON.parse(JSON.stringify(F)),isId:S.isId})}}
+    if(pick.length)startSession('practice',mode?pick.map(c=>({id:c.id,m:pickMode(c,{only:mode.filter(m=>eligible(c,m))})})):uretimSinirla(pick.map(c=>({id:c.id,m:P.c[c.id]?pickMode(c):'card'}))),{cfg:JSON.parse(JSON.stringify(F)),isId:S.isId})}}
 function rTestPick(){const units=[...new Set(CARDS.map(c=>c.u))].sort();
   $('screen').innerHTML=`<div class="top"><button class="icon" id="bk" aria-label="Geri">${I.back}</button><h1 class="grow">Kendini sına</h1></div>
    <p class="muted">Bir ünite seç. 20 soru gelir; kart çevirme yok, hepsini sen cevaplarsın. Cevapların tekrar planına da işlenir.</p>
@@ -6948,7 +6956,7 @@ function rKart(s,it,c){
   if(!arka&&P.set.auto&&!S.played){S.played=true;
     if(!yapi)setTimeout(()=>{if(cur_()===s&&s.q[s.i]===it&&$('kartOturumu'))sayCard(c.fr)},200)}
 }
-function fbBlock(c,ok,res,best,user){return `<div class="fb ${res==='ok'?'ok':res==='near'?'near':'no'}"><b>${res==='ok'?'Doğru':res==='near'?'Doğru · aksan farkı puan kaybettirmez':'Doğrusu'}</b><div class="row"><div class="fr-a grow">${esc(best)}</div><button class="say sm" data-say="${esc(best)}" aria-label="Dinle">${I.say}</button></div>${res!=='ok'&&user?`<div class="you">Sen: ${diffYou(user,best)}</div>`:''}${c.tr?`<div class="you">${esc(c.tr)}${c.en?' · '+esc(c.en):''}</div>`:''}</div>`}
+function fbBlock(c,ok,res,best,user){const s=cur_(),it=s&&s.q[s.i],yine=res==='no'&&it&&URETIM.includes(it.m)&&!it.tekrar&&!it.pekis&&s.kind!=='test';return `<div class="fb ${res==='ok'?'ok':res==='near'?'near':'no'}"><b>${res==='ok'?'Doğru':res==='near'?'Doğru · aksan farkı puan kaybettirmez':'Doğrusu'}</b><div class="row"><div class="fr-a grow">${esc(best)}</div><button class="say sm" data-say="${esc(best)}" aria-label="Dinle">${I.say}</button></div>${res!=='ok'&&user?`<div class="you">Sen: ${diffYou(user,best)}</div>`:''}${c.tr?`<div class="you">${esc(c.tr)}${c.en?' · '+esc(c.en):''}</div>`:''}${yine?'<div class="you">Bak, aklında tut: birazdan bir kez daha gelecek.</div>':''}</div>`}
 function rSession(){
   const s=cur_();if(!s||s.i>=s.q.length){S={view:'home'};return render()}
   const it=s.q[s.i],c=byId[it.id];if(!c){s.i++;return rSession()}
@@ -7218,5 +7226,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=225d38da91').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=49fd50c57b').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
