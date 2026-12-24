@@ -1,0 +1,1748 @@
+{
+ "surum": 1,
+ "isler": [
+  {
+   "id": "u13-h1",
+   "u": 13,
+   "tur": "hikaye",
+   "ad": "Deux colis",
+   "tr": "İki paket",
+   "seri": "Le colis de trop",
+   "no": 1,
+   "toplam": 6,
+   "once": "Camille Toronto'da, Queen Sokağı'nın doğusunda oturuyor. İnternetten bir mont sipariş etti.",
+   "tahmin": {
+    "s": "Kapısının önünde iki paket var, ama o tek şey sipariş etti. Sence ne oldu?",
+    "o": [
+     "Mağaza hediye gönderdi",
+     "Kurye adresi karıştırdı",
+     "Komşusu bıraktı"
+    ]
+   },
+   "metin": [
+    {
+     "fr": "Mardi soir, je rentre du travail. Il fait froid et je suis fatiguée. Devant ma porte, il y a deux [[colis|paket]]. Bizarre : j'ai [[commandé|sipariş ettim]] un seul manteau.",
+     "tr": "Salı akşamı işten dönüyorum. Hava soğuk ve yorgunum. Kapımın önünde iki paket var. Tuhaf: tek bir mont sipariş ettim."
+    },
+    {
+     "fr": "Je prends les deux colis et je les pose sur la table de la cuisine. Le premier est grand, mais [[léger|hafif]]. Le deuxième est petit, mais très [[lourd|ağır]]. Je les regarde, mais je ne les ouvre pas tout de suite.",
+     "tr": "İki paketi alıp mutfak masasına koyuyorum. Birincisi büyük ama hafif. İkincisi küçük ama çok ağır. Onlara bakıyorum, ama hemen açmıyorum."
+    },
+    {
+     "fr": "D'abord, je cherche mon nom. Sur le grand colis, je le trouve : « Camille Roy, appartement 12 ». Je l'ouvre. C'est mon manteau ! Je l'[[essaie|deniyorum]] devant le miroir. Il est bleu, chaud et très beau.",
+     "tr": "Önce adımı arıyorum. Büyük pakette buluyorum: « Camille Roy, daire 12 ». Onu açıyorum. Montum! Aynanın önünde deniyorum. Mavi, sıcak tutuyor ve çok güzel.",
+     "v": [
+      "siwis"
+     ]
+    },
+    {
+     "fr": "Ensuite, je regarde le petit colis. L'[[étiquette|etiket]] est [[mouillée|ıslak]] et je la lis avec difficulté. Appartement 12, comme chez moi. Mais le nom, ce n'est pas Roy. C'est Roussel.",
+     "tr": "Sonra küçük pakete bakıyorum. Etiketi ıslak, zorla okuyorum. Daire 12, benimki gibi. Ama soyadı Roy değil. Roussel."
+    },
+    {
+     "fr": "Je connais les gens de l'immeuble, mais je ne connais pas de Roussel. Il est vingt heures, le magasin est fermé. Je mets le colis à côté de la porte. Et là, j'entends un [[bruit|ses, gürültü]]. Dans la boîte, quelque chose [[bouge|kımıldıyor]]…",
+     "tr": "Binadakileri tanıyorum, ama Roussel diye birini tanımıyorum. Saat yirmi, mağaza kapalı. Paketi kapının yanına koyuyorum. Ve o anda bir ses duyuyorum. Kutunun içinde bir şey kımıldıyor…"
+    }
+   ],
+   "sorular": [
+    {
+     "t": "secme",
+     "s": "Qu'est-ce que Camille a commandé ?",
+     "o": [
+      "Un manteau",
+      "Deux manteaux",
+      "Un miroir"
+     ],
+     "d": 0,
+     "a": "« J'ai commandé un seul manteau. » Un seul = yalnız bir tane."
+    },
+    {
+     "t": "dy",
+     "s": "Le petit colis est léger.",
+     "d": false,
+     "a": "Küçük olan ağır: « petit, mais très lourd »."
+    },
+    {
+     "t": "yaz",
+     "s": "Quel nom est sur le petit colis ?",
+     "k": [
+      "Roussel",
+      "C'est Roussel",
+      "Le nom Roussel"
+     ],
+     "a": "Daire numarası aynı, soyadı farklı."
+    },
+    {
+     "t": "secme",
+     "s": "« Je les pose sur la table. » *Les* neyin yerine geçiyor?",
+     "o": [
+      "Les deux colis",
+      "Les gens",
+      "Les tables"
+     ],
+     "d": 0,
+     "a": "Paketleri ikinci kez söylememek için les."
+    }
+   ],
+   "sen": {
+    "s": "Kapında böyle bir paket bulsan ilk ne yapardın? Bir ya da iki cümle yaz.",
+    "ornek": "Je regarde l'étiquette et j'appelle le magasin."
+   },
+   "yarin": "Kutuda ne kımıldıyor? Camille sabah mağazayı arıyor."
+  },
+  {
+   "id": "u13-h2",
+   "u": 13,
+   "tur": "hikaye",
+   "ad": "Ne l'ouvrez pas !",
+   "tr": "Onu açmayın!",
+   "seri": "Le colis de trop",
+   "no": 2,
+   "toplam": 6,
+   "once": "Camille'in kapısına Roussel adına ikinci bir paket geldi. Paketin içinde bir şey kımıldıyor.",
+   "tahmin": {
+    "s": "Mağaza Camille'e sence ne diyecek?",
+    "o": [
+     "Paketi açın",
+     "Paketi çöpe atın",
+     "Paketi açmayın, saklayın"
+    ]
+   },
+   "metin": [
+    {
+     "fr": "Je n'ouvre pas le colis. Il n'est pas à moi, et je ne veux pas avoir de problème. Mais je l'écoute. Bip… bip… Puis, plus rien.",
+     "tr": "Paketi açmıyorum. Benim değil ve başım derde girsin istemiyorum. Ama onu dinliyorum. Bip… bip… Sonra ses kesiliyor."
+    },
+    {
+     "fr": "Le lendemain matin, à huit heures et demie, j'appelle le [[service à la clientèle|müşteri hizmetleri]]. J'attends vingt minutes. Enfin, une femme répond : « Bonjour, ici Sylvie. Comment est-ce que je peux vous aider ? »",
+     "tr": "Ertesi sabah sekiz buçukta müşteri hizmetlerini arıyorum. Yirmi dakika bekliyorum. Sonunda bir kadın cevap veriyor: « Merhaba, ben Sylvie. Size nasıl yardımcı olabilirim? »",
+     "v": [
+      "jessica"
+     ]
+    },
+    {
+     "fr": "« Bonjour, madame. J'ai reçu deux colis, mais j'ai commandé un seul manteau. Le deuxième n'est pas à moi. » « Vous avez le [[numéro de commande|sipariş numarası]] ? » « Oui, je l'ai. Un instant… C'est le trente, soixante-deux, quatre-vingts. »",
+     "tr": "« Merhaba hanımefendi. İki paket aldım, ama tek bir mont sipariş ettim. İkincisi benim değil. » « Sipariş numarası yanınızda mı? » « Evet, var. Bir dakika… 30 62 80. »",
+     "v": [
+      "siwis",
+      "jessica",
+      "siwis"
+     ]
+    },
+    {
+     "fr": "« Merci. Je le vois. C'est une erreur de [[livraison|teslimat]]. Ne l'ouvrez pas, s'il vous plaît. Vous pouvez le [[rapporter|geri getirmek]] au magasin ou le garder chez vous. Le [[livreur|kurye]] peut le [[reprendre|geri almak]] lundi. »",
+     "tr": "« Teşekkürler. Görüyorum. Bir teslimat hatası. Lütfen açmayın. Mağazaya geri getirebilirsiniz ya da evinizde tutabilirsiniz. Kurye pazartesi geri alabilir. »",
+     "v": [
+      "jessica"
+     ]
+    },
+    {
+     "fr": "« Et la personne ? Elle l'attend, non ? » Sylvie cherche dans l'ordinateur. « Oui. C'est un cadeau d'anniversaire. La fête est samedi, à quatorze heures. » Nous sommes mercredi. Lundi, c'est trop tard !",
+     "tr": "« Ya o kişi? Onu bekliyordur, değil mi? » Sylvie bilgisayarda arıyor. « Evet. Bir doğum günü hediyesi. Parti cumartesi, saat on dörtte. » Bugün çarşamba. Pazartesi çok geç!",
+     "v": [
+      "siwis",
+      "jessica"
+     ]
+    }
+   ],
+   "sorular": [
+    {
+     "t": "secme",
+     "s": "À quelle heure est-ce que Camille appelle ?",
+     "o": [
+      "À 8 h",
+      "À 8 h 30",
+      "À 20 h"
+     ],
+     "d": 1,
+     "a": "« À huit heures et demie » = 8.30."
+    },
+    {
+     "t": "dy",
+     "s": "Sylvie dit : « Ouvrez le colis. »",
+     "d": false,
+     "a": "« Ne l'ouvrez pas » = onu açmayın. Olumsuz emirde l' fiilden önce."
+    },
+    {
+     "t": "yaz",
+     "s": "La fête est quel jour ?",
+     "k": [
+      "samedi",
+      "la fête est samedi",
+      "c'est samedi",
+      "elle est samedi"
+     ],
+     "a": "Kurye pazartesi, parti cumartesi: iki günü karıştırma."
+    },
+    {
+     "t": "secme",
+     "s": "Pourquoi est-ce que lundi est trop tard ?",
+     "o": [
+      "Le magasin est fermé lundi",
+      "La fête est avant lundi",
+      "Camille travaille lundi"
+     ],
+     "d": 1,
+     "a": "Parti cumartesi, yani pazartesiden önce."
+    }
+   ],
+   "sen": {
+    "s": "Camille'in yerinde olsan pazartesiyi bekler miydin? Neden? Kısa yaz.",
+    "ornek": "Non, je ne l'attends pas, parce que la fête est samedi."
+   },
+   "yarin": "Mağaza adresi vermiyor. Camille etikete yeniden bakıyor."
+  },
+  {
+   "id": "u13-h3",
+   "u": 13,
+   "tur": "hikaye",
+   "ad": "Est ou Ouest ?",
+   "tr": "Doğu mu, batı mı?",
+   "seri": "Le colis de trop",
+   "no": 3,
+   "toplam": 6,
+   "once": "Paket bir doğum günü hediyesi. Parti cumartesi 14.00'te, kurye ise pazartesi geliyor. Camille paketi kendisi götürmek istiyor.",
+   "tahmin": {
+    "s": "Camille doğru adresi sence nasıl bulacak?",
+    "o": [
+     "Etiketten",
+     "Sylvie'den",
+     "Komşusundan"
+    ]
+   },
+   "metin": [
+    {
+     "fr": "Je demande l'adresse, mais Sylvie ne la donne pas. C'est normal, c'est [[confidentiel|gizli]]. Alors je reprends le colis et je regarde l'étiquette encore une fois.",
+     "tr": "Adresi soruyorum, ama Sylvie vermiyor. Normal, gizli bilgi. Ben de paketi yeniden alıp etikete bir kez daha bakıyorum."
+    },
+    {
+     "fr": "Moi, j'habite au 250, rue Queen Est, appartement 12. Sur l'étiquette, je lis : 250, rue Queen, O… La pluie a [[effacé|silmiş]] le reste. O… comme Ouest ! Le livreur a [[confondu|karıştırmış]] l'est et l'ouest.",
+     "tr": "Ben Queen Sokağı Doğu 250 numara, daire 12'de oturuyorum. Etikette okuyorum: Queen Sokağı 250, O… Gerisini yağmur silmiş. O… Ouest'in O'su! Kurye doğuyla batıyı karıştırmış."
+    },
+    {
+     "fr": "J'appelle mon amie Inès. Elle connaît bien le quartier. « La rue Queen Ouest ? Je la connais ! Mon dentiste travaille là-bas. C'est loin de chez toi : prends le tramway 501. »",
+     "tr": "Arkadaşım Inès'i arıyorum. O mahalleyi iyi biliyor. « Queen Batı mı? Biliyorum orayı! Dişçim orada çalışıyor. Sana uzak: 501 numaralı tramvaya bin. »",
+     "v": [
+      "jessica"
+     ]
+    },
+    {
+     "fr": "« Tu viens avec moi ? » « Quand ? » « Jeudi soir, à dix-huit heures ? » « Jeudi, non, je travaille. Vendredi, à dix-sept heures trente ? » « D'accord, vendredi. Je t'attends devant l'arrêt. »",
+     "tr": "« Benimle gelir misin? » « Ne zaman? » « Perşembe akşamı, on sekizde? » « Perşembe olmaz, çalışıyorum. Cuma, on yedi otuzda? » « Tamam, cuma. Seni durağın önünde bekliyorum. »",
+     "v": [
+      "siwis",
+      "jessica",
+      "siwis",
+      "jessica",
+      "siwis"
+     ]
+    },
+    {
+     "fr": "Vendredi arrive. Dans le tramway, je [[tiens|tutuyorum]] le colis sur mes [[genoux|dizler]]. Tout à coup : bip… bip… bip ! Tout le monde nous regarde. Un enfant rit. Le conducteur, lui, ne rit pas du tout.",
+     "tr": "Cuma geliyor. Tramvayda paketi dizlerimin üstünde tutuyorum. Birdenbire: bip… bip… bip! Herkes bize bakıyor. Bir çocuk gülüyor. Sürücü ise hiç gülmüyor."
+    }
+   ],
+   "sorular": [
+    {
+     "t": "secme",
+     "s": "Pourquoi est-ce que le colis est chez Camille ?",
+     "o": [
+      "Le livreur a confondu l'est et l'ouest",
+      "Le magasin a changé l'adresse",
+      "Inès l'a commandé"
+     ],
+     "d": 0,
+     "a": "Aynı numara, aynı daire; yalnız Est / Ouest farklı."
+    },
+    {
+     "t": "yaz",
+     "s": "Elles se retrouvent à quelle heure, finalement ?",
+     "k": [
+      "17 h 30",
+      "17h30",
+      "à 17 h 30",
+      "à 17h30",
+      "dix-sept heures trente",
+      "à dix-sept heures trente",
+      "17:30",
+      "vendredi à 17 h 30",
+      "vendredi à dix-sept heures trente",
+      "cinq heures et demie",
+      "à cinq heures et demie"
+     ],
+     "a": "Önce perşembe 18.00 önerildi, sonra cuma 17.30'da anlaştılar. Son söylenen geçerli."
+    },
+    {
+     "t": "dy",
+     "s": "Inès ne connaît pas la rue Queen Ouest.",
+     "d": false,
+     "a": "« Je la connais ! » La = la rue."
+    },
+    {
+     "t": "secme",
+     "s": "« Sylvie ne la donne pas. » *La* neyin yerine geçiyor?",
+     "o": [
+      "La fête",
+      "L'adresse",
+      "La pluie"
+     ],
+     "d": 1,
+     "a": "Adresse dişil, o yüzden la."
+    }
+   ],
+   "sen": {
+    "s": "Tramvayda paket öterken sürücüye ne derdin?",
+    "ornek": "Excusez-moi, monsieur. C'est un cadeau, je ne le connais pas !"
+   },
+   "yarin": "Sürücü tramvayı durduruyor ve onlara doğru yürüyor."
+  },
+  {
+   "id": "u13-h4",
+   "u": 13,
+   "tur": "hikaye",
+   "ad": "Au 250, rue Queen Ouest",
+   "tr": "Queen Batı 250 numara",
+   "seri": "Le colis de trop",
+   "no": 4,
+   "toplam": 6,
+   "once": "Camille ve Inès cuma akşamı paketi doğru adrese götürüyor. Tramvayda paket ötmeye başladı.",
+   "tahmin": {
+    "s": "Doğru adreste sence kimi bulacaklar?",
+    "o": [
+     "Monsieur Roussel'i",
+     "Başka birini",
+     "Kimseyi"
+    ]
+   },
+   "metin": [
+    {
+     "fr": "Le tramway s'arrête. Le conducteur vient nous voir. « Madame, qu'est-ce qu'il y a dans votre boîte ? » « Je ne sais pas, monsieur. Elle n'est pas à moi. » Mauvaise réponse !",
+     "tr": "Tramvay duruyor. Sürücü yanımıza geliyor. « Hanımefendi, kutunuzda ne var? » « Bilmiyorum beyefendi. Benim değil. » Kötü cevap!",
+     "v": [
+      "tom",
+      "siwis"
+     ]
+    },
+    {
+     "fr": "Inès explique tout : l'erreur de livraison, l'étiquette, l'anniversaire. Le conducteur l'écoute, puis il [[sourit|gülümsüyor]]. « Bon. Vous descendez au prochain arrêt, c'est juste en face. Et ne la [[secouez|sallayın]] pas ! »",
+     "tr": "Inès her şeyi anlatıyor: teslimat hatası, etiket, doğum günü. Sürücü onu dinliyor, sonra gülümsüyor. « Peki. Bir sonraki durakta inin, tam karşısı. Ve onu sallamayın! »",
+     "v": [
+      "tom"
+     ]
+    },
+    {
+     "fr": "Au 250, rue Queen Ouest, il n'y a pas d'appartement. C'est un magasin de [[jouets|oyuncak]] ! Une dame ferme la porte. « Attendez ! » Je montre l'étiquette à la dame.",
+     "tr": "Queen Batı 250 numarada daire yok. Orası bir oyuncakçı! Bir hanım kapıyı kapatıyor. « Bekleyin! » Etiketi ona gösteriyorum.",
+     "v": [
+      "siwis"
+     ]
+    },
+    {
+     "fr": "Elle la lit, puis elle rit. « Ah, Roussel ! Je le connais bien. C'est mon [[ancien|eski]] [[patron|patron]]. Il habitait au-dessus du magasin, à l'appartement 12. Il a [[déménagé|taşındı]] en septembre. »",
+     "tr": "Etiketi okuyor, sonra gülüyor. « Ah, Roussel! Onu iyi tanırım. Eski patronum. Mağazanın üstünde, 12 numaralı dairede otururdu. Eylülde taşındı. »",
+     "v": [
+      "jessica"
+     ]
+    },
+    {
+     "fr": "« Vous avez sa nouvelle adresse ? » « Non, je ne l'ai pas. Mais j'ai son numéro de téléphone quelque part. Je le cherche ce soir et je vous appelle demain matin. » Demain matin… c'est samedi, le jour de la fête.",
+     "tr": "« Yeni adresi var mı sizde? » « Hayır, yok. Ama telefon numarası bir yerde olacak. Bu akşam arayıp bulurum, yarın sabah sizi ararım. » Yarın sabah… cumartesi, partinin günü.",
+     "v": [
+      "siwis",
+      "jessica"
+     ]
+    }
+   ],
+   "sorular": [
+    {
+     "t": "secme",
+     "s": "Qu'est-ce qu'il y a au 250, rue Queen Ouest ?",
+     "o": [
+      "Une école",
+      "Un magasin de jouets",
+      "Un restaurant"
+     ],
+     "d": 1,
+     "a": "« C'est un magasin de jouets ! »"
+    },
+    {
+     "t": "dy",
+     "s": "Monsieur Roussel habite toujours au-dessus du magasin.",
+     "d": false,
+     "a": "« Il habitait » (eskiden) ve « il a déménagé en septembre »."
+    },
+    {
+     "t": "yaz",
+     "s": "La dame appelle Camille quand ?",
+     "k": [
+      "demain matin",
+      "samedi matin",
+      "samedi",
+      "demain",
+      "le matin",
+      "elle appelle demain matin"
+     ],
+     "a": "Numarayı bu akşam arıyor, telefonu yarın sabah açacak."
+    },
+    {
+     "t": "secme",
+     "s": "« Je ne l'ai pas. » Elle n'a pas quoi ?",
+     "o": [
+      "Le numéro de téléphone",
+      "La nouvelle adresse",
+      "Le colis"
+     ],
+     "d": 1,
+     "a": "Soru adres içindi. Telefon numarası var: « je le cherche ce soir »."
+    }
+   ],
+   "sen": {
+    "s": "Sence kutuda ne var? Bir cümleyle tahmin et.",
+    "ornek": "À mon avis, c'est un jouet, parce qu'il fait bip."
+   },
+   "yarin": "Cumartesi sabahı telefon bir türlü çalmıyor."
+  },
+  {
+   "id": "u13-h5",
+   "u": 13,
+   "tur": "hikaye",
+   "ad": "Le chapeau rouge",
+   "tr": "Kırmızı şapka",
+   "seri": "Le colis de trop",
+   "no": 5,
+   "toplam": 6,
+   "once": "Oyuncakçıdaki hanım Monsieur Roussel'i tanıyor. Numarasını bulup cumartesi sabahı arayacak. Parti 14.00'te.",
+   "tahmin": {
+    "s": "Paket partiye sence yetişecek mi?",
+    "o": [
+     "Evet, rahat rahat",
+     "Son dakikada",
+     "Hayır"
+    ]
+   },
+   "metin": [
+    {
+     "fr": "Samedi, neuf heures : rien. Dix heures : rien. Je regarde mon téléphone toutes les cinq minutes. À onze heures, il [[sonne|çalıyor]] enfin. Je le prends tout de suite.",
+     "tr": "Cumartesi, dokuz: hiçbir şey. On: hiçbir şey. Beş dakikada bir telefonuma bakıyorum. On birde sonunda çalıyor. Hemen açıyorum."
+    },
+    {
+     "fr": "« Bonjour, ici Paul Roussel. Vous avez mon colis ? » « Oui, je l'ai ! Je le garde depuis mardi. » « Merci, merci ! C'est pour ma [[petite-fille|kız torun]], Rose. Elle a six ans aujourd'hui. »",
+     "tr": "« Merhaba, ben Paul Roussel. Paketim sizde mi? » « Evet, bende! Salıdan beri saklıyorum. » « Teşekkürler, teşekkürler! Torunum Rose için. Bugün altı yaşına giriyor. »",
+     "v": [
+      "pierre",
+      "siwis",
+      "pierre"
+     ]
+    },
+    {
+     "fr": "« Maintenant, j'habite à Hamilton. Mon train arrive à la gare Union à treize heures dix. Non, attendez, je le vérifie… Il a du [[retard|gecikme]]. Treize heures quarante ! » Je note : treize heures quarante, devant la grande [[horloge|saat (duvar, meydan)]].",
+     "tr": "« Artık Hamilton'da oturuyorum. Trenim Union garına on üç onda varıyor. Yok, bekleyin, kontrol edeyim… Rötar var. On üç kırk! » Not alıyorum: on üç kırk, büyük saatin önünde.",
+     "v": [
+      "pierre"
+     ]
+    },
+    {
+     "fr": "« Comment est-ce que je vous [[reconnais|tanırım]] ? » « J'ai une [[barbe|sakal]] blanche et un chapeau rouge. » « Comme le père Noël ? » Il rit. « Oui, comme le père Noël ! »",
+     "tr": "« Sizi nasıl tanıyacağım? » « Beyaz sakalım ve kırmızı bir şapkam var. » « Noel Baba gibi mi? » Gülüyor. « Evet, Noel Baba gibi! »",
+     "v": [
+      "siwis",
+      "pierre",
+      "siwis",
+      "pierre"
+     ]
+    },
+    {
+     "fr": "À treize heures cinquante, Inès et moi, nous sommes devant l'horloge avec le colis. Je cherche le chapeau rouge, mais je ne le vois pas. Quatorze heures. Toujours personne. Et soudain, la boîte recommence : bip… bip… bip…",
+     "tr": "On üç ellide Inès'le ikimiz paketle saatin önündeyiz. Kırmızı şapkayı arıyorum, ama göremiyorum. On dört. Hâlâ kimse yok. Ve birden kutu yeniden başlıyor: bip… bip… bip…"
+    }
+   ],
+   "sorular": [
+    {
+     "t": "yaz",
+     "s": "Le train arrive à quelle heure, finalement ?",
+     "k": [
+      "13 h 40",
+      "13h40",
+      "à 13 h 40",
+      "à 13h40",
+      "13:40",
+      "treize heures quarante",
+      "à treize heures quarante",
+      "à 1 h 40"
+     ],
+     "a": "Önce 13.10 dedi, sonra düzeltti: 13.40. « Non, attendez » duyunca yeni saati bekle."
+    },
+    {
+     "t": "secme",
+     "s": "Pour qui est le cadeau ?",
+     "o": [
+      "Pour la fille de Camille",
+      "Pour la petite-fille de monsieur Roussel",
+      "Pour la dame du magasin"
+     ],
+     "d": 1,
+     "a": "Petite-fille = kız torun (küçük kız değil)."
+    },
+    {
+     "t": "dy",
+     "s": "Camille voit le chapeau rouge à 13 h 50.",
+     "d": false,
+     "a": "« Je ne le vois pas. »"
+    },
+    {
+     "t": "secme",
+     "s": "Camille garde le colis depuis quand ?",
+     "o": [
+      "Depuis mardi",
+      "Depuis vendredi",
+      "Depuis samedi"
+     ],
+     "d": 0,
+     "a": "Hâlâ sakladığı için depuis."
+    }
+   ],
+   "sen": {
+    "s": "Biri seni garda tanıyacak. Kendini iki cümleyle tarif et.",
+    "ornek": "J'ai les cheveux bruns et je porte un manteau bleu."
+   },
+   "yarin": "Kutu ötüyor, saat on dört. Kırmızı şapka nerede?"
+  },
+  {
+   "id": "u13-h6",
+   "u": 13,
+   "tur": "hikaye",
+   "ad": "Je le garde !",
+   "tr": "Bende kalsın!",
+   "seri": "Le colis de trop",
+   "no": 6,
+   "toplam": 6,
+   "once": "Camille ve Inès Union garında, saatin önünde. Saat 14.00, kırmızı şapkalı adam yok ve kutu ötüyor.",
+   "tahmin": {
+    "s": "Monsieur Roussel sence neden görünmüyor?",
+    "o": [
+     "Treni kaçırdı",
+     "Şapkasını kaybetti",
+     "Yanlış gara gitti"
+    ]
+   },
+   "metin": [
+    {
+     "fr": "Derrière moi, une petite voix : « Grand-papa, écoute ! C'est mon cadeau ! » Je me [[retourne|dönüyorum]]. Une petite fille avec un manteau jaune nous regarde. À côté d'elle, un homme avec une barbe blanche… et une [[casquette|kasket]] verte.",
+     "tr": "Arkamda küçük bir ses: « Dede, dinle! Bu benim hediyem! » Dönüyorum. Sarı montlu küçük bir kız bize bakıyor. Yanında beyaz sakallı bir adam… ve başında yeşil bir kasket.",
+     "v": [
+      "jessica"
+     ]
+    },
+    {
+     "fr": "« Excusez-moi, madame. J'ai perdu mon chapeau dans le train. Nous vous cherchons depuis dix minutes ! » Je donne le colis à la petite fille. Elle l'ouvre tout de suite, au milieu de la gare.",
+     "tr": "« Kusura bakmayın hanımefendi. Şapkamı trende kaybettim. Sizi on dakikadır arıyoruz! » Paketi küçük kıza veriyorum. Hemen, garın ortasında açıyor.",
+     "v": [
+      "pierre"
+     ]
+    },
+    {
+     "fr": "C'est un petit robot bleu. Il parle ! « Bon-jour, Rose. » Voilà le bruit [[mystérieux|gizemli]] : la [[pile|pil]] était déjà dedans. Rose prend le robot dans ses bras et elle ne le [[lâche|bırakıyor]] plus.",
+     "tr": "Küçük mavi bir robot. Konuşuyor! « Mer-ha-ba, Rose. » İşte gizemli ses: pil zaten içindeymiş. Rose robotu kucağına alıyor ve artık bırakmıyor.",
+     "v": [
+      "tom"
+     ]
+    },
+    {
+     "fr": "Monsieur Roussel nous [[invite|davet ediyor]] à la fête. « Nous avons un gros gâteau et pas assez d'invités. Venez ! » Nous mangeons, nous chantons, et Rose danse avec son robot.",
+     "tr": "Monsieur Roussel bizi partiye davet ediyor. « Kocaman bir pastamız var, ama yeterince misafirimiz yok. Gelin! » Yiyoruz, şarkı söylüyoruz, Rose robotuyla dans ediyor.",
+     "v": [
+      "pierre"
+     ]
+    },
+    {
+     "fr": "Lundi, je rappelle Sylvie. « Vous avez toujours le colis ? Le livreur peut le prendre aujourd'hui. » « Non, merci. Je ne l'ai plus. Mais j'ai deux nouveaux amis. » « Et votre manteau, vous le gardez ? » Je le regarde. Il y a du chocolat sur la [[manche|kol (giysi)]]. « Oui. Je le garde ! »",
+     "tr": "Pazartesi Sylvie'yi yeniden arıyorum. « Paket hâlâ sizde mi? Kurye bugün alabilir. » « Hayır, teşekkürler. Artık bende değil. Ama iki yeni arkadaşım var. » « Ya montunuz, sizde mi kalıyor? » Ona bakıyorum. Kolunda çikolata var. « Evet. Bende kalıyor! »",
+     "v": [
+      "jessica",
+      "siwis",
+      "jessica",
+      "siwis"
+     ]
+    }
+   ],
+   "sorular": [
+    {
+     "t": "secme",
+     "s": "Pourquoi est-ce que Camille ne voit pas le chapeau rouge ?",
+     "o": [
+      "Monsieur Roussel l'a perdu dans le train",
+      "Rose le porte",
+      "Il est dans la boîte"
+     ],
+     "d": 0,
+     "a": "« J'ai perdu mon chapeau dans le train. »"
+    },
+    {
+     "t": "yaz",
+     "s": "Qu'est-ce qu'il y a dans le colis ?",
+     "k": [
+      "un robot",
+      "un petit robot",
+      "un petit robot bleu",
+      "un robot bleu",
+      "il y a un robot",
+      "il y a un petit robot bleu",
+      "c'est un robot",
+      "le robot",
+      "robot"
+     ],
+     "a": "Öten şey robotmuş; pili zaten takılıymış."
+    },
+    {
+     "t": "dy",
+     "s": "Lundi, Camille a toujours le colis.",
+     "d": false,
+     "a": "« Je ne l'ai plus » = artık bende değil."
+    },
+    {
+     "t": "secme",
+     "s": "« Je le garde ! » Elle garde quoi ?",
+     "o": [
+      "Le robot",
+      "Le manteau",
+      "Le chocolat"
+     ],
+     "d": 1,
+     "a": "Soru monttu: « Et votre manteau, vous le gardez ? »"
+    }
+   ],
+   "sen": {
+    "s": "Hikâyeyi üç cümleyle özetle: ne geldi, Camille ne yaptı, sonunda ne oldu?",
+    "ornek": "Camille a reçu un colis de trop. Elle l'a gardé et elle a cherché monsieur Roussel. À la fin, Rose a eu son robot."
+   },
+   "yarin": ""
+  },
+  {
+   "id": "u13-ses1",
+   "u": 13,
+   "tur": "kulak",
+   "ad": "le, la, les",
+   "tr": "Onu mu, onları mı?",
+   "ipucu": "**le**: dudaklar yuvarlak, kısa bir *ö*. **la**: ağız açık, *a*. **les**: dudaklar yana açık, *e*. Anlamı yalnız bu küçük ses değiştirir.",
+   "ciftler": [
+    {
+     "a": "Je le prends.",
+     "b": "Je les prends.",
+     "atr": "Onu alıyorum.",
+     "btr": "Onları alıyorum."
+    },
+    {
+     "a": "Je le vois.",
+     "b": "Je la vois.",
+     "atr": "Onu görüyorum (eril).",
+     "btr": "Onu görüyorum (dişil)."
+    },
+    {
+     "a": "Je la garde.",
+     "b": "Je les garde.",
+     "atr": "Onu saklıyorum (dişil).",
+     "btr": "Onları saklıyorum."
+    },
+    {
+     "a": "Je l'ouvre.",
+     "b": "Je les ouvre.",
+     "atr": "Onu açıyorum.",
+     "btr": "Onları açıyorum. (les ile ouvre arasında z sesi)"
+    },
+    {
+     "a": "le colis",
+     "b": "les colis",
+     "atr": "paket",
+     "btr": "paketler"
+    },
+    {
+     "a": "Elle le cherche.",
+     "b": "Elle la cherche.",
+     "atr": "Onu arıyor (eril).",
+     "btr": "Onu arıyor (dişil)."
+    },
+    {
+     "a": "Tu l'as ?",
+     "b": "Tu les as ?",
+     "atr": "Sende mi? (tek)",
+     "btr": "Sende mi? (çok; z sesini dinle)"
+    }
+   ],
+   "soyle": [
+    {
+     "fr": "Je le prends.",
+     "tr": "Onu alıyorum."
+    },
+    {
+     "fr": "Je les prends.",
+     "tr": "Onları alıyorum."
+    },
+    {
+     "fr": "Je les ouvre.",
+     "tr": "Onları açıyorum."
+    }
+   ]
+  },
+  {
+   "id": "u13-ses2",
+   "u": 13,
+   "tur": "kulak",
+   "ad": "Fiyat ve saat",
+   "tr": "vingt mi, cent mı?",
+   "ipucu": "**vingt**: dudaklar yana açık, burundan *en*. **cent**: ağız açık, burundan *an*; başında *s* var. **-ze** ile bitenler (treize, seize) 11–16 arası; **-ante / -ente** ile bitenler onluk.",
+   "ciftler": [
+    {
+     "a": "vingt dollars",
+     "b": "cent dollars",
+     "atr": "20 dolar",
+     "btr": "100 dolar"
+    },
+    {
+     "a": "trente dollars",
+     "b": "treize dollars",
+     "atr": "30 dolar",
+     "btr": "13 dolar"
+    },
+    {
+     "a": "quarante dollars",
+     "b": "quatorze dollars",
+     "atr": "40 dolar",
+     "btr": "14 dolar"
+    },
+    {
+     "a": "treize heures",
+     "b": "seize heures",
+     "atr": "13.00",
+     "btr": "16.00"
+    },
+    {
+     "a": "deux heures",
+     "b": "douze heures",
+     "atr": "2.00",
+     "btr": "12.00"
+    },
+    {
+     "a": "soixante-cinq dollars",
+     "b": "soixante-quinze dollars",
+     "atr": "65 dolar",
+     "btr": "75 dolar"
+    },
+    {
+     "a": "quatre-vingts dollars",
+     "b": "quatre-vingt-dix dollars",
+     "atr": "80 dolar",
+     "btr": "90 dolar"
+    },
+    {
+     "a": "trois cents dollars",
+     "b": "treize cents dollars",
+     "atr": "300 dolar",
+     "btr": "1 300 dolar"
+    }
+   ],
+   "soyle": [
+    {
+     "fr": "Ça coûte vingt dollars.",
+     "tr": "20 dolar tutuyor."
+    },
+    {
+     "fr": "Ça coûte cent trente dollars.",
+     "tr": "130 dolar tutuyor."
+    },
+    {
+     "fr": "Je viens à treize heures trente.",
+     "tr": "13.30'da geliyorum."
+    }
+   ]
+  },
+  {
+   "id": "u13-msg1",
+   "u": 13,
+   "tur": "kur",
+   "ad": "Mağazadan sesli mesaj",
+   "tr": "İade bölümü arıyor",
+   "sahne": "Bir montu değiştirmek istedin. Mağaza telefonuna sesli mesaj bıraktı.",
+   "v": "tom",
+   "metin": "Bonjour, madame Roy, ici le service des retours. Votre nouveau manteau est arrivé au magasin. Vous pouvez le prendre jeudi à partir de dix heures. Pardon, à partir de onze heures. Apportez votre facture et une pièce d'identité. Nous le gardons jusqu'au douze janvier. Merci et à bientôt.",
+   "mtr": "Merhaba Madame Roy, iade bölümü arıyor. Yeni montunuz mağazaya geldi. Perşembe saat ondan itibaren alabilirsiniz. Pardon, on birden itibaren. Faturanızı ve bir kimlik getirin. On iki ocağa kadar saklıyoruz. Teşekkürler, görüşmek üzere.",
+   "bilgi": [
+    {
+     "ad": "Ne geldi?",
+     "k": [
+      "manteau"
+     ]
+    },
+    {
+     "ad": "Hangi gün?",
+     "k": [
+      "jeudi"
+     ]
+    },
+    {
+     "ad": "Saat kaçtan sonra?",
+     "k": [
+      "onze heures",
+      "11 h",
+      "11h",
+      "11 heures",
+      "11:00"
+     ],
+     "tuzak": "Önce on dedi, sonra düzeltti: on bir."
+    },
+    {
+     "ad": "Yanında ne getireceksin?",
+     "k": [
+      "facture"
+     ]
+    },
+    {
+     "ad": "Ne zamana kadar saklıyorlar?",
+     "k": [
+      "douze janvier",
+      "12 janvier"
+     ]
+    }
+   ],
+   "yaz": "Mesajı dinlemeyen eşine Fransızca yaz: ne geldi, ne zaman alabilirsin, ne götüreceksin?"
+  },
+  {
+   "id": "u13-msg2",
+   "u": 13,
+   "tur": "kur",
+   "ad": "Inès'ten sesli mesaj",
+   "tr": "Botlar ve buluşma",
+   "sahne": "Arkadaşın Inès alışverişte. Sana bir mesaj bıraktı.",
+   "v": "jessica",
+   "metin": "Salut, c'est Inès ! J'ai trouvé les bottes noires, mais je ne les achète pas. Elles sont trop chères : cent quatre-vingts dollars ! Dans l'autre magasin, elles coûtent cent vingt. On se retrouve samedi ? Pas à quatorze heures, finalement : à quinze heures trente, devant le Centre Eaton. Rappelle-moi ce soir.",
+   "mtr": "Selam, ben Inès! Siyah botları buldum, ama almıyorum. Fazla pahalı: 180 dolar! Öbür mağazada 120. Cumartesi buluşalım mı? Saat 14.00 değil artık: 15.30'da, Eaton Centre'ın önünde. Bu akşam beni ara.",
+   "bilgi": [
+    {
+     "ad": "Botları neden almıyor?",
+     "k": [
+      "trop cher",
+      "trop cheres",
+      "trop chere",
+      "180",
+      "cent quatre-vingt",
+      "cent quatre vingt"
+     ]
+    },
+    {
+     "ad": "Öbür mağazada kaç para?",
+     "k": [
+      "120",
+      "cent vingt"
+     ],
+     "tuzak": "180 burada, 120 öbür mağazada."
+    },
+    {
+     "ad": "Hangi gün buluşuyorsunuz?",
+     "k": [
+      "samedi"
+     ]
+    },
+    {
+     "ad": "Saat kaçta?",
+     "k": [
+      "15 h 30",
+      "15h30",
+      "15 heures 30",
+      "15:30",
+      "quinze heures trente",
+      "trois heures et demie"
+     ],
+     "tuzak": "14.00 iptal; son söylenen 15.30."
+    },
+    {
+     "ad": "Nerede?",
+     "k": [
+      "eaton"
+     ]
+    }
+   ],
+   "yaz": "Inès'in mesajını kendi cümlelerinle Fransızca yaz: botlar, fiyat, buluşma."
+  },
+  {
+   "id": "u13-anlat",
+   "u": 13,
+   "tur": "anlat",
+   "ad": "Bir alışveriş, bir sorun",
+   "tr": "120, 90, 60 saniye",
+   "sureler": [
+    120,
+    90,
+    60
+   ],
+   "konu": "Satın aldığın bir şeyde sorun çıktı. Olayı baştan sona anlat. Gerçek olabilir, uydurabilirsin de.",
+   "noktalar": [
+    "Ne aldın, nereden, ne zaman?",
+    "Sorun neydi?",
+    "Ne yaptın? (aradın, geri götürdün, değiştirdin)",
+    "Sonunda ne oldu? Ne hissettin?"
+   ],
+   "kelimeler": [
+    "d'abord",
+    "ensuite",
+    "mais",
+    "alors",
+    "finalement",
+    "je l'ai rapporté",
+    "la facture",
+    "échanger"
+   ],
+   "ipuclari": [
+    {
+     "ad": "İkinci turda bunu düzelt: zaman",
+     "m": "Olmuş bitmiş işler passé composé ile. Git- ve gel- fiillerinde *je suis allée, je suis revenue*.",
+     "ornek": [
+      {
+       "fr": "Samedi, je suis allée au magasin.",
+       "tr": "Cumartesi mağazaya gittim."
+      },
+      {
+       "fr": "J'ai acheté un pull, mais il était trop petit.",
+       "tr": "Bir kazak aldım, ama fazla küçüktü."
+      }
+     ]
+    },
+    {
+     "ad": "Üçüncü turda bunu ekle: bağla",
+     "m": "Cümleleri tek tek bırakma: *d'abord… ensuite… finalement…* Aynı ismi yineleme, *le / la / les* kullan.",
+     "ornek": [
+      {
+       "fr": "Ensuite, je l'ai rapporté au magasin.",
+       "tr": "Sonra onu mağazaya geri götürdüm."
+      },
+      {
+       "fr": "Finalement, j'ai trouvé la bonne taille.",
+       "tr": "Sonunda doğru bedeni buldum."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u13-ses",
+   "u": 13,
+   "tur": "kayit",
+   "ad": "Bir dakikada: montu geri veriyorum",
+   "sure": 60,
+   "konu": "Bir mağazadasın. Geçen hafta aldığın montu geri vermek ya da değiştirmek istiyorsun. Görevliye durumu anlat, ne istediğini söyle ve en az iki soru sor.",
+   "ilk": "Hazırlanma, sözlüğe bakma. Bildiğin kadarını söyle; bu kayıt yalnız başlangıç noktan.",
+   "son": "Aynı görev, bir hafta sonra. Önce kaydet, sonra ikisini art arda dinle."
+  },
+  {
+   "id": "u13-ogret",
+   "u": 13,
+   "tur": "ogret",
+   "ad": "Osman'a öğret: onu, onları",
+   "dk": 5,
+   "konu": "Osman'a **Türkçe** anlat: Fransızcada *onu* ve *onları* nasıl denir, cümlede nereye konur? Üç örnek ver.",
+   "liste": [
+    "*le, la, l', les*: hangisi ne zaman",
+    "Yeri: fiilden **önce** (*je le prends*)",
+    "Olumsuzda yeri: *je **ne le** prends **pas***"
+   ],
+   "sorular": [
+    {
+     "s": "Osman sorar: \"Paketleri açıyorum\" yerine \"onları açıyorum\" nasıl denir?",
+     "c": "Je les ouvre."
+    },
+    {
+     "s": "Osman sorar: \"Adresi bilmiyorum\" yerine \"onu bilmiyorum\"? (connaître)",
+     "c": "Je ne la connais pas."
+    }
+   ]
+  },
+  {
+   "id": "u13-k1",
+   "u": 13,
+   "tur": "kelime",
+   "ad": "Paket geldi",
+   "tr": "Hikâyeden 8 kelime",
+   "kelimeler": [
+    {
+     "w": "un colis",
+     "o": "öⁿ koli",
+     "tr": "paket, koli",
+     "c": "Devant ma porte, il y a deux [[colis]].",
+     "ctr": "Kapımın önünde iki paket var.",
+     "y": "Je vais chercher mon [[colis]] à la poste.",
+     "ytr": "Postaneye paketimi almaya gidiyorum.",
+     "k": [
+      "colis"
+     ]
+    },
+    {
+     "w": "commander",
+     "o": "komaⁿde",
+     "tr": "sipariş etmek",
+     "c": "J'ai [[commandé]] un seul manteau.",
+     "ctr": "Tek bir mont sipariş ettim.",
+     "y": "J'ai [[commandé]] une pizza pour ce soir.",
+     "ytr": "Bu akşam için bir pizza sipariş ettim.",
+     "k": [
+      "commandé"
+     ]
+    },
+    {
+     "w": "léger, légère",
+     "o": "leje, lejer",
+     "tr": "hafif",
+     "c": "Le premier est grand, mais [[léger]].",
+     "ctr": "Birincisi büyük ama hafif.",
+     "y": "Mon sac est vide, il est très [[léger]].",
+     "ytr": "Çantam boş, çok hafif.",
+     "k": [
+      "léger"
+     ]
+    },
+    {
+     "w": "lourd, lourde",
+     "o": "lur, lurd",
+     "tr": "ağır",
+     "c": "Le deuxième est petit, mais très [[lourd]].",
+     "ctr": "İkincisi küçük ama çok ağır.",
+     "y": "La valise est trop [[lourde]] pour moi.",
+     "ytr": "Bavul benim için fazla ağır.",
+     "k": [
+      "lourde"
+     ]
+    },
+    {
+     "w": "essayer",
+     "o": "eseye",
+     "tr": "denemek",
+     "c": "Je l'[[essaie]] devant le miroir.",
+     "ctr": "Onu aynanın önünde deniyorum.",
+     "y": "Est-ce que je peux [[essayer]] cette robe ?",
+     "ytr": "Bu elbiseyi deneyebilir miyim?",
+     "k": [
+      "essayer"
+     ]
+    },
+    {
+     "w": "une étiquette",
+     "o": "ün etiket",
+     "tr": "etiket",
+     "c": "Je regarde l'[[étiquette]] du petit colis.",
+     "ctr": "Küçük paketin etiketine bakıyorum.",
+     "y": "Le prix est sur l'[[étiquette]].",
+     "ytr": "Fiyat etiketin üzerinde.",
+     "k": [
+      "étiquette"
+     ]
+    },
+    {
+     "w": "mouillé, mouillée",
+     "o": "muye",
+     "tr": "ıslak",
+     "c": "L'étiquette est [[mouillée]].",
+     "ctr": "Etiket ıslak.",
+     "y": "Il pleut : mes chaussures sont [[mouillées]].",
+     "ytr": "Yağmur yağıyor: ayakkabılarım ıslak.",
+     "k": [
+      "mouillées"
+     ]
+    },
+    {
+     "w": "un bruit",
+     "o": "öⁿ brüi",
+     "tr": "ses, gürültü",
+     "c": "Et là, j'entends un [[bruit]].",
+     "ctr": "Ve o anda bir ses duyuyorum.",
+     "y": "Mes voisins font trop de [[bruit]] le soir.",
+     "ytr": "Komşularım akşamları çok gürültü yapıyor.",
+     "k": [
+      "bruit"
+     ]
+    }
+   ],
+   "sen": [
+    {
+     "s": "Son internet siparişini anlat: ne sipariş ettin, paket nasıldı?",
+     "kok": [
+      "command",
+      "colis"
+     ],
+     "ornek": "J'ai commandé un livre. Le colis était petit et léger."
+    },
+    {
+     "s": "Mağazadasın. Bir şey denemek istediğini söyle.",
+     "kok": [
+      "essa"
+     ],
+     "ornek": "Bonjour, je voudrais essayer ce manteau, s'il vous plaît."
+    }
+   ]
+  },
+  {
+   "id": "u13-k2",
+   "u": 13,
+   "tur": "kelime",
+   "ad": "Müşteri hizmetleri",
+   "tr": "Hikâyeden 8 kelime",
+   "kelimeler": [
+    {
+     "w": "le service à la clientèle",
+     "o": "lö servis a la kliyaⁿtel",
+     "tr": "müşteri hizmetleri",
+     "c": "J'appelle le [[service à la clientèle]].",
+     "ctr": "Müşteri hizmetlerini arıyorum.",
+     "y": "Le [[service à la clientèle]] ouvre à neuf heures.",
+     "ytr": "Müşteri hizmetleri saat dokuzda açılıyor.",
+     "k": [
+      "service à la clientèle"
+     ]
+    },
+    {
+     "w": "un numéro de commande",
+     "o": "öⁿ nümero dö komaⁿd",
+     "tr": "sipariş numarası",
+     "c": "Vous avez le [[numéro de commande]] ?",
+     "ctr": "Sipariş numarası sizde mi?",
+     "y": "Votre [[numéro de commande]] est dans le courriel.",
+     "ytr": "Sipariş numaranız e-postada.",
+     "k": [
+      "numéro de commande"
+     ]
+    },
+    {
+     "w": "une erreur",
+     "o": "ün erör",
+     "tr": "hata, yanlışlık",
+     "c": "C'est une [[erreur]] de livraison.",
+     "ctr": "Bu bir teslimat hatası.",
+     "y": "Il y a une [[erreur]] sur ma facture.",
+     "ytr": "Faturamda bir hata var.",
+     "k": [
+      "erreur"
+     ]
+    },
+    {
+     "w": "la livraison",
+     "o": "la livrezoⁿ",
+     "tr": "teslimat",
+     "c": "C'est une erreur de [[livraison]].",
+     "ctr": "Bu bir teslimat hatası.",
+     "y": "La [[livraison]] est gratuite à partir de 50 dollars.",
+     "ytr": "Teslimat 50 dolardan itibaren ücretsiz.",
+     "k": [
+      "livraison"
+     ]
+    },
+    {
+     "w": "rapporter",
+     "o": "raporte",
+     "tr": "geri getirmek, iade etmek",
+     "c": "Vous pouvez le [[rapporter]] au magasin.",
+     "ctr": "Onu mağazaya geri getirebilirsiniz.",
+     "y": "Je veux [[rapporter]] ces bottes : elles sont trop petites.",
+     "ytr": "Bu botları iade etmek istiyorum: çok küçükler.",
+     "k": [
+      "rapporter"
+     ]
+    },
+    {
+     "w": "garder",
+     "o": "garde",
+     "tr": "saklamak, elinde tutmak",
+     "c": "Vous pouvez le [[garder]] chez vous.",
+     "ctr": "Onu evinizde tutabilirsiniz.",
+     "y": "Il faut [[garder]] le reçu.",
+     "ytr": "Fişi saklamak gerekir.",
+     "k": [
+      "garder"
+     ]
+    },
+    {
+     "w": "reprendre",
+     "o": "röpraⁿdr",
+     "tr": "geri almak",
+     "c": "Le livreur peut le [[reprendre]] lundi.",
+     "ctr": "Kurye onu pazartesi geri alabilir.",
+     "y": "Le magasin ne veut pas [[reprendre]] le sac.",
+     "ytr": "Mağaza çantayı geri almak istemiyor.",
+     "k": [
+      "reprendre"
+     ]
+    },
+    {
+     "w": "un cadeau",
+     "o": "öⁿ kado",
+     "tr": "hediye",
+     "c": "C'est un [[cadeau]] d'anniversaire.",
+     "ctr": "Bu bir doğum günü hediyesi.",
+     "y": "J'ai acheté un [[cadeau]] pour ma sœur.",
+     "ytr": "Kız kardeşim için bir hediye aldım.",
+     "k": [
+      "cadeau"
+     ]
+    }
+   ],
+   "sen": [
+    {
+     "s": "Yanlış ürün geldi. Müşteri hizmetlerine sorunu söyle.",
+     "kok": [
+      "erreur"
+     ],
+     "ornek": "Bonjour, il y a une erreur dans ma commande. J'ai reçu un pantalon noir, mais j'ai commandé un pantalon bleu."
+    },
+    {
+     "s": "Aldığın bir şeyi iade mi edeceksin, saklayacak mısın? Nedenini yaz.",
+     "kok": [
+      "rapport",
+      "gard"
+     ],
+     "ornek": "Je vais rapporter le manteau parce qu'il est trop grand."
+    }
+   ]
+  },
+  {
+   "id": "u13-k3",
+   "u": 13,
+   "tur": "kelime",
+   "ad": "Adresi ararken",
+   "tr": "Hikâyeden 8 kelime",
+   "kelimeler": [
+    {
+     "w": "confidentiel, confidentielle",
+     "o": "koⁿfidaⁿsyel",
+     "tr": "gizli",
+     "c": "Elle ne donne pas l'adresse : c'est [[confidentiel]].",
+     "ctr": "Adresi vermiyor: gizli.",
+     "y": "Votre dossier médical est [[confidentiel]].",
+     "ytr": "Sağlık dosyanız gizlidir.",
+     "k": [
+      "confidentiel"
+     ]
+    },
+    {
+     "w": "effacer",
+     "o": "efase",
+     "tr": "silmek",
+     "c": "La pluie a [[effacé]] le reste.",
+     "ctr": "Yağmur gerisini silmiş.",
+     "y": "J'ai [[effacé]] ton message par erreur.",
+     "ytr": "Mesajını yanlışlıkla sildim.",
+     "k": [
+      "effacé"
+     ]
+    },
+    {
+     "w": "confondre",
+     "o": "koⁿfoⁿdr",
+     "tr": "karıştırmak",
+     "c": "Le livreur a [[confondu]] l'est et l'ouest.",
+     "ctr": "Kurye doğuyla batıyı karıştırmış.",
+     "y": "J'ai [[confondu]] mardi et jeudi.",
+     "ytr": "Salıyla perşembeyi karıştırdım.",
+     "k": [
+      "confondu"
+     ]
+    },
+    {
+     "w": "loin de",
+     "o": "lueⁿ dö",
+     "tr": "-den uzak",
+     "c": "C'est [[loin de]] chez toi.",
+     "ctr": "Evine uzak.",
+     "y": "J'habite [[loin de]] mon travail.",
+     "ytr": "İşimden uzakta oturuyorum.",
+     "k": [
+      "loin de"
+     ]
+    },
+    {
+     "w": "un arrêt",
+     "o": "öⁿ nare",
+     "tr": "durak",
+     "c": "Je t'attends devant l'[[arrêt]].",
+     "ctr": "Seni durağın önünde bekliyorum.",
+     "y": "Descendez au prochain [[arrêt]].",
+     "ytr": "Bir sonraki durakta inin.",
+     "k": [
+      "arrêt"
+     ]
+    },
+    {
+     "w": "tenir",
+     "o": "tönir",
+     "tr": "tutmak",
+     "c": "Dans le tramway, je [[tiens]] le colis.",
+     "ctr": "Tramvayda paketi tutuyorum.",
+     "y": "Tu peux [[tenir]] mon sac, s'il te plaît ?",
+     "ytr": "Çantamı tutabilir misin, lütfen?",
+     "k": [
+      "tenir"
+     ]
+    },
+    {
+     "w": "les genoux",
+     "o": "le jönu",
+     "tr": "dizler",
+     "c": "Je tiens le colis sur mes [[genoux]].",
+     "ctr": "Paketi dizlerimin üzerinde tutuyorum.",
+     "y": "J'ai mal aux [[genoux]] après le sport.",
+     "ytr": "Spordan sonra dizlerim ağrıyor.",
+     "k": [
+      "genoux"
+     ]
+    },
+    {
+     "w": "tout à coup",
+     "o": "tu ta ku",
+     "tr": "birdenbire",
+     "c": "[[Tout à coup]], tout le monde nous regarde.",
+     "ctr": "Birdenbire herkes bize bakıyor.",
+     "y": "Il faisait beau et, [[tout à coup]], il a plu.",
+     "ytr": "Hava güzeldi ve birdenbire yağmur yağdı.",
+     "k": [
+      "tout à coup"
+     ]
+    }
+   ],
+   "sen": [
+    {
+     "s": "İki şeyi karıştırdığın bir anı anlat (gün, saat, durak…).",
+     "kok": [
+      "confond"
+     ],
+     "ornek": "J'ai confondu deux arrêts et je suis arrivée en retard."
+    },
+    {
+     "s": "Evin neye uzak, neye yakın?",
+     "kok": [
+      "loin"
+     ],
+     "ornek": "J'habite loin du centre-ville, mais près d'un parc."
+    }
+   ]
+  },
+  {
+   "id": "u13-k4",
+   "u": 13,
+   "tur": "kelime",
+   "ad": "Oyuncakçıda",
+   "tr": "Hikâyeden 8 kelime",
+   "kelimeler": [
+    {
+     "w": "expliquer",
+     "o": "eksplike",
+     "tr": "açıklamak",
+     "c": "Inès [[explique]] tout au conducteur.",
+     "ctr": "Inès sürücüye her şeyi açıklıyor.",
+     "y": "Vous pouvez m'[[expliquer]] le problème ?",
+     "ytr": "Bana sorunu açıklayabilir misiniz?",
+     "k": [
+      "expliquer"
+     ]
+    },
+    {
+     "w": "sourire",
+     "o": "surir",
+     "tr": "gülümsemek",
+     "c": "Le conducteur l'écoute, puis il [[sourit]].",
+     "ctr": "Sürücü onu dinliyor, sonra gülümsüyor.",
+     "y": "Le bébé me regarde et il [[sourit]].",
+     "ytr": "Bebek bana bakıyor ve gülümsüyor.",
+     "k": [
+      "sourit"
+     ]
+    },
+    {
+     "w": "descendre",
+     "o": "desaⁿdr",
+     "tr": "inmek",
+     "c": "Vous [[descendez]] au prochain arrêt.",
+     "ctr": "Bir sonraki durakta iniyorsunuz.",
+     "y": "Je dois [[descendre]] à la station Union.",
+     "ytr": "Union istasyonunda inmem gerekiyor.",
+     "k": [
+      "descendre"
+     ]
+    },
+    {
+     "w": "en face",
+     "o": "aⁿ fas",
+     "tr": "karşıda",
+     "c": "C'est juste [[en face]].",
+     "ctr": "Tam karşıda.",
+     "y": "La banque est [[en face]] de la pharmacie.",
+     "ytr": "Banka eczanenin karşısında.",
+     "k": [
+      "en face"
+     ]
+    },
+    {
+     "w": "un jouet",
+     "o": "öⁿ jue",
+     "tr": "oyuncak",
+     "c": "C'est un magasin de [[jouets]] !",
+     "ctr": "Burası bir oyuncak mağazası!",
+     "y": "Le chien a perdu son [[jouet]].",
+     "ytr": "Köpek oyuncağını kaybetti.",
+     "k": [
+      "jouet"
+     ]
+    },
+    {
+     "w": "ancien, ancienne",
+     "o": "aⁿsyeⁿ, aⁿsyen",
+     "tr": "eski, önceki",
+     "c": "C'est mon [[ancien]] patron.",
+     "ctr": "O benim eski patronum.",
+     "y": "Je parle souvent avec mes [[anciens]] voisins.",
+     "ytr": "Eski komşularımla sık sık konuşuyorum.",
+     "k": [
+      "anciens"
+     ]
+    },
+    {
+     "w": "déménager",
+     "o": "demenaje",
+     "tr": "taşınmak",
+     "c": "Il a [[déménagé]] en septembre.",
+     "ctr": "Eylülde taşındı.",
+     "y": "Nous allons [[déménager]] cet été.",
+     "ytr": "Bu yaz taşınacağız.",
+     "k": [
+      "déménager"
+     ]
+    },
+    {
+     "w": "quelque part",
+     "o": "kelkö par",
+     "tr": "bir yerde",
+     "c": "J'ai son numéro [[quelque part]].",
+     "ctr": "Numarası bir yerlerde var.",
+     "y": "J'ai laissé mes clés [[quelque part]] dans la maison.",
+     "ytr": "Anahtarlarımı evde bir yerde bıraktım.",
+     "k": [
+      "quelque part"
+     ]
+    }
+   ],
+   "sen": [
+    {
+     "s": "Hiç taşındın mı? Ne zaman, nereden nereye?",
+     "kok": [
+      "demenag"
+     ],
+     "ornek": "J'ai déménagé au Canada en 2023. Avant, j'habitais à Istanbul."
+    },
+    {
+     "s": "Evinin karşısında ne var?",
+     "kok": [
+      "en face"
+     ],
+     "ornek": "En face de chez moi, il y a une école et un petit café."
+    }
+   ]
+  },
+  {
+   "id": "u13-k5",
+   "u": 13,
+   "tur": "kelime",
+   "ad": "Tren garında",
+   "tr": "Hikâyeden 8 kelime",
+   "kelimeler": [
+    {
+     "w": "sonner",
+     "o": "sone",
+     "tr": "çalmak (telefon, zil)",
+     "c": "À onze heures, mon téléphone [[sonne]] enfin.",
+     "ctr": "Saat on birde telefonum sonunda çalıyor.",
+     "y": "Mon réveil [[sonne]] à sept heures.",
+     "ytr": "Alarmım saat yedide çalıyor.",
+     "k": [
+      "sonne"
+     ]
+    },
+    {
+     "w": "une petite-fille",
+     "o": "ün pötit fiy",
+     "tr": "kız torun",
+     "c": "C'est pour ma [[petite-fille]], Rose.",
+     "ctr": "Bu, torunum Rose için.",
+     "y": "Ma grand-mère téléphone à sa [[petite-fille]] tous les dimanches.",
+     "ytr": "Anneannem her pazar torununu arıyor.",
+     "k": [
+      "petite-fille",
+      "petite fille"
+     ]
+    },
+    {
+     "w": "le retard",
+     "o": "lö rötar",
+     "tr": "gecikme",
+     "c": "Le train a du [[retard]].",
+     "ctr": "Trenin gecikmesi var.",
+     "y": "Excusez-moi pour mon [[retard]].",
+     "ytr": "Geciktiğim için özür dilerim.",
+     "k": [
+      "retard"
+     ]
+    },
+    {
+     "w": "vérifier",
+     "o": "verifye",
+     "tr": "kontrol etmek",
+     "c": "Attendez, je le [[vérifie]].",
+     "ctr": "Bekleyin, onu kontrol ediyorum.",
+     "y": "Je vais [[vérifier]] l'adresse avant de partir.",
+     "ytr": "Çıkmadan önce adresi kontrol edeceğim.",
+     "k": [
+      "vérifier"
+     ]
+    },
+    {
+     "w": "une horloge",
+     "o": "ün orloj",
+     "tr": "saat (duvar, meydan)",
+     "c": "Nous sommes devant la grande [[horloge]].",
+     "ctr": "Büyük saatin önündeyiz.",
+     "y": "L'[[horloge]] de la gare a cinq minutes de retard.",
+     "ytr": "Garın saati beş dakika geri.",
+     "k": [
+      "horloge"
+     ]
+    },
+    {
+     "w": "reconnaître",
+     "o": "rökonetr",
+     "tr": "tanımak (görünce)",
+     "c": "Comment est-ce que je vous [[reconnais]] ?",
+     "ctr": "Sizi nasıl tanırım?",
+     "y": "Je ne vais pas la [[reconnaître]] : elle a changé de coiffure.",
+     "ytr": "Onu tanımayacağım: saç modelini değiştirdi.",
+     "k": [
+      "reconnaître"
+     ]
+    },
+    {
+     "w": "une barbe",
+     "o": "ün barb",
+     "tr": "sakal",
+     "c": "J'ai une [[barbe]] blanche.",
+     "ctr": "Beyaz bir sakalım var.",
+     "y": "Mon frère a une [[barbe]] courte.",
+     "ytr": "Erkek kardeşimin kısa bir sakalı var.",
+     "k": [
+      "barbe"
+     ]
+    },
+    {
+     "w": "un chapeau",
+     "o": "öⁿ şapo",
+     "tr": "şapka",
+     "c": "J'ai aussi un [[chapeau]] rouge.",
+     "ctr": "Kırmızı bir şapkam da var.",
+     "y": "En été, je mets un [[chapeau]] à la plage.",
+     "ytr": "Yazın plajda şapka takarım.",
+     "k": [
+      "chapeau"
+     ]
+    }
+   ],
+   "sen": [
+    {
+     "s": "Tanımadığın biriyle buluşacaksın. Seni nasıl tanıyacağını yaz.",
+     "kok": [
+      "j'ai",
+      "je porte",
+      "je suis"
+     ],
+     "ornek": "J'ai les cheveux longs et je porte un manteau bleu. Je suis devant l'horloge."
+    },
+    {
+     "s": "Geç kalacaksın. Arkadaşına haber ver.",
+     "kok": [
+      "retard"
+     ],
+     "ornek": "Mon bus a du retard. J'arrive dans vingt minutes."
+    }
+   ]
+  },
+  {
+   "id": "u13-k6",
+   "u": 13,
+   "tur": "kelime",
+   "ad": "Mutlu son",
+   "tr": "Hikâyeden 8 kelime",
+   "kelimeler": [
+    {
+     "w": "se retourner",
+     "o": "sö röturne",
+     "tr": "arkasına dönmek",
+     "c": "J'entends une voix et je me [[retourne]].",
+     "ctr": "Bir ses duyuyorum ve arkama dönüyorum.",
+     "y": "Je l'appelle, mais il ne se [[retourne]] pas.",
+     "ytr": "Ona sesleniyorum ama arkasına dönmüyor.",
+     "k": [
+      "retourne"
+     ]
+    },
+    {
+     "w": "une casquette",
+     "o": "ün kasket",
+     "tr": "kasket, siperli şapka",
+     "c": "Il a une [[casquette]] verte.",
+     "ctr": "Yeşil bir kasketi var.",
+     "y": "Mon mari met une [[casquette]] quand il fait du vélo.",
+     "ytr": "Eşim bisiklete binerken kasket takıyor.",
+     "k": [
+      "casquette"
+     ]
+    },
+    {
+     "w": "perdre",
+     "o": "perdr",
+     "tr": "kaybetmek",
+     "c": "J'ai [[perdu]] mon chapeau dans le train.",
+     "ctr": "Şapkamı trende kaybettim.",
+     "y": "J'ai [[perdu]] ma carte PRESTO hier.",
+     "ytr": "Dün PRESTO kartımı kaybettim.",
+     "k": [
+      "perdu"
+     ]
+    },
+    {
+     "w": "une pile",
+     "o": "ün pil",
+     "tr": "pil",
+     "c": "La [[pile]] était déjà dedans.",
+     "ctr": "Pil zaten içindeydi.",
+     "y": "La télécommande ne marche pas : il faut changer la [[pile]].",
+     "ytr": "Kumanda çalışmıyor: pili değiştirmek gerekiyor.",
+     "k": [
+      "pile"
+     ]
+    },
+    {
+     "w": "inviter",
+     "o": "eⁿvite",
+     "tr": "davet etmek",
+     "c": "Monsieur Roussel nous [[invite]] à la fête.",
+     "ctr": "Bay Roussel bizi partiye davet ediyor.",
+     "y": "J'ai [[invité]] mes voisins à dîner.",
+     "ytr": "Komşularımı akşam yemeğine davet ettim.",
+     "k": [
+      "invité"
+     ]
+    },
+    {
+     "w": "assez de",
+     "o": "ase dö",
+     "tr": "yeterince",
+     "c": "Nous n'avons pas [[assez d']]invités.",
+     "ctr": "Yeterince davetlimiz yok.",
+     "y": "Je n'ai pas [[assez de]] temps aujourd'hui.",
+     "ytr": "Bugün yeterince zamanım yok.",
+     "k": [
+      "assez de"
+     ]
+    },
+    {
+     "w": "une manche",
+     "o": "ün maⁿş",
+     "tr": "kol (giysi)",
+     "c": "Il y a du chocolat sur la [[manche]].",
+     "ctr": "Giysinin kolunda çikolata var.",
+     "y": "Les [[manches]] de ce pull sont trop longues.",
+     "ytr": "Bu kazağın kolları fazla uzun.",
+     "k": [
+      "manches"
+     ]
+    },
+    {
+     "w": "lâcher",
+     "o": "laşe",
+     "tr": "bırakmak, elinden salmak",
+     "c": "Elle ne [[lâche]] plus le robot.",
+     "ctr": "Robotu artık elinden bırakmıyor.",
+     "y": "Tiens ma main et ne la [[lâche]] pas !",
+     "ytr": "Elimi tut ve bırakma!",
+     "k": [
+      "lâche"
+     ]
+    }
+   ],
+   "sen": [
+    {
+     "s": "Bir arkadaşını evine davet et: gün, saat, ne yapacaksınız?",
+     "kok": [
+      "invit"
+     ],
+     "ornek": "Je t'invite chez moi samedi à dix-huit heures. On va manger et regarder un film."
+    },
+    {
+     "s": "Kaybettiğin bir şeyi anlat. Buldun mu?",
+     "kok": [
+      "perdu"
+     ],
+     "ornek": "J'ai perdu mes gants dans le métro. Je ne les ai pas trouvés."
+    }
+   ]
+  }
+ ],
+ "yapabilir": [
+  {
+   "u": 9,
+   "tr": "En yakın arkadaşımı anlatabiliyorum: görünüşünü, huyunu",
+   "kanit": [
+    "sinav:u09-test"
+   ]
+  },
+  {
+   "u": 10,
+   "tr": "Mahallemi ve evimi yazıp birini davet edebiliyorum",
+   "kanit": [
+    "sinav:a1-bitis"
+   ]
+  },
+  {
+   "u": 11,
+   "tr": "Randevumu telefonla ya da e-postayla değiştirebiliyorum",
+   "kanit": [
+    "sinav:u11-test"
+   ]
+  },
+  {
+   "u": 12,
+   "tr": "Yol tarif edebiliyor, kibarca rica edebiliyorum",
+   "kanit": [
+    "sinav:u12-test"
+   ]
+  },
+  {
+   "u": 13,
+   "tr": "Fransızca bir hikâyeyi başından sonuna okuyabiliyorum",
+   "kanit": [
+    "bolum:u13-h6"
+   ]
+  },
+  {
+   "u": 13,
+   "tr": "Sesli mesajda değişen saati yakalayabiliyorum",
+   "kanit": [
+    "kur:u13-msg1",
+    "kur:u13-msg2"
+   ]
+  },
+  {
+   "u": 13,
+   "tr": "Başımdan geçen bir olayı bir dakikada anlatabiliyorum",
+   "kanit": [
+    "anlat:u13-anlat"
+   ]
+  },
+  {
+   "u": 13,
+   "tr": "İade masasında koşulları sorup öğrenebiliyorum",
+   "kanit": [
+    "claude:iade13"
+   ]
+  }
+ ]
+}
