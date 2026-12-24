@@ -1,0 +1,524 @@
+{
+ "aciklama": "Osman'ın planı (Ünite 1). Keyfi: süre, gün, baraj yok.",
+ "surum": 2,
+ "unite": 1,
+ "baslik": "Ünite 1 · Ben kimim, kim değilim",
+ "durum": "aktif",
+ "hafta": true,
+ "hikaye": "L'autre Osman",
+ "ozet": "Selamlaşma, okuma kuralları, être, olumsuz, soru, uyum",
+ "bolumler": [
+  {
+   "id": "o1b1",
+   "ad": "Selamlaşma ve ilk sesler",
+   "ozet": "Merhaba, nasılsın, adım …; ou, oi, au",
+   "sahne": {
+    "fr": "Bonjour Osman ! Ça va ?",
+    "tr": "Telefonuna Fransızca bir mesaj geldi.",
+    "son": "Selam verip adını söyleyebileceksin."
+   },
+   "kart": [
+    "selam",
+    "hik1"
+   ],
+   "isler": [
+    {
+     "id": "o1-b1-1",
+     "oturum": 1,
+     "tur": "hikaye",
+     "ad": "Hikâye 1: Un message",
+     "ac": "bolum:o1-h1",
+     "dk": 6
+    },
+    {
+     "id": "o1-b1-2",
+     "oturum": 1,
+     "tur": "kelime",
+     "ad": "Kelime çalışması: mesaj geldi",
+     "ac": "kelime:o1-k1",
+     "dk": 7
+    },
+    {
+     "id": "o1-b1-3",
+     "oturum": 2,
+     "tur": "ders",
+     "ad": "Selamlaşma, parça parça",
+     "ac": "ders:o01-temeller.md#b0",
+     "dk": 7
+    },
+    {
+     "id": "o1-b1-4",
+     "oturum": 2,
+     "tur": "alistirma",
+     "ad": "Alıştırma: selamlaşma",
+     "ac": "calisma:o01-calisma#s",
+     "dk": 4
+    },
+    {
+     "id": "o1-b1-5",
+     "oturum": 2,
+     "tur": "ders",
+     "ad": "Konu 1: harfler ve sesler",
+     "ac": "ders:o01-temeller.md#b1",
+     "dk": 12
+    },
+    {
+     "id": "o1-b1-6",
+     "oturum": 3,
+     "tur": "kart",
+     "ad": "Kartlar: ilk tur",
+     "ac": "kart",
+     "dk": 5
+    },
+    {
+     "id": "o1-b1-7",
+     "oturum": 3,
+     "tur": "ilknur",
+     "ad": "İlknur anlatıyor: selam ver",
+     "ac": "dinle:o1-a1",
+     "dk": 10
+    }
+   ]
+  },
+  {
+   "id": "o1b2",
+   "ad": "Ben, sen, siz",
+   "ozet": "Özne zamirleri; susan harfler",
+   "sahne": {
+    "fr": "Le chef, c'est toi !",
+    "tr": "Fotoğrafta iki kişi var, ikisi de seni şef sanıyor.",
+    "son": "\"Sen mi, siz mi?\" seçip gördüğün kelimeyi okuyabileceksin."
+   },
+   "kart": [
+    "zamir",
+    "hik2"
+   ],
+   "isler": [
+    {
+     "id": "o1-b2-1",
+     "oturum": 1,
+     "tur": "kart",
+     "ad": "Kart tekrarı",
+     "ac": "kart",
+     "dk": 5
+    },
+    {
+     "id": "o1-b2-2",
+     "oturum": 1,
+     "tur": "hikaye",
+     "ad": "Hikâye 2: Le chef, c'est toi !",
+     "ac": "bolum:o1-h2",
+     "dk": 6
+    },
+    {
+     "id": "o1-b2-3",
+     "oturum": 1,
+     "tur": "kelime",
+     "ad": "Kelime çalışması: fotoğraftakiler",
+     "ac": "kelime:o1-k2",
+     "dk": 7
+    },
+    {
+     "id": "o1-b2-4",
+     "oturum": 2,
+     "tur": "ders",
+     "ad": "Konu 1, devamı: susan harfler, bağlama",
+     "ac": "ders:o01-temeller.md#b2",
+     "dk": 11
+    },
+    {
+     "id": "o1-b2-5",
+     "oturum": 2,
+     "tur": "kulak",
+     "ad": "Kulak: u mu, ou mu?",
+     "ac": "kulak:o1-ses1",
+     "dk": 5
+    },
+    {
+     "id": "o1-b2-6",
+     "oturum": 2,
+     "tur": "ders",
+     "ad": "Konu 2: özne zamirleri",
+     "ac": "ders:o01-temeller.md#b3",
+     "dk": 9
+    },
+    {
+     "id": "o1-b2-7",
+     "oturum": 2,
+     "tur": "alistirma",
+     "ad": "Alıştırma: zamirler, tu / vous",
+     "ac": "calisma:o01-calisma#b1,b2",
+     "dk": 5
+    },
+    {
+     "id": "o1-b2-8",
+     "oturum": 3,
+     "tur": "ilknur",
+     "ad": "İlknur anlatıyor: sen mi, siz mi?",
+     "ac": "dinle:o1-a2",
+     "dk": 8
+    },
+    {
+     "id": "o1-b2-9",
+     "oturum": 3,
+     "tur": "birlikte",
+     "ad": "Birlikte: kapıda karşılaşma",
+     "ac": "birlikte:o1-bir1",
+     "dk": 4
+    }
+   ]
+  },
+  {
+   "id": "o1b3",
+   "ad": "être: neredeyim, neyim?",
+   "ozet": "Fransızcanın en sık fiili",
+   "sahne": {
+    "fr": "Je suis à Toronto.",
+    "tr": "Luc cevap bekliyor.",
+    "son": "Nerede olduğunu söyleyebileceksin."
+   },
+   "kart": [
+    "etre",
+    "yer",
+    "hik3"
+   ],
+   "isler": [
+    {
+     "id": "o1-b3-1",
+     "oturum": 1,
+     "tur": "kart",
+     "ad": "Kart tekrarı",
+     "ac": "kart",
+     "dk": 5
+    },
+    {
+     "id": "o1-b3-2",
+     "oturum": 1,
+     "tur": "hikaye",
+     "ad": "Hikâye 3: Je suis à Toronto",
+     "ac": "bolum:o1-h3",
+     "dk": 6
+    },
+    {
+     "id": "o1-b3-3",
+     "oturum": 1,
+     "tur": "kelime",
+     "ad": "Kelime çalışması: ilk cevap",
+     "ac": "kelime:o1-k3",
+     "dk": 7
+    },
+    {
+     "id": "o1-b3-4",
+     "oturum": 2,
+     "tur": "ders",
+     "ad": "Konu 3: être",
+     "ac": "ders:o01-temeller.md#b4",
+     "dk": 13
+    },
+    {
+     "id": "o1-b3-5",
+     "oturum": 2,
+     "tur": "alistirma",
+     "ad": "Alıştırma: être",
+     "ac": "calisma:o01-calisma#c",
+     "dk": 5
+    },
+    {
+     "id": "o1-b3-6",
+     "oturum": 3,
+     "tur": "ilknur",
+     "ad": "İlknur anlatıyor: être",
+     "ac": "dinle:o1-a3",
+     "dk": 10
+    },
+    {
+     "id": "o1-b3-7",
+     "oturum": 3,
+     "tur": "kayit",
+     "ad": "İlk kaydın: ben kimim?",
+     "ac": "kayit:o1-ses#ilk",
+     "dk": 2
+    }
+   ]
+  },
+  {
+   "id": "o1b4",
+   "ad": "O ben değilim: ne … pas",
+   "ozet": "Olumsuz cümle; milliyet ve durum kelimeleri",
+   "sahne": {
+    "fr": "Je ne suis pas le chef.",
+    "tr": "Luc hâlâ bir yanlışlık olduğunu anlamadı.",
+    "son": "\"O ben değilim\" diyebileceksin."
+   },
+   "kart": [
+    "baglac",
+    "milliyet",
+    "hik4"
+   ],
+   "isler": [
+    {
+     "id": "o1-b4-1",
+     "oturum": 1,
+     "tur": "kart",
+     "ad": "Kart tekrarı",
+     "ac": "kart",
+     "dk": 5
+    },
+    {
+     "id": "o1-b4-2",
+     "oturum": 1,
+     "tur": "hikaye",
+     "ad": "Hikâye 4: Ce n'est pas moi !",
+     "ac": "bolum:o1-h4",
+     "dk": 6
+    },
+    {
+     "id": "o1-b4-3",
+     "oturum": 1,
+     "tur": "kelime",
+     "ad": "Kelime çalışması: bir yanlışlık var",
+     "ac": "kelime:o1-k4",
+     "dk": 7
+    },
+    {
+     "id": "o1-b4-4",
+     "oturum": 2,
+     "tur": "ders",
+     "ad": "Konu 4: olumsuz cümle",
+     "ac": "ders:o01-temeller.md#b5",
+     "dk": 10
+    },
+    {
+     "id": "o1-b4-5",
+     "oturum": 2,
+     "tur": "alistirma",
+     "ad": "Alıştırma: olumsuz",
+     "ac": "calisma:o01-calisma#d",
+     "dk": 5
+    },
+    {
+     "id": "o1-b4-6",
+     "oturum": 2,
+     "tur": "kelime",
+     "ad": "Kelimeler: milliyet, meslek, nasılsın",
+     "ac": "ders:o01-temeller.md#b7",
+     "dk": 6
+    },
+    {
+     "id": "o1-b4-7",
+     "oturum": 2,
+     "tur": "kulak",
+     "ad": "Kulak: öyle mi, değil mi?",
+     "ac": "kulak:o1-ses2",
+     "dk": 5
+    },
+    {
+     "id": "o1-b4-8",
+     "oturum": 3,
+     "tur": "ilknur",
+     "ad": "İlknur anlatıyor: değilim",
+     "ac": "dinle:o1-a4",
+     "dk": 10
+    }
+   ]
+  },
+  {
+   "id": "o1b5",
+   "ad": "Soru sormak",
+   "ozet": "Est-ce que, où, qui; meslekler",
+   "sahne": {
+    "fr": "Est-ce que tu es à Montréal ?",
+    "tr": "Sonunda öbür Osman'a yazıyorsun.",
+    "son": "Birine nerede olduğunu, kim olduğunu sorabileceksin."
+   },
+   "kart": [
+    "sorukel",
+    "meslek",
+    "hik5"
+   ],
+   "isler": [
+    {
+     "id": "o1-b5-1",
+     "oturum": 1,
+     "tur": "kart",
+     "ad": "Kart tekrarı",
+     "ac": "kart",
+     "dk": 5
+    },
+    {
+     "id": "o1-b5-2",
+     "oturum": 1,
+     "tur": "hikaye",
+     "ad": "Hikâye 5: Est-ce que tu es à Montréal ?",
+     "ac": "bolum:o1-h5",
+     "dk": 6
+    },
+    {
+     "id": "o1-b5-3",
+     "oturum": 1,
+     "tur": "kelime",
+     "ad": "Kelime çalışması: sorular",
+     "ac": "kelime:o1-k5",
+     "dk": 7
+    },
+    {
+     "id": "o1-b5-4",
+     "oturum": 2,
+     "tur": "ders",
+     "ad": "Konu 5: soru cümlesi",
+     "ac": "ders:o01-temeller.md#b6",
+     "dk": 10
+    },
+    {
+     "id": "o1-b5-5",
+     "oturum": 2,
+     "tur": "alistirma",
+     "ad": "Alıştırma: soru, oui / non / si",
+     "ac": "calisma:o01-calisma#e1,e3,e4",
+     "dk": 6
+    },
+    {
+     "id": "o1-b5-6",
+     "oturum": 3,
+     "tur": "ilknur",
+     "ad": "İlknur anlatıyor: soru sormak",
+     "ac": "dinle:o1-a5",
+     "dk": 8
+    }
+   ]
+  },
+  {
+   "id": "o1b6",
+   "ad": "Kadın mı, erkek mi: uyum",
+   "ozet": "Sıfat, meslek ve milliyetin iki biçimi",
+   "sahne": {
+    "fr": "Un café pour Osman ?",
+    "tr": "Cumartesi. Kafede iki Osman aynı masada.",
+    "son": "Tanıştığın kişiyi iki üç kelimeyle anlatabileceksin."
+   },
+   "kart": [
+    "sifat",
+    "hik6"
+   ],
+   "isler": [
+    {
+     "id": "o1-b6-1",
+     "oturum": 1,
+     "tur": "kart",
+     "ad": "Kart tekrarı",
+     "ac": "kart",
+     "dk": 5
+    },
+    {
+     "id": "o1-b6-2",
+     "oturum": 1,
+     "tur": "hikaye",
+     "ad": "Hikâye 6: Deux cafés pour Osman",
+     "ac": "bolum:o1-h6",
+     "dk": 6
+    },
+    {
+     "id": "o1-b6-3",
+     "oturum": 1,
+     "tur": "kelime",
+     "ad": "Kelime çalışması: kafede",
+     "ac": "kelime:o1-k6",
+     "dk": 7
+    },
+    {
+     "id": "o1-b6-4",
+     "oturum": 2,
+     "tur": "ders",
+     "ad": "Konu 6: cinsiyet ve uyum",
+     "ac": "ders:o01-temeller.md#b8",
+     "dk": 14
+    },
+    {
+     "id": "o1-b6-5",
+     "oturum": 2,
+     "tur": "alistirma",
+     "ad": "Alıştırma: uyum",
+     "ac": "calisma:o01-calisma#f1,f2",
+     "dk": 7
+    },
+    {
+     "id": "o1-b6-6",
+     "oturum": 3,
+     "tur": "kur",
+     "ad": "Marie'den sesli mesaj",
+     "ac": "kur:o1-msg1",
+     "dk": 6
+    },
+    {
+     "id": "o1-b6-7",
+     "oturum": 3,
+     "tur": "ilknur",
+     "ad": "İlknur anlatıyor: kadın mı, erkek mi?",
+     "ac": "dinle:o1-a6",
+     "dk": 10
+    }
+   ]
+  },
+  {
+   "id": "o1b7",
+   "ad": "Kısa sınav ve tanışma",
+   "ozet": "Neyi biliyorum; İlknur'la üç dakika",
+   "sahne": {
+    "fr": "Enchanté !",
+    "tr": "Ünitenin son günü: önce kendini yokla, sonra konuş.",
+    "son": "Tanımadığın biriyle Fransızca üç dakika geçirebileceksin."
+   },
+   "kart": [],
+   "isler": [
+    {
+     "id": "o1-b7-1",
+     "oturum": 1,
+     "tur": "kart",
+     "ad": "Kart tekrarı",
+     "ac": "kart",
+     "dk": 5
+    },
+    {
+     "id": "o1-b7-2",
+     "oturum": 1,
+     "tur": "ders",
+     "ad": "Okuma metni ve diyalog",
+     "ac": "ders:o01-temeller.md#b9",
+     "dk": 8
+    },
+    {
+     "id": "o1-b7-3",
+     "oturum": 2,
+     "tur": "yokla",
+     "ad": "Kısa sınav: neyi biliyorsun?",
+     "ac": "yokla:o1-yokla",
+     "dk": 10
+    },
+    {
+     "id": "o1-b7-4",
+     "oturum": 2,
+     "tur": "yazma",
+     "ad": "Öbür Osman'a kendini tanıt",
+     "ac": "yaz:o1-yaz1",
+     "dk": 7
+    },
+    {
+     "id": "o1-b7-5",
+     "oturum": 3,
+     "tur": "kayit",
+     "ad": "Aynı kayıt: ne değişti?",
+     "ac": "kayit:o1-ses#son",
+     "dk": 3
+    },
+    {
+     "id": "o1-b7-6",
+     "oturum": 3,
+     "tur": "birlikte",
+     "ad": "Birlikte: kafede ilk tanışma",
+     "ac": "birlikte:o1-bir2",
+     "dk": 10
+    }
+   ]
+  }
+ ]
+}
