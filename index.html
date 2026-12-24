@@ -1623,8 +1623,25 @@ function scheduleWrite(){saveLocal();try{senkPlanla()}catch(e){}if(!docRef)retur
 async function flush(){try{senkPlanla(3000)}catch(e){}if(!docRef)return;const body=JSON.stringify(P);if(body===lastBody)return;if(writing){again=true;return}writing=true;
   try{await docRef.set(JSON.parse(body));lastBody=body;syncS='on'}catch(e){syncS='error';if(e&&(e.code==='invalid_argument'||e.code==='revoked'||e.code==='not_granted'))docRef=null}
   writing=false;if(again){again=false;flush()}}
-function merge(R){if(!R)return;if(R.c)Object.keys(R.c).forEach(id=>{const a=P.c[id],b=R.c[id];if(!a||(b&&(b.lr||0)>(a.lr||0)))P.c[id]=b});
-  if(R.nt&&(R.nt.day>P.nt.day||(R.nt.day===P.nt.day&&R.nt.n>P.nt.n)))P.nt=R.nt;
+// Aynı kart iki cihazda eşitlenmeden cevaplandıysa (h: kartın önceki cevap zamanları, saniye) sonraki kayıt kalır, ama erken tekrar günü
+// kazanır: öteki cihazdaki "bilmiyorum" kaybolmaz. cz: kaç kez birleştirildi (iki cihaz aynı sonuca varsın).
+const KART_H=4,kSn=t=>Math.floor((t||0)/1000);
+function kartBirles(a,b){if(!a)return b;const la=a.lr||0,lb=b.lr||0;if(la===lb)return (b.cz||0)>(a.cz||0)?b:a;
+  const son=la>lb?a:b,ilk=la>lb?b:a,h=son.h,t=kSn(ilk.lr);if(!h||h.includes(t)||(h.length>=KART_H&&h[0]>t))return son;
+  return {...son,due:Math.min(son.due,ilk.due),l:Math.max(son.l||0,ilk.l||0),ok:Math.max(son.ok||0,ilk.ok||0),no:Math.max(son.no||0,ilk.no||0),
+    h:[...h,t].sort((x,y)=>x-y).slice(-KART_H),cz:Math.max(son.cz||0,ilk.cz||0)+1}}
+// Günün yeni kart sayısı iki cihazda toplanır; aynı kart iki kez sayılmaz (ids)
+function ntBirles(a,b){if(a.day!==b.day)return b.day>a.day?b:a;const ia=a.ids||[],ib=b.ids||[],ids=[...new Set([...ia,...ib])];
+  return {day:a.day,n:Math.max(a.n-ia.length,b.n-ib.length,0)+ids.length,ids}}
+const oturumAcik=()=>S.view==='session'&&sessCanli(P.sess);
+// Ekranda açık duran tur eşitlemeyle değişmez. Öteki cihazın turu başka türdense kendi yerinde saklanır;
+// aynı tur orada ilerlediyse ve burada yazılmış bir cevap yoksa oradan devam edilir.
+function sessBirles(r){if(!r||(P.sess&&(r.u_t||0)<=(P.sess.u_t||0)))return;if(!oturumAcik()){P.sess=r;return}
+  if(r.t0&&r.t0===P.sess.t0&&r.kind===P.sess.kind&&r.q.length>=P.sess.q.length){if(r.i>P.sess.i&&S.phase==='q'&&!SPEECH.on&&!($('ans')&&$('ans').value.trim())){P.sess=r;S={view:'session',phase:'q'};
+      setTimeout(()=>{if(tab==='tekrar'&&S.view==='session')kartOturumuCiz()},0)}return}
+  const y=oturumYeri(r);if(y&&y!==oturumYeri(P.sess)&&sessCanli(r)&&(!P[y]||(r.u_t||0)>(P[y].u_t||0)))P[y]=r}
+function merge(R){if(!R)return;if(R.c)Object.keys(R.c).forEach(id=>{if(R.c[id])P.c[id]=kartBirles(P.c[id],R.c[id])});
+  if(R.nt)P.nt=ntBirles(P.nt,R.nt);
   if(R.set&&(R.st||0)>(P.st||0)){P.set=R.set;P.st=R.st}
   P.days=[...new Set([...(P.days||[]),...(R.days||[])])].sort().slice(-90);P.read=[...new Set([...(P.read||[]),...(R.read||[])])];
   if(R.nm)Object.keys(R.nm).forEach(k=>{const a=P.nm[k],b=R.nm[k];if(!a||(b&&b[0]>a[0]))P.nm[k]=b});
@@ -1634,7 +1651,7 @@ function merge(R){if(!R)return;if(R.c)Object.keys(R.c).forEach(id=>{const a=P.c[
   ['dg','nmd'].forEach(f=>{if(!R[f])return;const M=P[f]||(P[f]={});Object.entries(R[f]).forEach(([c,m])=>{const l=M[c]||(M[c]={});Object.entries(m||{}).forEach(([a,v])=>{if(v&&(!l[a]||v[0]>l[a][0]))l[a]=v})})});
   const seenT=new Set((P.tests||[]).map(t=>t.t));(R.tests||[]).forEach(t=>{if(!seenT.has(t.t))P.tests.push(t)});P.tests.sort((a,b)=>a.t-b.t);P.tests=P.tests.slice(-60);
   const seenL=new Set((P.log||[]).map(l=>l.t+l.id));(R.log||[]).forEach(l=>{if(!seenL.has(l.t+l.id))P.log.push(l)});P.log.sort((a,b)=>a.t-b.t);P.log=P.log.slice(-500);
-  if(R.sess&&(!P.sess||(R.sess.u_t||0)>(P.sess.u_t||0)))P.sess=R.sess;
+  sessBirles(R.sess);
   for(const k of ['sd','sp','sb'])if(R[k]&&(!P[k]||(R[k].u_t||0)>(P[k].u_t||0)))P[k]=R[k];
   if(R.rpos)Object.keys(R.rpos).forEach(k=>{if(!P.rpos[k]||(R.rpos[k].t||0)>(P.rpos[k].t||0))P.rpos[k]=R.rpos[k]})}
 (async()=>{try{if(!window.claude||!window.claude.use)return;const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!db||!user)return;
@@ -1655,7 +1672,8 @@ function grade(id,g){const now=Date.now(),old=P.c[id],wasNew=!old;
   if(HAS)P.c[id]=fromCard(F.next(toCard(old,now),new Date(now),g).card,old);
   else{const r=old||{s:0,d:5,r:0,l:0};const s=g===1?1:Math.max(1,(r.s||1)*(g===2?1.2:2.5));P.c[id]={due:now+(g===1?60e3:s*DAY),s,d:5,st:2,r:(r.r||0)+1,l:(r.l||0)+(g===1),lr:now,ls:0,sd:s,ok:r.ok||0,no:r.no||0}}
   if(g===1)P.c[id].no=(P.c[id].no||0)+1;else P.c[id].ok=(P.c[id].ok||0)+1;
-  if(wasNew){if(P.nt.day!==dayKey(now))P.nt={day:dayKey(now),n:0};P.nt.n++}
+  P.c[id].h=old&&old.lr?[...(old.h||[]),kSn(old.lr)].slice(-KART_H):[];
+  if(wasNew){if(P.nt.day!==dayKey(now))P.nt={day:dayKey(now),n:0,ids:[]};P.nt.n++;(P.nt.ids=P.nt.ids||[]).push(id)}
   return P.c[id].due}
 // Cihaz başına sayaçlar: P.dg (gün → [cevap, doğru]) ve P.nmd (sayı → [deneme, doğru]). Eşitlemede her cihazın kendi sayısı korunur, ekranda toplanır.
 // Eski tek sayaç (P.daily, P.nm) iki cihazda büyük olanı alıyordu; toplam ondan küçükse (eski günler) eskisi kullanılır.
@@ -3981,7 +3999,7 @@ window.FA7SAHNE=Object.freeze({"12": {"svg": "<svg xmlns=\"http://www.w3.org/200
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='49fd50c57b';
+const AKV='62eef36fdf';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){yazmaHatasi(e);return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -5042,6 +5060,9 @@ async function bgIsaretle(sec,tek){if(!await bgPlanHazir()||PLANJ.durum!=='aktif
   if(tab==='tekrar'&&S.view==='home')render()}
 // Kart oturumu bitince: yoldan açılan serbest çalışma / telaffuz / kart işi biter
 function bgOturumBitti(s){
+  const yeter=(s.ok||0)+(s.miss||0)>=Math.ceil(s.q.length/2);
+  if(!yeter){if(s.isId)toast('Bu iş henüz bitmedi: soruların en az yarısını cevapla.');return}
+  if(s.kind==='daily'&&!s.isId)return bgIsaretle((it,bi,si)=>bi===si&&it.ac==='kart',true);
   if(s.isId)return bgIsaretle(it=>it.id===s.isId&&(it.ac==='kart'&&s.kind==='daily'||it.ac==='telaffuz'&&s.cfg?.mode==='speak'||/^serbest:/.test(it.ac)&&s.kind==='practice'),true)
 }
 // Hikâye bitince (Bitirdim): adı geçen hikâyenin işi, yoksa sıradaki bölüme kadarki ilk hikâye işi
@@ -5122,6 +5143,10 @@ function bgPlanHtml(D){
 const yolSahneVar=unite=>window.FA?.UNITELER.some(u=>u.unite===Number(unite));
 function bgDuzMetin(metin){const kap=document.createElement('template');kap.innerHTML=mdi(metin);return kap.content.textContent}
 const CALIS_IS_SIMGE={kart:'cards',ders:'book',video:'play',kelime:'book',alistirma:'pen',dinleme:'audio',izle:'play',odev:'pen',test:'flag',konusma:'talk',yeniden:'pen'};
+// Haftalık ünite (plan.hafta; Ü13'ten beri 6 bölüm + son gün ödev ve sınav): kaçıncı bölümdesin. Gün, tarih ve gecikme yazılmaz.
+function haftaNotu(D){if(!D?.aktif||!PLANJ.hafta||D.sira<0)return '';const n=D.B.length,b=D.tamam.filter(Boolean).length;
+  if(D.sira===n-1)return `${n-1} bölüm bitti. Son bölüm: ödev ve bitiş sınavı.`;
+  return b?`${n} bölümün ${b} tanesi bitti. Sıradaki bölüm aşağıda.`:`${n} bölüm: günde bir bölümle bir haftada biter.`}
 function A_calis(){
   bgYukle();
   const ekran=$('screen'),FA5=window.FA5,plan=PLANJ;
@@ -5129,7 +5154,7 @@ function A_calis(){
   const etkin=D?.aktif?bolum:null,kopru=!!etkin?.kopru;
   const kayitlar=(SAHNE_KAYIT[unite]||[]).map(k=>({...k}));
   const sahne=window.FA.UNITELER.find(u=>u.unite===unite);
-  const kartSayisi=dueList().length+newList().length;
+  const kartSayisi=turSayisi();   // bugünkü tur; toplam birikim Kartlar ekranında
   const isler=(D?.aktif?etkin?.isler||[]:plan?.bekle||[]).map((it,i)=>{
     const bitti=D.aktif&&D.bitti(it),rapor=D.aktif&&D.bekler(it),sira=it===D.siradaki;
     const yarim=!bitti&&bgYarim(it);
@@ -5148,8 +5173,8 @@ function A_calis(){
   const bos=!plan?'Çalışma planın yükleniyor…':D.aktif&&D.tamam.every(Boolean)?'Ünitenin bütün bölümleri bitti. Değerlendirmeden sonra sıradaki üniteyi açabilirsin.':
     D.aktif?'Açık bölümler bitti. Sıradaki bölümü Yolum’dan açabilirsin.':bgDuzMetin(plan.not||plan.ozet||'Sıradaki çalışman burada görünecek.');
   ekran.classList.add('fa5-wide');
-  ekran.innerHTML=FA5.masa({ust,bolum:ad,isler,bos,post:unite===11,not:D&&!D.aktif?bgDuzMetin(plan.not||plan.ozet):'',
-    kart:kartSayisi+' kart',
+  ekran.innerHTML=FA5.masa({ust,bolum:ad,isler,bos,post:unite===11,not:D&&!D.aktif?bgDuzMetin(plan.not||plan.ozet):haftaNotu(D),
+    kart:'Bugünkü tur · '+kartSayisi+' kart',
     durum:syncS==='on'?'Kayıtların cihazlar arası eşitleniyor':syncS==='error'?'Eşitleme hatası · Kayıtların bu cihazda':'Kayıtların bu cihazda'});
   ekran.querySelector('[data-yol-calis]').onclick=()=>setTab('tekrar','yolum',false,unite||null);
   const secim=etkin?.isler.some(it=>/#en-train-de$/.test(it.ac))?1:etkin?.isler.some(it=>/#(?:aller|aller-mastar|futur-proche)$/.test(it.ac))?2:0;
@@ -5290,7 +5315,7 @@ function kartlariCalis(cs,bolumIsi='ders:'+AD.dosya){
 function bgAc(it,secim){const a=it.ac||'';let m;const ts=kartEtiket(a);
   if(ts)return kartlariCalis(etiketKartlari(ts),it.id||a);
   if(a==='kart'){const s=kayitliTur('sd');if(s){s.isId=it.id;return kartOturumunaDon(s)}
-    const q=buildDaily();if(q.length)startSession('daily',q,{isId:it.id});else toast('Şu an tekrar edilecek kart yok');return}
+    const q=buildDaily();if(q.length)startSession('daily',q,{isId:it.id});else{toast('Bugün tekrar edilecek kart yok, bu iş tamam');bgIsaretle(x=>x.id===it.id,true)}return}
   if(a==='sayi'){sayiHazirla();return render()}
   if(a==='telaffuz'){S={view:'free',preset:'speak',isId:it.id};return render()}
   if((m=/^serbest:(\d+)$/.exec(a))){S={view:'free',isId:it.id,f:{units:[+m[1]],mode:'mix',n:20,which:'all'}};return render()}
@@ -5347,7 +5372,7 @@ function konumYukle(){const k=AKLS.get('ak-konum',null);if(!k)return;
     if(k.AS&&k.AS.id&&['giris','kos','son'].includes(k.AS.view))AS={view:k.AS.view,id:k.AS.id};
     if(k.AI&&k.AI.view&&k.AI.view!=='bag')AI=k.AI;
     if(k.R&&(k.R.view==='lib'||(k.R.view==='story'&&typeof k.R.i==='number'&&BOOK[k.R.i])||(k.R.view==='task'&&k.R.id)))R=k.R;
-    if(k.S&&k.S.view==='session'&&P.sess&&P.sess.q&&P.sess.i<P.sess.q.length)S={view:'session',phase:'q'};
+    if(k.S&&k.S.view==='session'&&P.sess&&P.sess.q&&P.sess.i<P.sess.q.length&&cevapliGec(P.sess))S={view:'session',phase:'q'};
     if(k.S&&k.S.view==='numq'){const r=AKLS.get('ak-sayi',null);if(r&&r.ns&&r.ns.i<r.ns.q.length)S={view:'numq',ns:r.ns,phase:r.cevap?'a':'q',val:'',...r.cevap,played:false}}}catch(e){}}
 // Yeni sürüm sayfayı yeniler: sınavın ya da kart tekrarının ortasındaysan yenileme (yeni sürüm bir sonraki açılışta gelir)
 function yenilemeUygun(){konumKaydet();return !(tab==='sinav'&&AS.view==='kos')&&!(tab==='tekrar'&&S.view==='session')}
@@ -5403,7 +5428,11 @@ function yerelBirles(u,l){if(!u)return l;const cid=cihaz().id,o={x:Object.assign
   Object.entries(u.sinav||{}).forEach(([id,m])=>{const r=Object.assign({},m);delete r[cid];if(Object.keys(r).length)o.sinav[id]=r});
   Object.entries(l.sinav||{}).forEach(([id,m])=>{o.sinav[id]=Object.assign(o.sinav[id]||{},m)});
   if(l.sayi&&(!o.sayi||(l.sayi.t||0)>(o.sayi.t||0)))o.sayi=l.sayi;
-  Object.entries(l.izle||{}).forEach(([id,v])=>{if(!o.izle[id]||(v.t||0)>(o.izle[id].t||0))o.izle[id]=v});return o}
+  Object.entries(l.izle||{}).forEach(([id,v])=>{o.izle[id]=izleBirles(v,o.izle[id])});return o}
+// İki cihazın video kaydı: ilk dinlemesi biten, yoksa son kayıt kalır. İlk dinlemenin puanı hep en erken bitirilen ilk dinlemeden gelir.
+function izleBirles(a,b){if(!a||!b)return a||b;const ia=!!(a.ilk||a.bitti),ib=!!(b.ilk||b.bitti),son=ia!==ib?(ia?a:b):(b.t||0)>(a.t||0)?b:a;
+  const p=[a,b].filter(x=>x.ilkDog!=null).sort((x,y)=>(x.ilkT||x.t||0)-(y.ilkT||y.t||0))[0],r={...son,bitti:!!(a.bitti||b.bitti)};
+  if(p){r.ilkDog=p.ilkDog;r.ilkT=p.ilkT}return r}
 function yerelUygula(u){if(!u)return;const cid=cihaz().id;
   Object.entries(u.x||{}).forEach(([id,r])=>{if(!r||(tab==='sinav'&&AS.view==='kos'&&AS.id===id))return;const l=xState(id),m=xBirles(l,r);if(JSON.stringify(m)!==JSON.stringify(l))AKLS.set(xKey(id),m)});
   Object.entries(u.dene||{}).forEach(([f,v])=>{const k='ak-dene:'+f,l=AKLS.get(k,{}),m=Object.assign({},v,l);if(JSON.stringify(m)!==JSON.stringify(l))AKLS.set(k,m)});
@@ -5412,6 +5441,7 @@ function yerelUygula(u){if(!u)return;const cid=cihaz().id;
      const n=Object.assign({},d,{so,e:Math.max(d.e||0,v.e||0),ok:d.ok||v.ok||0});if(JSON.stringify(n)!==JSON.stringify(d)){dz[z]=n;deg=true}});if(deg)AKLS.set('ak-dersz',dz)}
   {const Y=AKLS.get('ak-ders-yer',{});let d=false;Object.entries(u.yer||{}).forEach(([f,v])=>{if(v&&(!Y[f]||(v.t||0)>(Y[f].t||0))){Y[f]=v;d=true}});if(d)AKLS.set('ak-ders-yer',Y)}
   {const su={};Object.entries(u.sinav||{}).forEach(([id,m])=>{const r=Object.assign({},m);delete r[cid];if(Object.keys(r).length)su[id]=r});AKLS.set('ak-sinav-uzak',su)}
+  {const K=izleKayit();let d=false;Object.entries(u.izle||{}).forEach(([id,v])=>{if(IZ&&IZ.v.id===id)return;const m=izleBirles(K[id],v);if(JSON.stringify(m)!==JSON.stringify(K[id])){K[id]=m;d=true}});if(d)AKLS.set('ak-izle',K)}
   {const r=u.sayi,l=AKLS.get('ak-sayi',null);if(r&&(!l||(r.t||0)>(l.t||0))&&!(tab==='tekrar'&&S.view==='numq'))AKLS.set('ak-sayi',r)}}
 // Günün özeti (bildirim için): bugün hiç çalışıldı mı, sıradaki iş ne. Bildirim yalnız hiç çalışılmayan günde gider.
 function bgOzet(){try{const D=PLANJ?bgDurum():null,sb=D&&D.aktif&&D.sira>=0?D.B[D.sira]:null,sIs=sb&&sb.isler.find(i=>!D.bitti(i));
@@ -5820,24 +5850,30 @@ function konusGit(o,secim){o=Object.assign({tur:'genel'},o);let bi=null;
   else{ciz(kAI());if(!d.open)d.showModal()}}
 // 2) Dönüşte (ya da Claude açıkken): raporu ekle
 function konusBekle(yeni){const b=kBekle();if(!b)return;const d=kDialog(),ai=b.ai==='gpt'?'gpt':'claude',AD=kAd(ai);
+  // Pencere zaten bu konuşma için açıksa yeniden kurulmaz: yapıştırılan metin ve uyarı yerinde kalır
+  if(d.open&&$('kDT')?.dataset.t===String(b.t)){$('kYeni').hidden=false;return}
+  const elle0=AKLS.get('ak-konus-elle',null),elle=elle0&&elle0.t===b.t?elle0.metin:'';
   const taslak=AKLS.get('ak-konus-taslak',null),tsk=taslak&&taslak.t===b.t?taslak.metin:null;
   d.innerHTML=`<h2>Konuşma bitti mi?</h2><p class="muted small">${esc(b.baslik||AD+' ile konuşma')} · ${AD}</p>
    ${tsk?`<div class="ak-note"><b>Kaydedilemeyen bir rapor bu cihazda duruyor.</b> İnternet bağlantısını kontrol et ve yeniden dene.<button class="big-btn" id="kTsk" style="width:100%;margin-top:8px">↻ Yeniden dene</button></div>`:''}
    <p>${ai==='gpt'?'ChatGPT\'de <b>sesi kapat</b>, <b>"rapor" yaz</b>, kod kutusundaki <b>Kopyala</b>\'ya bas, sonra buraya bas:':'Claude\'da <b>"rapor"</b> de, raporu <b>Kopyala</b>, sonra buraya bas:'}</p>
    <button class="big-btn" id="kPanoE" style="width:100%">📋 Raporu ekle</button><div class="small" id="kDS"></div>
-   <details class="k-ek"><summary>Pano çalışmıyorsa: elle yapıştır</summary><textarea id="kDT" class="answer" rows="5" placeholder="Raporu buraya yapıştır"></textarea><button class="btn" id="kDK">Kaydet</button></details>
-   <div class="k-alt">${yeni?'':`<button class="link small" id="kYeni">${AD}'${ai==='gpt'?'yi':'u'} yeniden aç</button>`}${ai==='gpt'?'':'<button class="link small" id="kWeb">Claude uygulaması açılmadı: tarayıcıda aç</button>'}<button class="link small" id="kKop">İlk mesajı yeniden kopyala</button><button class="link small" id="kSonra">Daha bitmedi (kapat)</button><button class="link small" id="kIptal">Konuşmaktan vazgeçtim</button></div>`;
+   <details class="k-ek"${elle?' open':''}><summary>Pano çalışmıyorsa: elle yapıştır</summary><textarea id="kDT" class="answer" rows="5" data-t="${b.t}" placeholder="Raporu buraya yapıştır">${esc(elle)}</textarea><button class="btn" id="kDK">Kaydet</button></details>
+   <div class="k-alt"><button class="link small" id="kYeni"${yeni?' hidden':''}>${AD}'${ai==='gpt'?'yi':'u'} yeniden aç</button>${ai==='gpt'?'':'<button class="link small" id="kWeb">Claude uygulaması açılmadı: tarayıcıda aç</button>'}<button class="link small" id="kKop">İlk mesajı yeniden kopyala</button><button class="link small" id="kSonra">Daha bitmedi (kapat)</button><button class="link small" id="kIptal">Konuşmaktan vazgeçtim</button></div>`;
   if(!d.open)d.showModal();
   const ekle=async t=>{const s=$('kDS');t=String(t||'').trim();
     if(t.length<40||!/Konuşma raporu|Düzeltmeler/.test(t)){s.innerHTML=`<span style="color:var(--warn)">Bu bir konuşma raporuna benzemiyor. ${AD}\'da raporun ${ai==='gpt'?'kutusundaki':'altındaki'} <b>Kopyala</b>\'ya bas (rapor "Konuşma raporu" ile başlar), sonra yeniden dene.</span>`;$('kPanoE').textContent='📋 Yeniden dene';return}
-    s.textContent='Kaydediliyor…';try{await konusRaporEkle(b,t);AKLS.del('ak-konus-taslak');d.close()}
-    catch(e){AKLS.set('ak-konus-taslak',{t:b.t,metin:t});s.innerHTML=`<span style="color:var(--bad)">Kaydedilemedi: ${esc(e.message)}</span><br>Rapor bu cihazda saklandı; yeniden kopyalaman gerekmez. <button class="btn sm" id="kTekrar">↻ Yeniden dene</button>`;
+    s.textContent='Kaydediliyor…';try{await konusRaporEkle(b,t);AKLS.del('ak-konus-taslak');AKLS.del('ak-konus-elle');d.close()}
+    catch(e){if(e.eksik||e.baska){s.innerHTML=`<span style="color:var(--warn)">${esc(e.message)}</span>${e.eksik?kZorlaDug:''}`;$('kPanoE').textContent='📋 Yeni raporu ekle';
+        const z=s.querySelector('[data-zorla]');if(z)z.onclick=()=>{b.zorla=true;ekle(t)};return}
+      AKLS.set('ak-konus-taslak',{t:b.t,metin:t});s.innerHTML=`<span style="color:var(--bad)">Kaydedilemedi: ${esc(e.message)}</span><br>Rapor bu cihazda saklandı; yeniden kopyalaman gerekmez. <button class="btn sm" id="kTekrar">↻ Yeniden dene</button>`;
       $('kTekrar').onclick=()=>ekle(t)}};
   if($('kTsk'))$('kTsk').onclick=()=>ekle(tsk);
   $('kPanoE').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){$('kDS').innerHTML='<span style="color:var(--warn)">Panoya erişilemedi (izin verilmedi). Yeniden dene ya da aşağıdan elle yapıştır.</span>';$('kPanoE').textContent='📋 Yeniden dene';d.querySelector('.k-ek').open=true;return}
     if(!String(t||'').trim()){$('kDS').innerHTML=`<span style="color:var(--warn)">Pano boş. ${AD}\'da raporun ${ai==='gpt'?'kutusundaki':'altındaki'} <b>Kopyala</b>\'ya bas, sonra yeniden dene.</span>`;$('kPanoE').textContent='📋 Yeniden dene';return}ekle(t)};
   $('kDK').onclick=()=>ekle($('kDT').value);
-  if($('kYeni'))$('kYeni').onclick=()=>{kKopya(b.mesaj);kAc(ai)};
+  $('kDT').oninput=()=>AKLS.set('ak-konus-elle',{t:b.t,metin:$('kDT').value});
+  $('kYeni').onclick=()=>{kKopya(b.mesaj);kAc(ai)};
   if($('kWeb'))$('kWeb').onclick=()=>{AKLS.set('ak-claude-yol','web');kKopya(b.mesaj);kAcClaude(true)};
   $('kKop').onclick=()=>{kKopya(b.mesaj);toast('İlk mesaj kopyalandı')};
   $('kSonra').onclick=()=>d.close();
@@ -5845,17 +5881,27 @@ function konusBekle(yeni){const b=kBekle();if(!b)return;const d=kDialog(),ai=b.a
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&kBekle())setTimeout(()=>konusBekle(false),400)});
 setTimeout(()=>{if(kBekle())konusBekle(false)},1500);
 // 3) Raporu yerine koy
+// Rapor gerçekten yapılmış bir konuşmayı mı anlatıyor? Cevapsız ya da yarım kopyalanmış rapor işi kendiliğinden bitirmez; "Konuştum, yine de ekle" ile eklenir (b.zorla).
+function konusEksik(t){const {j}=konusAyristir(t);if(!j)return 'Rapor yarım kopyalanmış görünüyor (sonundaki bilgi kutusu yok). Raporun tamamını yeniden kopyala.';
+  const hic=j.sure_dk!=null&&Number(j.sure_dk)===0&&!(j.hatalar||[]).length;
+  return hic||/cevab[ıi]\s+(bulunm|yok)/i.test(String(j.konusma_orani||''))?'Bu raporda senin cevabın yok; konuşma başlamadan bitmiş görünüyor. Konuşmayı yapınca yeni raporu ekle.':''}
+const konusHata=(m,tur)=>Object.assign(new Error(m),{[tur]:true});
+const kZorlaDug='<br><button class="btn sm" data-zorla style="margin-top:8px">Konuştum, yine de ekle</button>';
 async function konusRaporEkle(b,t){
-  if(b.tur==='sinav'){const st=xState(b.ex);if(!st)throw new Error('sınav kaydı bu cihazda yok');st.ans[b.g]=konusDuzelt(t);if(b.bolum){st.chkB=st.chkB||{};st.chkB[b.bolum]=Date.now()}xSave(st);
+  if((b.tur==='sinav'||b.tur==='plan')&&b.ai!=='api'&&!b.zorla){const m=konusEksik(t);if(m)throw konusHata(m,'eksik')}
+  if(b.tur==='sinav'){const st=xState(b.ex);if(!st)throw new Error('sınav kaydı bu cihazda yok');
+    if(Object.entries(st.ans||{}).some(([g,v])=>g!==b.g&&v===konusDuzelt(t)))throw konusHata('Bu rapor bu sınavın başka bir konuşmasına eklenmiş. Bu konuşmanın raporunu kopyala.','baska');st.ans[b.g]=konusDuzelt(t);if(b.bolum){st.chkB=st.chkB||{};st.chkB[b.bolum]=Date.now()}xSave(st);
     AKLS.del('ak-konus-bekle');toast('Rapor sınava eklendi');if(tab==='sinav'&&(AS.view==='kos'||AS.view==='son')&&AS.id===b.ex)render();return}
   if(!GH.ok())throw new Error('GitHub bağlantısı yok (İlerleme → Bağlantı)');
-  const r=await konusKaydet(t,b.tur==='plan'?b.id:null);AKLS.del('ak-konus-bekle');toast(r.ayni?'Bu rapor zaten kayıtlıydı; ikinci kez eklenmedi.':'Rapor kaydedildi');
+  const r=await konusKaydet(t,b.tur==='plan'?b.id:null,b.t);AKLS.del('ak-konus-bekle');toast(r.ayni?'Bu rapor zaten kayıtlıydı; ikinci kez eklenmedi.':'Rapor kaydedildi');
   if(tab==='ilerleme'){AI={view:'konusr',ad:r.ad};render()}else if(tab==='tekrar'&&S.view==='home')render()}
 // Aynı rapor iki kez eklenmesin (yeniden deneme, iki cihaz): depodaki dosyaların git sha'sı raporun sha'sıyla karşılaştırılır
 async function gitSha(t){const by=new TextEncoder().encode(t),hd=new TextEncoder().encode('blob '+by.length+'\0'),a=new Uint8Array(hd.length+by.length);a.set(hd);a.set(by,hd.length);
   return [...new Uint8Array(await crypto.subtle.digest('SHA-1',a))].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function konusKaydet(t,isId){t=konusDuzelt(t);const A=konusAyristir(t),d=new Date(),p=n=>String(n).padStart(2,'0');let ad=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.md`;
+async function konusKaydet(t,isId,basla){t=konusDuzelt(t);const A=konusAyristir(t),d=new Date(),p=n=>String(n).padStart(2,'0');let ad=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.md`;
   let ayni=null;try{const sha=await gitSha(t),L=await GH.list(KDIR);ayni=Array.isArray(L)&&L.find(f=>f.sha===sha)}catch(e){}
+  if(ayni&&isId){const m=/^(\d{4})-(\d\d)-(\d\d)-(\d\d)(\d\d)/.exec(ayni.name),t0=m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]).getTime():0,rp=bgKayit().rapor||{};
+    if(rp[isId]!==ayni.name&&(Object.values(rp).includes(ayni.name)||(basla&&t0&&t0<basla-12e4)))throw konusHata('Bu rapor daha önce başka bir konuşma için eklenmiş. Bu konuşmayı yap, sonra onun raporunu ekle.','baska')}
   if(ayni)ad=ayni.name;else await GH.put(KDIR+'/'+ad,b64txt(t),'Konuşma raporu: '+A.baslik.slice(0,60));AKLS.set('ak-konus:'+ad,t);aktifIsaretle();
   if(isId){try{await bgIsaretle(it=>it.id===isId,true);const k=bgKayit();k.rapor=k.rapor||{};k.rapor[isId]=ad;k.t=Date.now();AKLS.set('ak-bugun',k);senkPlanla(1500)}catch(e){}}return {A,ad,ayni:!!ayni}}
 // Ders kutusu "> **Konuş**": görev metni senaryo olur
@@ -6062,7 +6108,8 @@ async function iKonus(){
   const kaydet=async(t,s,btn)=>{if(t.length<40||!/Konuşma raporu|Düzeltmeler/.test(t)){s.innerHTML='<span style="color:var(--warn)">Bu bir konuşma raporuna benzemiyor. Claude\'da raporun tamamını kopyala (rapor "# Konuşma raporu" ile başlar).</span>';return}
     if(!konusAyristir(t).j)s.innerHTML='<span style="color:var(--warn)">Rapordaki json bloğu okunamadı; yine de kaydediyorum (düzeltmeler karta çevrilemez).</span>';
     btn.disabled=true;try{await konusRaporEkle(kBekle()||{tur:'genel'},t)}
-    catch(e){s.innerHTML=`<span style="color:var(--bad)">Kaydedilemedi: ${esc(e.message)}</span>`}
+    catch(e){s.innerHTML=e.eksik||e.baska?`<span style="color:var(--warn)">${esc(e.message)}</span>${e.eksik?kZorlaDug:''}`:`<span style="color:var(--bad)">Kaydedilemedi: ${esc(e.message)}</span>`;
+      const z=s.querySelector('[data-zorla]');if(z)z.onclick=()=>{const b=kBekle();if(b)AKLS.set('ak-konus-bekle',{...b,zorla:true});kaydet(t,s,btn)}}
     finally{btn.disabled=false}};
   $('kKay').onclick=()=>kaydet($('kRap').value.trim(),$('kSon'),$('kKay'));
   const durum=$('kPSon');
@@ -6502,11 +6549,11 @@ function izleCiz(){const d=izleDlg(),v=IZ.v,C=IZ.c,Q=v.sorular||[],n=Q.length,bi
 function izleKaydet(zorla){if(!IZ)return;const v=IZ.v,K=izleKayit(),n=(v.sorular||[]).length,cev=Object.keys(IZ.c).length,bitti=zorla||(n>0&&cev>=n&&!!(IZ.ilk||IZ.eski));
   const onceki=K[v.id]||{},say=c=>Object.values(c||{}).filter(x=>x.ok).length;
   // ilkDog bir kez yazılır: "Yeniden çöz" ilk dinlemenin puanını değiştirmez. bir: 1. dinleme sürüyor (eski tek aşamalı kayıtla karışmasın)
-  K[v.id]={c:IZ.c,ilk:IZ.ilk||undefined,bir:!IZ.ilk&&!IZ.eski||undefined,ilkDog:onceki.ilkDog!=null?onceki.ilkDog:IZ.ilk?say(IZ.ilk):undefined,t:Date.now(),bitti:onceki.bitti||bitti,dog:say(IZ.c),n};AKLS.set('ak-izle',K);
+  K[v.id]={c:IZ.c,ilk:IZ.ilk||undefined,bir:!IZ.ilk&&!IZ.eski||undefined,ilkDog:onceki.ilkDog!=null?onceki.ilkDog:IZ.ilk?say(IZ.ilk):undefined,ilkT:onceki.ilkDog!=null?onceki.ilkT:IZ.ilk?Date.now():undefined,t:Date.now(),bitti:onceki.bitti||bitti,dog:say(IZ.c),n};AKLS.set('ak-izle',K);
   try{aktifIsaretle()}catch(e){}
   if(bitti&&!onceki.bitti){try{bgIsaretle(it=>it.ac==='izle:'+v.id,true)}catch(e){}}
   try{senkPlanla()}catch(e){}}
-function izleOzet(){return Object.fromEntries(Object.entries(izleKayit()).map(([id,k])=>[id,{n:k.n,ilkDog:k.ilkDog,dog:k.dog,bitti:!!k.bitti,t:k.t}]))}
+function izleOzet(){return Object.fromEntries(Object.entries(izleKayit()).map(([id,k])=>[id,{n:k.n,ilkDog:k.ilkDog,ilkT:k.ilkT,dog:k.dog,bitti:!!k.bitti,t:k.t,c:k.c,ilk:k.ilk,bir:k.bir}]))}
 
 // ---- Yeniden yaz (19 Aralık 2026, Osman): değerlendirilmiş bir metni en az iki gün sonra baştan yazmak. Plan: yeniden:<sınav>#<görev> (ör. yeniden:u11-test#ee1)
 // Eski metin ve düzeltmeler gizli depodaki değerlendirmeden gelir; önce yalnız hatalı yerler işaretlenir, doğrusu ancak yeni metinden sonra görünür.
@@ -6546,20 +6593,20 @@ function yzCiz(){const d=yzDlg(),{v,D,EX,son}=YZ,k=yzKayit()[YZ.ad]||{},min=v.go
     const ta=$('yzMetin'),say=()=>{const n=yzSay(ta.value);$('yzSay').textContent=`${n} kelime · hedef ${min}–${max}`;$('yzBak').disabled=n<15};say();
     ta.oninput=()=>{say();yzSakla({metin:ta.value})};
     $('yzBak').onclick=()=>{yzSakla({metin:ta.value});YZ.son=ta.value;yzCiz();d.querySelector('.izle-govde').scrollTop=0}}
-  else{const R=v.hata.map(q=>yzDurum(q,son)),ok=R.filter(x=>x!=='no').length,AD={ok:['ok','Düzelttin'],no:['no','Aynı kalmış'],bak:['izle-kacti','Değiştirdin, doğrusuyla karşılaştır']},n=yzSay(son);
+  else{const R=v.hata.map(q=>yzDurum(q,son)),ok=R.filter(x=>x==='ok').length,dg=R.filter(x=>x==='bak').length,AD={ok:['ok','Düzelttin'],no:['no','Aynı kalmış'],bak:['izle-kacti','Değiştirdin, doğrusuyla karşılaştır']},n=yzSay(son);
     d.innerHTML=ust+`<div class="kapi-akis izle-govde">
-     <div class="izle-asama"><b>${v.hata.length?`İşaretli ${v.hata.length} yerin ${ok} tanesini değiştirdin`:'Yeni metnin hazır'}</b><p>${n} kelime${n<min?` · hedefin altında (${min})`:n>max?` · sınırın üstünde (${max})`:' · sınır içinde'}</p></div>
+     <div class="izle-asama"><b>${v.hata.length?`İşaretli ${v.hata.length} yerin ${ok} tanesi artık doğru${dg?` · ${dg} yeri değiştirdin, doğrusuyla karşılaştır`:''}`:'Yeni metnin hazır'}</b><p>${n} kelime${n<min?` · hedefin altında (${min})`:n>max?` · sınırın üstünde (${max})`:' · sınır içinde'}</p></div>
      ${v.hata.length?`<ol class="qs hs">${v.hata.map((q,i)=>`<li><div class="hs-s"><span lang="fr">${i+1}. ${esc(String(q.cevap))}</span></div><div class="hs-fb ${AD[R[i]][0]}"><b>${AD[R[i]][1]}</b> · <span lang="fr">${mdi(String(q.dogru))}</span>${q.neden?`<div class="hs-ac">${mdi(q.neden)}</div>`:''}</div></li>`).join('')}</ol>`:''}
      <section class="yz-eski"><h3 class="izle-h">Yeni metnin</h3><div class="ak-doc" lang="fr">${esc(son).replace(/\n/g,'<br>')}</div></section>${gorev}
      <p class="small muted" id="yzNot" role="status">Kaydedince metnin Claude'a da gider; ünite sonunda yeni bir hata var mı diye bakılır.</p>
      <div class="row"><button class="btn" id="yzDon">Metne dön</button><button class="big-btn grow" id="yzKay">Kaydet ve bitir</button></div></div>`;
     $('yzDon').onclick=()=>{YZ.son=null;yzCiz()};
-    $('yzKay').onclick=async()=>{const b=$('yzKay'),Z=YZ;b.disabled=true;$('yzNot').textContent='Kaydediliyor…';
+    $('yzKay').onclick=async()=>{const b=$('yzKay'),Z=YZ;b.disabled=$('yzDon').disabled=true;$('yzNot').textContent='Kaydediliyor…';
       try{if(!GH.ok())throw new Error('bağlantı yok (İlerleme → Bağlantı)');const iki=x=>String(x).padStart(2,'0'),t=new Date(),damga=`${t.getFullYear()}-${iki(t.getMonth()+1)}-${iki(t.getDate())}-${iki(t.getHours())}-${iki(t.getMinutes())}`;
         await GH.put(`teslimler/yeniden/${Z.sid}-${Z.g}-${damga}.json`,b64txt(JSON.stringify({sinav:Z.sid,gorev:Z.g,tarih:t.toISOString(),kelime:n,metin:son,hatalar:v.hata.map((q,i)=>({no:q.no,cevap:q.cevap,dogru:q.dogru,durum:R[i]}))},null,1)),'Yeniden yazma: '+Z.ad);
-        const K=yzKayit();K[Z.ad]=Object.assign(K[Z.ad]||{},{metin:son,bitti:Date.now()});AKLS.set('ak-yeniden',K);aktifIsaretle();
-        await bgIsaretle(it=>it.ac==='yeniden:'+Z.ad,true);d.close();toast('Kaydedildi')}
-      catch(e){if(YZ===Z&&$('yzNot')){$('yzNot').innerHTML=`<span style="color:var(--bad)">Kaydedilemedi: ${esc(e.message)}. Metnin bu cihazda duruyor.</span>`;b.disabled=false}}}}
+        const K=yzKayit();const yz=K[Z.ad]||{};K[Z.ad]={...yz,metin:yz.metin&&yz.metin!==son?yz.metin:son,bitti:Date.now()};AKLS.set('ak-yeniden',K);aktifIsaretle();
+        await bgIsaretle(it=>it.ac==='yeniden:'+Z.ad,true);if(YZ===Z)d.close();toast('Kaydedildi')}
+      catch(e){if(YZ===Z&&$('yzNot')){$('yzNot').innerHTML=`<span style="color:var(--bad)">Kaydedilemedi: ${esc(e.message)}. Metnin bu cihazda duruyor.</span>`;b.disabled=$('yzDon').disabled=false}}}}
   $('yzX').onclick=()=>d.close()}
 
 const SEKMELER=['tekrar','oku','ders','sinav','ilerleme'];
@@ -6669,15 +6716,18 @@ function newList(){return yeniHazir().slice(0,newLeft())}
 // Yazdıran soru sayısı başarıya göre artar (19 Aralık 2026, Osman: kademeli): 45 kartlık turda 10'dan başlar; son 40 yazılı cevabın %40'ı doğruysa
 // artmaya başlar, %70'te 18 olur, düşerse yine azalır. Aynı soru yanlıştan sonra bir saat içinde yeniden gelirse (ikinci şans) sayılmaz.
 const TUR_KART=45,URETIM_ILK=10,URETIM_TAVAN=18;
+// Tekrar 100 kartı aşınca (24 Aralık 2026: 691 birikmişti) tur 15 dakikayı dolduracak kadar uzar, araya yalnız 5 yeni kart girer; birikim eriyince eski hâline döner.
+const BIRIKIM=100,BIRIKIM_EK=25,turTekrar=(due,yazili)=>TUR_KART+URETIM_TAVAN-yazili+(due>BIRIKIM?BIRIKIM_EK:0),turYeni=due=>due>BIRIKIM?5:25;
+function turSayisi(){const d=dueList().length;return Math.min(d,turTekrar(d,uretimSayisi()))+Math.min(newList().length,turYeni(d))}
 function uretimSayisi(){const son={},r=[];for(const l of P.log||[]){if(!URETIM.includes(l.m))continue;const k=l.id+' '+l.m,o=son[k];son[k]=l;if(o&&o.r==='no'&&l.t-o.t<36e5)continue;r.push(l.r!=='no')}
   const s=r.slice(-40);if(s.length<20)return URETIM_ILK;
   return Math.max(URETIM_ILK,Math.min(URETIM_TAVAN,Math.round(URETIM_ILK+(s.filter(Boolean).length/s.length-.4)/.3*(URETIM_TAVAN-URETIM_ILK))))}
 // Fazla yazılı soruyu tanıma ya da söylemeye çevirir; kalanlar tura dağılır. n yoksa sınır turun boyuyla orantılı.
 function uretimSinirla(q,n){n=n??Math.max(2,Math.round(q.length*uretimSayisi()/TUR_KART));
   shuffle(q.filter(x=>URETIM.includes(x.m))).slice(n).forEach(x=>{x.m=pickMode(byId[x.id],{only:['card','mcfr','mctr','mcau','speak']})});return q}
-function buildDaily(secim){const due=secim==='yeni'?[]:dueList(),nw=secim==='tekrar'?[]:newList().slice(0,25);const q=[],yazili=uretimSayisi();let ni=0;
+function buildDaily(secim){const due=secim==='yeni'?[]:dueList(),nw=secim==='tekrar'?[]:newList().slice(0,turYeni(due.length));const q=[],yazili=uretimSayisi();let ni=0;
   // az yazılı soru = daha hızlı tur: yerine birkaç kart fazla gelir
-  due.slice(0,TUR_KART+URETIM_TAVAN-yazili).forEach((c,i)=>{q.push({id:c.id,m:pickMode(c)});if(i%3===2&&ni<nw.length)q.push({id:nw[ni++].id,m:'card',isNew:true})});
+  due.slice(0,turTekrar(due.length,yazili)).forEach((c,i)=>{q.push({id:c.id,m:pickMode(c)});if(i%3===2&&ni<nw.length)q.push({id:nw[ni++].id,m:'card',isNew:true})});
   while(ni<nw.length)q.push({id:nw[ni++].id,m:'card',isNew:true});return uretimSinirla(q,yazili)}
 // Günlük oturum yarımken telaffuz / serbest / test başlarsa günlük oturum P.sd'de saklanır; Bugün'den ya da "devam et"ten geri gelir
 const sessCanli=s=>!!(s&&s.q&&s.i<s.q.length&&!(s.kind==='daily'&&s.day!==dayKey(Date.now())));
@@ -6697,9 +6747,13 @@ function kartOturumunaDon(s){
   ctx();[...new Set(P.sess.q.map(it=>byId[it.id]?.u))].filter(Boolean).forEach(u=>pack('a'+u+'.mp3'));
   kartOturumuCiz();
 }
+// Cevabı kaydedilmiş soruda (cvp) kapatılan tur sıradaki sorudan açılır; aynı cevap iki kez puanlanmaz
+function cevapliGec(s){while(s.q[s.i]?.cvp&&s.i<s.q.length-1)s.i++;return !s.q[s.i]?.cvp}
 function kartOturumuCiz(){
+  const surer=cevapliGec(P.sess);
   S={view:'session',phase:'q'};
   if(tab==='tekrar')render();else setTab('tekrar','kartlar');
+  if(!surer)next();
 }
 function rKartlar(){
   bgYukle();
@@ -7013,7 +7067,7 @@ function rSession(){
 }
 // Yazma, dikte ve cümle kurmada ilk yanlış kartı "unutulmuş" saymaz: doğrusu görülür, birkaç kart sonra aynı soru bir kez daha gelir.
 // İkincide doğruysa "zor", yine yanlışsa "bilmiyorum" sayılır. it.pekis: yeni kartın aynı turdaki pekiştirmesi, kartın takvimini değiştirmez.
-function answer(it,c,g,res,ans,noRender){const s=cur_(),sonra=(n,x)=>s.q.splice(Math.min(s.q.length,s.i+n),0,x);record(c.id,it.m,res,ans);
+function answer(it,c,g,res,ans,noRender){it.cvp=1;const s=cur_(),sonra=(n,x)=>s.q.splice(Math.min(s.q.length,s.i+n),0,x);record(c.id,it.m,res,ans);
   if(g===1){s.miss++;if(!s.wrong.includes(c.id))s.wrong.push(c.id)}else s.ok++;
   const uret=s.kind!=='test'&&URETIM.includes(it.m);
   if(uret&&g===1&&!it.tekrar&&!it.pekis)sonra(4,{id:c.id,m:it.m,tekrar:true});
@@ -7226,5 +7280,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=49fd50c57b').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=62eef36fdf').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>

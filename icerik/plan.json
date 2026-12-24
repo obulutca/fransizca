@@ -371,6 +371,14 @@
    ],
    "isler": [
     {
+     "id": "u12-8k",
+     "tur": "kart",
+     "ad": "Günlük kart tekrarı",
+     "ac": "kart",
+     "dk": 15,
+     "not": "Eski kartların tekrar günü geldi. Turu bitirmen yeter; kalanlar sonraki günlere dağılır."
+    },
+    {
      "id": "u12-8a",
      "tur": "ders",
      "ad": "Görüş köşesi",
@@ -411,6 +419,14 @@
    "id": "u12o",
    "ad": "Ödev",
    "isler": [
+    {
+     "id": "u12-ok",
+     "tur": "kart",
+     "ad": "Günlük kart tekrarı",
+     "ac": "kart",
+     "dk": 15,
+     "not": "Eski kartların tekrar günü geldi. Turu bitirmen yeter; kalanlar sonraki günlere dağılır."
+    },
     {
      "id": "u12-odev",
      "tur": "odev",
