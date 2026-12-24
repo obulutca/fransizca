@@ -3999,7 +3999,7 @@ window.FA7SAHNE=Object.freeze({"12": {"svg": "<svg xmlns=\"http://www.w3.org/200
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='62eef36fdf';
+const AKV='053400391f';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKLS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){yazmaHatasi(e);return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -5864,7 +5864,7 @@ function konusBekle(yeni){const b=kBekle();if(!b)return;const d=kDialog(),ai=b.a
   const ekle=async t=>{const s=$('kDS');t=String(t||'').trim();
     if(t.length<40||!/Konuşma raporu|Düzeltmeler/.test(t)){s.innerHTML=`<span style="color:var(--warn)">Bu bir konuşma raporuna benzemiyor. ${AD}\'da raporun ${ai==='gpt'?'kutusundaki':'altındaki'} <b>Kopyala</b>\'ya bas (rapor "Konuşma raporu" ile başlar), sonra yeniden dene.</span>`;$('kPanoE').textContent='📋 Yeniden dene';return}
     s.textContent='Kaydediliyor…';try{await konusRaporEkle(b,t);AKLS.del('ak-konus-taslak');AKLS.del('ak-konus-elle');d.close()}
-    catch(e){if(e.eksik||e.baska){s.innerHTML=`<span style="color:var(--warn)">${esc(e.message)}</span>${e.eksik?kZorlaDug:''}`;$('kPanoE').textContent='📋 Yeni raporu ekle';
+    catch(e){if(e.eksik||e.baska){s.innerHTML=`<span style="color:var(--warn)">${esc(e.message)}</span>${e.eksik?kZorlaDug(e):''}`;$('kPanoE').textContent='📋 Yeni raporu ekle';
         const z=s.querySelector('[data-zorla]');if(z)z.onclick=()=>{b.zorla=true;ekle(t)};return}
       AKLS.set('ak-konus-taslak',{t:b.t,metin:t});s.innerHTML=`<span style="color:var(--bad)">Kaydedilemedi: ${esc(e.message)}</span><br>Rapor bu cihazda saklandı; yeniden kopyalaman gerekmez. <button class="btn sm" id="kTekrar">↻ Yeniden dene</button>`;
       $('kTekrar').onclick=()=>ekle(t)}};
@@ -5884,24 +5884,38 @@ setTimeout(()=>{if(kBekle())konusBekle(false)},1500);
 // Rapor gerçekten yapılmış bir konuşmayı mı anlatıyor? Cevapsız ya da yarım kopyalanmış rapor işi kendiliğinden bitirmez; "Konuştum, yine de ekle" ile eklenir (b.zorla).
 function konusEksik(t){const {j}=konusAyristir(t);if(!j)return 'Rapor yarım kopyalanmış görünüyor (sonundaki bilgi kutusu yok). Raporun tamamını yeniden kopyala.';
   const hic=j.sure_dk!=null&&Number(j.sure_dk)===0&&!(j.hatalar||[]).length;
-  return hic||/cevab[ıi]\s+(bulunm|yok)/i.test(String(j.konusma_orani||''))?'Bu raporda senin cevabın yok; konuşma başlamadan bitmiş görünüyor. Konuşmayı yapınca yeni raporu ekle.':''}
+  return hic||/cevab[ıi]\s+(bulunm|yok)/i.test(String(j.konusma_orani||''))?'Bu raporda senin cevabın yok. Konuştuysan konuştuğun sohbete dön, orada yeniden "rapor" yaz ve onu kopyala. Konuşmadıysan önce konuş.':''}
 const konusHata=(m,tur)=>Object.assign(new Error(m),{[tur]:true});
-const kZorlaDug='<br><button class="btn sm" data-zorla style="margin-top:8px">Konuştum, yine de ekle</button>';
+const kZorlaDug=e=>`<br><button class="btn sm" data-zorla style="margin-top:8px">${e.dug||'Konuştum, yine de ekle'}</button>`;
+/* Aynı konuşmanın raporu ikinci kez mi geliyor?
+   'ayni': metin aynı (boşluk, satır, noktalama sayılmaz). 'yeniden': aynı gün, İlknur'un aynı cümleleri; ChatGPT ikinci "rapor" isteğinde raporu başka kelimelerle yazar. */
+const kSade=s=>String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
+function konusBenzer(a,b){if(kSade(konusDuzelt(a))===kSade(konusDuzelt(b)))return 'ayni';
+  const A=konusAyristir(a).j,B=konusAyristir(b).j;if(!A||!B||!A.tarih||A.tarih!==B.tarih)return '';
+  const C=j=>(j.hatalar||[]).map(h=>kSade(h.yazdigin)).filter(x=>x.length>7),x=C(A),z=C(B);
+  const n=x.filter(s=>z.some(q=>s===q||Math.min(s.length,q.length)>11&&(s.includes(q)||q.includes(s)))).length;
+  return n>2&&n>=Math.min(x.length,z.length)/2?'yeniden':''}
+function konusVar(ad,t){const m=/^(\d{4})-(\d\d)-(\d\d)-(\d\d)(\d\d)/.exec(ad),g=m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+', '+m[4]+':'+m[5]:ad;
+  return `Bu rapor zaten var: ${konusOzet({ad,t}).baslik.replace(/^\d{4}-\d\d-\d\d\s*·\s*/,'')} (${g}).`}
 async function konusRaporEkle(b,t){
-  if((b.tur==='sinav'||b.tur==='plan')&&b.ai!=='api'&&!b.zorla){const m=konusEksik(t);if(m)throw konusHata(m,'eksik')}
+  if(b.ai!=='api'&&!b.zorla){const m=konusEksik(t);if(m)throw konusHata(m,'eksik')}
   if(b.tur==='sinav'){const st=xState(b.ex);if(!st)throw new Error('sınav kaydı bu cihazda yok');
     if(Object.entries(st.ans||{}).some(([g,v])=>g!==b.g&&v===konusDuzelt(t)))throw konusHata('Bu rapor bu sınavın başka bir konuşmasına eklenmiş. Bu konuşmanın raporunu kopyala.','baska');st.ans[b.g]=konusDuzelt(t);if(b.bolum){st.chkB=st.chkB||{};st.chkB[b.bolum]=Date.now()}xSave(st);
     AKLS.del('ak-konus-bekle');toast('Rapor sınava eklendi');if(tab==='sinav'&&(AS.view==='kos'||AS.view==='son')&&AS.id===b.ex)render();return}
   if(!GH.ok())throw new Error('GitHub bağlantısı yok (İlerleme → Bağlantı)');
-  const r=await konusKaydet(t,b.tur==='plan'?b.id:null,b.t);AKLS.del('ak-konus-bekle');toast(r.ayni?'Bu rapor zaten kayıtlıydı; ikinci kez eklenmedi.':'Rapor kaydedildi');
+  const r=await konusKaydet(t,b.tur==='plan'?b.id:null,b.t,b.zorla||b.ai==='api');AKLS.del('ak-konus-bekle');toast(r.ayni?'Bu rapor zaten kayıtlıydı; ikinci kez eklenmedi.':'Rapor kaydedildi');
   if(tab==='ilerleme'){AI={view:'konusr',ad:r.ad};render()}else if(tab==='tekrar'&&S.view==='home')render()}
 // Aynı rapor iki kez eklenmesin (yeniden deneme, iki cihaz): depodaki dosyaların git sha'sı raporun sha'sıyla karşılaştırılır
 async function gitSha(t){const by=new TextEncoder().encode(t),hd=new TextEncoder().encode('blob '+by.length+'\0'),a=new Uint8Array(hd.length+by.length);a.set(hd);a.set(by,hd.length);
   return [...new Uint8Array(await crypto.subtle.digest('SHA-1',a))].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function konusKaydet(t,isId,basla){t=konusDuzelt(t);const A=konusAyristir(t),d=new Date(),p=n=>String(n).padStart(2,'0');let ad=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.md`;
+async function konusKaydet(t,isId,basla,zorla){t=konusDuzelt(t);const A=konusAyristir(t),d=new Date(),p=n=>String(n).padStart(2,'0');let ad=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.md`;
   let ayni=null;try{const sha=await gitSha(t),L=await GH.list(KDIR);ayni=Array.isArray(L)&&L.find(f=>f.sha===sha)}catch(e){}
+  if(!ayni)for(const r of await konusListe(15)){const b=konusBenzer(t,r.t);if(b==='ayni'){ayni={name:r.ad};break}
+    if(b&&!zorla)throw Object.assign(konusHata(konusVar(r.ad,r.t)+' Bu, aynı konuşmanın yeniden yazılmış hâli; ikinci kez eklenmedi.','eksik'),{dug:'Bu başka bir konuşma, ekle'})}
+  if(ayni&&!isId){const m=/^(\d{4})-(\d\d)-(\d\d)-(\d\d)(\d\d)/.exec(ayni.name),t0=m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]).getTime():0;
+    if(!basla||t0<basla-12e4)throw konusHata(konusVar(ayni.name,t)+' İkinci kez eklenmedi.','baska')}
   if(ayni&&isId){const m=/^(\d{4})-(\d\d)-(\d\d)-(\d\d)(\d\d)/.exec(ayni.name),t0=m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]).getTime():0,rp=bgKayit().rapor||{};
-    if(rp[isId]!==ayni.name&&(Object.values(rp).includes(ayni.name)||(basla&&t0&&t0<basla-12e4)))throw konusHata('Bu rapor daha önce başka bir konuşma için eklenmiş. Bu konuşmayı yap, sonra onun raporunu ekle.','baska')}
+    if(rp[isId]!==ayni.name&&(Object.values(rp).includes(ayni.name)||(basla&&t0&&t0<basla-12e4)))throw konusHata(konusVar(ayni.name,t)+' Bu konuşmayı yap, sonra onun raporunu ekle.','baska')}
   if(ayni)ad=ayni.name;else await GH.put(KDIR+'/'+ad,b64txt(t),'Konuşma raporu: '+A.baslik.slice(0,60));AKLS.set('ak-konus:'+ad,t);aktifIsaretle();
   if(isId){try{await bgIsaretle(it=>it.id===isId,true);const k=bgKayit();k.rapor=k.rapor||{};k.rapor[isId]=ad;k.t=Date.now();AKLS.set('ak-bugun',k);senkPlanla(1500)}catch(e){}}return {A,ad,ayni:!!ayni}}
 // Ders kutusu "> **Konuş**": görev metni senaryo olur
@@ -5959,7 +5973,7 @@ async function konusSil(ad,baslik,sonra){await bgPlanHazir();const isler=konusIs
     if(sec.length){const k=bgKayit(),t=Date.now();k.geri=k.geri||{};sec.forEach(id=>{delete k.bitti[id];k.geri[id]=t;k.gecti[id]=t});k.t=t;AKLS.set('ak-bugun',k);senkPlanla(1500)}
     d.close();toast('Rapor silindi');sonra()}}
 async function konusListe(sinir=Infinity){const L=await GH.list(KDIR).catch(()=>null);const md=(Array.isArray(L)?L:[]).filter(f=>/\.md$/.test(f.name)&&!AKLS.get('ak-konus-silinen',[]).includes(f.name)).sort((a,b)=>b.name.localeCompare(a.name));
-  const out=[];for(const f of md){let t=AKLS.get('ak-konus:'+f.name,null);if(!t){try{t=await GH.raw(KDIR+'/'+f.name);if(t)AKLS.set('ak-konus:'+f.name,t)}catch(e){}}if(t)out.push({ad:f.name,t});if(out.length>=sinir)break}return out}
+  const out=[];for(const f of md){const c=AKLS.get('ak-konus:'+f.name,null);let t=c&&(!f.sha||await gitSha(c)===f.sha)?c:null;if(!t){try{t=await GH.raw(KDIR+'/'+f.name);if(t)AKLS.set('ak-konus:'+f.name,t)}catch(e){}t=t||c}if(t)out.push({ad:f.name,t});if(out.length>=sinir)break}return out}
 function konusOzet({ad,t}){const A=konusAyristir(t),saat=/-(\d\d)(\d\d)(?:\d\d)?\.md$/.exec(ad);
   const nclc=A.j?.nclc;
   return {ad,baslik:A.baslik.replace(/^Konuşma raporu\s*·\s*/,''),tarih:ad.slice(0,10)+(saat?' · '+saat[1]+':'+saat[2]:''),
@@ -6105,11 +6119,11 @@ async function iKonus(){
    </details></div>`;
   const kopya=async t=>{try{await navigator.clipboard.writeText(t);toast('Kopyalandı')}catch(e){toast('Kopyalanamadı: '+e.message,true)}};
   $('kTal').onclick=async()=>{try{const t=await GH.raw('kaynak/konusma/proje-talimati.md');if(!t)throw new Error('talimat bulunamadı');kopya(t)}catch(e){toast(e.message,true)}};
-  const kaydet=async(t,s,btn)=>{if(t.length<40||!/Konuşma raporu|Düzeltmeler/.test(t)){s.innerHTML='<span style="color:var(--warn)">Bu bir konuşma raporuna benzemiyor. Claude\'da raporun tamamını kopyala (rapor "# Konuşma raporu" ile başlar).</span>';return}
+  const kaydet=async(t,s,btn,zorla)=>{if(t.length<40||!/Konuşma raporu|Düzeltmeler/.test(t)){s.innerHTML='<span style="color:var(--warn)">Bu bir konuşma raporuna benzemiyor. Claude\'da raporun tamamını kopyala (rapor "# Konuşma raporu" ile başlar).</span>';return}
     if(!konusAyristir(t).j)s.innerHTML='<span style="color:var(--warn)">Rapordaki json bloğu okunamadı; yine de kaydediyorum (düzeltmeler karta çevrilemez).</span>';
-    btn.disabled=true;try{await konusRaporEkle(kBekle()||{tur:'genel'},t)}
-    catch(e){s.innerHTML=e.eksik||e.baska?`<span style="color:var(--warn)">${esc(e.message)}</span>${e.eksik?kZorlaDug:''}`:`<span style="color:var(--bad)">Kaydedilemedi: ${esc(e.message)}</span>`;
-      const z=s.querySelector('[data-zorla]');if(z)z.onclick=()=>{const b=kBekle();if(b)AKLS.set('ak-konus-bekle',{...b,zorla:true});kaydet(t,s,btn)}}
+    btn.disabled=true;try{await konusRaporEkle({...(kBekle()||{tur:'genel'}),...(zorla?{zorla:true}:{})},t)}
+    catch(e){s.innerHTML=e.eksik||e.baska?`<span style="color:var(--warn)">${esc(e.message)}</span>${e.eksik?kZorlaDug(e):''}`:`<span style="color:var(--bad)">Kaydedilemedi: ${esc(e.message)}</span>`;
+      const z=s.querySelector('[data-zorla]');if(z)z.onclick=()=>kaydet(t,s,btn,true)}
     finally{btn.disabled=false}};
   $('kKay').onclick=()=>kaydet($('kRap').value.trim(),$('kSon'),$('kKay'));
   const durum=$('kPSon');
@@ -7280,5 +7294,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=62eef36fdf').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=053400391f').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
