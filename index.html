@@ -16,7 +16,7 @@ var KISI='ilknur',DEPO=(function(){var on=KISI==='ilknur'?'':KISI+':',ortak=/^(f
 // Cihaz son seçilen kişiyle açılır. Bildirim İlknur'undur: ?kisi=ilknur ile gelir.
 try{if(/[?&]kisi=ilknur\b/.test(location.search))DEPO.setItem('fr-kisi','ilknur');
   if(KISI!=='ilknur')DEPO.setItem('fr-kisi',KISI);else if(DEPO.getItem('fr-kisi')==='osman'){KISIGEC=true;location.replace('osman.html'+location.hash)}}catch(e){}
-try{var tm=DEPO.getItem('fr-tema');if(tm==='light'||tm==='dark')document.documentElement.dataset.theme=tm;var rk=DEPO.getItem('fr-renk')||(KISI==='osman'?'toronto':'');if(rk==='atelier'||rk==='toronto'||rk==='quebec')document.documentElement.dataset.renk=rk;if(DEPO.getItem('fr-efekt')==='off')document.documentElement.dataset.efekt='off'}catch(e){}</script>
+try{var tm=DEPO.getItem('fr-tema');if(tm==='light'||tm==='dark')document.documentElement.dataset.theme=tm;var rk=DEPO.getItem('fr-renk')||(KISI==='osman'?'toronto':'');if(/^(atelier|toronto|quebec|provence|erguvan|bretagne|journal)$/.test(rk))document.documentElement.dataset.renk=rk;if(DEPO.getItem('fr-efekt')==='off')document.documentElement.dataset.efekt='off'}catch(e){}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap">
 <script src="fsrs.js"></script>
@@ -79,6 +79,55 @@ try{var tm=DEPO.getItem('fr-tema');if(tm==='light'||tm==='dark')document.documen
   --bg:#141F1E; --surface:#1D2C29; --ink:#F2F7EB; --muted:#B9CBC0; --line:#394D46; --soft:#293B36;
   --accent:#7DDCC1; --accent-ink:#102D26; --hl:#19473F; --good:#C0DC89; --good-bg:#364225; --marka:#7DDCC1; --vurgu-yazi:#7DDCC1;
   --menu-vurgu:#293B36; --kenar:#0D1715; --golge:0 4px 0 #0D1715,0 5px 0 rgba(0,0,0,.35); --fa5-sky:#233F3B; --u19:#F2F7EB}
+/* 24 Aralık 2026 (Osman "yeni temalar önersene" → "evet hepsi"): Provence, Erguvan, Bretagne, Le Journal. Metin karşıtlığı hepsinde en az 5:1. */
+:root[data-renk="provence"]{
+  --bg:#F7F4FA; --surface:#FFFDFF; --ink:#2A2338; --muted:#5B5170; --line:#DFD7EA; --soft:#ECE5F4;
+  --accent:#6A3FA0; --accent-ink:#FFFFFF; --hl:#EADDFB; --good:#2F6340; --good-bg:#DCEBDC; --marka:#6A3FA0; --vurgu-yazi:#6A3FA0;
+  --menu-vurgu:#ECE5F4; --kenar:#E6DFEF; --golge:0 4px 0 #E6DFEF,0 5px 0 #2A233814; --fa5-sky:#DCD3F0; --u19:#2A2338}
+@media (prefers-color-scheme:dark){:root[data-renk="provence"]:not([data-theme="light"]){
+  --bg:#19151F; --surface:#241E2D; --ink:#F4EEFB; --muted:#C5BAD6; --line:#443A54; --soft:#332B40;
+  --accent:#CBA6FF; --accent-ink:#25123F; --hl:#3F2C5E; --good:#A3D8AA; --good-bg:#25402E; --marka:#CBA6FF; --vurgu-yazi:#CBA6FF;
+  --menu-vurgu:#332B40; --kenar:#110E16; --golge:0 4px 0 #110E16,0 5px 0 rgba(0,0,0,.35); --fa5-sky:#372C4F; --u19:#F4EEFB}}
+:root[data-renk="provence"][data-theme="dark"]{
+  --bg:#19151F; --surface:#241E2D; --ink:#F4EEFB; --muted:#C5BAD6; --line:#443A54; --soft:#332B40;
+  --accent:#CBA6FF; --accent-ink:#25123F; --hl:#3F2C5E; --good:#A3D8AA; --good-bg:#25402E; --marka:#CBA6FF; --vurgu-yazi:#CBA6FF;
+  --menu-vurgu:#332B40; --kenar:#110E16; --golge:0 4px 0 #110E16,0 5px 0 rgba(0,0,0,.35); --fa5-sky:#372C4F; --u19:#F4EEFB}
+:root[data-renk="erguvan"]{
+  --bg:#FBF4F6; --surface:#FFFDFD; --ink:#36202B; --muted:#6B4F5C; --line:#EBD8DF; --soft:#F5E6EB;
+  --accent:#A3246A; --accent-ink:#FFFFFF; --hl:#FBDDEA; --good:#2C6550; --good-bg:#D8ECE3; --marka:#A3246A; --vurgu-yazi:#A3246A;
+  --menu-vurgu:#F5E6EB; --kenar:#F0DFE5; --golge:0 4px 0 #F0DFE5,0 5px 0 #36202B14; --fa5-sky:#F3D3E0; --u19:#36202B}
+@media (prefers-color-scheme:dark){:root[data-renk="erguvan"]:not([data-theme="light"]){
+  --bg:#1F1519; --surface:#2C1F25; --ink:#FCEFF4; --muted:#D8BCC8; --line:#523A45; --soft:#3D2B33;
+  --accent:#FF9DC8; --accent-ink:#3E0A25; --hl:#5A2440; --good:#9AD9BE; --good-bg:#21423A; --marka:#FF9DC8; --vurgu-yazi:#FF9DC8;
+  --menu-vurgu:#3D2B33; --kenar:#150E11; --golge:0 4px 0 #150E11,0 5px 0 rgba(0,0,0,.35); --fa5-sky:#4A2A39; --u19:#FCEFF4}}
+:root[data-renk="erguvan"][data-theme="dark"]{
+  --bg:#1F1519; --surface:#2C1F25; --ink:#FCEFF4; --muted:#D8BCC8; --line:#523A45; --soft:#3D2B33;
+  --accent:#FF9DC8; --accent-ink:#3E0A25; --hl:#5A2440; --good:#9AD9BE; --good-bg:#21423A; --marka:#FF9DC8; --vurgu-yazi:#FF9DC8;
+  --menu-vurgu:#3D2B33; --kenar:#150E11; --golge:0 4px 0 #150E11,0 5px 0 rgba(0,0,0,.35); --fa5-sky:#4A2A39; --u19:#FCEFF4}
+:root[data-renk="bretagne"]{
+  --bg:#F1F7F7; --surface:#FCFFFF; --ink:#12303A; --muted:#42606A; --line:#CEE0E3; --soft:#E0EDEF;
+  --accent:#00687A; --accent-ink:#FFFFFF; --hl:#CFEDF2; --good:#3F6420; --good-bg:#E3EFD2; --marka:#00687A; --vurgu-yazi:#00687A;
+  --menu-vurgu:#E0EDEF; --kenar:#DAE8EA; --golge:0 4px 0 #DAE8EA,0 5px 0 #12303A14; --fa5-sky:#C4E3EA; --u19:#12303A}
+@media (prefers-color-scheme:dark){:root[data-renk="bretagne"]:not([data-theme="light"]){
+  --bg:#0E1C21; --surface:#172A31; --ink:#EAF8FB; --muted:#AECBD2; --line:#33505A; --soft:#213941;
+  --accent:#6FD6EA; --accent-ink:#06282F; --hl:#174753; --good:#BBDB88; --good-bg:#334424; --marka:#6FD6EA; --vurgu-yazi:#6FD6EA;
+  --menu-vurgu:#213941; --kenar:#09151A; --golge:0 4px 0 #09151A,0 5px 0 rgba(0,0,0,.35); --fa5-sky:#1F4450; --u19:#EAF8FB}}
+:root[data-renk="bretagne"][data-theme="dark"]{
+  --bg:#0E1C21; --surface:#172A31; --ink:#EAF8FB; --muted:#AECBD2; --line:#33505A; --soft:#213941;
+  --accent:#6FD6EA; --accent-ink:#06282F; --hl:#174753; --good:#BBDB88; --good-bg:#334424; --marka:#6FD6EA; --vurgu-yazi:#6FD6EA;
+  --menu-vurgu:#213941; --kenar:#09151A; --golge:0 4px 0 #09151A,0 5px 0 rgba(0,0,0,.35); --fa5-sky:#1F4450; --u19:#EAF8FB}
+:root[data-renk="journal"]{
+  --bg:#F6F6F4; --surface:#FFFFFF; --ink:#1B1B1B; --muted:#565656; --line:#DADAD6; --soft:#EBEBE7;
+  --accent:#1B1B1B; --accent-ink:#FFFFFF; --hl:#FFF0A8; --good:#24603F; --good-bg:#DCEBDF; --marka:#1B1B1B; --vurgu-yazi:#1B1B1B;
+  --menu-vurgu:#EBEBE7; --kenar:#E4E4DF; --golge:0 4px 0 #E4E4DF,0 5px 0 #1B1B1B14; --fa5-sky:#E3E3DD; --u19:#1B1B1B}
+@media (prefers-color-scheme:dark){:root[data-renk="journal"]:not([data-theme="light"]){
+  --bg:#151515; --surface:#202020; --ink:#F5F5F2; --muted:#BDBDB8; --line:#414141; --soft:#2E2E2E;
+  --accent:#F5F5F2; --accent-ink:#151515; --hl:#5A4D12; --good:#9BD8AE; --good-bg:#21402D; --marka:#F5F5F2; --vurgu-yazi:#F5F5F2;
+  --menu-vurgu:#2E2E2E; --kenar:#0D0D0D; --golge:0 4px 0 #0D0D0D,0 5px 0 rgba(0,0,0,.35); --fa5-sky:#333333; --u19:#F5F5F2}}
+:root[data-renk="journal"][data-theme="dark"]{
+  --bg:#151515; --surface:#202020; --ink:#F5F5F2; --muted:#BDBDB8; --line:#414141; --soft:#2E2E2E;
+  --accent:#F5F5F2; --accent-ink:#151515; --hl:#5A4D12; --good:#9BD8AE; --good-bg:#21402D; --marka:#F5F5F2; --vurgu-yazi:#F5F5F2;
+  --menu-vurgu:#2E2E2E; --kenar:#0D0D0D; --golge:0 4px 0 #0D0D0D,0 5px 0 rgba(0,0,0,.35); --fa5-sky:#333333; --u19:#F5F5F2}
 @supports not (animation-timing-function:linear(0,1)){:root{--yay:cubic-bezier(.2,.7,.2,1)}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -1077,6 +1126,7 @@ body .screen.fa5-wide {--kol:1190px}
 .fa5-item small,.fa5-task small {margin-top:3px}
 .fa5-badge {display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:13px;background:var(--soft);color:var(--muted)}
 .fa5-badge.fa5-hot {background:var(--bad-bg);color:var(--bad)}
+:root[data-renk] .fa5-badge.fa5-hot {background:var(--hl);color:var(--accent)}
 .fa5-badge.fa5-ok {background:var(--good-bg);color:var(--good)}
 .fa5-item[aria-current="true"] {background:var(--hl)}
 @media (hover:hover) {
@@ -1694,6 +1744,55 @@ dialog.pratik .pr-govde {gap:14px;padding:20px 20px 28px;font-size:1.0625rem;lin
 .o-say b {font-size:1.5rem;letter-spacing:-.03em}
 /* Osman'ın dersinde dört sütunlu kelime tabloları telefonda alt alta dizilir: başlık satırı gözden kalkar, ekran okuyucuda kalır */
 @media(max-width:759px) {html[data-kisi="osman"] .fa6-ders article thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+/* Osman'ın yolu: yedi durak */
+.o-rota-not {margin:-6px 0 14px}
+.o-rota-ic {display:grid;gap:18px;align-items:start}
+.o-duraklar {list-style:none;margin:0;padding:0}
+.o-duraklar > li {position:relative;padding:0 0 12px 52px}
+.o-duraklar > li::before {content:"";position:absolute;left:17px;top:36px;bottom:-2px;width:4px;border-radius:2px;background:var(--line)}
+.o-duraklar > li:last-child::before {display:none}
+.o-duraklar > li.bitti::before {background:var(--good)}
+.o-duraklar > li > i {position:absolute;left:0;top:5px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--muted);font:800 1rem/1 var(--ui);font-style:normal}
+.o-duraklar > li > i svg {width:18px;height:18px}
+.o-duraklar .bitti > i {border-color:var(--good);background:var(--good-bg);color:var(--good)}
+.o-duraklar .simdi > i {border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.o-duraklar b,.o-duraklar small {display:block}
+.o-duraklar b {font-size:1.1rem;line-height:1.25;letter-spacing:-.015em}
+.o-duraklar small {margin-top:2px;color:var(--muted);font-size:.92rem;line-height:1.35}
+.o-durak {display:block;width:100%;min-height:48px;padding:4px 10px;border:0;border-radius:12px;background:none;text-align:left}
+.o-durak:hover {background:var(--soft)}
+.o-duraklar .simdi {padding-bottom:18px}
+.o-duraklar .simdi > .fa5-box {display:grid;gap:4px;justify-items:start;border-color:var(--accent)}
+.o-duraklar .simdi b {font-size:1.35rem}
+.o-duraklar .simdi .fa5-k {margin:0}
+.o-duraklar .simdi .big-btn {margin-top:10px}
+.o-ek summary {cursor:pointer;min-height:44px}
+.o-ek summary small {display:block;color:var(--muted);font-weight:500}
+.o-ek[open] summary {margin-bottom:8px}
+.o-rota-yan {display:grid;gap:16px}
+.o-sahne {display:none}
+@media(min-width:900px) {
+  .o-rota-ic {grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:36px}
+  .o-duraklar .simdi .big-btn {width:auto;min-width:240px}
+  .o-sahne {display:block;border-radius:18px;overflow:hidden}
+  .o-sahne :is(.fa5-unit-scene,svg) {display:block;width:100%;height:auto;min-height:0;aspect-ratio:2/1}
+}
+
+/* Ünite sonu */
+.o-son #oSonIc {display:grid;gap:16px}
+.o-son h2 {margin:0 0 8px;font-size:1.2rem}
+.o-secim [role="group"] {display:grid;gap:8px;margin-bottom:12px}
+@media(min-width:900px) {.o-secim [role="group"] {grid-template-columns:repeat(3,minmax(0,1fr))}}
+.o-secim button {min-height:64px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);text-align:left;display:flex;align-items:flex-start}
+.o-secim button[aria-pressed="true"] {border-color:var(--accent);background:var(--hl)}
+.o-secim button :is(b,small) {display:block}
+.o-secim button small {margin-top:3px;color:var(--muted);line-height:1.35}
+.o-secim button[aria-pressed="true"] small {color:var(--ink)}
+.o-secim .o-oneri {font-weight:700}
+.ik-simdi {border:2px solid var(--accent);margin-bottom:14px}
+.ik-simdi .pr-h {margin:0}
+.ik-simdi p {margin:0}
 
 </style>
 <div class="app" id="app">
@@ -4379,7 +4478,7 @@ function prAnlat(v){const n=v.sureler.length+1,L=[];const nokta=`<ul class="pr-l
 /* --- 5. Haftanın ilk ve son günü aynı kayıt --- */
 function prIlkSon(v,an){const son=an==='son';PR.alt=son?prH('Haftanın son günü','İkinci kayıt'):prH('Haftanın ilk günü','İlk kayıt');
   if(!son&&prKayit()[v.id]?.kayitlar?.ilk){prSon(`<h2>İlk kaydın duruyor</h2><p>${prH('Haftanın son günü','Ünitenin sonunda')} aynısını yeniden kaydedince ikisini karşılaştıracaksın.</p>${prOynatici(v.id,'ilk',prH('İlk gün','İlk kayıt'))}`,1);return prOynatBagla(prDlg())}
-  const kur=()=>{prAdim({n:1,govde:`<p class="pr-soru">${esc(v.konu)}</p><p>${esc(v[an])}</p><div id="prKap"></div>`,dug:'<span id="prDugler" class="pr-dugler"></span>'});
+  const kur=()=>{prAdim({n:1,govde:`<p class="pr-soru">${esc(v.konu)}</p><p>${esc(v[an])}</p>${!son&&v.kalip?`<p class="pr-kelimeler" lang="fr">${v.kalip.map(x=>`<span>${esc(x)}</span>`).join('')}</p>`:''}<div id="prKap"></div>`,dug:'<span id="prDugler" class="pr-dugler"></span>'});
     prKaydet($('prKap'),$('prDugler'),v.sure,k=>{prAdim({n:1,govde:`<p class="pr-soru">Kaydın hazır</p><audio controls id="prA"></audio>`,dug:'<button class="btn" id="prG">Yeniden kaydet</button><button class="big-btn" id="prN">Bunu sakla</button>'});
       $('prA').src=URL.createObjectURL(k.blob);prGit('prG',kur);prGit('prN',async()=>{const p=PR;$('prN').disabled=true;try{await prSakla(v.id,an,k)}catch(e){$('prN').disabled=false;return toast('Kayıt saklanamadı: '+e.message,true)}
         if(PR!==p)return;const K=(prKayit()[v.id]||{}).kayitlar||{};aktifIsaretle();bgIsaretle(it=>p.isId?it.id===p.isId:it.ac===p.ac,true);
@@ -4473,7 +4572,7 @@ function onarKonusma(){const V=yeniDuzen()&&AKLS.get('ak-onar-veri',null);if(!V)
 
 /* --- Çalış: hikâye, üç oturum, sıradaki tek adım --- */
 const PROTURUM=[[1,'A yüzü · Keşfet','cards'],[2,'B yüzü · Kur','pen'],[3,'Sahne · Konuş','talk']];
-function prGun({ust,bolum,isler,not,durum,son}){const F=window.FA5,ol=L=>L.length?`<ol class="fa5-list">${L.map(F.isSatiri).join('')}</ol>`:'';
+function prGun({ust,bolum,isler,ek=[],not,durum,son}){const F=window.FA5,ol=L=>L.length?`<ol class="fa5-list">${L.map(F.isSatiri).join('')}</ol>`:'';
   const gr=PROTURUM.map(([o,ad,ikon])=>({ad,ikon,L:isler.filter(x=>x.oturum===o)})).filter(g=>g.L.length),simdi=gr.findIndex(g=>g.L.some(x=>x.sira));
   return `<div class="fa5-home"><div id="calisGiris"></div><div class="fa5-lower"><section>
     <div class="fa5-head fa5-bolum"><div><p class="fa5-k">${esc(ust)}</p><h2>${esc(bolum)}</h2></div><button class="fa5-sub" data-yol-calis>Üniteyi gör ${F.simge('r')}</button></div>
@@ -4481,7 +4580,8 @@ function prGun({ust,bolum,isler,not,durum,son}){const F=window.FA5,ol=L=>L.lengt
     <div class="pr-hata-dar" data-prhata="dar"></div>
     <div class="pr-oturumlar">${gr.map((g,i)=>{const b=g.L.filter(x=>x.bitti),k=g.L.filter(x=>!x.bitti),s=k.find(x=>x.sira),sonra=k.filter(x=>x!==s),dk=k.reduce((t,x)=>t+(x.dk||0),0);
       return `<details class="fa5-box pr-oturum${k.length?'':' tamam'}"${i===simdi?' open':''}><summary><span class="fa5-badge ${k.length?i===simdi?'fa5-hot':'':'fa5-ok'}">${F.simge(k.length?g.ikon:'yes')}</span><span class="fa5-grow"><b>${esc(g.ad)}</b><small>${k.length?`${b.length} / ${g.L.length} iş · ${dk} dk kaldı`:'Tamamlandı'}</small></span></summary>
-        ${s?ol([s]):''}${sonra.length?s?`<details class="pr-gizli"><summary>Sonra ${sonra.length} iş daha</summary>${ol(sonra)}</details>`:ol(sonra):''}${b.length?`<details class="pr-gizli"><summary>${b.length} iş bitti</summary>${ol(b)}</details>`:''}</details>`}).join('')}</div>
+        ${s?ol([s]):''}${sonra.length?s?`<details class="pr-gizli"><summary>Sonra ${sonra.length} iş daha</summary>${ol(sonra)}</details>`:ol(sonra):''}${b.length?`<details class="pr-gizli"><summary>${b.length} iş bitti</summary>${ol(b)}</details>`:''}</details>`}).join('')}
+      ${ek.length?`<details class="fa5-box pr-oturum pr-ek"><summary><span class="fa5-badge ${ek.every(x=>x.bitti)?'fa5-ok':''}">${F.simge(ek.every(x=>x.bitti)?'yes':'time')}</span><span class="fa5-grow"><b>Vaktin varsa</b><small>${ek.length} iş, isteğe bağlı · bölüm bunlar olmadan da biter</small></span></summary>${ol(ek)}</details>`:''}</div>
     ${son?`<p class="fa5-note pr-gunsonu"><b>Günün sonunda:</b> ${esc(son)}</p>`:''}${durum?`<small class="fa5-sync">${esc(durum)}</small>`:''}
    </section><aside class="fa5-side"><div id="prHata" class="pr-hata-genis" data-prhata></div><div id="calisSozluk" hidden></div></aside></div></div>`}
 
@@ -4489,7 +4589,7 @@ function prGun({ust,bolum,isler,not,durum,son}){const F=window.FA5,ol=L=>L.lengt
 function yapKanit(k,c){let m;if((m=/^sinav:(.+)$/.exec(k)))return (c.sonuclar||[]).some(r=>r.id===m[1]&&(/^Geçti/.test(r.karar||'')||r.max&&r.puan/r.max>=.7));
   if(k.startsWith('claude:')){if((prKayit()['yap:'+k]||{}).bitti)return true;const it=yolBolumler().flatMap(b=>b.isler).find(i=>i.ac===k);
     if(!it||!bgKayit().bitti[it.id])return false;prYaz('yap:'+k,o=>{o.bitti=Date.now()});return true}
-  return !!(prKayit()[k.split(':')[1]]||{}).bitti}
+  const z=prKayit()[k.split(':')[1]]||{};return k.startsWith('kayit:')?!!z.kayitlar?.son:!!z.bitti}
 async function yapCiz(kap,c){if(!await bgPlanHazir()||!yeniDuzen())return;const J=await prVeri();if(!kap.isConnected)return;
   const L=J.yapabilir.filter(y=>y.u<=PLANJ.unite).map(y=>({...y,ok:y.kanit.every(k=>yapKanit(k,c))})),ok=L.filter(y=>y.ok).slice(-5),sira=L.filter(y=>!y.ok&&y.u===PLANJ.unite).slice(0,2);
   const ses=J.isler.filter(x=>x.tur==='kayit').reverse().find(x=>(prKayit()[x.id]||{}).kayitlar?.ilk),K=ses?prKayit()[ses.id].kayitlar:{};
@@ -4544,7 +4644,14 @@ const OSMAN=KISI==='osman',KISILER={ilknur:['İlknur','İ'],osman:['Osman','O']}
 
 /* --- üstteki kişi seçimi --- */
 const kisiOzet=()=>AKLS.get('fr-kisi-ozet',{});
-function kisiOzetYaz(D){try{if(!D?.aktif||!PLANJ)return;const o=kisiOzet(),y='Ünite '+PLANJ.unite+(D.sira<0?' · bitti':' · Bölüm '+(D.sira+1));if(o[KISI]!==y){o[KISI]=y;AKLS.set('fr-kisi-ozet',o)}}catch(e){}}
+function kisiOzetYaz(D){try{if(!D?.aktif||!PLANJ)return;const o=kisiOzet(),y='Ünite '+PLANJ.unite+(D.sira<0?' · bitti':' · Bölüm '+(D.sira+1));if(o[KISI]!==y){o[KISI]=y;if(OSMAN)o.osmanT=Date.now();AKLS.set('fr-kisi-ozet',o)}}catch(e){}}
+// Osman'ın bulunduğu bölüm küçük bir dosyada durur (senkron dalı, kisiler/osman/yer.json: ünite ve bölüm numarası; puan, cevap yok).
+// Osman'ın sayfası yazar; İlknur'un sayfası yalnız okur, "Osman'a anlat" doğru konuyu öne alsın diye.
+async function oYerYaz(){const D=PLANJ&&bgDurum();if(!D?.aktif)return;const y={u:PLANJ.unite,b:D.sira<0?0:D.sira+1,n:D.B.length},im=y.u+'|'+y.b;if(AKLS.get('ak-yer','')===im)return;
+  const f=await senkDosya('yer.json');if(!f.veri||f.veri.u+'|'+f.veri.b!==im)await senkYazDosya('yer.json',{...y,t:Date.now()},f.sha,'Osman: Bölüm '+(y.b||'bitti'));AKLS.set('ak-yer',im)}
+let OYER=0;async function oYerAl(){if(OSMAN||!GH.ok()||Date.now()-OYER<60000)return;OYER=Date.now();
+  try{const r=await GH.req('contents/kisiler/osman/yer.json?ref='+SDAL,{ok404:true,zaman:8000}),v=r&&JSON.parse(b64oku(r.content)),o=kisiOzet();
+    if(v&&(v.t||0)>(o.osmanT||0)){o.osman='Ünite '+v.u+(v.b?' · Bölüm '+v.b:' · bitti');o.osmanT=v.t;AKLS.set('fr-kisi-ozet',o)}}catch(e){OYER=0}}
 document.documentElement.dataset.kisi=KISI;
 function kisiCiz(){const b=$('kisiAc'),m=$('kisiMenu');if(!b)return;const [ad,h]=KISILER[KISI],o=kisiOzet(),bas=(k,x)=>`<i class="kisi-harf" data-kisi="${k}" aria-hidden="true">${x}</i>`;
   b.innerHTML=`${bas(KISI,h)}<span>${ad}</span>`;b.setAttribute('aria-label','Kişi: '+ad+'. Değiştir');b.dataset.kisi=KISI;
@@ -4566,12 +4673,14 @@ queueMicrotask(()=>{kisiCiz();if(OSMAN)document.querySelectorAll('#araclar [data
 let OPRJ=null;
 async function oVeri(){if(OSMAN)return prVeri();if(!OPRJ){try{OPRJ=await jget('icerik/osman/pratik.json')}catch(e){return {isler:[],konular:[]}}}return OPRJ}
 const oPR=(v,alt)=>({id:v.id,u:v.u,paket:v.paket,ac:'',ad:v.ad,alt});
-async function ikiliAc(){const J=await oVeri(),L=J.isler.filter(x=>x.tur==='ogretmen'),B=J.isler.filter(x=>x.tur==='birlikte');
+async function ikiliAc(){const [J]=await Promise.all([oVeri(),Promise.race([oYerAl(),new Promise(r=>setTimeout(r,2500))])]),L=J.isler.filter(x=>x.tur==='ogretmen'),B=J.isler.filter(x=>x.tur==='birlikte');
   if(!L.length)return toast('Açılamadı. İnternet bağlantını kontrol et.',true);
-  const n=Number(/Bölüm (\d+)/.exec(kisiOzet().osman||'')?.[1])||0;PR={id:'ikili',u:1,ac:'',ad:OSMAN?'İlknur’la çalış':'Osman’a anlat',alt:'Ünite '+Math.max(...L.map(x=>x.u))};
-  const satir=x=>`<li><button data-ik="${esc(x.id)}"><span class="grow">${esc(x.ad)}<small class="ik-alt">${x.tur==='birlikte'?Math.round(x.sure/60)+' dakika, istersen kayıtla':'Bölüm '+x.no+' · '+x.dk+' dakika'}${x.no===n&&x.tur==='ogretmen'?' · Osman şu an burada':''}</small></span>${window.FA5.simge('r')}</button></li>`;
-  const d=prAdim({govde:`<p>${OSMAN?'Burada İlknur’un anlatırken kullandığı ekranlar var. Telefonu ona ver, o seçsin.':'Osman’ın çalıştığı konular. Ne söyleyeceğin, örnekler ve soracağın sorular hazır. Yalnız istediğin gün; planına iş olarak girmez.'}</p>
-    <p class="pr-soru">Anlat</p><ul class="pr-hedefler">${L.map(satir).join('')}</ul><p class="pr-soru">Birlikte konuşun</p><ul class="pr-hedefler">${B.map(satir).join('')}</ul>`,dug:'<button class="big-btn" id="prN">Kapat</button>'});
+  const yer=kisiOzet().osman||'',n=Number(/Bölüm (\d+)/.exec(yer)?.[1])||0,simdi=!OSMAN&&L.find(x=>x.no===n);PR={id:'ikili',u:1,ac:'',ad:OSMAN?'İlknur’la çalış':'Osman’a anlat',alt:'Ünite '+Math.max(...L.map(x=>x.u))};
+  const satir=x=>`<li><button data-ik="${esc(x.id)}"><span class="grow">${esc(x.ad)}<small class="ik-alt">${x.tur==='birlikte'?Math.round(x.sure/60)+' dakika, istersen kayıtla':'Bölüm '+x.no+' · '+x.dk+' dakika'+(x.no===n?' · Osman şu an burada':n&&x.no<n||/bitti/.test(yer)?' · Osman bu bölümü geçti':'')}</small></span>${window.FA5.simge('r')}</button></li>`;
+  const kart=simdi?`<div class="ik-kart ik-simdi"><p class="pr-k">Osman ${n}. durakta</p><h2 class="pr-h">${esc(simdi.ad)}</h2><p>${simdi.dk} dakika. Ne söyleyeceğin, örnekler ve üç soru hazır.</p><button class="big-btn" data-ik="${esc(simdi.id)}">Anlatmaya başla</button><p class="muted small">Bugün uygun değilse sorun değil; Osman aynı konuyu tek başına da bitirebilir.</p></div>`
+    :!OSMAN&&n===7?'<div class="ik-kart ik-simdi"><p class="pr-k">Osman son durakta</p><p>Konular bitti. Sırada ikinizin üç dakikalık tanışma konuşması var; aşağıda.</p></div>':'';
+  const d=prAdim({govde:`${kart||`<p>${OSMAN?'Burada İlknur’un anlatırken kullandığı ekranlar var. Telefonu ona ver, o seçsin.':'Osman’ın çalıştığı konular. Ne söyleyeceğin, örnekler ve soracağın sorular hazır. Yalnız istediğin gün; planına iş olarak girmez.'}</p>`}
+    <p class="pr-soru">${simdi?'Öbür konular':'Anlat'}</p><ul class="pr-hedefler">${L.filter(x=>x!==simdi).map(satir).join('')}</ul><p class="pr-soru">Birlikte konuşun</p><ul class="pr-hedefler">${B.map(satir).join('')}</ul>`,dug:'<button class="big-btn" id="prN">Kapat</button>'});
   prGit('prN',prKapat);d.querySelectorAll('[data-ik]').forEach(b=>b.onclick=()=>{const v=J.isler.find(x=>x.id===b.dataset.ik);PR=oPR(v,v.tur==='birlikte'?'Birlikte konuşma':'Osman’a anlat');v.tur==='birlikte'?oBirlikte(v):oAnlat(v)})}
 
 // Anlatan kişinin ekranı: fikir, örnekler, takılacağı yer; sonra üç soru ve küçük bir oyun
@@ -4673,6 +4782,36 @@ function araKutu(ekran){const a=araKayit(),J=PRJ;if(!a||!J)return;const z=(a[1].
   if(!z.length||onarGun(a[1].bitti||0,Date.now())>5)return;const k=document.createElement('div');k.className='fa5-box ara-kutu';k.innerHTML=`<h2>Önce şunlara bak</h2><ul class="pr-hedefler">${z.map(x=>`<li><span class="grow">${esc(x.ad)}<small class="ik-alt">5 dakika</small></span><button class="btn sm" data-tek="${esc(x.id)}">Bak</button></li>`).join('')}</ul>`;
   ekran.querySelector('.pr-oturumlar')?.before(k);oTekBagla(k,J)}
 
+/* --- Osman'ın Yolum ekranı: ünitenin hikâyesi yedi durak; her durakta hikâyeden bir cümle ve o durağın kazancı --- */
+function oYolum(D){const F=window.FA5,ekran=$('screen'),bit=D.tamam.filter(Boolean).length,ek=D.B.flatMap((b,i)=>D.acik[i]?b.ek||[]:[]),bitti=D.sira<0&&D.tamam.every(Boolean);
+  const durak=(b,i)=>{const s=b.sahne||{},su=i===D.sira,t=D.tamam[i],n=b.isler.filter(D.ilerler).length,dk=b.isler.filter(x=>!D.ilerler(x)).reduce((a,x)=>a+(Number(x.dk)||0),0),
+      ad=`<b lang="fr">${esc(s.fr||bgDuzMetin(b.ad))}</b><small>${esc(s.kazanc||b.ozet||'')}</small>`;
+    return `<li class="${t?'bitti':su?'simdi':D.acik[i]?'acik':'kapali'}"><i aria-hidden="true">${t?F.simge('yes'):i+1}</i>${su?`<div class="fa5-box"><p class="fa5-k">${n?`${n} / ${b.isler.length} iş · ${dk} dakika kaldı`:`${b.isler.length} iş · ${dk} dakika`}</p>${ad}
+        <button class="big-btn" data-ac="${esc(D.siradaki.id)}">${n?'Devam et':'Başla'}</button><button class="fa5-sub" data-durak="${esc(b.id)}">İşleri gör ${F.simge('r')}</button></div>`
+      :`<button class="o-durak" ${D.acik[i]?`data-durak="${esc(b.id)}"`:`data-yac="${esc(b.id)}"`} aria-label="Durak ${i+1}: ${esc(bgDuzMetin(b.ad))}${t?', bitti':D.acik[i]?'':', sırası gelmedi'}">${ad}</button>`}</li>`};
+  ekran.innerHTML=`<div class="fa5-page o-rota">${F.baslik('Yolum','',`Ünite ${PLANJ.unite} · ${PLANJ.hikaye||PLANJ.baslik}`)}
+    <p class="muted o-rota-not">${bitti?'Yedi durağın hepsinden geçtin.':bit?`${bit} durak geride. Hızını sen belirle.`:'Yedi durak, tek hikâye. Hızını sen belirle.'}</p>
+    <div class="o-rota-ic"><div><ol class="o-duraklar">${D.B.map(durak).join('')}</ol>${bitti?'<button class="big-btn" id="oSonAc">Ünitenin sonunu gör</button>':''}</div>
+    <aside class="o-rota-yan"><div class="o-sahne">${F.uniteSahnesi(PLANJ.unite)}</div>${ek.length?`<details class="fa5-box o-ek" ${ek.every(D.bitti)?'':'open'}><summary><b>Vaktin varsa</b><small>İsteğe bağlı; ünite bunlar olmadan da biter.</small></summary><ol class="bg-isler">${ek.map(it=>isSatir(it,'+',D,null)).join('')}</ol></details>`:''}</aside></div></div>`;
+  ekran.querySelector('h1').tabIndex=-1;bgBagla(D);
+  ekran.querySelectorAll('[data-durak]').forEach(b=>b.onclick=()=>setTab('tekrar','yolum',false,PLANJ.unite,{bolum:b.dataset.durak,islerAcik:true}));
+  if($('oSonAc'))$('oSonAc').onclick=()=>setTab('tekrar')}
+
+/* --- Ünite sonu: ilk ve son ses, neyi yapabildiği, sıradaki hikâyenin seçimi (ak-pratik → o-hikaye; eşitlenir, yeni ünite buna göre yazılır) --- */
+function oSon(D){if(!D.aktif||!D.tamam.every(Boolean))return false;const F=window.FA5,ekran=$('screen'),cizim=ekranCizim;
+  ekran.classList.add('fa5-wide');ekran.innerHTML=`<div class="fa5-page o-son">${F.baslik(PLANJ.son||'Ünite bitti','',`Ünite ${PLANJ.unite} bitti`)}<div id="oSonIc"><p class="muted">Yükleniyor…</p></div></div>`;
+  prVeri().then(J=>{const kap=$('oSonIc');if(!kap||cizim!==ekranCizim)return;const K=prKayit(),ses=J.isler.find(x=>x.tur==='kayit'&&x.u===PLANJ.unite),z=ses&&K[ses.id]?.kayitlar||{},sonIs=yolBolumler().flatMap(b=>b.isler).find(i=>ses&&i.ac===`kayit:${ses.id}#son`);
+    const L=J.yapabilir.filter(y=>y.u===PLANJ.unite).map(y=>({...y,ok:y.kanit.every(k=>yapKanit(k,{}))})),ok=L.filter(y=>y.ok),ek=D.B.flatMap(b=>b.ek||[]).filter(it=>!D.bitti(it)),sec=(K['o-hikaye']||{}).secim,S2=PLANJ.sonraki||[],kart=turSayisi();
+    kap.innerHTML=`<div class="fa5-grid2"><section class="fa5-box"><h2>${z.ilk&&z.son?'Aynı görev, iki kayıt':'Kendi sesin'}</h2>${z.ilk?prOynatici(ses.id,'ilk','Ünitenin başında'):''}${z.son?prOynatici(ses.id,'son','Ünitenin sonunda'):''}
+        ${z.ilk&&z.son?'<p class="muted small">Önce ilkini, sonra ikincisini dinle.</p>':sonIs?`<p class="muted">${z.ilk?'Bir de şimdi kaydet; ikisini art arda dinle.':'Şimdi kendini tanıtan kısa bir kayıt yap. Sonraki ünitenin sonunda buna dönüp bakacaksın.'}</p><button class="btn" data-ac="${esc(sonIs.id)}">Kaydet</button>`:''}</section>
+      <section class="fa5-box pr-yap"><h2>${ok.length?'Artık yapabiliyorsun':'Bu ünitede bunlar vardı'}</h2><ul>${(ok.length?ok:L).map(y=>`<li${ok.length?' class="ok"':''}>${esc(y.tr)}</li>`).join('')}</ul></section></div>
+     ${S2.length?`<section class="fa5-box o-secim"><h2>Sıradaki hikâyen ne olsun?</h2><div role="group" aria-label="Sıradaki hikâye">${S2.map(h=>`<button data-hik="${esc(h.id)}" aria-pressed="${h.id===sec}"><span><b lang="fr">${esc(h.fr)}</b><small>${esc(h.tr)}</small>${h.oneri?'<small class="o-oneri">Bu hikâyenin devamı</small>':''}</span></button>`).join('')}</div>
+       <p class="${sec?'ak-note ok':'muted small'}">${sec?'Seçimin kaydedildi. Claude’a <b>“Ünite '+PLANJ.unite+' bitti, bak”</b> yaz; yeni ünite bu hikâyeyle ve takıldığın yerlere göre hazırlanır.':'Birini seç; sonra değiştirebilirsin.'}</p></section>`:''}
+     <section><h2>Beklerken istersen</h2><div class="fa5-box fa5-list">${F.satir('Kart turu',kart?kart+' kart':'Bugün tekrar edilecek kart yok','cards','data-rota="kartlar"')}${ek.map(it=>F.satir(bgDuzMetin(it.ad),it.dk+' dk',CALIS_IS_SIMGE[it.tur]||'go',`data-ac="${esc(it.id)}"`)).join('')}${F.satir('Yolum','Yedi durağa geri dön','pin','data-osyol')}</div></section>`;
+    bgBagla(D);prOynatBagla(kap);kap.querySelector('[data-osyol]').onclick=()=>setTab('tekrar','yolum');
+    kap.querySelectorAll('[data-hik]').forEach(b=>b.onclick=()=>{prYaz('o-hikaye',o=>{o.secim=b.dataset.hik;o.u=PLANJ.unite});senkPlanla(1500);render();setTimeout(()=>document.querySelector(`[data-hik="${b.dataset.hik}"]`)?.focus({preventScroll:true}),60)})});
+  return true}
+
 /* --- Osman'ın İlerleme ekranı: neyi yapabildiği, kelimeleri, konuları, kayıtları. Puan, seviye çubuğu ve karşılaştırma yok --- */
 async function oIlerleme(){const cizim=ekranCizim,F=window.FA5;$('screen').innerHTML=F.baslik('İlerleme','','')+'<p class="muted">Yükleniyor…</p>';
   const [,J]=await Promise.all([bgPlanHazir(),prVeri()]);if(GH.ok())try{const t=await GH.raw('ilerleme.json');if(t)AKLS.set('ak-ilerleme',JSON.parse(t))}catch(e){}
@@ -4682,7 +4821,7 @@ async function oIlerleme(){const cizim=ekranCizim,F=window.FA5;$('screen').inner
   $('screen').innerHTML=F.baslik('İlerleme','',`Ünite ${PLANJ.unite} · ${bit} / ${top} bölüm bitti`)+`<div class="o-yol" role="img" aria-label="${bit} / ${top} bölüm">${D.tamam.map((t,i)=>`<i class="${t?'ok':i===D.sira?'su':''}"></i>`).join('')}</div>
     <div id="oYap"></div><div class="fa5-grid2"><section class="fa5-box"><h2>Kelimelerin</h2><p class="o-say"><b>${say.length}</b> kelime ve kalıpla karşılaştın</p>${otur?`<p class="o-say"><b>${otur}</b> tanesi oturdu; bir haftadan uzun aralıkla hatırlıyorsun</p>`:'<p class="muted">Birkaç gün sonra hatırladıkların burada sayılır.</p>'}${gun?`<p class="muted small">${gun} ayrı günde kart çalıştın.</p>`:''}</section>
     <section class="fa5-box"><h2>Konular</h2>${sv?`<ul class="pr-hedefler">${sv.konular.map(l=>oSatir({...l,ad:oKonu(J,l.id)?.ad||l.id,iyi:l.dog/l.n>=.7})).join('')}</ul>`:'<p class="muted">Ünitenin sonundaki kısa sınavdan sonra hangi konunun aklında kaldığı burada görünür.</p>'}</section></div>
-    ${sonuc.length?`<section class="fa5-box fa5-list"><h2>Değerlendirmeler</h2>${sonuc.map((r,i)=>F.satir(r.baslik,[r.tarih,r.not].filter(Boolean).join(' · '),'pen',`data-osonuc="${i}"`)).join('')}</section>`:''}
+    ${sonuc.length?`<section><h2>Değerlendirmeler</h2><div class="fa5-box fa5-list">${sonuc.map((r,i)=>F.satir(r.baslik,[r.tarih,r.not].filter(Boolean).join(' · '),'pen',`data-osonuc="${i}"`)).join('')}</div></section>`:''}
     ${ses.length?`<section class="fa5-box"><h2>Ses kayıtların</h2>${ses.map(([i,a,b])=>prOynatici(i,a,b)).join('')}</section>`:''}
     <div class="fa5-box fa5-list">${F.satir('Kart istatistikleri','','stats','data-oist')}${F.satir('Bağlantı',GH.ok()?'Kayıtların bu cihazla gizli depo arasında eşitleniyor':'Bu cihaz bağlı değil; kayıtların yalnız burada duruyor','swap','data-obag')}</div>`;
   yapCiz($('oYap'),AKCACHE());prOynatBagla($('screen'));oTekBagla($('screen'),J);
@@ -4690,7 +4829,7 @@ async function oIlerleme(){const cizim=ekranCizim,F=window.FA5;$('screen').inner
   $('screen').querySelector('[data-oist]').onclick=()=>iAc({view:'kartistatistik'});$('screen').querySelector('[data-obag]').onclick=()=>iAc({view:'bag'})}
 
 /* --- Osman'ın ünite sahnesi: kış akşamı Toronto, masada yanlış kişiye gelen mesaj --- */
-if(OSMAN)window.FA7SAHNE=Object.freeze({1:{fr:'Bonjour Osman ! Ça va ?',tr:'Telefonuna Fransızca bir mesaj geldi.',svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="o1-t">
+if(OSMAN)window.FA7SAHNE=Object.freeze({1:{fr:'Bonjour Osman ! Ça va ?',tr:'Telefonuna Fransızca bir mesaj geldi.',svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="o1-t">
 <title id="o1-t">Toronto’da bir kış akşamı. Masadaki telefonda Fransızca bir mesaj var.</title>
 <path fill="#24405f" d="M0 0H960V480H0Z"/><path fill="#7fa9cf" d="M150 34H810V318H150Z"/><path fill="#a9c9e4" d="M150 196H810V318H150Z"/><circle fill="#fff0bd" cx="704" cy="98" r="34"/>
 <path fill="#4d779f" d="M150 318V232H196V206H242V252H286V188H330V318ZM470 318V214H512V238H556V178H604V226H652V200H700V248H752V222H810V318Z"/>
@@ -4708,7 +4847,7 @@ if(OSMAN)window.FA7SAHNE=Object.freeze({1:{fr:'Bonjour Osman ! Ça va ?',tr:'Tel
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='4db281fe8b';
+const AKV='df758998d3';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKLS={get(k,d){try{const v=DEPO.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{DEPO.setItem(k,JSON.stringify(v));return true}catch(e){yazmaHatasi(e);return false}},del(k){try{DEPO.removeItem(k)}catch(e){}}};
@@ -4750,7 +4889,9 @@ function temaKoy(t){try{if(t==='auto')DEPO.removeItem('fr-tema');else DEPO.setIt
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tema]');if(b)temaKoy(b.dataset.tema)});
 /* Renk teması (12 Aralık 2026, Astra'nın paletleri; CSS template.html başında). Bu cihazda saklanır (fr-renk), eşitlenmez. */
 const RENKLER=[['kaset','Kaset','#faf7ee','#de401e','#1b1915'],['atelier','Atelier','#F8F4EB','#A5341B','#1C1A18'],
-  ['toronto','Toronto Kışı','#F2F6FA','#2453A0','#101924'],['quebec','Québec Ormanı','#F5F6F0','#006257','#141F1E']];
+  ['toronto','Toronto Kışı','#F2F6FA','#2453A0','#101924'],['quebec','Québec Ormanı','#F5F6F0','#006257','#141F1E'],
+  ['provence','Provence','#F7F4FA','#6A3FA0','#19151F'],['erguvan','Erguvan','#FBF4F6','#A3246A','#1F1519'],
+  ['bretagne','Bretagne','#F1F7F7','#00687A','#0E1C21'],['journal','Le Journal','#FFF0A8','#1B1B1B','#151515','#F6F6F4']];   // zemin, vurgu, koyu zemin, (farklıysa) çubuk rengi
 const RENK_ILK=KISI==='osman'?'toronto':'kaset';   // Osman'ın rengi mavi
 function renkAl(){try{const r=DEPO.getItem('fr-renk');return RENKLER.some(x=>x[0]===r)?r:RENK_ILK}catch(e){return RENK_ILK}}
 function renkDugmeleri(){const r=renkAl();return RENKLER.map(([k,ad,zemin,vurgu])=>`<button type="button" data-renk-sec="${k}" aria-pressed="${r===k}"><i style="background:${zemin};box-shadow:inset 0 0 0 7px ${zemin},inset 0 0 0 20px ${vurgu}"></i>${ad}</button>`).join('')}
@@ -4758,7 +4899,7 @@ function renkKoy(r){try{if(r===RENK_ILK)DEPO.removeItem('fr-renk');else DEPO.set
   if(r==='kaset')delete document.documentElement.dataset.renk;else document.documentElement.dataset.renk=r;
   document.querySelectorAll('[data-renk-sec]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.renkSec===r));
   const x=RENKLER.find(y=>y[0]===r)||RENKLER[0];
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content',/dark/.test(m.media||'')?x[4]:x[2]))}
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content',/dark/.test(m.media||'')?x[4]:x[5]||x[2]))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-renk-sec]');if(b)renkKoy(b.dataset.renkSec)});
 document.querySelectorAll('[data-renk-yer]').forEach(k=>k.innerHTML=renkDugmeleri());renkKoy(renkAl());
 
@@ -5113,7 +5254,7 @@ const dBag=(dosya,h,i)=>{const a=['ders:'+dosya+'#b'+i];if(h&&h.dataset&&h.datas
 // ✓: bölüm okundu ya da Bugün'deki ders işi bitti olarak işaretli
 function dersOkundu(dosya,h,i,dz){
   if(dz[dBol(dosya,h,i)]?.ok)return true;
-  try{const k=AKLS.get('ak-bugun',null),baglar=dBag(dosya,h,i);return !!(PLANJ&&k?.bitti&&yolBolumler().some(b=>b.isler.some(it=>/^(ders|video)$/.test(it.tur)&&baglar.includes(it.ac)&&k.bitti[it.id])))}catch(e){return false}
+  try{const k=AKLS.get('ak-bugun',null),baglar=dBag(dosya,h,i);return !!(PLANJ&&k?.bitti&&yolBolumler().some(b=>bIs(b).some(it=>/^(ders|video)$/.test(it.tur)&&baglar.includes(it.ac)&&k.bitti[it.id])))}catch(e){return false}
 }
 const dersSure=d=>(d.s||0)+Object.values(d.so||{}).reduce((a,b)=>a+b,0);
 function dersOlc(d,ortada,son,bitir){
@@ -5721,13 +5862,15 @@ const SAHNE_KAYIT={11:[
   {etiket:'Birazdan',fr:'Je vais prendre rendez-vous.',tr:'Randevu alacağım.'}
 ]};
 function bgYukle(){if(PLANY)return;PLANY=true;jget('icerik/plan.json').then(j=>{PLANJ=j;if(tab==='tekrar'&&S.view==='home')render()}).catch(()=>{PLANY=false})}
+// Bölümün işleri: isler (bölümü bitirenler) + ek ("Vaktin varsa": isteğe bağlı; bölümü bekletmez, sayıma girmez)
+const bIs=b=>b.ek?[...b.isler,...b.ek]:b.isler;
 const bgGun=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function yolBolumler(){if(!PLANJ)return [];if(Array.isArray(PLANJ.bolumler))return PLANJ.bolumler;
   return (PLANJ.gunler||[]).map((g,i)=>({id:'g'+(i+1),ad:'Bölüm '+(i+1),ozet:g.ozet||'',isler:[...(g.isler||[]),...(g.uzun||[])]}))}
 // Plan değişince (ör. bekle → yeni ünite) aynı kimlikli işlerin durumu taşınır: köprü bölümünde yapılanlar silinmez
 function bgKayit(){const k=AKLS.get('ak-bugun',null),pid=PLANJ?PLANJ.unite+'|'+PLANJ.durum:'';let o;
   if(k&&k.plan===pid)o=k;else{o={plan:pid,bitti:{},acik:null};
-    if(k&&PLANJ){const ids=new Set((PLANJ.bekle||[]).map(i=>i.id));(Array.isArray(PLANJ.bolumler)?PLANJ.bolumler:[]).forEach(b=>(b.isler||[]).forEach(i=>ids.add(i.id)));
+    if(k&&PLANJ){const ids=new Set((PLANJ.bekle||[]).map(i=>i.id));(Array.isArray(PLANJ.bolumler)?PLANJ.bolumler:[]).forEach(b=>[...(b.isler||[]),...(b.ek||[])].forEach(i=>ids.add(i.id)));
       ['bitti','gecti','rapor'].forEach(f=>Object.entries(k[f]||{}).forEach(([id,v])=>{if(ids.has(id)){o[f]=o[f]||{};o[f][id]=v}}))}}
   o.bitti=o.bitti||{};o.ac=o.ac||{};o.kap=o.kap||{};o.gecti=o.gecti||{};return o}
 const planHikayesi=it=>it.ac==='oku'&&BOOK.find(x=>yalin(it.ad).includes(yalin(x.title)));
@@ -5751,7 +5894,7 @@ function bgDurum(){const k=bgKayit(),B=yolBolumler(),aktif=!!(PLANJ&&PLANJ.durum
   const bitti=it=>!!k.bitti[it.id]||isOto(it),gecti=it=>!bitti(it)&&!!k.gecti[it.id],ilerler=it=>bitti(it)||!!k.gecti[it.id];
   const bekler=it=>konusIs(it)&&!bitti(it)&&(!!k.gecti[it.id]||kBekIs(it.id));
   // kendiliğinden biten işler kalıcı (ve eşitlenen) "bitti" olur
-  const yeni=[];if(aktif){B.forEach(b=>b.isler.forEach(it=>{if(!k.bitti[it.id]&&isOto(it)){k.bitti[it.id]=Date.now();yeni.push(it)}}));
+  const yeni=[];if(aktif){B.forEach(b=>bIs(b).forEach(it=>{if(!k.bitti[it.id]&&isOto(it)){k.bitti[it.id]=Date.now();yeni.push(it)}}));
     if(yeni.length){if(k.acik&&yeni.some(i=>i.id===k.acik.id))k.acik=null;k.t=Date.now();AKLS.set('ak-bugun',k);senkPlanla(2000)}}
   const tamam=B.map(b=>b.isler.length>0&&b.isler.every(ilerler)),elle=b=>(k.ac[b.id]||0)>(k.kap[b.id]||0);
   const sirali=B.map((b,i)=>i===0||tamam[i-1]),acik=B.map((b,i)=>sirali[i]||elle(b));
@@ -5770,7 +5913,7 @@ async function bgPlanHazir(){if(!PLANJ){try{PLANJ=await jget('icerik/plan.json')
 // Bir iş yapılınca yoldaki karşılığı kalıcı "bitti" olur ve eşitlenir. sec(iş, bölüm no, Devam et'in bölüm no); tek: yalnız ilk eşleşen
 async function bgIsaretle(sec,tek){if(!await bgPlanHazir()||PLANJ.durum!=='aktif')return;
   const D=bgDurum(),k=D.k,yeni=[...D.yeni],si=D.sira<0?D.B.length:D.sira;
-  D.B.some((b,bi)=>b.isler.some(it=>{if(k.bitti[it.id]||!sec(it,bi,si))return false;k.bitti[it.id]=Date.now();if(k.gecti[it.id]){delete k.gecti[it.id];k.gectiGeri=k.gectiGeri||{};k.gectiGeri[it.id]=Date.now()}yeni.push(it);return !!tek}));
+  D.B.some((b,bi)=>bIs(b).some(it=>{if(k.bitti[it.id]||!sec(it,bi,si))return false;k.bitti[it.id]=Date.now();if(k.gecti[it.id]){delete k.gecti[it.id];k.gectiGeri=k.gectiGeri||{};k.gectiGeri[it.id]=Date.now()}yeni.push(it);return !!tek}));
   if(!yeni.length)return;if(k.acik&&yeni.some(i=>i.id===k.acik.id))k.acik=null;k.t=Date.now();AKLS.set('ak-bugun',k);senkPlanla(1500);
   // Çalış ve Yolum, tamamlanma durumunu ilgili iş satırında gösterir.
   if(tab==='tekrar'&&S.view==='home')render()}
@@ -5868,12 +6011,12 @@ function A_calis(){
   bgYukle();
   const ekran=$('screen'),FA5=window.FA5,plan=PLANJ;
   const D=plan?bgDurum():null,unite=Number(plan?.unite),bolum=D?.B[D.sira];
-  kisiOzetYaz(D);if(OSMAN&&D&&araEkran(D))return;   // ara verdiyse önce karşılama (bilesenler9-kisi.js)
+  kisiOzetYaz(D);if(OSMAN&&D&&(araEkran(D)||oSon(D)))return;   // ara verdiyse karşılama, ünite bittiyse ünite sonu (bilesenler9-kisi.js)
   const etkin=D?.aktif?bolum:null,kopru=!!etkin?.kopru;
   const kayitlar=(SAHNE_KAYIT[unite]||[]).map(k=>({...k}));
   const sahne=window.FA.UNITELER.find(u=>u.unite===unite);
   const kartSayisi=turSayisi();   // bugünkü tur; toplam birikim Kartlar ekranında
-  const isler=(D?.aktif?etkin?.isler||[]:plan?.bekle||[]).map((it,i)=>{
+  const satirYap=(it,i)=>{
     const bitti=D.aktif&&D.bitti(it),rapor=D.aktif&&D.bekler(it),sira=it===D.siradaki;
     const yarim=!bitti&&bgYarim(it);
     const basladi=yarim||(!bitti&&D.k.acik?.id===it.id);
@@ -5885,14 +6028,15 @@ function A_calis(){
     const aciklama=[...new Set([it.not,it.aciklama,kopru&&!i?etkin.not||etkin.ozet:''].filter(Boolean))];
     return {id:it.id,ad:mdi(it.ad),bitti,oturum:it.oturum,dk:Number(it.dk)||0,ikon:bitti?'yes':CALIS_IS_SIMGE[it.tur]||'go',alt,durum,sira,isaret,rapor,
       eylem:sira?(basladi?'Devam':'Başla'):'',not:aciklama.map(m=>`<p>${mdi(m)}</p>`).join('')};
-  });
+  };
+  const isler=(D?.aktif?etkin?.isler||[]:plan?.bekle||[]).map(satirYap),ek=(D?.aktif&&etkin?.ek||[]).map(satirYap).map(x=>({...x,durum:x.bitti||x.durum!=='Planında'?x.durum:'İsteğe bağlı'}));
   const ust=D?.aktif&&unite?`${unite>=11?'A2':'A1'} / Ünite ${unite} · Bölüm ${D.sira<0?'—':D.sira+1} / ${D.B.length}`:'';
   const ad=kopru?(unite===11?"A1'den A2'ye geçiş":bgDuzMetin(etkin?.ad||`Köprü: Ünite ${unite-1}'den ${unite}'ye`)):bgDuzMetin(etkin?.ad||plan?.bekle_baslik||plan?.baslik||'Çalışma planın');
   const bos=!plan?'Çalışma planın yükleniyor…':D.aktif&&D.tamam.every(Boolean)?'Ünitenin bütün bölümleri bitti. Değerlendirmeden sonra sıradaki üniteyi açabilirsin.':
     D.aktif?'Açık bölümler bitti. Sıradaki bölümü Yolum’dan açabilirsin.':bgDuzMetin(plan.not||plan.ozet||'Sıradaki çalışman burada görünecek.');
   ekran.classList.add('fa5-wide');
   const gunluk=!!etkin&&yeniDuzen()&&isler.some(x=>x.oturum),sahneB=gunluk&&etkin.sahne;   // haftalık ünite: hikâye + üç oturum
-  const cerceve={ust,bolum:ad,isler,bos,post:unite===11,not:D&&!D.aktif?bgDuzMetin(plan.not||plan.ozet):haftaNotu(D),son:sahneB?.son,
+  const cerceve={ust,bolum:ad,isler,ek,bos,post:unite===11,not:D&&!D.aktif?bgDuzMetin(plan.not||plan.ozet):haftaNotu(D),son:sahneB?.son,
     kart:'Bugünkü tur · '+kartSayisi+' kart',
     durum:syncS==='on'?'Kayıtların cihazlar arası eşitleniyor':syncS==='error'?'Eşitleme hatası · Kayıtların bu cihazda':'Kayıtların bu cihazda'};
   ekran.innerHTML=gunluk?prGun(cerceve):FA5.masa(cerceve);
@@ -5939,6 +6083,7 @@ function A_yolum(){
   const yuzde=D.B.length?Math.round(D.tamam.filter(Boolean).length/D.B.length*100):0;
   const durakAc=no=>{yolDurak=no;yolBolum=null;yolIslerAcik=false;render(true);
     ekran.querySelector('h1')?.focus({preventScroll:true})};
+  if(OSMAN&&unite===null&&D.aktif)return oYolum(D);   // yedi duraklı yol (bilesenler9-kisi.js)
   if(unite===null){
     const gecmis=Array.from({length:Math.min(10,Math.max(0,simdiki-1))},(_,i)=>i+1);
     ekran.innerHTML=`<div class="fa5-page fa5-road">${FA5.baslik('Yolum','','')}
@@ -5993,6 +6138,7 @@ function A_yolum(){
           ${bolum.ozet?`<p class="muted">${mdi(bolum.ozet)}</p>`:''}
           ${bolum.kopru&&bolum.not&&bolum.not!==bolum.ozet?`<div class="fa5-note ak-md">${mdr(bolum.not)}</div>`:''}
           <ol class="bg-isler">${bolum.isler.map((it,j)=>isSatir(it,j+1,D,D.siradaki)).join('')}</ol>
+          ${bolum.ek?`<h3>Vaktin varsa</h3><p class="muted small">İsteğe bağlı; bölüm bunlar olmadan da biter.</p><ol class="bg-isler">${bolum.ek.map(it=>isSatir(it,'+',D,D.siradaki)).join('')}</ol>`:''}
         </section>`:''}
       </div>`:simdi&&(PLANJ.bekle||[]).length?`<section><h2>Bu arada istersen</h2>
          <ol class="bg-isler">${PLANJ.bekle.map((it,j)=>isSatir(it,j+1,null,null)).join('')}</ol></section>`:''}
@@ -6061,7 +6207,7 @@ function bgErkenAc(id,ad){
   if(!confirm(`"${baslik}" bölümünü şimdi açmak istiyor musun?\n\nÖnceki bölümler bitmeden açılır; kartları da yeni kart sırasına girer. İstersen sonra geri kilitleyebilirsin.`))return false;
   const k=bgKayit();k.ac[id]=k.t=Date.now();AKLS.set('ak-bugun',k);senkPlanla(1500);return true;
 }
-function bgBagla(D,erkenAc){if(!D)return;const hepsi=D.aktif?D.B.flatMap(b=>b.isler):(PLANJ.bekle||[]);
+function bgBagla(D,erkenAc){if(!D)return;const hepsi=D.aktif?D.B.flatMap(bIs):(PLANJ.bekle||[]);
   const kaydet=(k,gecis=false)=>{k.t=Date.now();AKLS.set('ak-bugun',k);senkPlanla(1500);render(gecis)};
   $('screen').querySelectorAll('[data-bit]').forEach(x=>x.onclick=()=>{const k=bgKayit(),id=x.dataset.bit,it=hepsi.find(i=>i.id===id);k.geri=k.geri||{};k.gectiGeri=k.gectiGeri||{};
     if(it&&konusIs(it)&&!k.bitti[id]){   // konuşma: elle ✓ = geçildi (rapor bekler); ikinci dokunuş geri alır
@@ -6187,6 +6333,7 @@ async function senkYaz(){const S_=senkDurum();if(!GH.ok())return;if(S_.yaziyor&&
       try{const r=await senkYazDosya('durum.json',govde,S_.sha,'Eşitleme: '+cihaz().ad);S_.sha=r.content.sha;S_.son=imza;S_.uzak=yerel;S_.sonYaz=Date.now();S_.durum='ok';S_.hata='';break}
       catch(e){if(/^(409|422)/.test(e.message)||(/^404/.test(e.message)&&S_.sha)){await senkCek();continue}throw e}}}
   catch(e){S_.durum='hata';S_.hata=e.message}
+  if(OSMAN&&S_.durum==='ok')oYerYaz().catch(()=>{});
   S_.yaziyor=false;if(S_.tekrar){S_.tekrar=false;senkPlanla(5000)}}
 // Değişiklik sonrası yazmayı zamanla: birkaç saniye içinde, en fazla 10 saniyede bir (ms verilirse o kadar sonra)
 function senkPlanla(ms){const S_=senkDurum();if(!GH.ok())return;const bekle=ms!=null?ms:Math.max(3000,10000-(Date.now()-S_.sonYaz));clearTimeout(S_.zaman);S_.zaman=setTimeout(senkYaz,bekle)}
@@ -8033,5 +8180,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=4db281fe8b').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=df758998d3').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>

@@ -8,6 +8,8 @@ Tam sıfırdan başlıyoruz. Bu ünitenin sonunda kendini tanıtabilecek, "o ben
 
 **Bu ders nasıl okunur?** Her konu: **Video** → **Fikir** → **Kural** → **Çözümlü örnek** → **Dikkat** → **Kendini dene**. Fransızcaya dokununca sesli okunur. Okunuşlar Türk harfleriyle yazıldı ama yalnız destek; her kelimenin gerçek sesini dokunup dinle. Videolar İngilizce anlatımlı; istemezsen atla, ders tek başına yeter.
 
+Okuma kurallarını bir günde ezberlemiyorsun: her bölümde birkaç **ses** var, örnekleri o günün hikâyesinden. Hepsi tek tabloda, dersin sonunda.
+
 ## Selamlaşma, parça parça
 
 Ezber kalıp gibi görünür ama her birinin içinde mantıklı bir yapı var. Parçaları bilince unutmazsın.
@@ -32,7 +34,7 @@ Ezber kalıp gibi görünür ama her birinin içinde mantıklı bir yapı var. P
 | Et vous ? / Et toi ? | et + vous / toi | ya siz? / ya sen? | ya siz? / ya sen? |
 
 - *Comment ça va ?* İngilizce "How's it going?" ile birebir aynı: *ça* = it, *va* = goes.
-- *Enchanté* / *Enchantée*, *désolé* / *désolée*: kadın konuşuyorsa sonuna -e eklenir, okunuş değişmez. Nedeni Konu 6'da.
+- *Enchanté* / *Enchantée*, *désolé* / *désolée*: kadın konuşuyorsa sonuna -e eklenir, okunuş değişmez. Nedeni Konu 5'te.
 - *Bonne journée*: *journée* dişil olduğu için *bon* değil *bonne*. Uyum her isimde var.
 - Türkçede yüzlerce Fransızca kelime var: kuaför (*coiffeur*), asansör (*ascenseur*), şoför (*chauffeur*), kuzen (*cousin*).
 
@@ -59,130 +61,72 @@ Okunuş Türk harfleriyle: ö = kısa, zayıf bir "ö"; ⁿ = sesliyi burundan v
 > 4. Adım Osman. {{Je m'appelle Osman.}}
 > 5. Hoşça kal. {{Au revoir.}}
 
-## Konu 1 · Harfler ve sesler
+## Ses 1 · ou, oi, au
 
 > **Video**
 >
-> [The French Alphabet (French Essentials Lesson 3)](https://www.youtube.com/watch?v=PaOVHdpRAK8) · 9 dk. Sonra: [Vowel Sounds in French](https://www.youtube.com/watch?v=0mC2zRtx8h8) · 4 dk.
+> [Vowel Sounds in French](https://www.youtube.com/watch?v=0mC2zRtx8h8) · 4 dk.
 
 > **Fikir**
 >
-> Fransızca yazıldığı gibi okunmaz, ama **kurallı** okunur. Bu kuralları bilince daha önce hiç görmediğin bir kelimeyi de doğru okuyabilirsin. Bu ünitenin en önemli konusu bu.
+> Fransızca yazıldığı gibi okunmaz, ama **kurallı** okunur. Kuralı bilince daha önce hiç görmediğin bir kelimeyi de okuyabilirsin.
 >
 > İyi haber: İngilizce konuşanların en çok zorlandığı sesler (ü, ö, ş, j) Türkçede zaten var. İngilizcen de boşa gitmiyor: *restaurant*, *message*, *possible*, *important*, *question* aynen yazılır, yalnız okunuşu değişir.
 
 > **Kural**
 >
-> Türkçe konuşan biri için "bedava" sesler:
+> Bugün altı ses yeter. Örnekler hikâyeden ve selamlaşmadan:
 >
 > | Yazılış | Ses | Örnek | Okunuş | Anlam |
 > | --- | --- | --- | --- | --- |
-> | u | ü | *tu* | tü | sen |
-> | eu, œu | ö | *deux* / *sœur* | dö / sör | iki / kız kardeş |
-> | ou | u | *vous* | vu | siz |
-> | ui | üi | *suis* | süi | (ben) -im |
-> | ch | ş | *chat* | şa | kedi |
-> | j | j | *je* | jö | ben |
-> | g + e, i, y | j | *garage* | garaj | garaj |
->
-> Yazılışı Türkçeden farklı olanlar:
->
-> | Yazılış | Ses | Örnek | Okunuş | Anlam |
-> | --- | --- | --- | --- | --- |
-> | g + a, o, u | g | *gare* | gar | istasyon |
-> | c + e, i, y | s | *merci* | mersi | teşekkürler |
-> | ç | s | *ça* | sa | bu, o |
-> | c + a, o, u | k | *café* | kafe | kahve |
-> | qu | k | *qui* | ki | kim |
-> | oi | wa | *moi* | mwa | ben (vurgulu) |
-> | au, eau | o | *eau* / *aussi* | o / osi | su / de, da |
-> | ai, ei | e | *mais* | me | ama |
-> | é | dar e (gülümser gibi) | *été* | ete | yaz mevsimi |
-> | è, ê | geniş e | *mère* / *être* | mer / etr | anne / olmak |
-> | gn | ny | *Espagne* | espany | İspanya |
-> | ill (sesliden sonra) | y | *travail* | travay | iş |
-> | h | okunmaz | *hôtel* | otel | otel |
-> | s (iki sesli arasında) | z | *maison* | mezoⁿ | ev |
-> | ss | s | *aussi* | osi | de, da |
-> | ph | f | *photo* | foto | fotoğraf |
-> | th | t | *thé* | te | çay |
+> | ou | u | *bonjour* | boⁿjur | merhaba |
+> | u | ü | *salut* | salü | selam |
+> | oi | wa | *moi* / *le soir* | mwa / lö swar | ben (vurgulu) / akşam |
+> | au, eau, ô | o | *au revoir* / *drôle* | o rövwar / drol | hoşça kal / komik |
+> | ch | ş | *chef* | şef | şef |
+> | ç | s | *ça va* | sa va | nasılsın, iyiyim |
 >
 > **R sesi:** dil ucuyla değil, boğazın arkasından çıkar; hafif gargara yapar gibi. Türkçe r ile de anlaşılırsın, zamanla Fransız r'sine geç.
 
 > **Çözümlü örnek**
 >
-> **1. *voiture* nasıl okunur?**
+> *au revoir* nasıl okunur?
 >
-> 1. *v* + *oi* → "vwa".
-> 2. *t* + *u* → "tü" (u = ü).
-> 3. *r* + *e*: r okunur, son e okunmaz → "r".
-> 4. Sonuç: vwatür (araba).
->
-> **2. *poulet* nasıl okunur?**
->
-> 1. *p* + *ou* → "pu" (ou = u).
-> 2. *l* + *et* → "le"; sondaki t okunmaz (CaReFuL'da yok).
-> 3. Sonuç: pule (tavuk).
+> 1. *au* → "o".
+> 2. *re* → "rö" (kısa, zayıf bir ö).
+> 3. *v* + *oi* → "vwa", sonda *r* okunur → "vwar".
+> 4. Sonuç: o rövwar.
 
 > **Dikkat**
 >
-> İlk günlerde en çok karışan üç kelime: *poulet* = pule (✗ pole), *voiture* = vwatür (✗ voture), *jaune* = jon (✗ joune). Üç harf grubunu ezberle: **ou = u**, **oi = wa**, **au = o**.
+> İlk günlerde en çok karışan üç kelime: *poulet* (tavuk) = pule (✗ pole), *voiture* (araba) = vwatür (✗ voture), *jaune* (sarı) = jon (✗ joune). Üç harf grubunu ezberle: **ou = u**, **oi = wa**, **au = o**.
 
 > **Kendini dene 1**
 >
 > Okunuşunu Türk harfleriyle yaz.
 >
-> 1. *vous* {{vu}}
-> 2. *moi* {{mwa}}
-> 3. *jaune* {{jon}}
-> 4. *poulet* {{pule}}
-> 5. *merci* {{mersi}}
-> 6. *qui* {{ki}}
-> 7. *maison* {{mezoⁿ|mezon}}
+> 1. *moi* {{mwa}}
+> 2. *vous* {{vu}}
+> 3. *toi* {{twa}}
+> 4. *ça* {{sa}}
+> 5. *salut* {{salü}}
+> 6. *jaune* {{jon}}
+> 7. *chef* {{şef}}
 
-## Konu 1, devamı · Sondaki harf, burun sesi, bağlama
+## Ses 2 · Kelimenin sonu susar
 
 > **Fikir**
 >
 > Fransızcada kelimenin sonu çoğu zaman susar. İlk bakışta tuhaf gelir ama kuralı kısadır; bir kez oturunca gördüğün her kelimeyi okuyabilirsin.
 
-### Burun sesleri
-
-Türkçede ve İngilizcede olmayan üç ses var. Hepsi "sesli + n veya m" ile yazılır. "n" derken dilin dişlerin arkasına değer; burun seslerinde dil hiçbir yere değmez. Sesliyi söyle ve havayı burnundan da ver.
-
-| Yazılış | Ses | Örnek | Okunuş | Anlam |
-| --- | --- | --- | --- | --- |
-| an, am, en, em | aⁿ | *France* / *enfant* | fraⁿs / aⁿfaⁿ | Fransa / çocuk |
-| on, om | oⁿ | *bonjour* / *nom* | boⁿjur / noⁿ | merhaba / isim |
-| in, im, ain, ein, un | eⁿ | *vin* / *pain* / *un* | veⁿ / peⁿ / eⁿ | şarap / ekmek / bir |
-| ien (kelime sonu) | yeⁿ | *canadien* | kanadyeⁿ | Kanadalı |
-
-n/m'den sonra sesli gelirse ya da harf çiftse (nn, mm) burun sesi bozulur, n normal okunur: *bon* (boⁿ) → *bonne* (bon) · *canadien* (kanadyeⁿ) → *canadienne* (kanadyen) · *un* (eⁿ) → *une* (ün).
-
-### Okunmayan son harfler
-
 > **Kural**
 >
-> 1. Sondaki sessiz harfler genelde okunmaz: *petit* (pöti), *Paris* (pari), *deux* (dö), *est* (e), *vous* (vu).
-> 2. İstisna: sonda **C, R, F, L** genelde okunur. İngilizce *CaReFuL* ile hatırla: *avec* (avek), *bonjour* (boⁿjur), *neuf* (nöf), *il* (il).
+> 1. Sondaki sessiz harfler genelde okunmaz: *petit* (pöti), *restaurant* (restoraⁿ), *Paris* (pari), *est* (e), *nous* (nu).
+> 2. İstisna: sonda **C, R, F, L** genelde okunur. İngilizce *CaReFuL* ile hatırla: *avec* (avek), *bonjour* (boⁿjur), *chef* (şef), *il* (il).
 > 3. İstisnanın istisnası: -er ile biten fiillerde r okunmaz: *parler* (parle).
 > 4. Sondaki -e ve -es okunmaz: *France* (fraⁿs), *contentes* (koⁿtaⁿt). Yalnız tek heceli kısa kelimelerde (*je*, *le*, *de*, *ne*, *que*) kısa "ö" olur.
 >
-> **Altın kural:** sondaki -e, kendinden önceki sessiz harfi "kurtarır", o harf okunur: *petit* (pöti) → *petite* (pötit). Konu 6'da çok kullanacağız.
-
-### Aksanlar
-
-Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yazımı altında önerir.)
-
-| Aksan | Örnek | Ne yapar |
-| --- | --- | --- |
-| é (accent aigu) | *été* | her zaman dar e |
-| è (accent grave) | *mère* | geniş e; *à* ve *où*'da anlam ayırır: *a* (sahip) / *à* (-de) |
-| ê, â, î, ô, û (circonflexe) | *être*, *hôtel* | çoğu zaman kaybolmuş bir "s"nin yerini tutar |
-| ç (cédille) | *ça*, *français* | c'yi a, o, u önünde s okutur |
-| ë (tréma) | *Noël* | yan yana iki sesliyi ayrı okutur: no-el |
-
-İpucu: circonflexe gördüğün yere bir "s" koy, çoğu zaman İngilizce kelimeyi bulursun: *hôtel* → hostel, *hôpital* → hospital, *forêt* → forest, *fête* → feast.
+> **Altın kural:** sondaki -e, kendinden önceki sessiz harfi "kurtarır", o harf okunur: *petit* (pöti) → *petite* (pötit). Uyum konusunda (6. bölüm) çok kullanacağız.
 
 ### Kesme ve bağlama
 
@@ -190,28 +134,33 @@ Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yaz
 >
 > **Kesme (zorunlu):** kısa bir kelimenin son seslisi, sesliyle başlayan kelimeden önce düşer, yerine kesme işareti gelir: je + ai → *j'ai* · ne + est → *n'est* · ce + est → *c'est* · le + ami → *l'ami* · que + il → *qu'il* · me + appelle → *m'appelle*.
 >
-> **Bağlama (liaison):** normalde okunmayan son sessiz harf, sonraki kelime sesliyle başlıyorsa okunur ve ona bağlanır; -s ve -x burada z okunur: *vous êtes* (vu zet) · *les amis* (le zami) · *on est* (oⁿ ne). İngilizcedeki "a pear" ama "an apple" gibi: iki sesli arasına ses köprüsü.
+> **Bağlama (liaison):** normalde okunmayan son sessiz harf, sonraki kelime sesliyle başlıyorsa okunur ve ona bağlanır; -s ve -x burada z okunur: *vous êtes* (vu zet) · *les amis* (le zami) · *on est* (oⁿ ne) · *un autre* (eⁿ notr). İngilizcedeki "a pear" ama "an apple" gibi: iki sesli arasına ses köprüsü.
 >
 > **Vurgu:** bir kelime grubunun son hecesine düşer, Türkçedeki gibi. Fransızca kelime kelime değil, akan gruplar halinde okunur.
 
 > **Çözümlü örnek**
 >
-> *canadienne* nasıl okunur?
+> **1. *poulet* nasıl okunur?**
 >
-> 1. *c* + a → k: "ka".
-> 2. *na* → "na".
-> 3. *dienne*: *ien* burun sesi olurdu, ama arkasında *nne* var (çift n + sesli) → burun sesi bozulur: "dyen".
-> 4. Sondaki *e* okunmaz.
-> 5. Sonuç: kanadyen. Eril *canadien* ise kanadyeⁿ.
+> 1. *p* + *ou* → "pu" (ou = u).
+> 2. *l* + *et* → "le"; sondaki t okunmaz (CaReFuL'da yok).
+> 3. Sonuç: pule (tavuk).
 >
-> **2. *vous êtes* nasıl okunur?**
+> **2. *voiture* nasıl okunur?**
+>
+> 1. *v* + *oi* → "vwa".
+> 2. *t* + *u* → "tü" (u = ü).
+> 3. *r* + *e*: r okunur, son e okunmaz → "r".
+> 4. Sonuç: vwatür (araba).
+>
+> **3. *vous êtes* nasıl okunur?**
 >
 > 1. *vous* tek başına "vu" (s okunmaz).
 > 2. Arkasından sesli (*êtes*) geliyor → bağlama: s, z olarak okunur ve sonraki kelimeye geçer.
 > 3. *êtes*: ê geniş e, *t* okunur, *es* okunmaz → "et".
 > 4. Sonuç: vu zet.
 
-> **Kendini dene 1b**
+> **Kendini dene 2**
 >
 > Kesme ile birleştir.
 >
@@ -228,7 +177,7 @@ Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yaz
 > 8. *Paris* → s {{hayır}}
 > 9. *bonjour* → r {{evet}}
 
-## Konu 2 · Özne zamirleri
+## Konu 1 · Özne zamirleri
 
 > **Video**
 >
@@ -278,7 +227,7 @@ Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yaz
 > 1. Tek kişi ama resmî → *vous*.
 > 2. *Vous êtes prêt ?* (müdür erkekse) / *Vous êtes prête ?* (kadınsa).
 
-> **Kendini dene 2**
+> **Kendini dene 3**
 >
 > Hangi zamir?
 >
@@ -293,7 +242,56 @@ Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yaz
 > 9. 10 kadın + 1 erkek {{ils}}
 > 10. siz (iki arkadaşına) {{vous}}
 
-## Konu 3 · être (olmak)
+## Ses 3 · Burundan üç ses
+
+> **Fikir**
+>
+> Türkçede ve İngilizcede olmayan üç ses var. Hepsi "sesli + n veya m" ile yazılır. "n" derken dilin dişlerin arkasına değer; burun seslerinde dil hiçbir yere değmez. Sesliyi söyle ve havayı burnundan da ver. Okunuşta bunu ⁿ ile gösteriyoruz.
+
+> **Kural**
+>
+> | Yazılış | Ses | Hikâyeden | Okunuş | Anlam |
+> | --- | --- | --- | --- | --- |
+> | an, am, en, em | aⁿ | *en français* | aⁿ fraⁿse | Fransızca (olarak) |
+> | on, om | oⁿ | *il répond* | il repoⁿ | cevap veriyor |
+> | in, im, ain, ein, un | eⁿ | *plein* / *un* | pleⁿ / eⁿ | dolu / bir |
+> | ien (kelime sonu) | yeⁿ | *bien* | byeⁿ | iyi |
+>
+> n/m'den sonra sesli gelirse ya da harf çiftse (nn, mm) burun sesi bozulur, n normal okunur: *bon* (boⁿ) → *bonne* (bon) · *canadien* (kanadyeⁿ) → *canadienne* (kanadyen) · *un* (eⁿ) → *une* (ün).
+
+> **Çözümlü örnek**
+>
+> **1. *contente* nasıl okunur?**
+>
+> 1. *con* → "koⁿ" (on = oⁿ).
+> 2. *ten* → "taⁿ" (en = aⁿ).
+> 3. *te*: son e okunmaz ama t'yi konuşturur → "t".
+> 4. Sonuç: koⁿtaⁿt (memnun; kadın için).
+>
+> **2. *canadienne* nasıl okunur?**
+>
+> 1. *c* + a → k: "ka".
+> 2. *na* → "na".
+> 3. *dienne*: *ien* burun sesi olurdu, ama arkasında *nne* var (çift n + sesli) → burun sesi bozulur: "dyen".
+> 4. Sondaki *e* okunmaz.
+> 5. Sonuç: kanadyen. Eril *canadien* ise kanadyeⁿ.
+
+> **Kendini dene 4**
+>
+> Burun sesi var mı? (evet / hayır)
+>
+> 1. *demain* {{evet}}
+> 2. *téléphone* {{hayır}}
+> 3. *maison* {{evet}}
+> 4. *minute* {{hayır}}
+> 5. *bonne* {{hayır}}
+>
+> Okunuşunu Türk harfleriyle yaz.
+>
+> 6. *bien* {{byeⁿ|byen}}
+> 7. *plein* {{pleⁿ|plen}}
+
+## Konu 2 · être (olmak)
 
 > **Video**
 >
@@ -334,7 +332,7 @@ Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yaz
 >
 > En sık iki hata: ✗ *tu est* → *tu es*; ✗ *Kerem es* → *Kerem est*. Okunuş aynı ("e"), yazım farklı. Kural: **tu → -s, il / elle / isim → -t.** Bu kural ileride bütün fiillerde tekrar edecek (*tu as*, *tu parles*).
 
-> **Kendini dene 3**
+> **Kendini dene 5**
 >
 > être'nin doğru biçimini yaz.
 >
@@ -368,7 +366,60 @@ Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yaz
 | vrai | vre | doğru | true |
 | très | tre | çok | very |
 
-## Konu 4 · Olumsuz cümle
+## Ses 4 · c, g ve s: iki sesli harfler
+
+> **Fikir**
+>
+> Bu üç harfin iki sesi var. Hangisi olduğunu **yanındaki harf** söyler, tahmin etmen gerekmez. İngilizcede de tanıdık: *city* derken s, *cat* derken k.
+
+> **Kural**
+>
+> | Yazılış | Ses | Hikâyeden | Okunuş | Anlam |
+> | --- | --- | --- | --- | --- |
+> | c + e, i, y | s | *c'est* | se | bu, o |
+> | c + a, o, u | k | *le cahier* | lö kaye | defter |
+> | ç | s | *français* | fraⁿse | Fransız, Fransızca |
+> | g + e, i, y | j | *le message* | lö mesaj | mesaj |
+> | g + a, o, u | g | *il regarde* | il rögard | bakıyor |
+> | qu | k | *quoi* | kwa | ne |
+> | s (iki sesli arasında) | z | *la maison* | la mezoⁿ | ev |
+> | ss | s | *aussi* | osi | de, da |
+>
+> **ç neden var?** c, a / o / u önünde k okunur. Orada s okutmak istediğinde altına bir kuyruk koyarsın: *français*. İşi yalnız bu.
+
+> **Çözümlü örnek**
+>
+> **1. *garage* nasıl okunur?**
+>
+> 1. *g* + *a* → g: "ga".
+> 2. *ra* → "ra".
+> 3. *g* + *e* → j; son e okunmaz → "j".
+> 4. Sonuç: garaj. Aynı harf, aynı kelimede iki ses.
+>
+> **2. *je ne comprends pas* (anlamıyorum) nasıl okunur?**
+>
+> 1. *je ne* → "jö nö".
+> 2. *com*: c + o → k; om → oⁿ: "koⁿ".
+> 3. *prends*: en → aⁿ, sondaki d ve s susar: "praⁿ".
+> 4. *pas* → "pa".
+> 5. Sonuç: jö nö koⁿpraⁿ pa.
+
+> **Kendini dene 6**
+>
+> Okunuşunu Türk harfleriyle yaz.
+>
+> 1. *quoi* {{kwa}}
+> 2. *merci* {{mersi}}
+> 3. *café* {{kafe}}
+> 4. *qui* {{ki}}
+> 5. *maison* {{mezoⁿ|mezon}}
+>
+> s nasıl okunur? (s / z)
+>
+> 6. *aussi* {{s}}
+> 7. *cuisine* {{z}}
+
+## Konu 3 · Olumsuz cümle
 
 > **Video**
 >
@@ -391,7 +442,7 @@ Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yaz
 > | *vous êtes* | *vous n'êtes pas* | vu net pa |
 > | *ils sont* | *ils ne sont pas* | il nö soⁿ pa |
 >
-> Sesliden önce ne → n' (Konu 1, kesme).
+> Sesliden önce ne → n' (Ses 2, kesme).
 >
 > Konuşma dilinde ne çoğu zaman düşer: *Je suis pas prêt.* Dinlerken tanı; yazarken ne'yi mutlaka yaz.
 
@@ -407,7 +458,7 @@ Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yaz
 >
 > Sandviçin iki ekmeği de lazım: ✗ *Je pas suis* · ✗ *Je ne suis malade* → *Je ne suis pas malade.* *pas* her zaman çekimli fiilin **hemen arkasında**.
 
-> **Kendini dene 4**
+> **Kendini dene 7**
 >
 > Olumsuz yap.
 >
@@ -437,74 +488,9 @@ Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yaz
 | non | noⁿ | hayır | no |
 | si | si | (olumsuz soruya) evet | yes (to a negative question) |
 
-## Konu 5 · Soru cümlesi
-
-> **Video**
->
-> [Asking questions in French with EST-CE QUE (French Essentials Lesson 30)](https://www.youtube.com/watch?v=o0tgXagvolU) · 11 dk.
-
-> **Fikir**
->
-> Evet/hayır sorusu kurmanın üç yolu var; üçü de aynı anlama gelir: "Türk müsün?"
->
-> 1. **Tonlama:** cümle aynı, ses sonda yükselir: *Tu es turc ?* Türkçede de yaparız: "Türksün?"
-> 2. **Est-ce que** (es kö): cümlenin başına konan bir soru işareti; Türkçedeki mı/mi ekinin işini görür, yalnız başta durur: *Est-ce que tu es turc ?* Sesliden önce: *Est-ce qu'il est turc ?*
-> 3. **Devrik:** fiil ve zamir yer değiştirir, araya tire: *Es-tu turc ?* İngilizce "Are you Turkish?" mantığı. Resmî dil ve yazı için; şimdilik tanıman yeter.
-
-> **Kural**
->
-> | Kelime | Okunuş | Anlam | Örnek |
-> | --- | --- | --- | --- |
-> | où | u | nerede | *Où est Julie ?* / *Tu es où ?* |
-> | comment | komaⁿ | nasıl | *Comment ça va ?* |
-> | qui | ki | kim | *Qui est-ce ?* |
->
-> Cevaplar: *oui* (evet), *non* (hayır), *si* = olumsuz bir soruya "evet, aslında öyle": *Tu n'es pas fatigué ? — Si, je suis fatigué.* (Yorgun değil misin? — Yoo, yorgunum.) Türkçede bu durumda "evet" mi "hayır" mı karışır; Fransızca si ile çözer.
->
-> Yazım: Fransa'da ? ! ; : işaretlerinden önce boşluk bırakılır (*Tu es turc ?*). Kanada'da çoğunlukla yalnız : işaretinden önce.
-
-> **Çözümlü örnek**
->
-> **"Siz mühendis misiniz?" üç yolla**
->
-> 1. Tonlama: *Vous êtes ingénieur ?*
-> 2. est-ce que: *Est-ce que vous êtes ingénieur ?*
-> 3. Devrik: *Êtes-vous ingénieur ?*
->
-> **"Kerem nerede?"**
->
-> 1. Soru kelimesi başa: *Où*.
-> 2. Fiil + özne: *est Kerem*.
-> 3. Sonuç: *Où est Kerem ?* (Konuşmada: *Kerem est où ?*)
-
-> **Kendini dene 5**
->
-> Est-ce que ile soru yap.
->
-> 1. Tu es turc. {{Est-ce que tu es turc ?}}
-> 2. Il est ingénieur. {{Est-ce qu'il est ingénieur ?}}
-> 3. Vous êtes prêts. {{Est-ce que vous êtes prêts ?}}
->
-> Soruya cevap ver:
->
-> 4. *Tu n'es pas malade ?* — (Aslında hastayım.) {{Si, je suis malade.}}
-> 5. "Julie nerede?" {{Où est Julie ?}}
-> 6. "Nasılsın?" {{Comment ça va ?|Ça va ?}}
-> 7. "Bu kim?" {{Qui est-ce ?}}
-> 8. Est-ce que ile: Elle est malade. {{Est-ce qu'elle est malade ?}}
-> 9. *Vous êtes le chef ?* — (Hayır, şef ben değilim.) {{Non, je ne suis pas le chef.}}
-
-### Soru kelimeleri
-
-| Fransızca | Okunuş | Türkçe | English |
-| --- | --- | --- | --- |
-| où | u | nerede | where |
-| comment | komaⁿ | nasıl | how |
-| qui | ki | kim | who |
-
 ## Kelimeler: meslek, milliyet, nasılsın
 
-Çoğu kelimenin iki biçimi var: önce erkek, sonra kadın için olan. Çiftiyle öğren; nedeni Konu 6'da. Kendinden söz ederken sana uyanı kullan.
+Çoğu kelimenin iki biçimi var: önce erkek, sonra kadın için olan. Çiftiyle öğren; nedeni Konu 5'te. Kendinden söz ederken sana uyanı kullan.
 
 ### Meslekler
 
@@ -546,7 +532,172 @@ Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yaz
 | désolé / désolée | dezole | üzgün (özür) | sorry |
 | en retard | aⁿ rötar | geç kalmış | late |
 
-## Konu 6 · Cinsiyet ve sıfat uyumu (giriş)
+## Ses 5 · e'nin halleri ve aksanlar
+
+> **Fikir**
+>
+> Fransızcanın en çok kılık değiştiren harfi e. Yalnızken kısa bir "ö", üstünde aksan varken açık bir "e", yanında başka harf varken bambaşka bir ses. Aksan burada süs değil, okunuşu söyleyen bir işaret.
+
+> **Kural**
+>
+> | Yazılış | Ses | Örnek | Okunuş | Anlam |
+> | --- | --- | --- | --- | --- |
+> | e (tek heceli kelimede) | kısa ö | *je* / *le* | jö / lö | ben / (tanımlık) |
+> | é | dar e (gülümser gibi) | *le numéro* | lö nümero | numara |
+> | è, ê | geniş e | *très* / *être* | tre / etr | çok / olmak |
+> | ai, ei | e | *mais* | me | ama |
+> | eu, œu | ö | *un peu* / *sœur* | eⁿ pö / sör | biraz / kız kardeş |
+> | ui | üi | *la cuisine* / *je suis* | la küizin / jö süi | mutfak / ben …-im |
+
+### Aksanlar
+
+Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yazımı altında önerir.)
+
+| Aksan | Örnek | Ne yapar |
+| --- | --- | --- |
+| é (accent aigu) | *été* | her zaman dar e |
+| è (accent grave) | *mère* | geniş e; *à* ve *où*'da anlam ayırır: *a* (sahip) / *à* (-de) |
+| ê, â, î, ô, û (circonflexe) | *être*, *hôtel* | çoğu zaman kaybolmuş bir "s"nin yerini tutar |
+| ç (cédille) | *ça*, *français* | c'yi a, o, u önünde s okutur |
+| ë (tréma) | *Noël* | yan yana iki sesliyi ayrı okutur: no-el |
+
+İpucu: circonflexe gördüğün yere bir "s" koy, çoğu zaman İngilizce kelimeyi bulursun: *hôtel* → hostel, *hôpital* → hospital, *forêt* → forest, *fête* → feast.
+
+> **Çözümlü örnek**
+>
+> *nouveau* nasıl okunur?
+>
+> 1. *n* + *ou* → "nu".
+> 2. *v* + *eau* → "vo" (eau = o; üç harf, tek ses).
+> 3. Sonuç: nuvo (yeni).
+
+> **Kendini dene 8**
+>
+> Okunuşunu Türk harfleriyle yaz.
+>
+> 1. *mais* {{me}}
+> 2. *deux* {{dö}}
+> 3. *nouveau* {{nuvo}}
+> 4. *très* {{tre}}
+> 5. *suis* {{süi}}
+>
+> Circonflexe'in yerine "s" koy. Hangi İngilizce kelime çıkar?
+>
+> 6. *forêt* {{forest}}
+> 7. *hôpital* {{hospital}}
+
+## Konu 4 · Soru cümlesi
+
+> **Video**
+>
+> [Asking questions in French with EST-CE QUE (French Essentials Lesson 30)](https://www.youtube.com/watch?v=o0tgXagvolU) · 11 dk.
+
+> **Fikir**
+>
+> Evet/hayır sorusu kurmanın üç yolu var; üçü de aynı anlama gelir: "Türk müsün?"
+>
+> 1. **Tonlama:** cümle aynı, ses sonda yükselir: *Tu es turc ?* Türkçede de yaparız: "Türksün?"
+> 2. **Est-ce que** (es kö): cümlenin başına konan bir soru işareti; Türkçedeki mı/mi ekinin işini görür, yalnız başta durur: *Est-ce que tu es turc ?* Sesliden önce: *Est-ce qu'il est turc ?*
+> 3. **Devrik:** fiil ve zamir yer değiştirir, araya tire: *Es-tu turc ?* İngilizce "Are you Turkish?" mantığı. Resmî dil ve yazı için; şimdilik tanıman yeter.
+
+> **Kural**
+>
+> | Kelime | Okunuş | Anlam | Örnek |
+> | --- | --- | --- | --- |
+> | où | u | nerede | *Où est Julie ?* / *Tu es où ?* |
+> | comment | komaⁿ | nasıl | *Comment ça va ?* |
+> | qui | ki | kim | *Qui est-ce ?* |
+>
+> Cevaplar: *oui* (evet), *non* (hayır), *si* = olumsuz bir soruya "evet, aslında öyle": *Tu n'es pas fatigué ? — Si, je suis fatigué.* (Yorgun değil misin? — Yoo, yorgunum.) Türkçede bu durumda "evet" mi "hayır" mı karışır; Fransızca si ile çözer.
+>
+> Yazım: Fransa'da ? ! ; : işaretlerinden önce boşluk bırakılır (*Tu es turc ?*). Kanada'da çoğunlukla yalnız : işaretinden önce.
+
+> **Çözümlü örnek**
+>
+> **"Siz mühendis misiniz?" üç yolla**
+>
+> 1. Tonlama: *Vous êtes ingénieur ?*
+> 2. est-ce que: *Est-ce que vous êtes ingénieur ?*
+> 3. Devrik: *Êtes-vous ingénieur ?*
+>
+> **"Kerem nerede?"**
+>
+> 1. Soru kelimesi başa: *Où*.
+> 2. Fiil + özne: *est Kerem*.
+> 3. Sonuç: *Où est Kerem ?* (Konuşmada: *Kerem est où ?*)
+
+> **Kendini dene 9**
+>
+> Est-ce que ile soru yap.
+>
+> 1. Tu es turc. {{Est-ce que tu es turc ?}}
+> 2. Il est ingénieur. {{Est-ce qu'il est ingénieur ?}}
+> 3. Vous êtes prêts. {{Est-ce que vous êtes prêts ?}}
+>
+> Soruya cevap ver:
+>
+> 4. *Tu n'es pas malade ?* — (Aslında hastayım.) {{Si, je suis malade.}}
+> 5. "Julie nerede?" {{Où est Julie ?}}
+> 6. "Nasılsın?" {{Comment ça va ?|Ça va ?}}
+> 7. "Bu kim?" {{Qui est-ce ?}}
+> 8. Est-ce que ile: Elle est malade. {{Est-ce qu'elle est malade ?}}
+> 9. *Vous êtes le chef ?* — (Hayır, şef ben değilim.) {{Non, je ne suis pas le chef.}}
+
+### Soru kelimeleri
+
+| Fransızca | Okunuş | Türkçe | English |
+| --- | --- | --- | --- |
+| où | u | nerede | where |
+| comment | komaⁿ | nasıl | how |
+| qui | ki | kim | who |
+
+## Ses 6 · Sondaki -e harfi konuşturur
+
+> **Fikir**
+>
+> Birazdan kelimelerin sonuna -e ekleyeceksin. Yazıda küçük bir harf, kulakta büyük fark: -e kendisi okunmaz ama **önündeki harfi konuşturur**. Bir kişinin kadın mı erkek mi olduğunu çoğu zaman bu son harften duyarsın.
+
+> **Kural**
+>
+> | -e yok | Okunuş | -e var | Okunuş | Anlam |
+> | --- | --- | --- | --- | --- |
+> | *petit* | pöti | *petite* | pötit | küçük, kısa boylu |
+> | *grand* | graⁿ | *grande* | graⁿd | büyük, uzun boylu |
+> | *chaud* | şo | *chaude* | şod | sıcak |
+> | *étudiant* | etüdyaⁿ | *étudiante* | etüdyaⁿt | öğrenci |
+>
+> Son birkaç harf grubu:
+>
+> | Yazılış | Ses | Örnek | Okunuş | Anlam |
+> | --- | --- | --- | --- | --- |
+> | il, ill (sesliden sonra) | y | *le travail* | lö travay | iş |
+> | ille (sessizden sonra) | iy | *gentille* | jaⁿtiy | nazik (kadın) |
+> | gn | ny | *Espagne* | espany | İspanya |
+> | h | okunmaz | *hôtel* | otel | otel |
+> | ph | f | *la photo* | la foto | fotoğraf |
+> | th | t | *le thé* | lö te | çay |
+
+> **Çözümlü örnek**
+>
+> *gentille* nasıl okunur?
+>
+> 1. *g* + *e* → j; *en* → aⁿ: "jaⁿ".
+> 2. *t* → "t".
+> 3. *ille* → "iy".
+> 4. Sonuç: jaⁿtiy. Eril *gentil* ise jaⁿti: sondaki l burada susar.
+
+> **Kendini dene 10**
+>
+> Okunuşunu Türk harfleriyle yaz.
+>
+> 1. *chaud* {{şo}}
+> 2. *chaude* {{şod}}
+> 3. *travail* {{travay}}
+> 4. *photo* {{foto}}
+> 5. *hôtel* {{otel}}
+> 6. *thé* {{te}}
+
+## Konu 5 · Cinsiyet ve sıfat uyumu (giriş)
 
 > **Video**
 >
@@ -605,7 +756,7 @@ Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yaz
 > 2. *grand*, Kerem erkek → değişmez.
 > 3. Sonuç: *Julie est petite, mais Kerem est grand.*
 
-> **Kendini dene 6**
+> **Kendini dene 11**
 >
 > Sıfatın doğru biçimini yaz.
 >
@@ -660,6 +811,59 @@ Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yaz
 **Diyalog:** J: Merhaba! Adım Julie. Ya siz? · K: Merhaba! Adım Kerem. Memnun oldum. · J: Memnun oldum. Fransız mısınız? · K: Hayır, Fransız değilim. Türküm. · J: Ah, Türksünüz! Öğrenci misiniz? · K: Hayır, mühendisim. Ya siz? · J: Ben teknisyenim. Bugün işte misiniz? · K: Evet, ama hazır değilim. Geç kaldım! · J: İyi günler! · K: Teşekkürler, iyi günler!
 
 </details>
+
+## Bütün sesler tek tabloda
+
+Ezberlemek için değil, takıldığında bakmak için. Alfabeyi baştan sona duymak istersen:
+
+> **Video**
+>
+> [The French Alphabet (French Essentials Lesson 3)](https://www.youtube.com/watch?v=PaOVHdpRAK8) · 9 dk.
+
+Türkçe konuşan biri için "bedava" sesler:
+
+| Yazılış | Ses | Örnek | Okunuş | Anlam |
+| --- | --- | --- | --- | --- |
+| u | ü | *tu* | tü | sen |
+| eu, œu | ö | *deux* / *sœur* | dö / sör | iki / kız kardeş |
+| ou | u | *vous* | vu | siz |
+| ui | üi | *suis* | süi | (ben) -im |
+| ch | ş | *chat* | şa | kedi |
+| j | j | *je* | jö | ben |
+| g + e, i, y | j | *garage* | garaj | garaj |
+
+Yazılışı Türkçeden farklı olanlar:
+
+| Yazılış | Ses | Örnek | Okunuş | Anlam |
+| --- | --- | --- | --- | --- |
+| g + a, o, u | g | *gare* | gar | istasyon |
+| c + e, i, y | s | *merci* | mersi | teşekkürler |
+| ç | s | *ça* | sa | bu, o |
+| c + a, o, u | k | *café* | kafe | kahve |
+| qu | k | *qui* | ki | kim |
+| oi | wa | *moi* | mwa | ben (vurgulu) |
+| au, eau | o | *eau* / *aussi* | o / osi | su / de, da |
+| ai, ei | e | *mais* | me | ama |
+| é | dar e (gülümser gibi) | *été* | ete | yaz mevsimi |
+| è, ê | geniş e | *mère* / *être* | mer / etr | anne / olmak |
+| gn | ny | *Espagne* | espany | İspanya |
+| ill (sesliden sonra) | y | *travail* | travay | iş |
+| h | okunmaz | *hôtel* | otel | otel |
+| s (iki sesli arasında) | z | *maison* | mezoⁿ | ev |
+| ss | s | *aussi* | osi | de, da |
+| ph | f | *photo* | foto | fotoğraf |
+| th | t | *thé* | te | çay |
+
+Burun sesleri:
+
+| Yazılış | Ses | Örnek | Okunuş | Anlam |
+| --- | --- | --- | --- | --- |
+| an, am, en, em | aⁿ | *France* / *enfant* | fraⁿs / aⁿfaⁿ | Fransa / çocuk |
+| on, om | oⁿ | *bonjour* / *nom* | boⁿjur / noⁿ | merhaba / isim |
+| in, im, ain, ein, un | eⁿ | *vin* / *pain* / *un* | veⁿ / peⁿ / eⁿ | şarap / ekmek / bir |
+| ien (kelime sonu) | yeⁿ | *canadien* | kanadyeⁿ | Kanadalı |
+
+Sondaki sessiz harf susar; **C, R, F, L** genelde okunur. Sondaki -e okunmaz ama önündeki harfi konuşturur.
 
 ## Formül özeti
 

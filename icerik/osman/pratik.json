@@ -1337,11 +1337,17 @@
    "paket": "p-o1",
    "id": "o1-ses",
    "tur": "kayit",
-   "ad": "Yarım dakikada: ben kimim?",
+   "ad": "Kendi sesin: ben kimim?",
    "sure": 30,
-   "konu": "Kendini tanıt: selam ver, adını söyle, nerede olduğunu söyle, ne olmadığını söyle, karşındakine bir şey sor.",
-   "ilk": "Hazırlanma. Üç cümle bile yeter; bu kayıt yalnız başlangıç noktan.",
-   "son": "Aynı görev, ünitenin sonunda. Önce kaydet, sonra ikisini art arda dinle."
+   "konu": "Kendini tanıt.",
+   "ilk": "Bugün 15 saniye yeter: selam ver, adını söyle, iyi olduğunu söyle. Hazırlanma, takılırsan da sil baştan yapma. Bu kayıt senin başlangıç noktan.",
+   "son": "Aynı görev, bir ünite sonra. Bu kez nerede olduğunu, ne olmadığını da söyle ve karşındakine bir şey sor. Sonra iki kaydı art arda dinle.",
+   "kalip": [
+    "Bonjour !",
+    "Je m’appelle …",
+    "Ça va bien, merci.",
+    "Au revoir !"
+   ]
   },
   {
    "u": 1,
@@ -2031,7 +2037,7 @@
      "tr": "küçük (pötit)"
     }
    ],
-   "ders": "ders:o01-temeller.md#b2",
+   "ders": "ders:o01-temeller.md#b14",
    "cal": [
     "o01-calisma#a2",
     "o01-calisma#a4"
@@ -2085,7 +2091,7 @@
      "tr": "Buradalar."
     }
    ],
-   "ders": "ders:o01-temeller.md#b4",
+   "ders": "ders:o01-temeller.md#b5",
    "cal": [
     "o01-calisma#c"
    ]
@@ -2111,7 +2117,7 @@
      "tr": "Bu doğru değil."
     }
    ],
-   "ders": "ders:o01-temeller.md#b5",
+   "ders": "ders:o01-temeller.md#b7",
    "cal": [
     "o01-calisma#d"
    ]
@@ -2137,7 +2143,7 @@
      "tr": "Yok, buradayım!"
     }
    ],
-   "ders": "ders:o01-temeller.md#b6",
+   "ders": "ders:o01-temeller.md#b10",
    "cal": [
     "o01-calisma#e1",
     "o01-calisma#e3",
@@ -2165,7 +2171,7 @@
      "tr": "Marie Quebecli."
     }
    ],
-   "ders": "ders:o01-temeller.md#b8",
+   "ders": "ders:o01-temeller.md#b12",
    "cal": [
     "o01-calisma#f1",
     "o01-calisma#f2"
