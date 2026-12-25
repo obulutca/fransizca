@@ -207,6 +207,8 @@ h2{font-size:1rem;letter-spacing:-.015em;color:var(--ink);margin:0 0 8px;font-we
 .fb .you .x{background:var(--bad-bg);color:var(--bad);border-radius:3px;text-decoration:line-through}
 .dict{display:flex;justify-content:center;gap:12px;padding:8px 0}
 .dict .say{width:72px;height:72px} .dict .say svg{width:30px;height:30px}
+.mic-dz{width:min(220px,70%);height:8px;margin:6px auto 2px;border-radius:4px;background:var(--line);overflow:hidden} .mic-dz i{display:block;width:0;height:100%;border-radius:4px;background:var(--good);transition:width .09s linear}
+.kendi-dinle{display:grid;gap:12px} .kendi-dinle .row{flex-wrap:wrap;gap:8px} .kendi-dinle .btn{min-height:44px;flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:8px} .kendi-dinle .btn svg{width:20px;height:20px;flex:none}
 .dict .say.slow{font-weight:700;font-size:.875rem}
 /* settings & lists */
 .set{display:flex;flex-direction:column;gap:8px}
@@ -2012,7 +2014,7 @@ const SPEECH={ok:false,checking:true,on:false,d:null,web:null,kind:''};
   setTimeout(()=>{if(SPEECH.checking){SPEECH.checking=false;if(tab==='tekrar'&&S.view==='free')render()}},10500)})();
 let spCur=null;
 function speechStop(){if(!SPEECH.on||!spCur)return;try{spCur.stop()}catch(e){}}
-function speechStart(onLive,onDone){const fin=[];let finished=false;const done=()=>{if(finished)return;finished=true;SPEECH.on=false;spCur=null;onDone(fin.length?[fin.join(' ').trim()].concat(fin.alts||[]):[])};
+function speechStart(onLive,onDone,onSeviye){const fin=[];let finished=false;const done=()=>{if(finished)return;finished=true;SPEECH.on=false;spCur=null;onDone(fin.length?[fin.join(' ').trim()].concat(fin.alts||[]):[],{})};
   if(SPEECH.kind==='dictation'&&SPEECH.d){const d=SPEECH.d;let timer=null,unsubs=[];
     const stop=()=>{clearTimeout(timer);d.stop().catch(()=>{}).then(()=>{unsubs.forEach(u=>u());done()})};
     unsubs.push(d.onPartial(e=>onLive([...fin,e.text].join(' ').trim())),d.onFinal(e=>{fin.push(e.text.trim());onLive(fin.join(' '));clearTimeout(timer);timer=setTimeout(stop,1300)}),
@@ -2020,21 +2022,75 @@ function speechStart(onLive,onDone){const fin=[];let finished=false;const done=(
     SPEECH.on=true;spCur={stop};
     d.start({language:'fr-FR'}).catch(e=>{unsubs.forEach(u=>u());SPEECH.on=false;spCur=null;finished=true;speechErr(e&&e.code);rSession()});
     timer=setTimeout(stop,9000);return}
-  if(SPEECH.web){let r;try{r=new SPEECH.web()}catch(e){speechErr('upstream_error');return}
-    r.lang='fr-FR';r.interimResults=true;r.maxAlternatives=4;r.continuous=false;
-    r.onresult=e=>{let live='';for(let i=0;i<e.results.length;i++){const res=e.results[i];if(res.isFinal){fin.length=0;fin.push(res[0].transcript);fin.alts=[...res].slice(1).map(a=>a.transcript)}else live+=res[0].transcript}onLive((fin.join(' ')+' '+live).trim())};
-    r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){SPEECH.ok=false;speechErr('not_granted')}else if(e.error!=='no-speech'&&e.error!=='aborted')speechErr(e.error)};
-    r.onend=done;SPEECH.on=true;spCur=r;try{r.start()}catch(e){SPEECH.on=false;spCur=null;speechErr('upstream_error')}}}
+  if(SPEECH.web)webDinle(onLive,onDone,onSeviye)}
 function speechErr(code){const m={not_granted:IOS?'Mikrofon izni yok. Ayarlar ⚙ → Mikrofon izni ver ve test et.':'Mikrofon izni verilmedi. Ayarlar ⚙ → Mikrofon izni ver ve test et.',dismissed:'İzin sorusu kapatıldı; tekrar dokunabilirsin.',unavailable:'Bu cihazda konuşma tanıma yok.',rate_limited:'Çok sık denendi, biraz bekle.'};toast(m[code]||'Konuşma tanıma çalışmadı ('+(code||'?')+'). Tekrar dene.',true)}
-function speakScore(target,texts){if(!texts||!texts.length||!texts[0])return null;const words=tokens(cleanSay(target));const T=[],wi=[];
-  words.forEach((w,k)=>tokens(loose(w)).forEach(t=>{T.push(t);wi.push(k)}));let best=null;
-  for(const h of texts){if(!h)continue;const H=tokens(loose(h));const n=T.length,m=H.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+/* Duyma (24 Aralık 2026). Tarayıcının tanıması tek başına güvenilmez: sonucu bazen hiç kesinleştirmez ya da boş gönderir,
+   sessizlikte erken kapanır, "vingt"i 20 yazar. Bu yüzden ara sonuç da sayılır, erken kapanırsa yeniden dinler, yazıya değil sese göre karşılaştırır;
+   bilgisayarda sesin geldiği çubukla görünür ve kendi sesi aynı ekranda dinlenir (saklanmaz, gönderilmez). */
+async function micAc(onSeviye,zorla){if((IOS&&!zorla)||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return null;   // iPhone'da ikinci açılış tanımayı susturur
+  let a;try{a=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}})}catch(e){return null}
+  const o={ad:(a.getAudioTracks()[0]||{}).label||'',tepe:null,blob:null},par=[],mime=recMime();let mr=null,iv=0,src=null;
+  try{const c=ctx(),an=c.createAnalyser(),x=new Float32Array(1024);an.fftSize=1024;src=c.createMediaStreamSource(a);src.connect(an);
+    iv=setInterval(()=>{if(c.state!=='running')return;an.getFloatTimeDomainData(x);let s=0;for(const v of x)s+=v*v;const r=Math.sqrt(s/1024);o.tepe=Math.max(o.tepe||0,r);if(onSeviye)onSeviye(r)},70)}catch(e){}
+  try{mr=new MediaRecorder(a,mime?{mimeType:mime}:undefined);mr.ondataavailable=e=>{if(e.data&&e.data.size)par.push(e.data)};mr.start(500)}catch(e){mr=null}
+  o.kapat=()=>new Promise(ok=>{clearInterval(iv);const bit=()=>{try{src&&src.disconnect()}catch(e){}a.getTracks().forEach(t=>t.stop());if(par.length)o.blob=new Blob(par,{type:mr.mimeType||mime||'audio/webm'});ok(o)};
+    if(mr&&mr.state!=='inactive'){mr.onstop=bit;try{mr.stop()}catch(e){bit()}}else bit()});
+  return o}
+function micUrl(sp,blob){if(sp.url)URL.revokeObjectURL(sp.url);sp.url=URL.createObjectURL(blob)}
+const micCubuk=r=>{const i=$('micdz');if(i)i.style.width=Math.min(100,Math.round(Math.sqrt(r)*260))+'%'};
+function webDinle(onLive,onDone,onSeviye){const T0=Date.now();let r=null,bitti=false,dur=false,kesin='',ara='',yedek=[],hata='',tur=0,sus=0;
+  const metin=()=>(kesin+' '+ara).trim(),micP=micAc(onSeviye).then(m=>{if(bitti&&m)m.kapat();return m});
+  const son=async()=>{if(bitti)return;bitti=true;clearTimeout(sus);clearTimeout(ust);try{r&&r.abort()}catch(e){}
+    const m=await Promise.race([micP,new Promise(ok=>setTimeout(ok,600))]);if(m)await m.kapat();SPEECH.on=false;spCur=null;const t=metin();
+    onDone(t?[t,...yedek]:[],{neden:t?'':hata||(m&&m.tepe!=null&&m.tepe<.008?'ses-yok':m&&m.tepe!=null?'anlasilmadi':'bos'),mikrofon:m?m.ad:'',blob:m?m.blob:null})};
+  const bitir=()=>{if(dur)return;dur=true;try{r.stop()}catch(e){}setTimeout(son,1600)},ust=setTimeout(bitir,15000);
+  const tara=()=>{if(bitti)return;tur++;hata='';const once=kesin,G=[];try{r=new SPEECH.web()}catch(e){hata='hizmet';return son()}
+    r.lang='fr-FR';r.interimResults=true;r.maxAlternatives=4;r.continuous=!IOS;
+    r.onresult=e=>{let f='',g='';for(let i=0;i<e.results.length;i++){const x=e.results[i],t=((x[0]||{}).transcript||'').trim();if(t)G[i]=t;   // kesin sonuç boş gelirse son duyulan kalır
+        if(x.isFinal){f+=' '+(G[i]||'');if(e.results.length===1)yedek=[...x].slice(1).map(a=>a.transcript).filter(Boolean)}else g+=' '+(G[i]||'')}
+      kesin=(once+f).trim();ara=g.trim();onLive(metin());clearTimeout(sus);if(metin())sus=setTimeout(bitir,ara?2600:1000)};
+    r.onerror=e=>{hata={'not-allowed':'izin','service-not-allowed':'izin','audio-capture':'mikrofon',network:'hizmet','language-not-supported':'hizmet'}[e.error]||''};
+    r.onend=()=>{if(bitti)return;if(metin()||dur||hata==='izin'||hata==='mikrofon'||tur>=4||Date.now()-T0>11000)return son();setTimeout(tara,hata?600:150)};
+    try{r.start()}catch(e){hata='hizmet';son()}};
+  SPEECH.on=true;spCur={stop:bitir};tara()}
+const DUYMA={'ses-yok':['Mikrofona ses gelmedi','Yanlış mikrofon seçili olabilir. Windows’ta Ayarlar → Sistem → Ses → Giriş’ten doğrusunu seç.'],
+  anlasilmadi:['Sesin geldi, tarayıcı kelimeyi çıkaramadı','Bu senin hatan sayılmaz. Bir kez daha söyle ya da kendi sesini dinleyip karar ver.'],
+  bos:['Bir şey duyulmadı','Mikrofona dokun, bir saniye bekle, sonra söyle.'],izin:['Mikrofon izni yok','Araçlar → Ayarlar → Mikrofon izni ver ve test et.'],
+  mikrofon:['Mikrofon bulunamadı','Kulaklık ya da mikrofon takılı mı, bak.'],hizmet:['Tarayıcının dinleme hizmeti yanıt vermedi','İnternetini kontrol et ya da kendi sesini dinleyip karar ver.']};
+/* Yazıya değil sese göre karşılaştırma: allumé = allumer, trente = 30, 10 Min. = dix minutes. Kaba bir Fransızca okunuş anahtarı; iki yana da aynı kural uygulanır. */
+const SAYI_FR=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize'];
+function sayiFr(n){if(n<17)return SAYI_FR[n];if(n<20)return 'dix '+SAYI_FR[n-10];if(n<70){const b=n%10;return ['vingt','trente','quarante','cinquante','soixante'][Math.floor(n/10)-2]+(b===1?' et un':b?' '+SAYI_FR[b]:'')}
+  if(n<80)return 'soixante '+(n===71?'et onze':sayiFr(n-60));if(n<100)return 'quatre vingt'+(n>80?' '+sayiFr(n-80):'');
+  if(n<1000)return (n>199?SAYI_FR[Math.floor(n/100)]+' ':'')+'cent'+(n%100?' '+sayiFr(n%100):'');return (n>1999?sayiFr(Math.floor(n/1000))+' ':'')+'mille'+(n%1000?' '+sayiFr(n%1000):'')}
+function sayiAc(s){return String(s).replace(/(\d)\s(?=\d{3}\b)/g,'$1').replace(/(\d{1,2})\s?h(?:\s?(\d{2}))?\b/gi,(m,a,b)=>a+' heures'+(+b?' '+ +b:'')).replace(/(\d+)\s?(?:min|mn)\b\.?/gi,'$1 minutes').replace(/(\d+)\s?km\b/gi,'$1 kilomètres')
+  .replace(/(\d+)\s?€/g,'$1 euros').replace(/(\d+)\s?\$/g,'$1 dollars').replace(/(\d+)\s?%/g,'$1 pour cent').replace(/\b1(?:er|re|ère)(?![a-zà-ÿ])/gi,'premier').replace(/\bM\.\s/g,'monsieur ').replace(/\bMme\b/g,'madame')
+  .replace(/\d+/g,n=>n.length<7?sayiFr(+n):n).replace(/\bun (heure|minute)/gi,'une $1')}
+const SES_OZEL={est:'e',es:'e',et:'e',ai:'e',aie:'e',a:'a',as:'a',les:'le',des:'de',ces:'se',ses:'se',mes:'me',tes:'te',un:'1',eu:'y',femme:'fam',monsieur:'m@sj2',six:'sis',dix:'dis',huit:'yit',sept:'set',neuf:'n2f',cinq:'s1k',fils:'fis',plus:'ply',tous:'tu',août:'ut',ville:'vil',mille:'mil',oignon:'oNO',os:'os',bus:'bys',sud:'syd',clef:'kle',
+  mer:'mer',fer:'fer',hier:'jer',cher:'Ser',hiver:'iver',amer:'amer',ver:'ver'};
+const SES_V='aeiouyàâäéèêëîïôöùûüœ°',SES_N=`(?![${SES_V}nmh])`;
+const SES_KURAL=[[`tion`,'sjO'],[`(?:euil|ueil|œil)(?:l°|le)?`,'2j'],[`eil(?:l°|le|l)?`,'ej'],[`ail(?:l°|le|l)?(?![aeiou])`,'aj'],[`ouill`,'uj'],[`aill`,'aj'],[`ill`,'ij'],
+  [`oin${SES_N}`,'w1'],[`(?:ien)${SES_N}`,'j1'],[`(?:ain|aim|ein|in|im|yn|ym|un|um)${SES_N}`,'1'],[`(?:aon|an|am|en|em)${SES_N}`,'A'],[`(?:on|om)${SES_N}`,'O'],
+  [`eau|au|ô|o(?![iuùû])`,'o'],[`oi|oî`,'wa'],[`ou|où|oû`,'u'],[`œu|eu|œ`,'2'],[`ai|aî|ei|é|è|ê|ë`,'e'],[`e(?=[^${SES_V}]{2}|x|[rlcf]$)`,'e'],[`e`,'@'],[`y(?=[${SES_V.replace('°','')}])`,'j'],[`i(?=[${SES_V.replace('°','')}])`,'j'],[`i|î|ï|y`,'i'],[`u|û|ü|ù`,'y'],[`a|à|â`,'a'],
+  [`sch|ch`,'S'],[`ph`,'f'],[`gn`,'N'],[`qu|q`,'k'],[`gu(?=[eiéèêy°])`,'g'],[`ge(?=[aoâôu])`,'Z'],[`g(?=[eiéèêy°])`,'Z'],[`gg?`,'g'],[`j`,'Z'],[`ç`,'s'],[`cc(?=[eiéè])`,'ks'],[`sc(?=[eiéèy°])`,'s'],[`c(?=[eiéèêîy°])`,'s'],[`cc?|kk?`,'k'],[`ss`,'s'],[`x`,'ks'],[`h|°`,''],
+  [`([bdflmnprtvz])\\1?`,null]].map(([k,v])=>[new RegExp(k,'y'),v]);
+const sesAnahtar=(()=>{const bellek=new Map();return w=>{if(bellek.has(w))return bellek.get(w);let k=SES_OZEL[w];
+  if(k==null){let x=w.replace(/^(..+?)(?:er|ez|ed|et|ets)$/,'$1é').replace(/([iy]n|on|an|un)gt?s?$/,'$1').replace(/^(.+?)(?:g?[tdspxz])+$/,'$1').replace(/^(..+)e$/,'$1°'),i=0;k='';
+    while(i<x.length){if(x[i]==='s'&&x[i+1]!=='s'&&i&&SES_V.includes(x[i-1])&&SES_V.includes(x[i+1]||'-')){k+='z';i++;continue}
+      const u=SES_KURAL.find(([re])=>{re.lastIndex=i;return re.test(x)});if(!u){k+=x[i++];continue}u[0].lastIndex=i;const m=u[0].exec(x);k+=u[1]==null?m[1]:u[1];i+=m[0].length||1}
+    if(k.length>3)k=k.replace(/@/g,'');k=k.replace(/(.)\1+/g,'$1')}
+  bellek.set(w,k);return k}})();
+const sesler=s=>sayiAc(s).normalize('NFC').toLowerCase().replace(/[’‘`´'\-/]/g,' ').replace(/[^a-zà-ÿœ ]/g,'').split(/\s+/).filter(Boolean).map(sesAnahtar).filter(Boolean);
+function sesYakin(a,b){const n=a.length,m=b.length;let D=Array.from({length:m+1},(_,j)=>j);for(let i=1;i<=n;i++){let o=D[0];D[0]=i;for(let j=1;j<=m;j++){const t=D[j];D[j]=Math.min(D[j]+1,D[j-1]+1,o+(a[i-1]===b[j-1]?0:1));o=t}}return 1-D[m]/Math.max(n,m,1)}
+function speakScore(target,texts){texts=(texts||[]).filter(x=>x&&x.trim());if(!texts.length)return null;const words=tokens(cleanSay(target)),T=[],wi=[];
+  words.forEach((w,k)=>sesler(w).forEach(t=>{T.push(t);wi.push(k)}));let best=null;
+  for(const h of texts){let a=sayiAc(h);if(/ et demie?\b/i.test(target))a=a.replace(/(heures?) trente\b/i,'$1 et demie');if(/ et quart\b/i.test(target))a=a.replace(/(heures?) quinze\b/i,'$1 et quart');const H=sesler(a),n=T.length,m=H.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
     for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=T[i]===H[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
     const hit=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(T[i]===H[j]){hit[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
-    const score=n?Math.min(1,L[0][0]/Math.max(n,m*0.8)):0;if(!best||score>best.score)best={score,hit,heard:h}}
-  if(!best)return null;const ok=words.map((w,k)=>best.hit.every((x,t)=>wi[t]!==k||x));
+    const kel=n?Math.min(1,L[0][0]/Math.max(n,m*0.8)):0,ses=sesYakin(T.join(''),H.join('')),res=kel>=.85||ses>=.93?'ok':kel>=.6||ses>=.66?'near':'no',score=res==='ok'?Math.max(kel,ses):Math.min(.84,Math.max(kel,ses));
+    if(!best||score>best.score)best={score,res,hit,heard:h}}
+  const ok=words.map((w,k)=>best.res==='ok'||best.hit.every((x,t)=>wi[t]!==k||x));
   best.marked=words.map((w,k)=>ok[k]?`<span style="color:var(--good)">${esc(w)}</span>`:`<span style="background:var(--bad-bg);color:var(--bad);border-radius:3px;padding:0 2px">${esc(w)}</span>`).join(' ');
-  best.res=best.score>=0.85?'ok':best.score>=0.6?'near':'no';return best}
+  return best}
 
 /* ================= answer checking ================= */
 const CODE={'e/':'é','e\\':'è','e^':'ê','e:':'ë','a\\':'à','a^':'â','u\\':'ù','u^':'û','i^':'î','i:':'ï','o^':'ô','c,':'ç'};
@@ -4336,7 +4392,8 @@ function prSusma(x,hz){const w=Math.round(hz*.05),E=[];for(let i=0;i+w<=x.length
 async function prOlc(blob){try{const C=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new C(1,1,44100),ham=await blob.arrayBuffer();
   const b=await new Promise((ok,no)=>{const p=c.decodeAudioData(ham,ok,no);if(p&&p.catch)p.catch(no)});return prSusma(b.getChannelData(0),b.sampleRate)}catch(e){return null}}
 const prAnahtar=(id,ad)=>'pratik/'+id+'/'+ad;
-async function prSakla(id,ad,k){const t=Date.now();await IDB.put(prAnahtar(id,ad),k.blob);const olcum=await prOlc(k.blob);
+const SESSIZ_KAYIT='Bu kayıtta ses bulamadım. Dinleyip kontrol et; boşsa yeniden kaydet.';
+async function prSakla(id,ad,k){const t=Date.now();await IDB.put(prAnahtar(id,ad),k.blob);const olcum=await prOlc(k.blob);if(!olcum)toast(SESSIZ_KAYIT,true);
   prYaz(id,o=>{o.kayitlar=Object.assign({},o.kayitlar,{[ad]:{t,sure:k.sure,olcum,yol:''}})});prYukle();return olcum}
 // Yüklenmemiş kayıtları gizli depoya gönderir; bağlantı yoksa kayıt cihazda durur, uygulama açılınca yeniden denenir
 let PRYUK=null;
@@ -4834,7 +4891,7 @@ if(OSMAN)window.FA7SAHNE=Object.freeze({1:{fr:'Bonjour Osman ! Ça va ?',tr:'
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='0824cb48e6';
+const AKV='7451beab80';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKLS={get(k,d){try{const v=DEPO.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{DEPO.setItem(k,JSON.stringify(v));return true}catch(e){yazmaHatasi(e);return false}},del(k){try{DEPO.removeItem(k)}catch(e){}}};
@@ -5765,7 +5822,7 @@ function xEO(EX,st,b){const sinav=EX.tur==='sinav',ts=b.gorevler,ti=Math.min(st.
     const mime=recMime();let mr;try{mr=new MediaRecorder(stream,mime?{mimeType:mime}:undefined)}catch(e){mr=new MediaRecorder(stream)}
     const chunks=[],t0=Date.now(),lim=(g.sure||120)*1000;REC={mr,keep:true};mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
     mr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());clearInterval(REC.iv);if(REC.cancel){REC=null;return}const bl=new Blob(chunks,{type:mr.mimeType||mime||'audio/webm'});
-      await IDB.put(EX.id+'/'+g.id,bl);st.kayit[g.id]={sure:Math.round((Date.now()-t0)/1000),mime:bl.type,boyut:bl.size};st.faz[g.id]='tamam';xSave(st);REC=null;if(AS.view==='kos')render()};
+      await IDB.put(EX.id+'/'+g.id,bl);st.kayit[g.id]={sure:Math.round((Date.now()-t0)/1000),mime:bl.type,boyut:bl.size};st.faz[g.id]='tamam';xSave(st);REC=null;if(AS.view==='kos')render();if(!sinav&&!await prOlc(bl))toast(SESSIZ_KAYIT,true)};
     mr.start(1000);
     $('akrec').innerHTML=`<div class="ak-recbox"><span class="ak-dot"></span><b>Kayıt</b> <span id="akrt">${fmtT(lim/1000)}</span></div>`;$('akeob').innerHTML='<button class="big-btn" id="akstop">Konuşmayı bitir</button>';
     $('akstop').onclick=()=>{REC.keep=true;mr.stop()};
@@ -7326,10 +7383,10 @@ function kapiMic(){const W=window.SpeechRecognition||window.webkitSpeechRecognit
   if(kRec){try{kRec.stop()}catch(e){}return}
   try{speechSynthesis.cancel()}catch(e){}
   const ta=$('kapiT'),bas=ta.value.trim()?ta.value.trim()+' ':'';let r;try{r=new W()}catch(e){return toast('Mikrofon açılamadı',true)}
-  r.lang='fr-FR';r.continuous=true;r.interimResults=true;
-  r.onresult=e=>{let f='',g='';for(let i=0;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)f+=x[0].transcript+' ';else g+=x[0].transcript}ta.value=(bas+f+g).replace(/\s+/g,' ').trimStart()};
-  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')toast('Mikrofon izni yok: tarayıcı ayarlarından izin ver ya da yaz.',true);else if(!['no-speech','aborted'].includes(e.error))toast('Ses tanınamadı ('+e.error+'). Yeniden dene ya da yaz.',true)};
-  r.onend=()=>{kRec=null;kapiMicCiz()};
+  r.lang='fr-FR';r.continuous=true;r.interimResults=true;let duydu=false;
+  r.onresult=e=>{duydu=true;let f='',g='';for(let i=0;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)f+=x[0].transcript+' ';else g+=x[0].transcript}ta.value=(bas+f+g).replace(/\s+/g,' ').trimStart()};
+  r.onerror=e=>{if(e.error!=='no-speech')duydu=true;if(e.error==='not-allowed'||e.error==='service-not-allowed')toast('Mikrofon izni yok: tarayıcı ayarlarından izin ver ya da yaz.',true);else if(!['no-speech','aborted'].includes(e.error))toast('Ses tanınamadı ('+e.error+'). Yeniden dene ya da yaz.',true)};
+  r.onend=()=>{kRec=null;kapiMicCiz();if(!duydu)toast('Bir şey duyulmadı. Mikrofona dokun, bir saniye bekle, sonra söyle.',true)};
   try{r.start();kRec=r;kapiMicCiz()}catch(e){toast('Mikrofon açılamadı',true)}}
 async function kapiBitir(){if(KS.mesgul)return;const tur=KS.msgs.filter(m=>m.role==='user').length-1;
   if(tur<6&&!confirm(`Daha ${tur} kez konuştun. Yine de bitirip rapor alınsın mı?`))return;
@@ -7824,11 +7881,11 @@ function rSettings(){
   $('micperm').onclick=()=>{const md=$('micdiag');md.hidden=false;window.claude&&window.claude.use?window.claude.use('permissions').then(pm=>{if(pm&&pm.manage)return pm.manage();throw 0}).catch(()=>{md.textContent='İzin paneli açılamadı. Sayfanın üstündeki menüden İzinler bölümüne bak.'}):md.textContent='İzin paneli bu görünümde yok.'};
   $('mictest').onclick=()=>{const md=$('micdiag');md.hidden=false;const L=[];const show=()=>md.textContent=L.join('\n');
     L.push('Cihaz: '+(IOS?'iPhone/iPad':'diğer')+' · yol: '+(SPEECH.kind==='dictation'?'Claude dikte':SPEECH.kind==='web'?'tarayıcının konuşma tanıması':'yok'));
-    if(!SPEECH.ok){L.push(SPEECH.checking?'Konuşma tanıma hâlâ hazırlanıyor; birkaç saniye sonra tekrar bas.':'Bu tarayıcıda konuşma tanıma yok. iPhone\'da Safari ile aç; Claude uygulamasının içinde çalışmaz.');show();return}
+    if(!SPEECH.web&&!SPEECH.d){L.push(SPEECH.checking?'Konuşma tanıma hâlâ hazırlanıyor; birkaç saniye sonra tekrar bas.':'Bu tarayıcıda konuşma tanıma yok. iPhone\'da Safari ile aç; Claude uygulamasının içinde çalışmaz.');show();return}
     L.push('Dinliyorum… "bonjour" de.');show();
-    speechStart(t=>{L[2]='Duyduğum (canlı): '+t;show()},texts=>{L[2]=texts.length&&texts[0]?'Duyduğum: '+texts[0]+' ✓ Mikrofon çalışıyor.':'Hiçbir şey duyulmadı. İzin verilmediyse aşağıdaki adımlara bak.';
-      if(!(texts.length&&texts[0]))L.push(IOS?'iPhone: Ayarlar → Safari → Mikrofon → Sor/İzin ver. Ayrıca Ayarlar → Gizlilik ve Güvenlik → Konuşma Tanıma → Safari açık olmalı. Sonra sayfayı yenile.':'Adres çubuğundaki kilit simgesi → Mikrofon → İzin ver, sonra sayfayı yenile.');show()});
-    if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&SPEECH.kind==='web'){}}
+    speechStart(t=>{L[2]='Duyduğum (canlı): '+t;show()},(texts,b)=>{const var_=texts.length&&texts[0],n=b&&DUYMA[b.neden];L[2]=var_?'Duyduğum: '+texts[0]+' ✓ Mikrofon çalışıyor.':(n?n[0]+'. '+n[1]:'Hiçbir şey duyulmadı.');
+      if(b&&b.mikrofon)L.push('Dinlenen mikrofon: '+b.mikrofon);if(var_)SPEECH.ok=true;
+      if(b&&b.neden==='izin')L.push(IOS?'iPhone: Ayarlar → Safari → Mikrofon → Sor/İzin ver. Ayrıca Ayarlar → Gizlilik ve Güvenlik → Konuşma Tanıma → Safari açık olmalı. Sonra sayfayı yenile.':'Pencerenin üstündeki kilit ya da mikrofon simgesi → Mikrofon → İzin ver, sonra sayfayı yenile.');show()})};
   $('sm').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;try{DEPO.setItem('fr-audio-mode',m)}catch(_){}stopAudio();
     USE_EL=m==='el'?true:m==='wa'?false:(IOS&&!HAS_SESSION);unlocked=false;unlock();document.querySelectorAll('#sm [data-m]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m))}}
 
@@ -7918,12 +7975,17 @@ function rSession(){
     if(S.phase==='a')main+=fbBlock(c,0,S.res.res,kurCumle(c).fr,S.res.user);
     bottom=S.phase==='a'?`<button class="big-btn" id="go">Devam</button>`:`<div class="row"><button class="btn" id="skip">Bilmiyorum</button><button class="big-btn" id="chkb" style="flex:1" ${Q.built.length?'':'disabled'}>Kontrol et</button></div>`;
   }else if(it.m==='speak'){
-    const tgt=cleanSay(c.fr),R2=S.sp||(S.sp={tries:0,best:null,heard:'',live:''});
+    const tgt=cleanSay(c.fr),R2=S.sp||(S.sp={tries:0,best:null,heard:'',live:'',bilgi:null,url:''}),duymadi=!SPEECH.on&&R2.bilgi&&R2.bilgi.neden&&DUYMA[R2.bilgi.neden],
+      kendi=!SPEECH.on&&R2.tries>0&&(!R2.best||R2.best.res!=='ok')&&!(R2.bilgi&&['ses-yok','izin','mikrofon'].includes(R2.bilgi.neden));
     main=`<div class="card"><span class="kind">${kind}</span><div class="row"><div class="fr-big grow">${esc(tgt)}</div><button class="say" data-say="${esc(c.fr)}" aria-label="Dinle">${I.say}</button></div><div class="muted">${esc(c.tr)}${c.pron?' · okunuş: '+esc(c.pron):''}</div>
       <div class="dict"><button class="say mic${SPEECH.on?' on':''}" id="mic" aria-label="${SPEECH.on?'Durdur':'Konuş'}" style="width:84px;height:84px">${SPEECH.on?I.pause:I.mic}</button></div>
       <div class="muted small" style="text-align:center" id="micst">${SPEECH.on?'Dinliyorum… söyle, bitince dokun':(R2.tries?'Tekrar denemek için mikrofona dokun':'Önce dinle, sonra mikrofona dokun ve yüksek sesle söyle')}</div>
+      ${SPEECH.on&&!IOS?'<div class="mic-dz" aria-hidden="true"><i id="micdz"></i></div>':''}
       <div class="small" id="live" style="text-align:center;min-height:1.4em">${esc(R2.live)}</div></div>`;
     if(R2.best)main+=`<div class="fb ${R2.best.res==='ok'?'ok':R2.best.res==='near'?'near':'no'}"><b>${R2.best.res==='ok'?'Harika, anlaşıldı':R2.best.res==='near'?'Yakın, bazı kelimeler anlaşılmadı':'Anlaşılmadı'} · %${Math.round(R2.best.score*100)}</b><div class="fr-a">${R2.best.marked}</div><div class="you">Son duyduğum: ${esc(R2.heard||'—')}</div>${R2.tries>1?`<div class="you small">${R2.tries} deneme · en iyisi kaydedilir</div>`:''}</div>`;
+    if(duymadi)main+=`<div class="fb near" id="duymadi"><b>${duymadi[0]}</b><div class="you">${duymadi[1]}${R2.bilgi.neden==='ses-yok'&&R2.bilgi.mikrofon?` Şu an dinlenen: <b>${esc(R2.bilgi.mikrofon)}</b>`:''}</div></div>`;
+    if(kendi)main+=`<div class="card kendi-dinle"><b>Kendin dinle, sen karar ver</b><div class="row"><button class="btn sm" data-say="${esc(c.fr)}">${I.say}<span>Doğrusu</span></button>${R2.url?`<button class="btn sm" id="spben">${I.say}<span>Senin sesin</span></button>`:`<button class="btn sm" id="spkay">${I.mic}<span>Sesimi kaydet</span></button>`}</div>
+      <div class="row"><button class="btn" id="spcalis">Tekrar gelsin</button><button class="btn" id="spoldu" ${R2.url?'':'disabled'}>Benzedi, devam</button></div></div>`;
     bottom=S.phase==='a'?`<button class="big-btn" id="go">Devam</button>`:`<div class="row"><button class="btn" id="spskip">Geç</button><button class="big-btn" id="spdone" style="flex:1" ${R2.best?'':'disabled'}>Kaydet ve devam</button></div>`;
   }else{
     const ask=c.ask[0],listen=it.m==='dict';
@@ -7941,7 +8003,13 @@ function rSession(){
     $('built').onclick=e=>{const b=e.target.closest('[data-b]');if(!b||S.phase==='a')return;S.q.built.splice(+b.dataset.b,1);rSession()}}
   if($('chkb'))$('chkb').onclick=()=>{const hedef=kurCumle(c).fr,u=S.q.built.map(k=>S.q.bank[k]).join(' ');const ok=loose(u)===loose(hedef);S.res={res:ok?'ok':'no',user:u};answer(it,c,ok?3:1,ok?'ok':'no',u);sayCard(hedef)};
   if($('chk'))$('chk').onclick=doCheck;
-  if($('mic'))$('mic').onclick=()=>{if(SPEECH.on){speechStop();return}stopAudio();S.sp.live='';speechStart(t=>{S.sp.live=t;const l=$('live');if(l)l.textContent=t},(texts)=>{S.sp.tries++;S.sp.live='';const r=speakScore(c.fr,texts);S.sp.heard=r?r.heard:'';if(r&&(!S.sp.best||r.score>=S.sp.best.score))S.sp.best=r;rSession()});rSession()};
+  if($('mic'))$('mic').onclick=()=>{if(SPEECH.on){speechStop();return}stopAudio();const sp=S.sp;sp.live='';sp.bilgi=null;speechStart(t=>{sp.live=t;const l=$('live');if(l&&S.sp===sp)l.textContent=t},(texts,b)=>{sp.tries++;sp.live='';sp.bilgi=b||null;if(b&&b.blob&&b.neden!=='ses-yok')micUrl(sp,b.blob);
+      const r=speakScore(c.fr,texts);sp.heard=r?r.heard:'';if(r&&(!sp.best||r.score>=sp.best.score))sp.best=r;if(b&&b.neden==='izin')SPEECH.ok=false;if(S.sp===sp)rSession()},micCubuk);rSession()};
+  if($('spben'))$('spben').onclick=()=>{stopAudio();const a=audioEl();a.onended=null;a.src=S.sp.url;const p=a.play();if(p&&p.catch)p.catch(()=>toast('Kayıt çalınamadı',true))};
+  if($('spkay'))$('spkay').onclick=async()=>{const b=$('spkay'),sp=S.sp;if(b.dataset.on)return;b.dataset.on='1';stopAudio();const m=await micAc(null,true);if(!m){delete b.dataset.on;return toast('Mikrofon açılamadı. Araçlar → Ayarlar → Mikrofon izni ver ve test et.',true)}
+    let bit=false;const dur=async()=>{if(bit)return;bit=true;await m.kapat();if(m.blob)micUrl(sp,m.blob);if(S.sp===sp)rSession()};b.querySelector('span').textContent='Kaydediyor… bitir';b.onclick=dur;setTimeout(dur,7000)};
+  if($('spoldu'))$('spoldu').onclick=()=>{speechStop();answer(it,c,2,'ok','(kendi dinledi)',true);next()};
+  if($('spcalis'))$('spcalis').onclick=()=>{speechStop();answer(it,c,1,'no','(kendi dinledi)',true);next()};
   if($('spdone'))$('spdone').onclick=()=>{speechStop();const b=S.sp.best;answer(it,c,b.res==='ok'?3:b.res==='near'?2:1,b.res,b.heard,true);next()};
   if($('spskip'))$('spskip').onclick=()=>{speechStop();next()};
   if($('skip'))$('skip').onclick=()=>{const best=it.m==='build'?kurCumle(c).fr:(c.ask&&c.ask[0]?c.ask[0].a[0]:c.fr);S.res={res:'no',best,user:'',pick:null};answer(it,c,1,'no','');sayCard(it.m==='cloze'?c.ex:best)};
@@ -8166,5 +8234,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=0824cb48e6').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=7451beab80').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
