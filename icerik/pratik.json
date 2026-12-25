@@ -1986,6 +1986,93 @@
       }
      ]
     }
+   ],
+   "isin": [
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "Le train pour Montréal part du quai trois.",
+       "tr": "Montréal treni üçüncü perondan kalkıyor."
+      }
+     ],
+     "o": [
+      "Montréal treni 3 saat gecikmeli",
+      "Montréal treni 3. perondan kalkıyor",
+      "Montréal treni saat 3'te kalkıyor"
+     ],
+     "d": 1
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "tom",
+       "fr": "Votre colis est déjà arrivé au bureau de poste.",
+       "tr": "Paketiniz postaneye geldi bile."
+      }
+     ],
+     "o": [
+      "Paketiniz postaneye gelmiş",
+      "Paketi postaneye götürmeniz gerekiyor",
+      "Paketiniz yarın postaneye gelecek"
+     ],
+     "d": 0
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "jessica",
+       "fr": "La pharmacie ferme à dix-huit heures le samedi.",
+       "tr": "Eczane cumartesi günleri altıda kapanıyor."
+      }
+     ],
+     "o": [
+      "Eczane cumartesi altıda kapanıyor",
+      "Eczane cumartesi bütün gün kapalı",
+      "Eczane cumartesi altıda açılıyor"
+     ],
+     "d": 0
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "pierre",
+       "fr": "J'ai oublié mes clés chez ma sœur.",
+       "tr": "Anahtarlarımı kız kardeşimde unuttum."
+      }
+     ],
+     "o": [
+      "Kız kardeşinin anahtarlarını kaybetmiş",
+      "Anahtarları kız kardeşinde kalmış",
+      "Kız kardeşi anahtarlarını onda unutmuş"
+     ],
+     "d": 1
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "Le magasin est ouvert, mais la caisse est fermée.",
+       "tr": "Mağaza açık ama kasa kapalı."
+      }
+     ],
+     "o": [
+      "Mağaza da kasa da kapalı",
+      "Mağaza kapalı, kasa açık",
+      "Mağaza açık, kasa kapalı"
+     ],
+     "d": 2
+    }
    ]
   },
   {
@@ -2219,6 +2306,93 @@
        "a": "Kız kardeşi için maviyi alıyor; yeşil için « pour moi » diyor."
       }
      ]
+    }
+   ],
+   "isin": [
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "pierre",
+       "fr": "Le cours a toujours lieu à neuf heures.",
+       "tr": "Ders yine saat dokuzda."
+      }
+     ],
+     "o": [
+      "Ders dokuz saat sürüyor",
+      "Ders yine saat dokuzda",
+      "Ders artık dokuzda değil"
+     ],
+     "d": 1
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "jessica",
+       "fr": "Le bus n'est pas en retard ce matin.",
+       "tr": "Otobüs bu sabah gecikmeli değil."
+      }
+     ],
+     "o": [
+      "Otobüs bu sabah zamanında",
+      "Otobüs bu sabah gecikmeli",
+      "Bu sabah otobüs yok"
+     ],
+     "d": 0
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "tom",
+       "fr": "Il ne reste plus de place pour ce soir.",
+       "tr": "Bu akşam için yer kalmadı."
+      }
+     ],
+     "o": [
+      "Bu akşam için yeriniz ayrılmış",
+      "Bu akşam için bir yer kalmış",
+      "Bu akşam için yer kalmamış"
+     ],
+     "d": 2
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "Je ne travaille plus le lundi.",
+       "tr": "Artık pazartesileri çalışmıyorum."
+      }
+     ],
+     "o": [
+      "Pazartesi daha çok çalışıyor",
+      "Artık pazartesi çalışmıyor",
+      "Yalnız pazartesi çalışıyor"
+     ],
+     "d": 1
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "pierre",
+       "fr": "Elle n'a pas encore reçu sa commande.",
+       "tr": "Siparişi henüz eline geçmedi."
+      }
+     ],
+     "o": [
+      "Siparişi henüz gelmemiş",
+      "Siparişi az önce gelmiş",
+      "Daha sipariş vermemiş"
+     ],
+     "d": 0
     }
    ]
   },
@@ -2469,6 +2643,93 @@
       }
      ]
     }
+   ],
+   "isin": [
+    {
+     "t": "secme",
+     "s": "Pantolon ne kadar?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "La jupe coûte trente dollars. Le pantalon coûte cinquante dollars.",
+       "tr": "Etek otuz dolar. Pantolon elli dolar."
+      }
+     ],
+     "o": [
+      "50 dolar",
+      "30 dolar",
+      "15 dolar"
+     ],
+     "d": 0
+    },
+    {
+     "t": "secme",
+     "s": "Tur saat kaçta başlıyor?",
+     "l": [
+      {
+       "v": "tom",
+       "fr": "Le musée ouvre à dix heures. La visite commence à onze heures.",
+       "tr": "Müze onda açılıyor. Tur on birde başlıyor."
+      }
+     ],
+     "o": [
+      "12.00",
+      "10.00",
+      "11.00"
+     ],
+     "d": 2
+    },
+    {
+     "t": "secme",
+     "s": "Perşembe günü kim geliyor?",
+     "l": [
+      {
+       "v": "jessica",
+       "fr": "Paul arrive mardi. Sa sœur arrive jeudi.",
+       "tr": "Paul salı geliyor. Kız kardeşi perşembe geliyor."
+      }
+     ],
+     "o": [
+      "Paul",
+      "Paul'ün kız kardeşi",
+      "İkisi birlikte"
+     ],
+     "d": 1
+    },
+    {
+     "t": "secme",
+     "s": "Paltolar nerede?",
+     "l": [
+      {
+       "v": "pierre",
+       "fr": "Les chaussures sont au premier étage. Les manteaux sont au sous-sol.",
+       "tr": "Ayakkabılar birinci katta. Paltolar bodrum katta."
+      }
+     ],
+     "o": [
+      "Bodrum katta",
+      "Birinci katta",
+      "Giriş katında"
+     ],
+     "d": 0
+    },
+    {
+     "t": "secme",
+     "s": "Ürün değiştirmek için nereye gitmeli?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "Pour échanger un article, allez au comptoir deux. Pour payer, allez au comptoir quatre.",
+       "tr": "Ürün değiştirmek için iki numaralı bankoya gidin. Ödemek için dört numaralı bankoya gidin."
+      }
+     ],
+     "o": [
+      "Önce 4, sonra 2 numaralı bankoya",
+      "2 numaralı bankoya",
+      "4 numaralı bankoya"
+     ],
+     "d": 1
+    }
    ]
   },
   {
@@ -2705,6 +2966,93 @@
        "a": "Perşembe Doktor Martin yok; onun yerine Doktor Diallo var."
       }
      ]
+    }
+   ],
+   "isin": [
+    {
+     "t": "secme",
+     "s": "Oraya neyle gitti?",
+     "l": [
+      {
+       "v": "pierre",
+       "fr": "Je voulais prendre le métro, mais il était en panne. J'ai pris un taxi.",
+       "tr": "Metroya binmek istiyordum ama bozuktu. Taksiye bindim."
+      }
+     ],
+     "o": [
+      "Taksiyle",
+      "Metroyla",
+      "Yürüyerek"
+     ],
+     "d": 0
+    },
+    {
+     "t": "secme",
+     "s": "Elbisenin sorunu ne?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "La robe est jolie, mais elle est trop grande.",
+       "tr": "Elbise güzel ama fazla büyük."
+      }
+     ],
+     "o": [
+      "Çok pahalı",
+      "Çok büyük",
+      "Güzel değil"
+     ],
+     "d": 1
+    },
+    {
+     "t": "secme",
+     "s": "Bu hafta alışverişe hangi gün gidiyor?",
+     "l": [
+      {
+       "v": "jessica",
+       "fr": "D'habitude, je fais les courses le samedi, mais cette semaine, j'y vais dimanche.",
+       "tr": "Genelde alışverişi cumartesi yaparım ama bu hafta pazar günü gidiyorum."
+      }
+     ],
+     "o": [
+      "Bu hafta gitmiyor",
+      "Cumartesi",
+      "Pazar"
+     ],
+     "d": 2
+    },
+    {
+     "t": "secme",
+     "s": "Yemeği nerede yediler?",
+     "l": [
+      {
+       "v": "tom",
+       "fr": "Le restaurant était plein, mais nous avons mangé au parc. C'était super !",
+       "tr": "Restoran doluydu ama parkta yedik. Harikaydı!"
+      }
+     ],
+     "o": [
+      "Restoranda",
+      "Parkta",
+      "Evde"
+     ],
+     "d": 1
+    },
+    {
+     "t": "secme",
+     "s": "Telefonun nesi bozuk?",
+     "l": [
+      {
+       "v": "pierre",
+       "fr": "Mon téléphone marche bien, mais l'écran est cassé.",
+       "tr": "Telefonum iyi çalışıyor ama ekranı kırık."
+      }
+     ],
+     "o": [
+      "Ekranı",
+      "Sesi",
+      "Telefon hiç çalışmıyor"
+     ],
+     "d": 0
     }
    ]
   },
@@ -2955,6 +3303,93 @@
        "a": "Biletler 22.00'deki korku filmine; bu yüzden yeni buluşma saati 21.30."
       }
      ]
+    }
+   ],
+   "isin": [
+    {
+     "t": "secme",
+     "s": "Şimdi nerede oturuyor?",
+     "l": [
+      {
+       "v": "jessica",
+       "fr": "Avant, j'habitais au centre-ville. Maintenant, j'habite près du lac.",
+       "tr": "Eskiden şehir merkezinde oturuyordum. Şimdi gölün yakınında oturuyorum."
+      }
+     ],
+     "o": [
+      "Gölün yakınında",
+      "Merkezde ama göle taşınmak istiyor",
+      "Şehir merkezinde"
+     ],
+     "d": 0
+    },
+    {
+     "t": "secme",
+     "s": "Bu mahalle hakkında ne düşünüyor?",
+     "l": [
+      {
+       "v": "pierre",
+       "fr": "Au début, je n'aimais pas ce quartier. Aujourd'hui, je l'adore.",
+       "tr": "Başta bu mahalleyi sevmiyordum. Bugün bayılıyorum."
+      }
+     ],
+     "o": [
+      "Hiç sevmiyor",
+      "Eskiden severdi, şimdi sevmiyor",
+      "Artık çok seviyor"
+     ],
+     "d": 2
+    },
+    {
+     "t": "secme",
+     "s": "Hangi çantayı aldı?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "Je voulais acheter le sac noir. Finalement, j'ai choisi le rouge.",
+       "tr": "Siyah çantayı almak istiyordum. Sonunda kırmızıyı seçtim."
+      }
+     ],
+     "o": [
+      "İkisini de",
+      "Kırmızıyı",
+      "Siyahı"
+     ],
+     "d": 1
+    },
+    {
+     "t": "secme",
+     "s": "Konser kaçta başlıyor?",
+     "l": [
+      {
+       "v": "tom",
+       "fr": "Le concert était prévu à vingt heures. Il commence à vingt et une heures.",
+       "tr": "Konser saat yirmide olacaktı. Yirmi birde başlıyor."
+      }
+     ],
+     "o": [
+      "20.20'de",
+      "21.00'de",
+      "20.00'de"
+     ],
+     "d": 1
+    },
+    {
+     "t": "secme",
+     "s": "Sonunda ne oldu?",
+     "l": [
+      {
+       "v": "jessica",
+       "fr": "J'ai téléphoné deux fois sans réponse. La troisième fois, on m'a donné un rendez-vous.",
+       "tr": "İki kez aradım, cevap yoktu. Üçüncüsünde bana randevu verdiler."
+      }
+     ],
+     "o": [
+      "Randevu almış",
+      "Kimse cevap vermemiş",
+      "Randevusu iptal olmuş"
+     ],
+     "d": 0
     }
    ]
   },
@@ -3209,6 +3644,118 @@
        "a": "Parti Selin'de 19.00'da başlıyor; anneyle baba 20.00'de geliyor."
       }
      ]
+    }
+   ],
+   "isin": [
+    {
+     "t": "secme",
+     "s": "Saat kaçta buluşuyorlar?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "On se voit à six heures ?",
+       "tr": "Altıda buluşalım mı?"
+      },
+      {
+       "v": "tom",
+       "fr": "Plutôt à sept heures, je finis tard.",
+       "tr": "Yedide olsun, işten geç çıkıyorum."
+      }
+     ],
+     "o": [
+      "7'de",
+      "6'da",
+      "Bugün buluşmuyorlar"
+     ],
+     "d": 0
+    },
+    {
+     "t": "secme",
+     "s": "Kadın ne alıyor?",
+     "l": [
+      {
+       "v": "pierre",
+       "fr": "Tu prends le gâteau au chocolat ?",
+       "tr": "Çikolatalı pastayı mı alıyorsun?"
+      },
+      {
+       "v": "jessica",
+       "fr": "Non, je préfère la tarte aux pommes.",
+       "tr": "Hayır, elmalı turtayı tercih ederim."
+      }
+     ],
+     "o": [
+      "Elmalı turta",
+      "Çikolatalı pasta",
+      "Hiçbir şey"
+     ],
+     "d": 0
+    },
+    {
+     "t": "secme",
+     "s": "Kim hasta?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "Tu es malade ?",
+       "tr": "Hasta mısın?"
+      },
+      {
+       "v": "pierre",
+       "fr": "Non, moi, ça va. C'est ma fille qui est malade.",
+       "tr": "Hayır, ben iyiyim. Hasta olan kızım."
+      }
+     ],
+     "o": [
+      "Kadın",
+      "Adamın kızı",
+      "Adam"
+     ],
+     "d": 1
+    },
+    {
+     "t": "secme",
+     "s": "Kız kardeşi şimdi nerede çalışıyor?",
+     "l": [
+      {
+       "v": "tom",
+       "fr": "Ta sœur travaille toujours à la banque ?",
+       "tr": "Kız kardeşin hâlâ bankada mı çalışıyor?"
+      },
+      {
+       "v": "jessica",
+       "fr": "Non, elle travaille à l'hôpital maintenant.",
+       "tr": "Hayır, artık hastanede çalışıyor."
+      }
+     ],
+     "o": [
+      "Bankada",
+      "Hastanede",
+      "Artık çalışmıyor"
+     ],
+     "d": 1
+    },
+    {
+     "t": "secme",
+     "s": "Ne yapacaklar?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "Il pleut. On reste à la maison ?",
+       "tr": "Yağmur yağıyor. Evde mi kalsak?"
+      },
+      {
+       "v": "pierre",
+       "fr": "Non, on va au cinéma, comme prévu.",
+       "tr": "Hayır, planladığımız gibi sinemaya gidiyoruz."
+      }
+     ],
+     "o": [
+      "Yağmurda yürüyecekler",
+      "Evde kalacaklar",
+      "Sinemaya gidecekler"
+     ],
+     "d": 2
     }
    ]
   }

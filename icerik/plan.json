@@ -1,467 +1,700 @@
 {
- "aciklama": "Çalış ekranının planı (Adım 10: gün yok, bölüm var). surum 2. durum: \"bekle\" (yeni ünite için \"geçelim\" bekleniyor; bekle listesi serbest öneri) ya da \"aktif\" (bolumler: [{id, ad, ozet, kart: [kart etiketi…], isler: [{id, tur, ad, ac, dk, not}]}]). Bölümler sırayla açılır; İlknur onaylı olarak erken açabilir, geri kilitleyebilir. Kilitli bölümün kart etiketleri yeni kart sırasına girmez. tur: ders | video | kelime | alistirma | kart | dinleme | konusma | odev | test. ac: ders:<dosya.md>#bN | calisma:<id>#a[,b] | kart:<etiket,…> | sinav:<id> | oku | sayi | telaffuz | serbest:<ünite> | kart | claude:<senaryo> = Claude konuşma projesini açar (aile, magaza, gecmis, yol, doktor, market, tcf1, tcf2 ya da boş = Başla); rapor eklenince biter; claude:s12a … = hazırlıksız konuşma (akademi.js KSURPRIZ, ünitede dört kez, konu planda yazılmaz). yeniden:<sınav>#<görev> = değerlendirilmiş metni en az iki gün sonra yeniden yazma. kopru: true olan ilk bölüm köprüdür (kaynak/a2/KOPRU.md); bitmeden ünite Dersler ve Sınavlar'da kilitli görünür.",
  "surum": 2,
- "unite": 12,
- "baslik": "Ünite 12 · Emir kipi: yönlendir, uyar, rica et",
+ "unite": 13,
+ "baslik": "Ünite 13 · Onu, onları: alışveriş, iade ve değişim",
  "durum": "aktif",
- "ozet": "Toplu taşıma, şehir hizmetleri ve kurallar; olumsuz ve dönüşlü emir, kibar rica. Önce köprü.",
- "not": "Önce **köprü** (Ünite 11'den üç ders: plan, tarih, mesajdaki saat); bitince Ünite 12 açılır. Sonunda **bitiş sınavı**: TCF düzeninde, geçince ünite biter.",
+ "hafta": true,
+ "hikaye": "Le colis de trop",
+ "ozet": "le, la, les zamirleri; internetten alışveriş; iade ve değişim",
  "bolumler": [
   {
-   "id": "kopru",
-   "ad": "Köprü: Ünite 11'den 12'ye",
-   "ozet": "plan için je vais, tarihte le, mesajda doğru saat",
+   "id": "u13k",
+   "ad": "Köprü: Ünite 12’den 13’e",
+   "ozet": "Dinlerken eşleştir, emirde özneyi bırak; yeni hikâyeyle tanış",
    "kopru": true,
-   "kart": [],
+   "sahne": {
+    "fr": "Deux colis",
+    "tr": "Kapıda iki paket var; biri kıpırdıyor.",
+    "son": "Bir paketi, ağırlığını ve etiketini Fransızca anlatabileceksin."
+   },
    "isler": [
     {
-     "id": "b12-kart",
+     "id": "u13-k-1",
+     "oturum": 1,
      "tur": "kart",
-     "ad": "Kartlar: günlük tekrar + hata kartları",
+     "ad": "Günlük kart tekrarı",
      "ac": "kart",
+     "dk": 15
+    },
+    {
+     "id": "u13-k-2",
+     "oturum": 1,
+     "tur": "hikaye",
+     "ad": "Hikâye 1: Deux colis",
+     "ac": "bolum:u13-h1",
      "dk": 10
     },
     {
-     "id": "b12-ders",
-     "tur": "ders",
-     "ad": "Ünite 11'den üç ders: plan, tarih, mesajdaki saat",
-     "ac": "ders:u12-emir-kipi.md#tekrar",
-     "dk": 20
-    },
-    {
-     "id": "b12-k",
-     "tur": "alistirma",
-     "ad": "Çalışma kitabı K: köprü alıştırması (mesajlar, planlar, tarihler)",
-     "ac": "calisma:u12-calisma#k",
-     "dk": 20
-    },
-    {
-     "id": "b12-a",
-     "tur": "alistirma",
-     "ad": "Çalışma kitabı A: Ünite 11'den iki desen",
-     "ac": "calisma:u12-calisma#a",
-     "dk": 15
-    },
-    {
-     "id": "b12-sayi",
-     "tur": "dinleme",
-     "ad": "Dinlemede sayılar: saat ve tarih",
-     "ac": "sayi",
-     "dk": 10
-    },
-    {
-     "id": "b12-kon",
-     "tur": "konusma",
-     "ad": "Konuş: planların ve tarihler (je vais + mastar)",
-     "ac": "claude:plan",
-     "dk": 15
-    },
-    {
-     "id": "b12-ser",
-     "tur": "kart",
-     "ad": "Serbest çalış: Ünite 11 kartları",
-     "ac": "serbest:11",
-     "dk": 15
-    }
-   ]
-  },
-  {
-   "id": "u12b1",
-   "ad": "Kelimeler: toplu taşıma, bilet, aktarma",
-   "ozet": "metro, otobüs, PRESTO, peron, aktarma",
-   "kart": [
-    "tekrar12",
-    "ulasim"
-   ],
-   "isler": [
-    {
-     "id": "u12-1a",
+     "id": "u13-k-3",
+     "oturum": 1,
      "tur": "kelime",
-     "ad": "Yeni kelimeler 1: toplu taşıma, bilet, aktarma",
-     "ac": "ders:u12-emir-kipi.md#kelime-ulasim",
+     "ad": "Kelime çalışması: paket geldi",
+     "ac": "kelime:u13-k1",
+     "dk": 12
+    },
+    {
+     "id": "u13-k-4",
+     "oturum": 1,
+     "tur": "ders",
+     "ad": "Köprü: Ünite 12’den kalanlar",
+     "ac": "ders:u13-cod-zamirleri.md#tekrar",
      "dk": 25
     },
     {
-     "id": "u12-1b",
+     "id": "u13-k-0",
+     "oturum": 2,
+     "tur": "alistirma",
+     "ad": "Çalışma kitabı S: sınavın kayıtları, bu kez sakin",
+     "ac": "calisma:u13-calisma#s",
+     "dk": 15
+    },
+    {
+     "id": "u13-g1",
+     "oturum": 2,
+     "tur": "gunluk",
+     "ad": "Günün dinlemesi 1",
+     "ac": "gunluk:u13-g1",
+     "dk": 11
+    },
+    {
+     "id": "u13-k-5",
+     "oturum": 2,
+     "tur": "alistirma",
+     "ad": "Çalışma kitabı K: köprü",
+     "ac": "calisma:u13-calisma#k",
+     "dk": 20
+    },
+    {
+     "id": "u13-k-6",
+     "oturum": 2,
+     "tur": "kulak",
+     "ad": "Kulak çalışması: le, la, les",
+     "ac": "kulak:u13-ses1",
+     "dk": 8
+    },
+    {
+     "id": "u13-k-7",
+     "oturum": 2,
+     "tur": "onar",
+     "ad": "Kendi hatanı onar",
+     "ac": "onar",
+     "dk": 8
+    },
+    {
+     "id": "u13-k-8",
+     "oturum": 3,
+     "tur": "kayit",
+     "ad": "Haftanın ilk kaydı",
+     "ac": "kayit:u13-ses#ilk",
+     "dk": 5
+    },
+    {
+     "id": "u13-k-9",
+     "oturum": 3,
+     "tur": "konusma",
+     "ad": "Hazırlıksız konuşma 1",
+     "ac": "claude:s13a",
+     "dk": 10
+    }
+   ],
+   "kart": [
+    "kopru13"
+   ]
+  },
+  {
+   "id": "u13b1",
+   "ad": "le, la, les: onu, onları",
+   "ozet": "Zamirin yeri; internetten alışveriş",
+   "sahne": {
+    "fr": "Ne l’ouvrez pas !",
+    "tr": "Müşteri hizmetleri telefonda.",
+    "son": "Bir siparişteki hatayı telefonda anlatabileceksin."
+   },
+   "isler": [
+    {
+     "id": "u13-b1-1",
+     "oturum": 1,
+     "tur": "kart",
+     "ad": "Günlük kart tekrarı",
+     "ac": "kart",
+     "dk": 15
+    },
+    {
+     "id": "u13-b1-2",
+     "oturum": 1,
+     "tur": "hikaye",
+     "ad": "Hikâye 2: Ne l’ouvrez pas !",
+     "ac": "bolum:u13-h2",
+     "dk": 10
+    },
+    {
+     "id": "u13-b1-3",
+     "oturum": 1,
+     "tur": "kelime",
+     "ad": "Kelime çalışması: müşteri hizmetleri",
+     "ac": "kelime:u13-k2",
+     "dk": 12
+    },
+    {
+     "id": "u13-b1-4",
+     "oturum": 1,
+     "tur": "ders",
+     "ad": "Konu 1: le, la, l’, les (video ve ders)",
+     "ac": "ders:u13-cod-zamirleri.md#cod",
+     "dk": 28
+    },
+    {
+     "id": "u13-b1-5",
+     "oturum": 1,
+     "tur": "kelime",
+     "ad": "Yeni kelimeler: internetten alışveriş",
+     "ac": "ders:u13-cod-zamirleri.md#internet",
+     "dk": 18
+    },
+    {
+     "id": "u13-g2",
+     "oturum": 2,
+     "tur": "gunluk",
+     "ad": "Günün dinlemesi 2",
+     "ac": "gunluk:u13-g2",
+     "dk": 11
+    },
+    {
+     "id": "u13-b1-6",
+     "oturum": 2,
+     "tur": "alistirma",
+     "ad": "Çalışma kitabı A",
+     "ac": "calisma:u13-calisma#a",
+     "dk": 20
+    },
+    {
+     "id": "u13-b1-7",
+     "oturum": 2,
      "tur": "alistirma",
      "ad": "Çalışma kitabı B",
-     "ac": "calisma:u12-calisma#b",
+     "ac": "calisma:u13-calisma#b",
      "dk": 15
     },
     {
-     "id": "u12-1c",
-     "tur": "kart",
-     "ad": "Toplu taşıma kartları",
-     "ac": "kart:tekrar12,ulasim",
-     "dk": 15
+     "id": "u13-b1-8",
+     "oturum": 2,
+     "tur": "onar",
+     "ad": "Kendi hatanı onar",
+     "ac": "onar",
+     "dk": 8
     },
     {
-     "id": "u12-izle-1",
+     "id": "u13-b1-9",
+     "oturum": 2,
      "tur": "izle",
-     "ad": "İzle ve dinle: Paris'te toplu taşıma",
-     "ac": "izle:u12-izle-1",
+     "ad": "İzle ve dinle 1",
+     "ac": "izle:u13-izle-1",
      "dk": 20
+    },
+    {
+     "id": "u13-b1-10",
+     "oturum": 3,
+     "tur": "konusma",
+     "ad": "Hazırlıksız konuşma 2",
+     "ac": "claude:s13b",
+     "dk": 10
     }
+   ],
+   "kart": [
+    "cod",
+    "internet"
    ]
   },
   {
-   "id": "u12b2",
-   "ad": "Emir kipi: hatırlatma ve düzensizler",
-   "ozet": "tourne, prenez, allons; sois, aie, sache; vas-y",
-   "kart": [
-    "emir1",
-    "emir"
-   ],
+   "id": "u13b2",
+   "ad": "Olumsuzda ve soruda zamir",
+   "ozet": "je ne le veux pas; tu l’as ?",
+   "sahne": {
+    "fr": "Est ou Ouest ?",
+    "tr": "Adres karışmış: doğu mu, batı mı?",
+    "son": "Bir buluşmanın gününü ve saatini mesajdan yakalayabileceksin."
+   },
    "isler": [
     {
-     "id": "u12-2a",
-     "tur": "ders",
-     "ad": "Konu 1: emir kipi (video ve ders)",
-     "ac": "ders:u12-emir-kipi.md#emir",
-     "dk": 30
+     "id": "u13-b2-1",
+     "oturum": 1,
+     "tur": "kart",
+     "ad": "Günlük kart tekrarı",
+     "ac": "kart",
+     "dk": 15
     },
     {
-     "id": "u12-2b",
+     "id": "u13-b2-2",
+     "oturum": 1,
+     "tur": "hikaye",
+     "ad": "Hikâye 3: Est ou Ouest ?",
+     "ac": "bolum:u13-h3",
+     "dk": 10
+    },
+    {
+     "id": "u13-b2-3",
+     "oturum": 1,
+     "tur": "kelime",
+     "ad": "Kelime çalışması: adresi ararken",
+     "ac": "kelime:u13-k3",
+     "dk": 12
+    },
+    {
+     "id": "u13-b2-4",
+     "oturum": 1,
+     "tur": "ders",
+     "ad": "Konu 2: olumsuz ve soru (video ve ders)",
+     "ac": "ders:u13-cod-zamirleri.md#olumsuz",
+     "dk": 28
+    },
+    {
+     "id": "u13-b2-5",
+     "oturum": 1,
+     "tur": "kelime",
+     "ad": "Yeni kelimeler: kargo ve teslimat",
+     "ac": "ders:u13-cod-zamirleri.md#kargo",
+     "dk": 15
+    },
+    {
+     "id": "u13-g3",
+     "oturum": 2,
+     "tur": "gunluk",
+     "ad": "Günün dinlemesi 3",
+     "ac": "gunluk:u13-g3",
+     "dk": 11
+    },
+    {
+     "id": "u13-b2-6",
+     "oturum": 2,
      "tur": "alistirma",
      "ad": "Çalışma kitabı C",
-     "ac": "calisma:u12-calisma#c",
+     "ac": "calisma:u13-calisma#c",
+     "dk": 20
+    },
+    {
+     "id": "u13-b2-7",
+     "oturum": 2,
+     "tur": "kur",
+     "ad": "Duyduğunu yeniden kur 1",
+     "ac": "kur:u13-msg1",
      "dk": 15
     },
     {
-     "id": "u12-2c",
-     "tur": "kart",
-     "ad": "Emir kartları",
-     "ac": "kart:emir1,emir",
-     "dk": 10
+     "id": "u13-b2-8",
+     "oturum": 2,
+     "tur": "izle",
+     "ad": "İzle ve dinle 2",
+     "ac": "izle:u13-izle-2",
+     "dk": 20
     },
     {
-     "id": "u12-izle-2",
-     "tur": "izle",
-     "ad": "İzle ve dinle: Paris'te işe gidiş: bisiklet, metro, otobüs",
-     "ac": "izle:u12-izle-2",
-     "dk": 20
+     "id": "u13-b2-9",
+     "oturum": 3,
+     "tur": "ogret",
+     "ad": "Sen öğret: onu, onları",
+     "ac": "ogret:u13-ogret",
+     "dk": 5
+    },
+    {
+     "id": "u13-b2-10",
+     "oturum": 3,
+     "tur": "konusma",
+     "ad": "Hazırlıksız konuşma 3",
+     "ac": "claude:s13c",
+     "dk": 10
+    }
+   ],
+   "kart": [
+    "codneg",
+    "kargo"
+   ],
+   "ek": [
+    {
+     "id": "u13-b2-i",
+     "tur": "konusma",
+     "ad": "Çalışma kitabı I: yanlış gelen sipariş (Claude)",
+     "ac": "calisma:u13-calisma#i",
+     "dk": 10
     }
    ]
   },
   {
-   "id": "u12b3",
-   "ad": "Olumsuz emir: ne … pas",
-   "ozet": "Ne prends pas ce bus. N'oublie pas ta carte.",
-   "kart": [
-    "emirneg"
-   ],
+   "id": "u13b3",
+   "ad": "Emirde zamir: prends-le",
+   "ozet": "ne le prends pas; iade ve değişim",
+   "sahne": {
+    "fr": "Au 250, rue Queen Ouest",
+    "tr": "Kapıda apartman değil, oyuncakçı var.",
+    "son": "İade masasında koşulları sorarak öğrenebileceksin."
+   },
    "isler": [
     {
-     "id": "u12-3a",
+     "id": "u13-b3-1",
+     "oturum": 1,
+     "tur": "kart",
+     "ad": "Günlük kart tekrarı",
+     "ac": "kart",
+     "dk": 15
+    },
+    {
+     "id": "u13-b3-2",
+     "oturum": 1,
+     "tur": "hikaye",
+     "ad": "Hikâye 4: Au 250, rue Queen Ouest",
+     "ac": "bolum:u13-h4",
+     "dk": 10
+    },
+    {
+     "id": "u13-b3-3",
+     "oturum": 1,
+     "tur": "kelime",
+     "ad": "Kelime çalışması: oyuncakçıda",
+     "ac": "kelime:u13-k4",
+     "dk": 12
+    },
+    {
+     "id": "u13-b3-4",
+     "oturum": 1,
      "tur": "ders",
-     "ad": "Konu 2: olumsuz emir (video ve ders)",
-     "ac": "ders:u12-emir-kipi.md#olumsuz-emir",
+     "ad": "Konu 3: emirde zamir (video ve ders)",
+     "ac": "ders:u13-cod-zamirleri.md#emir",
      "dk": 25
     },
     {
-     "id": "u12-3b",
+     "id": "u13-b3-5",
+     "oturum": 1,
+     "tur": "kelime",
+     "ad": "Yeni kelimeler: iade ve değişim",
+     "ac": "ders:u13-cod-zamirleri.md#iade",
+     "dk": 18
+    },
+    {
+     "id": "u13-g4",
+     "oturum": 2,
+     "tur": "gunluk",
+     "ad": "Günün dinlemesi 4",
+     "ac": "gunluk:u13-g4",
+     "dk": 11
+    },
+    {
+     "id": "u13-b3-6",
+     "oturum": 2,
      "tur": "alistirma",
      "ad": "Çalışma kitabı D",
-     "ac": "calisma:u12-calisma#d",
+     "ac": "calisma:u13-calisma#d",
      "dk": 20
     },
     {
-     "id": "u12-3c",
-     "tur": "kart",
-     "ad": "Olumsuz emir kartları",
-     "ac": "kart:emirneg",
-     "dk": 5
-    }
-   ]
-  },
-  {
-   "id": "u12b4",
-   "ad": "Dönüşlü emir",
-   "ozet": "Dépêche-toi. Ne t'inquiète pas. Asseyez-vous.",
-   "kart": [
-    "emirdon"
-   ],
-   "isler": [
-    {
-     "id": "u12-4a",
-     "tur": "ders",
-     "ad": "Konu 3: dönüşlü emir (video ve ders)",
-     "ac": "ders:u12-emir-kipi.md#donuslu-emir",
-     "dk": 25
-    },
-    {
-     "id": "u12-4b",
+     "id": "u13-b3-7",
+     "oturum": 2,
      "tur": "alistirma",
      "ad": "Çalışma kitabı E",
-     "ac": "calisma:u12-calisma#e",
-     "dk": 20
+     "ac": "calisma:u13-calisma#e",
+     "dk": 15
     },
     {
-     "id": "u12-4c",
-     "tur": "kart",
-     "ad": "Dönüşlü emir kartları",
-     "ac": "kart:emirdon",
-     "dk": 5
+     "id": "u13-b3-9",
+     "oturum": 2,
+     "tur": "onar",
+     "ad": "Kendi hatanı onar",
+     "ac": "onar",
+     "dk": 8
     },
     {
-     "id": "u12-4d",
+     "id": "u13-b3-10",
+     "oturum": 3,
      "tur": "konusma",
-     "ad": "Claude ile konuş: arkadaşına telefonda yol tarifi",
-     "ac": "claude:tarif",
-     "dk": 15
-    },
+     "ad": "İade masası: gizli koşullar",
+     "ac": "claude:iade13",
+     "dk": 20
+    }
+   ],
+   "kart": [
+    "codemir",
+    "iade"
+   ],
+   "ek": [
     {
-     "id": "u12-yz",
-     "tur": "yeniden",
-     "ad": "Yeniden yaz: kliniğe e-posta (Ünite 11 testinden)",
-     "ac": "yeniden:u11-test#ee1",
-     "dk": 15
+     "id": "u13-b3-8",
+     "oturum": 2,
+     "tur": "kulak",
+     "ad": "Kulak çalışması: vingt, cent",
+     "ac": "kulak:u13-ses2",
+     "dk": 8
     }
    ]
   },
   {
-   "id": "u12b5",
-   "ad": "Kelimeler: şehir hizmetleri ve kurallar",
-   "ozet": "kütüphane, belediye, toplum merkezi; Interdit de…, Ne pas…",
-   "kart": [
-    "sehir"
-   ],
+   "id": "u13b4",
+   "ad": "Yakın gelecekte zamir",
+   "ozet": "je vais l’acheter; iki fiili karşılaştır",
+   "sahne": {
+    "fr": "Le chapeau rouge",
+    "tr": "Garda, büyük saatin altında buluşma.",
+    "son": "Başından geçen bir olayı kısa ve düzenli anlatabileceksin."
+   },
    "isler": [
     {
-     "id": "u12-5a",
+     "id": "u13-b4-1",
+     "oturum": 1,
+     "tur": "kart",
+     "ad": "Günlük kart tekrarı",
+     "ac": "kart",
+     "dk": 15
+    },
+    {
+     "id": "u13-b4-2",
+     "oturum": 1,
+     "tur": "hikaye",
+     "ad": "Hikâye 5: Le chapeau rouge",
+     "ac": "bolum:u13-h5",
+     "dk": 10
+    },
+    {
+     "id": "u13-b4-3",
+     "oturum": 1,
      "tur": "kelime",
-     "ad": "Yeni kelimeler 2: şehir hizmetleri ve kurallar",
-     "ac": "ders:u12-emir-kipi.md#kelime-sehir",
+     "ad": "Kelime çalışması: tren garında",
+     "ac": "kelime:u13-k5",
+     "dk": 12
+    },
+    {
+     "id": "u13-b4-4",
+     "oturum": 1,
+     "tur": "ders",
+     "ad": "Konu 4: je vais l’acheter (video ve ders)",
+     "ac": "ders:u13-cod-zamirleri.md#yakin",
      "dk": 25
     },
     {
-     "id": "u12-5b",
+     "id": "u13-b4-5",
+     "oturum": 1,
+     "tur": "kelime",
+     "ad": "Yeni kelimeler: kusurlu ürün",
+     "ac": "ders:u13-cod-zamirleri.md#kusur",
+     "dk": 15
+    },
+    {
+     "id": "u13-g5",
+     "oturum": 2,
+     "tur": "gunluk",
+     "ad": "Günün dinlemesi 5",
+     "ac": "gunluk:u13-g5",
+     "dk": 11
+    },
+    {
+     "id": "u13-b4-6",
+     "oturum": 2,
      "tur": "alistirma",
      "ad": "Çalışma kitabı F",
-     "ac": "calisma:u12-calisma#f",
-     "dk": 15
-    },
-    {
-     "id": "u12-5c",
-     "tur": "kart",
-     "ad": "Şehir kartları",
-     "ac": "kart:sehir",
-     "dk": 10
-    },
-    {
-     "id": "u12-izle-3",
-     "tur": "izle",
-     "ad": "İzle ve dinle: Montréal'de Mont-Royal caddesinde yürüyüş",
-     "ac": "izle:u12-izle-3",
+     "ac": "calisma:u13-calisma#f",
      "dk": 20
     },
     {
-     "id": "u12-hz1",
-     "tur": "konusma",
-     "ad": "Hazırlıksız konuşma 1 (10 dakika)",
-     "ac": "claude:s12a",
-     "dk": 10
+     "id": "u13-b4-8",
+     "oturum": 2,
+     "tur": "izle",
+     "ad": "İzle ve dinle 3",
+     "ac": "izle:u13-izle-3",
+     "dk": 20
+    },
+    {
+     "id": "u13-b4-9",
+     "oturum": 3,
+     "tur": "anlat",
+     "ad": "Kısalan anlatım: 120, 90, 60 saniye",
+     "ac": "anlat:u13-anlat",
+     "dk": 15
+    },
+    {
+     "id": "u13-b4-10",
+     "oturum": 3,
+     "tur": "yeniden",
+     "ad": "Yeniden yaz: ilk yolculuğun, bu kez iki öneriyle",
+     "ac": "yeniden:u12-test#ee2",
+     "dk": 20
+    }
+   ],
+   "kart": [
+    "codyakin",
+    "kusur"
+   ],
+   "ek": [
+    {
+     "id": "u13-b4-7",
+     "oturum": 2,
+     "tur": "kur",
+     "ad": "Duyduğunu yeniden kur 2",
+     "ac": "kur:u13-msg2",
+     "dk": 15
     }
    ]
   },
   {
-   "id": "u12b6",
-   "ad": "Kibar rica ve yazılı talimat",
-   "ozet": "Pouvez-vous… ? Veuillez… Merci de… N'oubliez pas de…",
-   "kart": [
-    "rica"
-   ],
+   "id": "u13b5",
+   "ad": "Hepsi bir arada",
+   "ozet": "Kusurlu ürünü değiştir; sınav provası",
+   "sahne": {
+    "fr": "Je le garde !",
+    "tr": "Paket sahibini buluyor.",
+    "son": "Yanlış gelen bir sipariş için e-posta yazabileceksin."
+   },
    "isler": [
     {
-     "id": "u12-6a",
-     "tur": "ders",
-     "ad": "Konu 4: kibar rica ve yazılı talimat (video ve ders)",
-     "ac": "ders:u12-emir-kipi.md#rica",
-     "dk": 30
+     "id": "u13-b5-1",
+     "oturum": 1,
+     "tur": "kart",
+     "ad": "Günlük kart tekrarı",
+     "ac": "kart",
+     "dk": 15
     },
     {
-     "id": "u12-6b",
+     "id": "u13-b5-2",
+     "oturum": 1,
+     "tur": "hikaye",
+     "ad": "Hikâye 6: Je le garde !",
+     "ac": "bolum:u13-h6",
+     "dk": 10
+    },
+    {
+     "id": "u13-b5-3",
+     "oturum": 1,
+     "tur": "kelime",
+     "ad": "Kelime çalışması: mutlu son",
+     "ac": "kelime:u13-k6",
+     "dk": 12
+    },
+    {
+     "id": "u13-b5-4",
+     "oturum": 1,
+     "tur": "ders",
+     "ad": "Kanada’da hayat: kusurlu ürünü değiştirmek",
+     "ac": "ders:u13-cod-zamirleri.md#kanada",
+     "dk": 20
+    },
+    {
+     "id": "u13-b5-5",
+     "oturum": 1,
+     "tur": "ders",
+     "ad": "Sınav görevi: karşılaştır ve öner",
+     "ac": "ders:u13-cod-zamirleri.md#tcf",
+     "dk": 15
+    },
+    {
+     "id": "u13-g6",
+     "oturum": 2,
+     "tur": "gunluk",
+     "ad": "Günün dinlemesi 6",
+     "ac": "gunluk:u13-g6",
+     "dk": 11
+    },
+    {
+     "id": "u13-b5-6",
+     "oturum": 2,
      "tur": "alistirma",
      "ad": "Çalışma kitabı G",
-     "ac": "calisma:u12-calisma#g",
+     "ac": "calisma:u13-calisma#g",
      "dk": 20
     },
     {
-     "id": "u12-6c",
-     "tur": "kart",
-     "ad": "Rica kartları",
-     "ac": "kart:rica",
-     "dk": 5
+     "id": "u13-b5-7",
+     "oturum": 2,
+     "tur": "alistirma",
+     "ad": "Çalışma kitabı H",
+     "ac": "calisma:u13-calisma#h",
+     "dk": 15
     },
     {
-     "id": "u12-izle-4",
+     "id": "u13-b5-8",
+     "oturum": 2,
+     "tur": "onar",
+     "ad": "Kendi hatanı onar",
+     "ac": "onar",
+     "dk": 8
+    },
+    {
+     "id": "u13-b5-9",
+     "oturum": 2,
      "tur": "izle",
-     "ad": "İzle ve dinle: Kafede kibarca kahve istemek",
-     "ac": "izle:u12-izle-4",
-     "dk": 15
+     "ad": "İzle ve dinle 4",
+     "ac": "izle:u13-izle-4",
+     "dk": 20
     },
     {
-     "id": "u12-6d",
+     "id": "u13-b5-10",
+     "oturum": 3,
      "tur": "konusma",
-     "ad": "Claude ile konuş: belediyede kursa kayıt (TCF görev 2)",
-     "ac": "claude:kayit",
-     "dk": 15
-    },
-    {
-     "id": "u12-hz2",
-     "tur": "konusma",
-     "ad": "Hazırlıksız konuşma 2 (10 dakika)",
-     "ac": "claude:s12b",
+     "ad": "Hazırlıksız konuşma 4",
+     "ac": "claude:s13d",
      "dk": 10
+    },
+    {
+     "id": "u13-b5-11",
+     "oturum": 3,
+     "tur": "konusma",
+     "ad": "Sınav provası: soru sor (görev 2)",
+     "ac": "claude:tcf2",
+     "dk": 15
     }
-   ]
-  },
-  {
-   "id": "u12b7",
-   "ad": "Kanada'da hayat: yol tarifi mesajı",
-   "ozet": "arkadaşına metro ve otobüsle nasıl geleceğini yaz",
+   ],
    "kart": [
-    "tarif",
+    "kalip13",
+    "tekrar13",
     "yapi"
    ],
-   "isler": [
+   "ek": [
     {
-     "id": "u12-7a",
+     "id": "u13-b5-oz",
      "tur": "ders",
-     "ad": "Kanada'da hayat: arkadaşına yol tarifi mesajı",
-     "ac": "ders:u12-emir-kipi.md#yol-mesaji",
-     "dk": 20
-    },
-    {
-     "id": "u12-7b",
-     "tur": "dinleme",
-     "ad": "Hikâyeler: *Le Rat de ville et le Rat des champs* ve diğer ikisi (sorularıyla)",
-     "ac": "oku",
-     "dk": 20
-    },
-    {
-     "id": "u12-7c",
-     "tur": "alistirma",
-     "ad": "Çalışma kitabı H (dinleme, okuma, mesaj)",
-     "ac": "calisma:u12-calisma#h",
-     "dk": 20
-    },
-    {
-     "id": "u12-izle-5",
-     "tur": "izle",
-     "ad": "İzle ve dinle: Montréal'de OPUS kartının sonu: telefonla ödeme",
-     "ac": "izle:u12-izle-5",
+     "ad": "Dersin özeti: küçük kelimeyi duymak, formüller",
+     "ac": "ders:u13-cod-zamirleri.md#ozet",
      "dk": 15
-    },
-    {
-     "id": "u12-hz3",
-     "tur": "konusma",
-     "ad": "Hazırlıksız konuşma 3 (10 dakika)",
-     "ac": "claude:s12c",
-     "dk": 10
     }
    ]
   },
   {
-   "id": "u12b8",
-   "ad": "Görüş köşesi: araba mı, toplu taşıma mı?",
-   "ozet": "Pour moi… parce que… Par exemple… Oui, mais…",
-   "kart": [
-    "gorus"
-   ],
+   "id": "u13son",
+   "ad": "Ödev ve bitiş sınavı",
+   "ozet": "Haftayı kapat",
+   "sahne": {
+    "fr": "Le grand jour",
+    "tr": "Bugün haftayı kapatıyorsun.",
+    "son": "İlk gün ile son gün kaydını art arda dinleyeceksin."
+   },
    "isler": [
     {
-     "id": "u12-8k",
-     "tur": "kart",
-     "ad": "Günlük kart tekrarı",
-     "ac": "kart",
-     "dk": 15,
-     "not": "Eski kartların tekrar günü geldi. Turu bitirmen yeter; kalanlar sonraki günlere dağılır."
-    },
-    {
-     "id": "u12-8a",
-     "tur": "ders",
-     "ad": "Görüş köşesi",
-     "ac": "ders:u12-emir-kipi.md#gorus",
-     "dk": 15
-    },
-    {
-     "id": "u12-izle-6",
-     "tur": "izle",
-     "ad": "İzle ve dinle: Sokak röportajı: toplu taşıma hakkında ne düşünüyorsunuz?",
-     "ac": "izle:u12-izle-6",
-     "dk": 15
-    },
-    {
-     "id": "u12-8b",
-     "tur": "konusma",
-     "ad": "Claude ile konuş: araba mı toplu taşıma mı? (TCF görev 3)",
-     "ac": "claude:ulasim",
-     "dk": 15
-    },
-    {
-     "id": "u12-8d",
-     "tur": "ders",
-     "ad": "Telaffuz, dinleme ve formül özeti",
-     "ac": "ders:u12-emir-kipi.md#ozet",
-     "dk": 15
-    },
-    {
-     "id": "u12-hz4",
-     "tur": "konusma",
-     "ad": "Hazırlıksız konuşma 4 (10 dakika)",
-     "ac": "claude:s12d",
-     "dk": 10
-    }
-   ]
-  },
-  {
-   "id": "u12o",
-   "ad": "Ödev",
-   "isler": [
-    {
-     "id": "u12-ok",
-     "tur": "kart",
-     "ad": "Günlük kart tekrarı",
-     "ac": "kart",
-     "dk": 15,
-     "not": "Eski kartların tekrar günü geldi. Turu bitirmen yeter; kalanlar sonraki günlere dağılır."
-    },
-    {
-     "id": "u12-odev",
+     "id": "u13-son-1",
+     "oturum": 1,
      "tur": "odev",
-     "ad": "Ünite 12 ödevi",
-     "ac": "sinav:u12-odev",
+     "ad": "Ünite 13 ödevi",
+     "ac": "sinav:u13-odev",
      "dk": 75
-    }
-   ]
-  },
-  {
-   "id": "u12t",
-   "ad": "Bitiş sınavı",
-   "isler": [
+    },
     {
-     "id": "u12-test",
+     "id": "u13-son-2",
+     "oturum": 2,
      "tur": "test",
-     "ad": "Ünite 12 bitiş sınavı (TCF düzeni)",
-     "ac": "sinav:u12-test",
-     "dk": 75
-    }
-   ],
-   "ozet": "küçük bir TCF Canada; 56 / 80 ve her beceride 10 / 20 ile ünite geçilir"
-  },
-  {
-   "id": "u12tel",
-   "ad": "Dinleme ve konuşma tekrarı",
-   "ozet": "yeni sesler, yeni sorular; sonra Ünite 13",
-   "isler": [
+     "ad": "Ünite 13 bitiş sınavı",
+     "ac": "sinav:u13-test",
+     "dk": 80
+    },
     {
-     "id": "u12-telafi",
-     "tur": "test",
-     "ad": "Dinleme ve bir konuşma kaydı",
-     "ac": "sinav:u12-telafi",
-     "dk": 15,
-     "not": "10 dinleme sorusu, 1 kayıt. Sesler yeni ve daha sakin."
+     "id": "u13-son-3",
+     "oturum": 3,
+     "tur": "kayit",
+     "ad": "Haftanın son kaydı",
+     "ac": "kayit:u13-ses#son",
+     "dk": 5
     }
    ]
   }

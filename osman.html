@@ -3446,14 +3446,14 @@ function cizSinav(k,v,g={}){
  const used=()=>v.dinleme?.hak===0||!v.dinleme?.kalan||state.used.has(n);
  const r=mount(k,stack(`<div class="fa-split"><div>${tag(v.baslik)}<h3 lang="fr">${E(v.bolum.ad)}</h3><small>${E(v.bolum.tr)}</small></div>${Number.isFinite(state.end)?'<time class="fa-clock" aria-label="Kalan süre"></time>':''}</div>
  <div class="fa-cols fa-exam">
- ${box(`<div class="fa-split"><b>Soru ${n} / ${v.soruSayisi}</b>${v.dinleme?btn('play',used()?'Dinleme hakkı bitti':'▷ Bir kez dinle','fa-solid',used()?'disabled':''):''}</div>
+ ${box(`<div class="fa-split"><b>Soru ${n} / ${v.soruSayisi}</b>${v.dinleme?btn('play',used()?'Dinleme hakkı bitti':v.dinleme.hak>1?(v.dinleme.kalan<v.dinleme.hak?'▷ Bir kez daha dinle':'▷ Dinle'):'▷ Bir kez dinle','fa-solid',used()?'disabled':''):''}</div>
  <div class="fa-question" lang="fr">${v.soruHTML}</div>
  <div class="fa-actions fa-dock">${btn('flag','İşaretle') }${btn('nav','Sorular','fa-phone')}${btn('next',n===v.soruSayisi?'Bölümü bitir':'Sonraki →','fa-solid')}</div>`)}
  ${box('<h3>Soru gezgini</h3>'+nav()+'<small>Yeşil · cevaplandı &nbsp; Nokta · işaretli</small>'+btn('end','Bölümü bitir'),'fa-desk')}
  </div>${btn('end','Bölümü bitir','fa-phone')}`),(a,i,t)=>{
   if(state.done)return;
   if(a==='play'&&!used()){
-   state.used.add(n);t.disabled=true;t.textContent='Dinleme hakkı bitti';g.dinle?.();
+   if(!(v.dinleme.hak>1))state.used.add(n);t.disabled=true;t.textContent='Dinleme hakkı bitti';g.dinle?.();
   }
   if(a==='go'||a==='next'&&n<v.soruSayisi){$(r,'dialog')?.close();g.git?.(a==='go'?i:n+1)}
   if(a==='flag'){if(flags.has(n))flags.delete(n);else flags.add(n);sync();g.isaretle?.(n)}
@@ -4713,7 +4713,14 @@ function prGunluk(v){const n=5,Z=()=>prKayit()[v.id]||{};let o=Z().yari||null;if
       <div class="gn-parca"><b>Şimdi sen söyle</b>${parca(soyle)}<p class="muted small">Dinle, durdur, aynı ezgiyle üç kez söyle. Sonra yazıya bakmadan bir kez daha.</p></div>
       <details class="izle-nasil"><summary>Bütün metni aç</summary>${k.parca.map((_,i)=>parca(i)).join('')}</details>`,n);
     if(kalan){$('prTamam').insertAdjacentHTML('beforebegin','<button class="btn" id="prG">Bir kayıt daha</button>');prGit('prG',sec)}};
-  if(!o)sec();else if(o.adim>1){const j=K().sorular.findIndex((_,j)=>{const c=o.c[j]||{};return !c.ilk&&c.son==null});soru(j<0?K().sorular.length:j)}else dinle()}
+  // Cümleyi yakala: asıl kayıttan önce beş kısa cümle; kelimeyi değil, cümlenin ne dediğini yakalamak. İstediği kadar dinler.
+  const isin=()=>{const L=v.isin,A=Z().isA||[],j=A.length;if(j>=L.length){prYaz(v.id,x=>{x.isin={dog:A.filter(Boolean).length,n:L.length};delete x.isA});return sec()}
+    const q=L[j],k=`${v.id}:w${j}`;let duydu=false;
+    const d=prAdim({i:j,n:L.length+1,govde:`<p class="pr-k">Cümleyi yakala</p>${j?'':'<p class="muted small">Isınma: beş kısa kayıt. Bir kelimeyi tanıyınca durma, cümlenin ne dediğini dinle.</p>'}<div class="pr-kulak"><button class="say ak-big pr-cal" id="prD" aria-label="Kaydı dinle">${I.say}</button><p class="muted small">İstediğin kadar dinle.</p></div>${prSoruHtml(q,null)}`});
+    prGit('prD',()=>{duydu=true;prCal(k,$('prD'))});
+    prSoruBagla(d,q,x=>{if(!duydu)return toast('Önce kaydı dinle.');prYaz(v.id,z=>{z.isA=[...A,!!x.ok]});
+      prAdim({i:j,n:L.length+1,govde:`<p class="pr-k">Cümleyi yakala</p>${prSoruHtml(q,x).replace('hs-fb no','hs-fb izle-kacti').replace('<b>Olmadı</b>','<b>Bir daha dinle</b>')}<div class="gn-parca">${q.l.map(y=>`<div><p lang="fr">${esc(y.fr)}</p><p class="pr-tr">${esc(y.tr)}</p></div>`).join('')}<div class="row">${prSesDug(k)}${prSesDug(k+'~y','Yavaş')}</div></div>`,dug:`<button class="big-btn" id="prN">${j<L.length-1?'Sıradaki':'Günün kaydına geç'}</button>`});prGit('prN',isin)})};
+  if(!o)v.isin&&!Z().isin&&!Z().bitti?isin():sec();else if(o.adim>1){const j=K().sorular.findIndex((_,j)=>{const c=o.c[j]||{};return !c.ilk&&c.son==null});soru(j<0?K().sorular.length:j)}else dinle()}
 
 /* --- 3. Duyduğunu yeniden kur: iki dinleme, kısa not, kendi cümlelerin, karşılaştırma --- */
 const prVar=(metin,k)=>{const M=' '+loose(metin)+' ';return k.some(x=>M.includes(' '+loose(x)))};
@@ -5113,7 +5120,7 @@ if(OSMAN)window.FA7SAHNE=Object.freeze({1:{fr:'Bonjour Osman ! Ça va ?',tr:'
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='fdae57e1c9';
+const AKV='785277914d';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKBEL={};   // cihazda yer dolunca yazılamayan kayıtlar: uygulama açık kaldıkça bellekte durur, ekran yenilenince kaybolmaz
@@ -5775,7 +5782,7 @@ async function xIntro(){const cizim=ekranCizim,EX=await exLoad(AS.id).catch(e=>n
   const needMic=EX.bolumler.some(b=>b.tip==='eo');
   $('screen').innerHTML=(EX.tur==='alistirma'?kitapBaslik(EX):FA5.baslik(EX.baslik,'Sınavlar',''))+`<div class="ak-md">${mdr(EX.aciklama_uzun||EX.aciklama||'')}</div>
    <table class="ak-tbl"><thead><tr><th>Bölüm</th><th>İçerik</th><th>Süre</th></tr></thead><tbody>${rows}</tbody></table>
-   <div class="ak-note">${EX.tur==='alistirma'?'<b>Alıştırma:</b> puansız ve süresiz. Her cevap anında düzeltilir; yanlışsa doğrusu ve nedeni çıkar. Teslim etmen gerekmez.':sinav?'<b>Gerçek sınav kuralları:</b> her bölümün süresi kendiliğinden işler; süre bitince bölüm kapanır (başka cihaza geçsen de süre işler). Dinleme kayıtları <b>bir kez</b> çalınır ve soru kayıttan sonra gelir. Bitmiş bir bölüme geri dönülmez. Sözlük, kart ya da not kullanma.':'<b>Ödev:</b> süre yok; dinleme kayıtlarını en fazla belirtilen sayıda dinleyebilirsin. Bölümler arasında gidip gelebilirsin. Telefonda ya da bilgisayarda kaldığın yerden sürer.'}</div>
+   <div class="ak-note">${EX.tur==='alistirma'?'<b>Alıştırma:</b> puansız ve süresiz. Her cevap anında düzeltilir; yanlışsa doğrusu ve nedeni çıkar. Teslim etmen gerekmez.':sinav?'<b>Gerçek sınav kuralları:</b> her bölümün süresi kendiliğinden işler; süre bitince bölüm kapanır (başka cihaza geçsen de süre işler). '+(EX.bolumler.some(b=>b.hak>1)?'Dinlemede soruyu ve şıkları baştan görürsün; her kaydı <b>iki kez</b>, istediğin zaman dinlersin.':'Dinleme kayıtları <b>bir kez</b> çalınır ve soru kayıttan sonra gelir.')+' Bitmiş bir bölüme geri dönülmez. Sözlük, kart ya da not kullanma.':'<b>Ödev:</b> süre yok; dinleme kayıtlarını en fazla belirtilen sayıda dinleyebilirsin. Bölümler arasında gidip gelebilirsin. Telefonda ya da bilgisayarda kaldığın yerden sürer.'}</div>
    ${needMic?`<div class="ak-note">Bu ${EX.tur==='sinav'?'sınavda':'ödevde'} konuşma bölümü var: mikrofon izni gerekecek. <button class="link" id="akmic">Mikrofonu şimdi dene</button><div id="akmicr"></div></div>`:''}
    <div class="spacer"></div><div class="bottom">${st&&st.gonderildi?`<div class="ak-note ok">Bu ${TURAD[EX.tur].toLowerCase()} ${new Date(st.gonderildi).toLocaleString('tr-TR')} tarihinde teslim edildi.</div><button class="btn" id="akagain">Baştan yap (yeni deneme)</button>`:
      st&&st.basla&&!uz?`<button class="big-btn" id="akgo">${st.bitti?(EX.tur==='alistirma'?'Özeti gör':'Teslim ekranına git'):'Kaldığın yerden devam et'}</button><button class="btn" id="akagain">Sıfırla ve baştan başla</button>`:
@@ -5855,16 +5862,16 @@ function xCODinle(EX,st,it,max,slow,basladi){const id=it.id,key=xCOAnahtar(EX,st
 function xAstraCiz(EX,st,b,bitis){const cizim=ekranCizim,sc=$('screen'),FA=window.FA,qs=b.sorular;
   const qi=Math.min(st.qi[b.id]||0,qs.length-1),it=qs[qi],no=qi+1,key=xCOAnahtar(EX,st,it),sesli=b.tip==='co'&&it.ses;
   if(sesli)xCOTelafi(EX,st,it);
-  const kapali=sesli&&st.faz[it.id]!=='cevap',kalan=sesli?Math.max(0,1-(st.dinle[it.id]||0)):0;
-  const otomatik=kapali&&kalan>0&&!XOTO.has(key),bekleSn=8;   // TCF düzeni (resmî örnekler): şıklar baştan görünür, soru kayıttan sonra okunur, yazısı da o zaman açılır
+  const hak=b.hak||1,kalan=sesli?Math.max(0,hak-(st.dinle[it.id]||0)):0,kapali=sesli&&(hak>1?kalan>0||XCALAN===key:st.faz[it.id]!=='cevap');   // b.hak 2 (A2 boyunca, 25 Aralık 2026): soru baştan görünür, iki dinlemeyi de kullanıcı başlatır
+  const otomatik=hak<2&&kapali&&kalan>0&&!XOTO.has(key),bekleSn=8;   // TCF düzeni (resmî örnekler): şıklar baştan görünür, soru kayıttan sonra okunur, yazısı da o zaman açılır
   const etkin=()=>cizim===ekranCizim&&tab==='sinav'&&AS.view==='kos'&&AS.id===EX.id;
   const sureVar=()=>!bitis||Date.now()<bitis;
   const cevaplar={},isaretli=[];
   qs.forEach((q,i)=>{if(st.ans[q.id]!=null)cevaplar[i+1]=st.ans[q.id];if(st.isaretli?.[q.id])isaretli.push(i+1)});
   const soruHTML=(b.talimat&&qi===0?`<div class="ak-note">${mdi(b.talimat)}</div>`:'')+
-    (kapali?`<div class="sv-bekle"><b>Écoutez le document.</b><div id="akCOBilgi" role="status">${otomatik?`Kayıt ${bekleSn} saniye içinde başlıyor…`:XCALAN===key?'Dinleniyor…':'Kayıt bir kez çalınır.'}</div><p>Önce dört şıkkı oku. Soruyu kayıttan sonra duyacaksın.</p></div>`:'')+
+    (kapali?`<div class="sv-bekle"><b>Écoutez le document.</b><div id="akCOBilgi" role="status">${otomatik?`Kayıt ${bekleSn} saniye içinde başlıyor…`:XCALAN===key?'Dinleniyor…':hak>1?(kalan<hak?'Bir dinleme hakkın daha var.':`${hak} dinleme hakkın var.`):'Kayıt bir kez çalınır.'}</div><p>${hak>1?(kalan<hak?'İstediğin zaman yeniden dinle.':'Önce soruyu ve şıkları oku. Hazır olunca Dinle’ye dokun.'):'Önce dört şıkkı oku. Soruyu kayıttan sonra duyacaksın.'}</p></div>`:'')+
     (it.metin?`<div class="ak-doc sv-belge">${mdr(frb(it.metin))}</div>`:'')+
-    `${kapali?'':`<p class="sv-soru">${mdi(frb(it.soru))}</p>`}<div class="ak-opts">${it.secenekler.map((o,i)=>`<button class="ak-opt" data-sik="${i}"><span class="ak-let">${LET[i]}</span><span>${mdi(frb(o))}</span></button>`).join('')}</div>`;
+    `${kapali&&hak<2?'':`<p class="sv-soru">${mdi(frb(it.soru))}</p>`}<div class="ak-opts">${it.secenekler.map((o,i)=>`<button class="ak-opt" data-sik="${i}"><span class="ak-let">${LET[i]}</span><span>${mdi(frb(o))}</span></button>`).join('')}</div>`;
   sc.innerHTML=`<div class="top sv-astra-ust"><span class="muted small grow">Bölüm ${st.bi+1} / ${EX.bolumler.length}</span><button class="icon" id="akq" aria-label="Sınavdan çık" title="Çık">${I.x}</button></div><div id="akSinav" tabindex="-1"></div>`;
   const kap=$('akSinav');let oto;
   $('akq').onclick=()=>{if(XCALAN===key)XCALAN=null;stopAudio();akRecStop();AS={view:'giris',id:EX.id};render()};
@@ -5874,13 +5881,14 @@ function xAstraCiz(EX,st,b,bitis){const cizim=ekranCizim,sc=$('screen'),FA=windo
     st.qi[b.id]=n-1;xSave(st);render()};
   const dinle=()=>{
     if(!etkin()||!sureVar()||!kapali)return;
-    xCODinle(EX,st,it,1,false,()=>{
+    if(st.dinle[it.id])(st.ilkD=st.ilkD||{})[it.id]=st.ans[it.id]??null;   // ikinci dinlemeden önceki cevap: tek dinleyişte ne yakaladığı ölçülür
+    xCODinle(EX,st,it,hak,false,()=>{
       $('akCOBilgi').textContent='Dinleniyor…';
       const dug=kap.querySelector('[data-fa="play"]');dug.disabled=true;dug.textContent='Dinleniyor…';
     })};
   const durdur=FA.cizSinav(kap,{baslik:EX.baslik,bolum:b,oturum:JSON.stringify([EX.id,st.basla,b.id]),simdiki:no,
     soruSayisi:qs.length,soruHTML,cevaplar,isaretli,sure_sn:bitis?Math.max(0,(bitis-Date.now())/1000):null,
-    dinleme:sesli?{hak:1,kalan:kapali&&!otomatik?kalan:0}:null},{
+    dinleme:sesli?{hak,kalan:kapali&&!otomatik&&XCALAN!==key?kalan:0}:null},{
     git,dinle,
     cevap(n,sik){if(!etkin()||!sureVar()||n!==no)return;st.ans[it.id]=sik;xSave(st)},
     isaretle(n){if(!etkin()||!sureVar()||n!==no)return;st.isaretli=st.isaretli||{};if(st.isaretli[it.id])delete st.isaretli[it.id];else st.isaretli[it.id]=true;xSave(st)},
@@ -6161,7 +6169,7 @@ async function xEnd(){const cizim=ekranCizim,EX=await exLoad(AS.id);if(cizim!==e
 async function xPackage(EX,st){const stamp=st.deneme||new Date().toISOString().slice(0,16).replace(/[:T]/g,'-'),files=[],kay={},eksik=[];
   for(const [k,v] of Object.entries(st.kayit||{})){const bl=await xKayitAl(EX.id,k,v);if(!bl){eksik.push(k);continue}const ext=sesUz(bl.type);const ad=k+'.'+ext;files.push({ad,blob:bl});kay[k]=Object.assign({dosya:ad},v)}
   const json=JSON.stringify({id:EX.id,baslik:EX.baslik,tur:EX.tur,uygulama:AKV,cihaz:navigator.userAgent,basla:new Date(st.basla).toISOString(),bitis:new Date(st.bitti||Date.now()).toISOString(),
-    bolumler:EX.bolumler.map(b=>({id:b.id,tip:b.tip,ad:b.ad,sure:b.sure||null,kapanis:st.son[b.id]?new Date(st.son[b.id]).toISOString():null})),cevaplar:st.ans,dinleme:st.dinle,kesik:st.kesik||{},kayitlar:kay,eksik_kayit:eksik,sinav_surum:EX.surum||null,tamam:true},null,1);
+    bolumler:EX.bolumler.map(b=>({id:b.id,tip:b.tip,ad:b.ad,sure:b.sure||null,kapanis:st.son[b.id]?new Date(st.son[b.id]).toISOString():null})),cevaplar:st.ans,dinleme:st.dinle,ilk_dinleyis:st.ilkD||{},kesik:st.kesik||{},kayitlar:kay,eksik_kayit:eksik,sinav_surum:EX.surum||null,tamam:true},null,1);
   return {stamp,files,json,eksik}}
 
 /* =============== ÇALIŞ (Tekrar sekmesinin ana ekranı): ünite yolu, tek "Devam et" ===============
@@ -8594,5 +8602,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=fdae57e1c9').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=785277914d').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
