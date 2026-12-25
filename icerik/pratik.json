@@ -1721,6 +1721,1446 @@
      "ornek": "J'ai perdu mes gants dans le métro. Je ne les ai pas trouvés."
     }
    ]
+  },
+  {
+   "id": "u13-g1",
+   "u": 13,
+   "tur": "gunluk",
+   "ad": "Günün dinlemesi 1",
+   "kayitlar": [
+    {
+     "id": "a",
+     "seviye": 1,
+     "konu": "Kapının önünden mesaj",
+     "tema": "insanlar",
+     "not": "Bir sorun, bir çözüm: kim nerede, ne nereye?",
+     "parca": [
+      {
+       "v": "siwis",
+       "fr": "Salut Maya, c'est Julie ! Je suis devant ta porte, à Toronto.",
+       "tr": "Selam Maya, ben Julie! Toronto'da, kapının önündeyim."
+      },
+      {
+       "v": "siwis",
+       "fr": "J'ai sonné trois fois, mais tu ne réponds pas.",
+       "tr": "Üç kere zili çaldım ama cevap vermiyorsun."
+      },
+      {
+       "v": "siwis",
+       "fr": "J'ai une soupe bien chaude pour toi, parce que tu es malade.",
+       "tr": "Sana sıcacık bir çorba getirdim, çünkü hastasın."
+      },
+      {
+       "v": "siwis",
+       "fr": "Je dois partir au travail. Je laisse la soupe chez ton voisin, monsieur Chen.",
+       "tr": "İşe gitmem lazım. Çorbayı komşun Bay Chen'e bırakıyorum."
+      },
+      {
+       "v": "siwis",
+       "fr": "Attention, son chat l'adore ! Mange-la vite et repose-toi bien. Bisous !",
+       "tr": "Dikkat, kedisi çorbaya bayılıyor! Çabuk iç ve iyice dinlen. Öptüm!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Julie neden Maya'nın kapısına gelmiş?",
+       "o": [
+        "Onu gezmeye çağırıyor",
+        "Ona yemek getirmiş",
+        "Anahtarını geri istiyor"
+       ],
+       "d": 1,
+       "p": 2,
+       "a": "« J'ai une soupe bien chaude pour toi » diyor: çorba getirmiş."
+      },
+      {
+       "t": "secme",
+       "s": "Maya'nın nesi var?",
+       "o": [
+        "Hasta",
+        "Sınavı var",
+        "Yeni taşınmış"
+       ],
+       "d": 0,
+       "p": 2,
+       "a": "« parce que tu es malade »: hasta olduğu için."
+      },
+      {
+       "t": "secme",
+       "s": "Çorba şimdi nerede?",
+       "o": [
+        "Kapının önünde",
+        "Julie'nin iş yerinde",
+        "Komşuda"
+       ],
+       "d": 2,
+       "p": 3,
+       "a": "« Je laisse la soupe chez ton voisin »: komşu Bay Chen'e bırakıyor."
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "seviye": 2,
+     "konu": "Cumartesi sabahı radyoda",
+     "tema": "hava",
+     "not": "İki şehir var: hangisinde ne olacak?",
+     "parca": [
+      {
+       "v": "tom",
+       "fr": "Bonjour à tous, il est sept heures. Voici la météo de votre samedi.",
+       "tr": "Herkese günaydın, saat yedi. İşte cumartesi gününüzün hava durumu."
+      },
+      {
+       "v": "tom",
+       "fr": "À Toronto, il va pleuvoir toute la matinée. Prenez votre parapluie !",
+       "tr": "Toronto'da bütün sabah yağmur yağacak. Şemsiyenizi alın!"
+      },
+      {
+       "v": "tom",
+       "fr": "L'après-midi, le soleil revient et il va faire six degrés.",
+       "tr": "Öğleden sonra güneş geri geliyor ve hava altı derece olacak."
+      },
+      {
+       "v": "tom",
+       "fr": "À Ottawa, pas de pluie, mais il fait très froid : moins cinq degrés ce matin.",
+       "tr": "Ottawa'da yağmur yok ama hava çok soğuk: bu sabah eksi beş derece."
+      },
+      {
+       "v": "tom",
+       "fr": "Ce soir, il va neiger. Alors, mettez vos bottes !",
+       "tr": "Bu akşam kar yağacak. O yüzden botlarınızı giyin!"
+      },
+      {
+       "v": "tom",
+       "fr": "Et moi ? Je suis à Ottawa et j'ai oublié mon manteau à la maison. Bon courage à moi !",
+       "tr": "Ya ben? Ottawa'dayım ve paltomu evde unuttum. Bana kolay gelsin!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Sunucu ne anlatıyor?",
+       "o": [
+        "Trafik durumunu",
+        "Maç sonuçlarını",
+        "Hava durumunu"
+       ],
+       "d": 2,
+       "p": 0,
+       "a": "« Voici la météo de votre samedi » diye başlıyor."
+      },
+      {
+       "t": "secme",
+       "s": "Sunucunun başına ne gelmiş?",
+       "o": [
+        "Şemsiyesi kırılmış",
+        "Paltosunu unutmuş",
+        "Treni kaçırmış"
+       ],
+       "d": 1,
+       "p": 5,
+       "a": "« j'ai oublié mon manteau à la maison »: paltosu evde kalmış."
+      },
+      {
+       "t": "secme",
+       "s": "Où est-ce qu'il va neiger ce soir ?",
+       "o": [
+        "À Ottawa",
+        "À Toronto",
+        "À Toronto et à Ottawa"
+       ],
+       "d": 0,
+       "p": [
+        3,
+        4
+       ],
+       "a": "Kar haberi Ottawa bölümünde geçiyor; Toronto'da sabah yağmur, sonra güneş var."
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "seviye": 3,
+     "konu": "Pazar planı",
+     "tema": "yemek",
+     "not": "Saat ve yiyecek değişebilir: son karar ne?",
+     "parca": [
+      {
+       "v": "pierre",
+       "fr": "Allô Nadia ? On va au parc du Mont-Royal dimanche, à midi ?",
+       "tr": "Alo Nadia? Pazar öğlen Mont-Royal parkına gidiyor muyuz?"
+      },
+      {
+       "v": "jessica",
+       "fr": "Oui, mais midi, c'est trop tôt. Le matin, je travaille au café jusqu'à une heure.",
+       "tr": "Evet ama öğlen çok erken. Sabah saat bire kadar kafede çalışıyorum."
+      },
+      {
+       "v": "pierre",
+       "fr": "D'accord, alors à deux heures, devant le lac. J'apporte le pain et le fromage.",
+       "tr": "Tamam, o zaman saat ikide, gölün önünde. Ekmekle peyniri ben getiriyorum."
+      },
+      {
+       "v": "jessica",
+       "fr": "Ah non, Karim ne mange pas de fromage. Fais plutôt ta salade de pâtes !",
+       "tr": "Yok, Karim peynir yemiyor. Sen en iyisi makarna salatanı yap!"
+      },
+      {
+       "v": "pierre",
+       "fr": "Bonne idée, je vais la préparer samedi soir. Et toi, tu apportes le dessert ?",
+       "tr": "İyi fikir, onu cumartesi akşamı hazırlayacağım. Peki tatlıyı sen mi getiriyorsun?"
+      },
+      {
+       "v": "jessica",
+       "fr": "Oui, un gâteau au chocolat. Cette fois, je ne vais pas le manger dans le métro, promis !",
+       "tr": "Evet, çikolatalı bir kek. Bu sefer onu metroda yemeyeceğim, söz!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "İki arkadaş ne planlıyor?",
+       "o": [
+        "Parkta yemek",
+        "Müzede buluşma",
+        "Göl kenarında koşu"
+       ],
+       "d": 0,
+       "p": 0,
+       "a": "Parkta buluşup yemek getirecekler: bir piknik."
+      },
+      {
+       "t": "secme",
+       "s": "Nadia neden öğlen gelemiyor?",
+       "o": [
+        "Geç uyanıyor",
+        "Karim'i bekliyor",
+        "Çalışıyor"
+       ],
+       "d": 2,
+       "p": 1,
+       "a": "« je travaille au café jusqu'à une heure »: saat bire kadar işte."
+      },
+      {
+       "t": "secme",
+       "s": "Adam cumartesi akşamı ne hazırlayacak?",
+       "o": [
+        "Peynirli ekmek",
+        "Makarna salatası",
+        "Çikolatalı kek"
+       ],
+       "d": 1,
+       "p": 3,
+       "a": "Peynirden vazgeçiyorlar; Nadia « Fais plutôt ta salade de pâtes » diyor, keki de Nadia getiriyor."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u13-g2",
+   "u": 13,
+   "tur": "gunluk",
+   "ad": "Günün dinlemesi 2",
+   "kayitlar": [
+    {
+     "id": "a",
+     "seviye": 1,
+     "konu": "Paris'te bir müze anonsu",
+     "tema": "kultur",
+     "not": "Ne oluyor, nereye gitmeli?",
+     "parca": [
+      {
+       "v": "siwis",
+       "fr": "Mesdames et messieurs, bonsoir. Le musée va fermer dans quinze minutes.",
+       "tr": "Hanımlar, beyler, iyi akşamlar. Müze on beş dakika sonra kapanacak."
+      },
+      {
+       "v": "siwis",
+       "fr": "La boutique et le café sont déjà fermés.",
+       "tr": "Mağaza ve kafe çoktan kapandı."
+      },
+      {
+       "v": "siwis",
+       "fr": "Allez vers la sortie. Elle est à droite, après la grande salle.",
+       "tr": "Çıkışa doğru gidin. Çıkış sağda, büyük salondan sonra."
+      },
+      {
+       "v": "siwis",
+       "fr": "N'oubliez pas vos sacs et vos manteaux.",
+       "tr": "Çantalarınızı ve paltolarınızı unutmayın."
+      },
+      {
+       "v": "siwis",
+       "fr": "Et regardez bien derrière vous : hier soir, un petit garçon dormait sous une statue !",
+       "tr": "Bir de arkanıza iyi bakın: dün akşam küçük bir oğlan bir heykelin altında uyuyordu!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Bu anons neden yapılıyor?",
+       "o": [
+        "Müze kapanıyor",
+        "Yeni bir sergi açılıyor",
+        "Bir çanta bulunmuş"
+       ],
+       "d": 0,
+       "p": 0,
+       "a": "« Le musée va fermer dans quinze minutes »: on beş dakika sonra kapanıyor."
+      },
+      {
+       "t": "secme",
+       "s": "Dün akşam heykelin altında kim vardı?",
+       "o": [
+        "Yaşlı bir turist",
+        "Bir müze görevlisi",
+        "Küçük bir çocuk"
+       ],
+       "d": 2,
+       "p": 4,
+       "a": "« un petit garçon dormait sous une statue »: küçük bir oğlan uyuyordu."
+      },
+      {
+       "t": "secme",
+       "s": "Çıkış nerede?",
+       "o": [
+        "Solda, büyük salondan önce",
+        "Sağda, büyük salondan sonra",
+        "Sağda, kafeden sonra"
+       ],
+       "d": 1,
+       "p": 2,
+       "a": "« à droite, après la grande salle »: sağda, büyük salondan sonra."
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "seviye": 2,
+     "konu": "Hastaneden bir telefon",
+     "tema": "dogum",
+     "not": "İki isim var: kim, saat kaçta, nasıl biri?",
+     "parca": [
+      {
+       "v": "tom",
+       "fr": "Allô maman ? C'est Hugo, je t'appelle de l'hôpital, à Lyon.",
+       "tr": "Alo anne? Ben Hugo, seni Lyon'dan, hastaneden arıyorum."
+      },
+      {
+       "v": "tom",
+       "fr": "Tout va bien ! Les bébés sont nés cette nuit. Oui, ils sont deux !",
+       "tr": "Her şey yolunda! Bebekler bu gece doğdu. Evet, iki taneler!"
+      },
+      {
+       "v": "tom",
+       "fr": "La fille s'appelle Alice. Elle est née à deux heures et elle pleure beaucoup.",
+       "tr": "Kızın adı Alice. Saat ikide doğdu ve çok ağlıyor."
+      },
+      {
+       "v": "tom",
+       "fr": "Le garçon s'appelle Noé. Il est né à deux heures vingt et il dort tout le temps, comme moi !",
+       "tr": "Oğlanın adı Noé. İkiyi yirmi geçe doğdu ve sürekli uyuyor, benim gibi!"
+      },
+      {
+       "v": "tom",
+       "fr": "Emma est fatiguée, mais très contente.",
+       "tr": "Emma yorgun ama çok mutlu."
+      },
+      {
+       "v": "tom",
+       "fr": "Viens nous voir cet après-midi et apporte des croissants : Emma les adore !",
+       "tr": "Bu öğleden sonra bizi görmeye gel ve kruvasan getir: Emma onlara bayılıyor!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Hugo neden arıyor?",
+       "o": [
+        "Bacağını kırmış",
+        "İkizleri olmuş",
+        "Hastanede işe başlamış"
+       ],
+       "d": 1,
+       "p": 1,
+       "a": "« Les bébés sont nés cette nuit… ils sont deux »: iki bebekleri olmuş."
+      },
+      {
+       "t": "secme",
+       "s": "Kruvasanlar kimin için?",
+       "o": [
+        "Emma",
+        "Hugo",
+        "Doktor"
+       ],
+       "d": 0,
+       "p": 5,
+       "a": "« Emma les adore »: kruvasanları seven Emma."
+      },
+      {
+       "t": "secme",
+       "s": "Saat 2.20'de kim doğdu?",
+       "o": [
+        "Alice, çok ağlayan bebek",
+        "Alice, çok uyuyan bebek",
+        "Noé, çok uyuyan bebek"
+       ],
+       "d": 2,
+       "p": 3,
+       "a": "Noé 2.20'de doğdu ve hep uyuyor; Alice 2.00'de doğdu ve çok ağlıyor."
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "seviye": 3,
+     "konu": "Montréal'de bir butik",
+     "tema": "alisveris",
+     "not": "İki renk var: hangisi kime?",
+     "parca": [
+      {
+       "v": "siwis",
+       "fr": "Bonjour monsieur, je peux vous aider ?",
+       "tr": "Merhaba beyefendi, yardımcı olabilir miyim?"
+      },
+      {
+       "v": "pierre",
+       "fr": "Oui, je cherche un cadeau pour ma sœur. Combien coûte le chandail bleu ?",
+       "tr": "Evet, kız kardeşime bir hediye arıyorum. Mavi kazak ne kadar?"
+      },
+      {
+       "v": "siwis",
+       "fr": "Le bleu coûte soixante dollars. Le vert est en solde : il coûte quarante dollars.",
+       "tr": "Mavi olan altmış dolar. Yeşil indirimde: kırk dolar."
+      },
+      {
+       "v": "pierre",
+       "fr": "Parfait, je prends le vert ! Euh, attendez… Ma sœur a déjà un manteau vert, un sac vert et un chat avec un collier vert.",
+       "tr": "Harika, yeşili alıyorum! Şey, bir dakika… Kız kardeşimin zaten yeşil bir paltosu, yeşil bir çantası ve yeşil tasmalı bir kedisi var."
+      },
+      {
+       "v": "siwis",
+       "fr": "Un chat vert ? Alors, prenez le bleu, monsieur !",
+       "tr": "Yeşil bir kedi mi? O zaman maviyi alın beyefendi!"
+      },
+      {
+       "v": "pierre",
+       "fr": "Vous avez raison, je le prends. Et le vert, je vais l'acheter aussi… pour moi !",
+       "tr": "Haklısınız, onu alıyorum. Yeşili de alacağım… kendime!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Adam mağazada ne arıyor?",
+       "o": [
+        "Kaybettiği çantasını",
+        "Kedisi için bir tasma",
+        "Bir hediye"
+       ],
+       "d": 2,
+       "p": 1,
+       "a": "« je cherche un cadeau pour ma sœur »: hediye arıyor."
+      },
+      {
+       "t": "secme",
+       "s": "Adam yeşil kazakta neden duraksıyor?",
+       "o": [
+        "Yeşil kazak daha pahalı",
+        "Kız kardeşinin çok yeşil eşyası var",
+        "Kız kardeşi yeşili sevmiyor"
+       ],
+       "d": 1,
+       "p": 3,
+       "a": "Kız kardeşinin paltosu, çantası, hatta kedisinin tasması bile yeşil."
+      },
+      {
+       "t": "secme",
+       "s": "Sonunda hangi kazak kime gidiyor?",
+       "o": [
+        "Mavi kız kardeşine, yeşil kendisine",
+        "Yeşil kız kardeşine, mavi kendisine",
+        "İkisi de kız kardeşine"
+       ],
+       "d": 0,
+       "p": 5,
+       "a": "Kız kardeşi için maviyi alıyor; yeşil için « pour moi » diyor."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u13-g3",
+   "u": 13,
+   "tur": "gunluk",
+   "ad": "Günün dinlemesi 3",
+   "kayitlar": [
+    {
+     "id": "a",
+     "seviye": 1,
+     "konu": "Elif'in mutfağı",
+     "tema": "yemek",
+     "not": "Sırayla: önce ne, sonra ne?",
+     "parca": [
+      {
+       "v": "jessica",
+       "fr": "Bonjour, je suis Elif et je cuisine chez moi, à Istanbul.",
+       "tr": "Merhaba, ben Elif, İstanbul'da evimde yemek yapıyorum."
+      },
+      {
+       "v": "jessica",
+       "fr": "Ce matin, on prépare un menemen. C'est facile !",
+       "tr": "Bu sabah menemen yapıyoruz. Kolay!"
+      },
+      {
+       "v": "jessica",
+       "fr": "Prenez deux tomates et un poivron vert. Coupez-les en petits morceaux.",
+       "tr": "İki domates ve bir yeşil biber alın. Onları küçük küçük doğrayın."
+      },
+      {
+       "v": "jessica",
+       "fr": "Faites cuire les légumes dix minutes. Après, ajoutez trois œufs.",
+       "tr": "Sebzeleri on dakika pişirin. Sonra üç yumurta ekleyin."
+      },
+      {
+       "v": "jessica",
+       "fr": "Ne mettez pas d'oignon ! Mon père adore ça, et on se dispute tous les dimanches.",
+       "tr": "Soğan koymayın! Babam soğana bayılır, biz de her pazar tartışırız."
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Elif ne yapıyor?",
+       "o": [
+        "Bir restoranı anlatıyor",
+        "Pazar alışverişini sayıyor",
+        "Bir yemek tarifi veriyor"
+       ],
+       "d": 2,
+       "p": 1,
+       "a": "« on prépare un menemen »: menemen tarifi veriyor."
+      },
+      {
+       "t": "secme",
+       "s": "Elif babasıyla hangi konuda tartışıyor?",
+       "o": [
+        "Soğan",
+        "Yumurta sayısı",
+        "Yeşil biber"
+       ],
+       "d": 0,
+       "p": 4,
+       "a": "Elif soğan istemiyor ama babası seviyor: « Mon père adore ça »."
+      },
+      {
+       "t": "secme",
+       "s": "Yumurtalar ne zaman ekleniyor?",
+       "o": [
+        "Sebzeler üç dakika piştikten sonra",
+        "Sebzeler on dakika piştikten sonra",
+        "En başta, sebzelerle birlikte"
+       ],
+       "d": 1,
+       "p": 3,
+       "a": "Önce « dix minutes » pişiyor, sonra « ajoutez trois œufs »; üç, yumurta sayısı."
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "seviye": 2,
+     "konu": "Lyon'da bir anons",
+     "tema": "sehir",
+     "not": "İki yön var: hangisi saat kaçta, nereden?",
+     "parca": [
+      {
+       "v": "siwis",
+       "fr": "Ici la gare de Lyon-Part-Dieu. Voici deux informations pour les voyageurs.",
+       "tr": "Burası Lyon-Part-Dieu garı. Yolcular için iki bilgimiz var."
+      },
+      {
+       "v": "siwis",
+       "fr": "Le train pour Paris part à dix heures dix, voie trois.",
+       "tr": "Paris treni onu on geçe, üçüncü perondan kalkıyor."
+      },
+      {
+       "v": "siwis",
+       "fr": "Le train pour Marseille est en retard de vingt minutes, à cause de la neige.",
+       "tr": "Marsilya treni kar yüzünden yirmi dakika gecikmeli."
+      },
+      {
+       "v": "siwis",
+       "fr": "Il va partir à dix heures quarante, voie sept.",
+       "tr": "On kırkta, yedinci perondan kalkacak."
+      },
+      {
+       "v": "siwis",
+       "fr": "Voyageurs pour Marseille, ne restez pas sur le quai : il fait froid. Attendez au café de la gare.",
+       "tr": "Marsilya yolcuları, peronda beklemeyin: hava soğuk. Garın kafesinde bekleyin."
+      },
+      {
+       "v": "siwis",
+       "fr": "Aujourd'hui, le chocolat chaud est gratuit pour vous. Bon voyage à tous !",
+       "tr": "Bugün sıcak çikolata size bedava. Herkese iyi yolculuklar!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Bu anons kimler için?",
+       "o": [
+        "Tren yolcuları",
+        "Uçak yolcuları",
+        "Kafe çalışanları"
+       ],
+       "d": 0,
+       "p": 0,
+       "a": "Garda, tren yolcularına iki bilgi veriliyor."
+      },
+      {
+       "t": "secme",
+       "s": "Bir tren neden gecikiyor?",
+       "o": [
+        "Arıza yüzünden",
+        "Kar yüzünden",
+        "Başka bir treni beklediği için"
+       ],
+       "d": 1,
+       "p": 2,
+       "a": "« à cause de la neige »: kar yüzünden."
+      },
+      {
+       "t": "secme",
+       "s": "Paris treni ne zaman, nereden kalkıyor?",
+       "o": [
+        "10.40, peron 3",
+        "10.10, peron 7",
+        "10.10, peron 3"
+       ],
+       "d": 2,
+       "p": 1,
+       "a": "Paris: 10.10 ve peron 3. 10.40 ile peron 7 Marsilya treninin."
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "seviye": 3,
+     "konu": "Ofisten bir telefon",
+     "tema": "is",
+     "not": "Eskisi ne, yenisi ne? Kim saat kaçta?",
+     "parca": [
+      {
+       "v": "jessica",
+       "fr": "Bonjour Daniel, c'est Claire. La réunion de demain n'est plus à neuf heures.",
+       "tr": "Merhaba Daniel, ben Claire. Yarınki toplantı artık dokuzda değil."
+      },
+      {
+       "v": "tom",
+       "fr": "Ah bon ? Pourquoi ? Les clients d'Ottawa ne viennent pas ?",
+       "tr": "Öyle mi? Neden? Ottawa'daki müşteriler gelmiyor mu?"
+      },
+      {
+       "v": "jessica",
+       "fr": "Si, ils viennent, mais leur avion arrive à dix heures. On commence donc à onze heures.",
+       "tr": "Geliyorlar ama uçakları onda iniyor. O yüzden on birde başlıyoruz."
+      },
+      {
+       "v": "tom",
+       "fr": "D'accord. Et c'est toujours dans la petite salle, au deuxième étage ?",
+       "tr": "Tamam. Yine ikinci kattaki küçük salonda mı?"
+      },
+      {
+       "v": "jessica",
+       "fr": "Non, elle est trop petite, on est douze maintenant. On va dans la grande salle, au cinquième.",
+       "tr": "Hayır, orası çok küçük, artık on iki kişiyiz. Beşinci kattaki büyük salona geçiyoruz."
+      },
+      {
+       "v": "tom",
+       "fr": "Très bien. Alors demain, je peux dormir un peu plus !",
+       "tr": "Çok iyi. O zaman yarın biraz daha uyuyabilirim!"
+      },
+      {
+       "v": "jessica",
+       "fr": "Non, Daniel ! Tu arrives à neuf heures et tu prépares le café.",
+       "tr": "Hayır Daniel! Sen dokuzda geliyorsun ve kahveyi hazırlıyorsun."
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Claire neden arıyor?",
+       "o": [
+        "Daniel'i yemeğe çağırmak için",
+        "Toplantıdaki değişikliği söylemek için",
+        "Uçak bileti istemek için"
+       ],
+       "d": 1,
+       "p": 0,
+       "a": "Toplantının artık dokuzda olmadığını haber veriyor."
+      },
+      {
+       "t": "secme",
+       "s": "Toplantı neden daha geç başlıyor?",
+       "o": [
+        "Büyük salon sabah dolu",
+        "Daniel geç geliyor",
+        "Müşterilerin uçağı onda iniyor"
+       ],
+       "d": 2,
+       "p": 2,
+       "a": "« leur avion arrive à dix heures »: uçak onda iniyor."
+      },
+      {
+       "t": "secme",
+       "s": "Yarın Daniel saat kaçta gelecek, toplantı kaçta?",
+       "o": [
+        "Daniel 9'da, toplantı 11'de",
+        "Daniel 11'de, toplantı 11'de",
+        "Daniel 9'da, toplantı 10'da"
+       ],
+       "d": 0,
+       "p": [
+        2,
+        6
+       ],
+       "a": "Toplantı 11'de ama Daniel kahve için 9'da geliyor; 10, uçağın saati."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u13-g4",
+   "u": 13,
+   "tur": "gunluk",
+   "ad": "Günün dinlemesi 4",
+   "kayitlar": [
+    {
+     "id": "a",
+     "seviye": 1,
+     "konu": "Bir çocukluk anısı",
+     "tema": "insanlar",
+     "not": "Çocuk ne düşünüyordu, gerçek neydi?",
+     "parca": [
+      {
+       "v": "pierre",
+       "fr": "Quand j'étais petit, j'habitais à Istanbul avec ma grand-mère.",
+       "tr": "Küçükken İstanbul'da büyükannemle yaşıyordum."
+      },
+      {
+       "v": "pierre",
+       "fr": "Tous les matins, un gros chat gris attendait devant la boulangerie.",
+       "tr": "Her sabah, iri, gri bir kedi fırının önünde beklerdi."
+      },
+      {
+       "v": "pierre",
+       "fr": "Je pensais : il est pauvre, il a faim.",
+       "tr": "Ben de düşünürdüm: zavallı, fakir, karnı da aç."
+      },
+      {
+       "v": "pierre",
+       "fr": "Alors, je donnais toujours un morceau de mon simit au chat.",
+       "tr": "Bu yüzden kediye hep simidimden bir parça verirdim."
+      },
+      {
+       "v": "pierre",
+       "fr": "Un jour, ma grand-mère a ri. C'était le chat du boulanger, et il mangeait mieux que nous !",
+       "tr": "Bir gün büyükannem güldü. Meğer fırıncının kedisiymiş ve bizden iyi yiyormuş!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Adam neyi anlatıyor?",
+       "o": [
+        "Fırındaki ilk işini",
+        "Çocukluğundan bir kediyi",
+        "İstanbul'a yaptığı tatili"
+       ],
+       "d": 1,
+       "p": 1,
+       "a": "Küçükken her sabah gördüğü gri kediyi anlatıyor."
+      },
+      {
+       "t": "secme",
+       "s": "Neden simidini paylaşıyordu?",
+       "o": [
+        "Simidi sevmiyordu",
+        "Büyükannesi öyle istiyordu",
+        "Kedinin aç olduğunu sanıyordu"
+       ],
+       "d": 2,
+       "p": 2,
+       "a": "« Je pensais : il est pauvre, il a faim »: kedinin aç olduğunu düşünüyordu."
+      },
+      {
+       "t": "secme",
+       "s": "Kedi kimindi?",
+       "o": [
+        "Fırıncının",
+        "Büyükannenin",
+        "Hiç kimsenin"
+       ],
+       "d": 0,
+       "p": 4,
+       "a": "« C'était le chat du boulanger »: fırıncının kedisiydi."
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "seviye": 2,
+     "konu": "Üçüncü kattaki komşu",
+     "tema": "alisveris",
+     "not": "İki paket var: hangisi nerede?",
+     "parca": [
+      {
+       "v": "tom",
+       "fr": "Bonjour Leïla, c'est Marc, le voisin du troisième. Le livreur est passé ce matin.",
+       "tr": "Merhaba Leïla, ben Marc, üçüncü kattaki komşun. Bu sabah kurye geldi."
+      },
+      {
+       "v": "tom",
+       "fr": "J'ai deux colis pour toi, un grand et un petit.",
+       "tr": "Sana iki paket var, biri büyük, biri küçük."
+      },
+      {
+       "v": "tom",
+       "fr": "Le grand colis est très lourd. Je le garde chez moi, viens le chercher après dix-huit heures.",
+       "tr": "Büyük paket çok ağır. Onu evimde tutuyorum, saat altıdan sonra gelip al."
+      },
+      {
+       "v": "tom",
+       "fr": "Le petit est dans ta boîte aux lettres, parce qu'il est léger.",
+       "tr": "Küçüğü senin posta kutunda, çünkü hafif."
+      },
+      {
+       "v": "tom",
+       "fr": "Prends-le vite : sur l'étiquette, il y a le mot « chocolat », et ma fille le cherche déjà !",
+       "tr": "Onu çabuk al: etiketinde “çikolata” yazıyor, kızım da şimdiden onu arıyor!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Marc neden mesaj bırakıyor?",
+       "o": [
+        "Leïla'nın müziği çok yüksekmiş",
+        "Kızı kaybolmuş",
+        "Leïla'ya kargo gelmiş"
+       ],
+       "d": 2,
+       "p": 0,
+       "a": "Kurye gelmiş; Leïla için iki paket var."
+      },
+      {
+       "t": "secme",
+       "s": "Marc'a göre Leïla küçük paketi neden çabuk almalı?",
+       "o": [
+        "Marc'ın kızı peşinde",
+        "Yağmur yağacak",
+        "Kurye geri gelecek"
+       ],
+       "d": 0,
+       "p": 4,
+       "a": "İçinde çikolata var ve « ma fille le cherche déjà »: kızı onu arıyor."
+      },
+      {
+       "t": "secme",
+       "s": "Leïla saat altıdan sonra ne yapabilir?",
+       "o": [
+        "Küçük paketi Marc'tan alabilir",
+        "Büyük paketi Marc'tan alabilir",
+        "Büyük paketi posta kutusundan alabilir"
+       ],
+       "d": 1,
+       "p": 2,
+       "a": "Büyük paket Marc'ın evinde, 18.00'den sonra; küçük olan posta kutusunda."
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "seviye": 3,
+     "konu": "Kliniği arayan bey",
+     "tema": "saglik",
+     "not": "Gün, saat, doktor: en son hangisi?",
+     "parca": [
+      {
+       "v": "siwis",
+       "fr": "Clinique du Parc, bonjour !",
+       "tr": "Parc Kliniği, iyi günler!"
+      },
+      {
+       "v": "pierre",
+       "fr": "Bonjour madame, j'ai rendez-vous mardi à quatorze heures avec la docteure Martin. Je voudrais le changer.",
+       "tr": "İyi günler hanımefendi, salı saat on dörtte Doktor Martin'le randevum var. Onu değiştirmek istiyorum."
+      },
+      {
+       "v": "siwis",
+       "fr": "Bien sûr. Vous préférez mercredi à dix heures ou jeudi à seize heures ?",
+       "tr": "Tabii. Çarşamba saat onu mu, perşembe on altıyı mı tercih edersiniz?"
+      },
+      {
+       "v": "pierre",
+       "fr": "Mercredi, c'est bien. Ah non, mercredi, je garde mon petit-fils. Jeudi, alors !",
+       "tr": "Çarşamba iyi. Yok, çarşamba torunuma bakıyorum. O zaman perşembe!"
+      },
+      {
+       "v": "siwis",
+       "fr": "C'est noté. Mais la docteure Martin n'est pas là jeudi. Vous allez voir le docteur Diallo.",
+       "tr": "Not aldım. Ama Doktor Martin perşembe burada değil. Doktor Diallo'ya görüneceksiniz."
+      },
+      {
+       "v": "pierre",
+       "fr": "Pas de problème. Et mon genou va mieux, vous savez ! Hier, j'ai dansé.",
+       "tr": "Sorun değil. Dizim de daha iyi, biliyor musunuz! Dün dans ettim."
+      },
+      {
+       "v": "siwis",
+       "fr": "Monsieur, ne dansez pas avant jeudi, s'il vous plaît !",
+       "tr": "Beyefendi, lütfen perşembeden önce dans etmeyin!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Adam kliniği neden arıyor?",
+       "o": [
+        "Randevusunu değiştirmek için",
+        "İlacını sormak için",
+        "Test sonucunu öğrenmek için"
+       ],
+       "d": 0,
+       "p": 1,
+       "a": "« Je voudrais le changer »: randevusunu değiştirmek istiyor."
+      },
+      {
+       "t": "secme",
+       "s": "Çarşamba günü neden olmuyor?",
+       "o": [
+        "Dans kursu var",
+        "Torununa bakıyor",
+        "Doktor klinikte yok"
+       ],
+       "d": 1,
+       "p": 3,
+       "a": "« mercredi, je garde mon petit-fils »: o gün torunuyla."
+      },
+      {
+       "t": "secme",
+       "s": "Yeni randevu ne zaman, kimle?",
+       "o": [
+        "Perşembe, Doktor Martin'le",
+        "Çarşamba, Doktor Diallo'yla",
+        "Perşembe, Doktor Diallo'yla"
+       ],
+       "d": 2,
+       "p": [
+        3,
+        4
+       ],
+       "a": "Perşembe Doktor Martin yok; onun yerine Doktor Diallo var."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u13-g5",
+   "u": 13,
+   "tur": "gunluk",
+   "ad": "Günün dinlemesi 5",
+   "kayitlar": [
+    {
+     "id": "a",
+     "seviye": 1,
+     "konu": "Mağazada bir anons",
+     "tema": "alisveris",
+     "not": "Kim, nerede, ne yapıyor?",
+     "parca": [
+      {
+       "v": "jessica",
+       "fr": "Chers clients, nous cherchons les parents de Lucas.",
+       "tr": "Değerli müşterilerimiz, Lucas'ın anne babasını arıyoruz."
+      },
+      {
+       "v": "jessica",
+       "fr": "Lucas a quatre ans. Il porte un pull rouge et des bottes jaunes.",
+       "tr": "Lucas dört yaşında. Üstünde kırmızı bir kazak, ayağında sarı çizmeler var."
+      },
+      {
+       "v": "jessica",
+       "fr": "Il vous attend à l'accueil, au premier étage, à côté des jouets.",
+       "tr": "Sizi danışmada bekliyor, birinci katta, oyuncakların yanında."
+      },
+      {
+       "v": "jessica",
+       "fr": "Ne vous inquiétez pas, il ne pleure pas.",
+       "tr": "Merak etmeyin, ağlamıyor."
+      },
+      {
+       "v": "jessica",
+       "fr": "Il mange un biscuit et il vend nos ballons aux autres enfants. Il est très fort !",
+       "tr": "Bisküvi yiyor ve öbür çocuklara balonlarımızı satıyor. Bu işte çok iyi!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Mağaza kimi arıyor?",
+       "o": [
+        "Kayıp bir çocuğu",
+        "Yeni bir satıcıyı",
+        "Bir çocuğun anne babasını"
+       ],
+       "d": 2,
+       "p": 0,
+       "a": "« nous cherchons les parents de Lucas »: çocuk yanlarında, anne babası aranıyor."
+      },
+      {
+       "t": "secme",
+       "s": "Lucas şu an ne yapıyor?",
+       "o": [
+        "Ağlıyor",
+        "Balon satıyor",
+        "Uyuyor"
+       ],
+       "d": 1,
+       "p": 4,
+       "a": "« il vend nos ballons aux autres enfants »: balon satıyor."
+      },
+      {
+       "t": "secme",
+       "s": "Lucas nerede bekliyor?",
+       "o": [
+        "Birinci katta, oyuncakların yanında",
+        "Birinci katta, kasaların yanında",
+        "Dördüncü katta, oyuncakların yanında"
+       ],
+       "d": 0,
+       "p": 2,
+       "a": "« au premier étage, à côté des jouets »; dört, Lucas'ın yaşı."
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "seviye": 2,
+     "konu": "Lyon'da iki kardeş",
+     "tema": "is",
+     "not": "İki kardeş: kim ne yapıyor, saat kaçta?",
+     "parca": [
+      {
+       "v": "siwis",
+       "fr": "Je suis à Lyon, dans la boulangerie des frères Morel. Bonjour Paul ! Qui fait quoi, ici ?",
+       "tr": "Lyon'dayım, Morel kardeşlerin fırınında. Merhaba Paul! Burada kim ne yapıyor?"
+      },
+      {
+       "v": "pierre",
+       "fr": "Moi, je fais le pain. Je me lève à trois heures du matin.",
+       "tr": "Ben ekmek yapıyorum. Sabahın üçünde kalkıyorum."
+      },
+      {
+       "v": "pierre",
+       "fr": "Mon frère Antoine fait les gâteaux. Il commence à six heures, il a de la chance !",
+       "tr": "Kardeşim Antoine pastaları yapıyor. O altıda başlıyor, şanslı!"
+      },
+      {
+       "v": "siwis",
+       "fr": "Et avant, vous étiez déjà boulanger ?",
+       "tr": "Peki eskiden de fırıncı mıydınız?"
+      },
+      {
+       "v": "pierre",
+       "fr": "Non, j'étais chauffeur de bus. Antoine, lui, était professeur de musique.",
+       "tr": "Hayır, otobüs şoförüydüm. Antoine ise müzik öğretmeniydi."
+      },
+      {
+       "v": "pierre",
+       "fr": "Alors il chante toute la journée. Les clients l'adorent… moi, un peu moins !",
+       "tr": "O yüzden bütün gün şarkı söylüyor. Müşteriler ona bayılıyor… ben biraz daha az!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Röportaj nerede yapılıyor?",
+       "o": [
+        "Bir müzik okulunda",
+        "Bir fırında",
+        "Bir otobüste"
+       ],
+       "d": 1,
+       "p": 0,
+       "a": "« dans la boulangerie des frères Morel »: kardeşlerin fırınında."
+      },
+      {
+       "t": "secme",
+       "s": "Antoine neden bütün gün şarkı söylüyor?",
+       "o": [
+        "Eskiden müzik öğretmeniydi",
+        "Akşamları konser veriyor",
+        "Kardeşi ondan istiyor"
+       ],
+       "d": 0,
+       "p": 4,
+       "a": "« Antoine, lui, était professeur de musique »: eski mesleğinden geliyor."
+      },
+      {
+       "t": "secme",
+       "s": "Saat altıda kim işe başlıyor, ne yapıyor?",
+       "o": [
+        "Paul, ekmek",
+        "Antoine, ekmek",
+        "Antoine, pasta"
+       ],
+       "d": 2,
+       "p": 2,
+       "a": "Altıda başlayan Antoine pasta yapıyor; Paul üçte kalkıp ekmek yapıyor."
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "seviye": 3,
+     "konu": "Paris'te bir akşam",
+     "tema": "kultur",
+     "not": "İki film, iki saat: sonunda hangisi?",
+     "parca": [
+      {
+       "v": "tom",
+       "fr": "Sarah, j'ai deux places pour le cinéma ce soir, à vingt heures !",
+       "tr": "Sarah, bu akşam saat sekize iki sinema biletim var!"
+      },
+      {
+       "v": "jessica",
+       "fr": "Super ! C'est le film d'horreur ?",
+       "tr": "Süper! Korku filmi mi?"
+      },
+      {
+       "v": "tom",
+       "fr": "Non, la comédie. Le film d'horreur passe à vingt-deux heures, c'est trop tard pour moi.",
+       "tr": "Hayır, komedi. Korku filmi gece onda, benim için çok geç."
+      },
+      {
+       "v": "jessica",
+       "fr": "D'accord. On se retrouve devant le cinéma à dix-neuf heures trente ?",
+       "tr": "Tamam. Yedi buçukta sinemanın önünde buluşalım mı?"
+      },
+      {
+       "v": "tom",
+       "fr": "Oui. Euh non, attends… Je regarde les billets. J'ai acheté des places pour vingt-deux heures !",
+       "tr": "Evet. Şey, hayır, dur… Biletlere bakıyorum. Gece onun biletlerini almışım!"
+      },
+      {
+       "v": "jessica",
+       "fr": "Donc on va voir le film d'horreur ? Génial, je l'aime déjà !",
+       "tr": "Yani korku filmini mi izleyeceğiz? Harika, onu şimdiden sevdim!"
+      },
+      {
+       "v": "tom",
+       "fr": "Bon… Alors, rendez-vous à vingt et une heures trente. Et tu me tiens la main !",
+       "tr": "Peki… O zaman dokuz buçukta buluşuyoruz. Ve elimi tutuyorsun!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "İki arkadaş bu akşam ne yapacak?",
+       "o": [
+        "Film izleyecek",
+        "Tiyatroya gidecek",
+        "Evde yemek yiyecek"
+       ],
+       "d": 0,
+       "p": 0,
+       "a": "« deux places pour le cinéma ce soir »: sinemaya gidiyorlar."
+      },
+      {
+       "t": "secme",
+       "s": "Plan neden değişiyor?",
+       "o": [
+        "Sarah işten geç çıkıyor",
+        "Sarah komedi sevmiyor",
+        "Adam başka saate bilet almış"
+       ],
+       "d": 2,
+       "p": 4,
+       "a": "Biletlere bakınca 22.00 seansına aldığını görüyor."
+      },
+      {
+       "t": "secme",
+       "s": "Sonunda saat kaçta buluşuyorlar, hangi film için?",
+       "o": [
+        "19.30, komedi",
+        "21.30, korku filmi",
+        "21.30, komedi"
+       ],
+       "d": 1,
+       "p": [
+        4,
+        5,
+        6
+       ],
+       "a": "Biletler 22.00'deki korku filmine; bu yüzden yeni buluşma saati 21.30."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u13-g6",
+   "u": 13,
+   "tur": "gunluk",
+   "ad": "Günün dinlemesi 6",
+   "kayitlar": [
+    {
+     "id": "a",
+     "seviye": 1,
+     "konu": "Öğretmenden mesaj",
+     "tema": "okul",
+     "not": "Yarın ne var: saat kaçta, ne lazım?",
+     "parca": [
+      {
+       "v": "siwis",
+       "fr": "Bonjour, ici madame Tremblay, l'enseignante de Zoé, à Ottawa.",
+       "tr": "Merhaba, ben Ottawa'dan Bayan Tremblay, Zoé'nin öğretmeni."
+      },
+      {
+       "v": "siwis",
+       "fr": "Demain, la classe va visiter une ferme. Le bus part à huit heures et demie.",
+       "tr": "Yarın sınıf bir çiftliği ziyaret edecek. Otobüs sekiz buçukta kalkıyor."
+      },
+      {
+       "v": "siwis",
+       "fr": "Préparez un repas froid et des bottes pour votre fille.",
+       "tr": "Kızınız için soğuk bir öğle yemeği ve çizme hazırlayın."
+      },
+      {
+       "v": "siwis",
+       "fr": "Et regardez dans son sac demain soir, s'il vous plaît.",
+       "tr": "Bir de yarın akşam çantasına bakın lütfen."
+      },
+      {
+       "v": "siwis",
+       "fr": "La dernière fois, Zoé a rapporté une petite poule. Elle dormait sous son chapeau !",
+       "tr": "Geçen sefer Zoé küçük bir tavuk getirmişti. Şapkasının altında uyuyordu!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Öğretmen ne için arıyor?",
+       "o": [
+        "Yarınki gezi için",
+        "Zoé'nin notları için",
+        "Zoé hastalandığı için"
+       ],
+       "d": 0,
+       "p": 1,
+       "a": "« la classe va visiter une ferme »: yarın çiftlik gezisi var."
+      },
+      {
+       "t": "secme",
+       "s": "Aile çantaya neden bakmalı?",
+       "o": [
+        "Zoé geçen sefer yemeğini unutmuş",
+        "Zoé geçen sefer bir hayvan getirmiş",
+        "Çantada öğretmenin mektubu var"
+       ],
+       "d": 1,
+       "p": 4,
+       "a": "« Zoé a rapporté une petite poule »: çantasıyla bir tavuk gelmiş."
+      },
+      {
+       "t": "secme",
+       "s": "Otobüs saat kaçta kalkıyor?",
+       "o": [
+        "8.00",
+        "9.30",
+        "8.30"
+       ],
+       "d": 2,
+       "p": 1,
+       "a": "« huit heures et demie »: sekiz buçuk."
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "seviye": 2,
+     "konu": "Ekranda iki manto",
+     "tema": "alisveris",
+     "not": "İki manto: fiyat, geliş günü, sıcaklık?",
+     "parca": [
+      {
+       "v": "jessica",
+       "fr": "Léa, aide-moi ! J'hésite entre deux manteaux sur Internet, un noir et un rouge.",
+       "tr": "Léa, bana yardım et! İnternette iki manto arasında kaldım, biri siyah, biri kırmızı."
+      },
+      {
+       "v": "siwis",
+       "fr": "Je les regarde… Le noir est très chaud, non ?",
+       "tr": "Bakıyorum onlara… Siyah olan çok sıcak tutar, değil mi?"
+      },
+      {
+       "v": "jessica",
+       "fr": "Oui, mais il coûte deux cents dollars, et la livraison prend dix jours.",
+       "tr": "Evet ama iki yüz dolar, teslimat da on gün sürüyor."
+      },
+      {
+       "v": "siwis",
+       "fr": "Et le rouge ?",
+       "tr": "Ya kırmızı?"
+      },
+      {
+       "v": "jessica",
+       "fr": "Il coûte cent vingt dollars et il arrive après-demain. Mais il est moins chaud.",
+       "tr": "O yüz yirmi dolar ve öbür gün geliyor. Ama daha az sıcak tutuyor."
+      },
+      {
+       "v": "siwis",
+       "fr": "À Montréal, en janvier ? Prends le noir ! Et moi, je te prête mon manteau.",
+       "tr": "Montréal'de, ocak ayında mı? Siyahı al! Ben de sana mantomu ödünç veririm."
+      },
+      {
+       "v": "jessica",
+       "fr": "Merci ! C'est le manteau avec les oreilles de lapin ? Je l'adore !",
+       "tr": "Teşekkürler! Tavşan kulaklı manto mu? Ona bayılıyorum!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "İki arkadaş ne konuşuyor?",
+       "o": [
+        "Tatilde nereye gitmeli",
+        "Mantoyu nasıl iade etmeli",
+        "Hangi mantoyu almalı"
+       ],
+       "d": 2,
+       "p": 0,
+       "a": "« J'hésite entre deux manteaux »: iki manto arasında kalmış."
+      },
+      {
+       "t": "secme",
+       "s": "Léa neden siyahı öneriyor?",
+       "o": [
+        "Kış soğuk, siyah daha sıcak",
+        "Siyah daha ucuz",
+        "Siyah daha çabuk geliyor"
+       ],
+       "d": 0,
+       "p": 5,
+       "a": "« À Montréal, en janvier ? » diyor: soğukta sıcak tutan manto lazım."
+      },
+      {
+       "t": "secme",
+       "s": "Öbür gün gelebilecek manto hangisi, kaç dolar?",
+       "o": [
+        "Siyah, 200 dolar",
+        "Kırmızı, 120 dolar",
+        "Kırmızı, 200 dolar"
+       ],
+       "d": 1,
+       "p": 4,
+       "a": "Kırmızı 120 dolar ve « après-demain » geliyor; siyah 200 dolar ve on gün sürüyor."
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "seviye": 3,
+     "konu": "Selin'e bir telefon",
+     "tema": "insanlar",
+     "not": "Kim ne yapıyor? Nerede, saat kaçta?",
+     "parca": [
+      {
+       "v": "pierre",
+       "fr": "Selin, demain, c'est l'anniversaire de papa. On fait la fête surprise au restaurant ?",
+       "tr": "Selin, yarın babamın doğum günü. Sürpriz partiyi restoranda mı yapıyoruz?"
+      },
+      {
+       "v": "jessica",
+       "fr": "Non, le restaurant est fermé le lundi. On la fait chez moi, à dix-neuf heures.",
+       "tr": "Hayır, restoran pazartesileri kapalı. Partiyi bende yapıyoruz, saat yedide."
+      },
+      {
+       "v": "pierre",
+       "fr": "Parfait. Moi, j'achète le gâteau, et toi, tu invites les voisins.",
+       "tr": "Harika. Ben pastayı alıyorum, sen de komşuları çağırıyorsun."
+      },
+      {
+       "v": "jessica",
+       "fr": "Ah non ! L'année dernière, tu as oublié le gâteau dans le bateau. Je vais l'acheter, et toi, invite les voisins.",
+       "tr": "Yok olmaz! Geçen yıl pastayı vapurda unuttun. Onu ben alacağım, komşuları da sen çağır."
+      },
+      {
+       "v": "pierre",
+       "fr": "D'accord. Et maman, qu'est-ce qu'elle fait ?",
+       "tr": "Tamam. Peki annem ne yapıyor?"
+      },
+      {
+       "v": "jessica",
+       "fr": "Elle se promène avec papa au bord du Bosphore, et ils arrivent à vingt heures.",
+       "tr": "Babamla Boğaz kıyısında geziyor, saat sekizde geliyorlar."
+      },
+      {
+       "v": "pierre",
+       "fr": "Euh, Selin… Papa est à côté de moi. Il dit merci, et il préfère le chocolat !",
+       "tr": "Şey, Selin… Babam yanımda. Teşekkür ediyor, bir de çikolatalıyı tercih ediyormuş!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "İki kardeş ne hazırlıyor?",
+       "o": [
+        "Annelerine bir gezi",
+        "Babalarına bir parti",
+        "Komşulara bir yemek"
+       ],
+       "d": 1,
+       "p": 0,
+       "a": "« l'anniversaire de papa… la fête surprise »: babalarına sürpriz parti."
+      },
+      {
+       "t": "secme",
+       "s": "Pastayı neden Selin alacak?",
+       "o": [
+        "Pastane Selin'in evine yakın",
+        "Kardeşi yarın çalışıyor",
+        "Kardeşi geçen yıl pastayı unutmuş"
+       ],
+       "d": 2,
+       "p": 3,
+       "a": "« tu as oublié le gâteau dans le bateau »: geçen yıl vapurda kalmış."
+      },
+      {
+       "t": "secme",
+       "s": "Plana göre baba saat kaçta, nereye gelecek?",
+       "o": [
+        "20.00, Selin'in evine",
+        "19.00, Selin'in evine",
+        "20.00, restorana"
+       ],
+       "d": 0,
+       "p": [
+        1,
+        5
+       ],
+       "a": "Parti Selin'de 19.00'da başlıyor; anneyle baba 20.00'de geliyor."
+      }
+     ]
+    }
+   ]
   }
  ],
  "yapabilir": [

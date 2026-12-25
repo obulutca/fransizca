@@ -449,6 +449,21 @@
     }
    ],
    "ozet": "küçük bir TCF Canada; 56 / 80 ve her beceride 10 / 20 ile ünite geçilir"
+  },
+  {
+   "id": "u12tel",
+   "ad": "Dinleme ve konuşma tekrarı",
+   "ozet": "yeni sesler, yeni sorular; sonra Ünite 13",
+   "isler": [
+    {
+     "id": "u12-telafi",
+     "tur": "test",
+     "ad": "Dinleme ve bir konuşma kaydı",
+     "ac": "sinav:u12-telafi",
+     "dk": 15,
+     "not": "10 dinleme sorusu, 1 kayıt. Sesler yeni ve daha sakin."
+    }
+   ]
   }
  ]
 }

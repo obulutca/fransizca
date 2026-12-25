@@ -1645,6 +1645,221 @@
    ]
   },
   {
+   "id": "emir",
+   "ad": "Emir: olumlu ve olumsuz",
+   "ozet": "restez / ne restez pas; özne yazılmaz",
+   "grup": "Ünite 12 · Emir kipi",
+   "ders": [
+    {
+     "dosya": "u12-emir-kipi.md",
+     "b": "b3",
+     "ad": "Konu 1 · Emir kipi: hatırlatma ve düzensizler {#emir}"
+    },
+    {
+     "dosya": "u12-emir-kipi.md",
+     "b": "b4",
+     "ad": "Konu 2 · Olumsuz emir: ne … pas {#olumsuz-emir}"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u12-calisma",
+     "bolum": "c",
+     "ad": "C. Emir kipi: hatırlatma ve düzensizler"
+    },
+    {
+     "id": "u12-calisma",
+     "bolum": "d",
+     "ad": "D. Olumsuz emir"
+    }
+   ]
+  },
+  {
+   "id": "emir_donuslu",
+   "ad": "Dönüşlü emir",
+   "ozet": "place-toi / ne te place pas",
+   "grup": "Ünite 12 · Emir kipi",
+   "ders": [
+    {
+     "dosya": "u12-emir-kipi.md",
+     "b": "b5",
+     "ad": "Konu 3 · Dönüşlü emir: lève-toi, ne t'inquiète pas {#donuslu-emir}"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u12-calisma",
+     "bolum": "e",
+     "ad": "E. Dönüşlü emir"
+    }
+   ]
+  },
+  {
+   "id": "rica",
+   "ad": "Kibar rica ve görevliye soru",
+   "ozet": "Pouvez-vous me dire…, À quelle heure est-ce que…",
+   "grup": "Ünite 12 · Emir kipi",
+   "ders": [
+    {
+     "dosya": "u12-emir-kipi.md",
+     "b": "b7",
+     "ad": "Konu 4 · Kibar rica ve yazılı talimat {#rica}"
+    },
+    {
+     "dosya": "u13-cod-zamirleri.md",
+     "b": "b1",
+     "ad": "Tekrar: Ünite 12'den kalanlar {#tekrar}"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u12-calisma",
+     "bolum": "g",
+     "ad": "G. Kibar rica ve yazılı talimat"
+    }
+   ]
+  },
+  {
+   "id": "cod_zamir",
+   "ad": "le, la, l', les: onu, onları",
+   "ozet": "je le prends, je l'achète, je les vois",
+   "grup": "Ünite 13 · Onu, onları",
+   "ders": [
+    {
+     "dosya": "u13-cod-zamirleri.md",
+     "b": "b2",
+     "ad": "Konu 1 · le, la, l', les: onu, onları {#cod}"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u13-calisma",
+     "bolum": "a",
+     "ad": "A. le, la, l', les"
+    }
+   ]
+  },
+  {
+   "id": "cod_olumsuz",
+   "ad": "Olumsuzda ve soruda zamir",
+   "ozet": "je ne le veux pas; tu l'as ?",
+   "grup": "Ünite 13 · Onu, onları",
+   "ders": [
+    {
+     "dosya": "u13-cod-zamirleri.md",
+     "b": "b4",
+     "ad": "Konu 2 · Olumsuzda ve soruda zamir {#olumsuz}"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u13-calisma",
+     "bolum": "c",
+     "ad": "C. Olumsuzda ve soruda zamir"
+    }
+   ]
+  },
+  {
+   "id": "cod_emir",
+   "ad": "Emirde zamir",
+   "ozet": "prends-le / ne le prends pas",
+   "grup": "Ünite 13 · Onu, onları",
+   "ders": [
+    {
+     "dosya": "u13-cod-zamirleri.md",
+     "b": "b6",
+     "ad": "Konu 3 · Emirde zamir: prends-le, ne le prends pas {#emir}"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u13-calisma",
+     "bolum": "d",
+     "ad": "D. Emirde zamir"
+    }
+   ]
+  },
+  {
+   "id": "cod_yakin",
+   "ad": "Yakın gelecekte zamir",
+   "ozet": "je vais l'acheter, je peux le voir",
+   "grup": "Ünite 13 · Onu, onları",
+   "ders": [
+    {
+     "dosya": "u13-cod-zamirleri.md",
+     "b": "b8",
+     "ad": "Konu 4 · Yakın gelecekte zamir: je vais l'acheter {#yakin}"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u13-calisma",
+     "bolum": "f",
+     "ad": "F. Je vais l'acheter"
+    }
+   ]
+  },
+  {
+   "id": "alisveris_iade",
+   "ad": "Sipariş, kargo, iade, kusur",
+   "ozet": "le colis, rembourser, échanger, la fermeture éclair",
+   "grup": "Ünite 13 · Onu, onları",
+   "ders": [
+    {
+     "dosya": "u13-cod-zamirleri.md",
+     "b": "b3",
+     "ad": "Yeni kelimeler: internetten alışveriş {#internet}"
+    },
+    {
+     "dosya": "u13-cod-zamirleri.md",
+     "b": "b5",
+     "ad": "Yeni kelimeler: kargo ve teslimat {#kargo}"
+    },
+    {
+     "dosya": "u13-cod-zamirleri.md",
+     "b": "b7",
+     "ad": "Yeni kelimeler: iade ve değişim {#iade}"
+    },
+    {
+     "dosya": "u13-cod-zamirleri.md",
+     "b": "b9",
+     "ad": "Yeni kelimeler: kusurlu ürün {#kusur}"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u13-calisma",
+     "bolum": "b",
+     "ad": "B. İnternetten alışveriş: kelimeler"
+    },
+    {
+     "id": "u13-calisma",
+     "bolum": "e",
+     "ad": "E. İade ve değişim: kelimeler"
+    }
+   ]
+  },
+  {
+   "id": "karsilastir_oner",
+   "ad": "Karşılaştır ve öner",
+   "ozet": "moins cher, mais…; je te conseille de…",
+   "grup": "Ünite 13 · Onu, onları",
+   "ders": [
+    {
+     "dosya": "u13-cod-zamirleri.md",
+     "b": "b11",
+     "ad": "Sınav görevi: karşılaştır ve öner {#tcf}"
+    }
+   ],
+   "calisma": [
+    {
+     "id": "u13-calisma",
+     "bolum": "h",
+     "ad": "H. Karşılaştır ve öner: iki mağaza"
+    }
+   ]
+  },
+  {
    "id": "dinleme_sayi",
    "ad": "Dinlemede sayılar",
    "ozet": "fiyat, saat, tarih, telefon: sayı bitene kadar yazma",

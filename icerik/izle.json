@@ -530,6 +530,365 @@
      "a": "1:48 · « Le tram, c'est trop cher… du coup, le skate. Ça fait du sport en plus ! »"
     }
    ]
+  },
+  {
+   "id": "u13-izle-1",
+   "u": 13,
+   "baslik": "Québec Fransızcasıyla Noel pazarında alışveriş",
+   "kanal": "Wandering French · Quebec Comprehensible Input",
+   "yt": "413hB6vb7LQ",
+   "bas": 112,
+   "son": 282,
+   "sure": "8:23",
+   "seviye": "A2",
+   "neden": "Québec aksanlı anlatıcı, Sofya'daki Alman Noel pazarında **tezgâhları gezip ne alabileceğini** gösteriyor. Yavaş ve net konuşuyor. Eşyaların **Kanada'daki adlarını** da söylüyor.",
+   "nasil": [
+    "Her tezgâhta iki şeyi eşleştir: **ne satılıyor → neden yapılmış ya da ne renk**.",
+    "Bir cümlesini duyduğun gibi tekrar et; *pis* (= *et puis*) Québec'te çok duyulur."
+   ],
+   "dinle": [
+    "*le sapin, les boules, les guirlandes* — Noel ağacı, süs topları, süs zincirleri",
+    "*Est-ce que tu veux… ?, tu peux acheter…* — … ister misin?, … satın alabilirsin",
+    "*porter un chapeau* — şapka takmak; *la cire* — balmumu, mum"
+   ],
+   "sorular": [
+    {
+     "t": "dy",
+     "s": "Le sapin de Noël du marché est un vrai arbre.",
+     "d": false,
+     "a": "2:15 · « La neige est naturelle ! Mais le sapin est artificiel. » Doğal olan kar, ağaç değil.",
+     "tr": "Pazardaki Noel ağacı gerçek bir ağaç."
+    },
+    {
+     "t": "secme",
+     "s": "Les belles boules de Noël sont comment ?",
+     "o": [
+      "faites à la main",
+      "en solde",
+      "en plastique"
+     ],
+     "d": 0,
+     "a": "2:36 · « Des belles boules de Noël faites à la main. » El yapımı.",
+     "tr": "Güzel Noel topları nasıl?"
+    },
+    {
+     "t": "secme",
+     "s": "Les bougies du marché sont en quoi ?",
+     "o": [
+      "en cire de soja",
+      "en cire d'abeille",
+      "en verre"
+     ],
+     "d": 1,
+     "a": "3:00 · « Ici, il y a des chandelles en cire d'abeille. » Cire d'abeille = balmumu.",
+     "tr": "Pazardaki mumlar neden yapılmış?"
+    },
+    {
+     "t": "yaz",
+     "s": "En France, on dit « des bougies ». Au Canada, on dit « des ___ ».",
+     "k": [
+      "chandelles",
+      "des chandelles",
+      "chandelle"
+     ],
+     "a": "3:09 · « Les bougies, au Canada, on appelle ça des chandelles ! »",
+     "tr": "Fransa'da « des bougies » denir. Kanada'da ne denir?"
+    },
+    {
+     "t": "secme",
+     "s": "Pourquoi est-ce qu'elle pense à s'acheter des mitaines ?",
+     "o": [
+      "Elle cherche un cadeau pour sa fille.",
+      "Elle a perdu ses mitaines.",
+      "Ses mains sont gelées."
+     ],
+     "d": 2,
+     "a": "3:15 · « Mes mains sont gelées ! » Sonra güzel eldivenlere bakıyor. Mitaines (CA) = başparmağı ayrı, öbür parmakları birlikte duran kışlık eldiven.",
+     "tr": "Neden kendine eldiven almayı düşünüyor?"
+    },
+    {
+     "t": "yaz",
+     "s": "Tu ne portes pas de chapeau ! Elle te montre une belle ___ verte avec un pompon rouge.",
+     "k": [
+      "tuque",
+      "une tuque",
+      "tuques"
+     ],
+     "a": "3:39 · « Une belle tuque verte avec un petit pompon rouge ! » Tuque (CA) = bere; Fransa'da un bonnet.",
+     "tr": "Şapkan yok! Sana kırmızı ponponlu, yeşil bir … gösteriyor. (Kanada'daki adı)"
+    }
+   ]
+  },
+  {
+   "id": "u13-izle-2",
+   "u": 13,
+   "baslik": "Sokak röportajı: internetten neden alışveriş yapıyorsunuz?",
+   "kanal": "Star Service · micro-trottoir (Paris)",
+   "yt": "rCzXncyCcSY",
+   "son": 170,
+   "sure": "2:53",
+   "seviye": "A2+ · sokak röportajı",
+   "neden": "Paris'te sokakta soruyorlar: **internetten ne alıyorsunuz, neden, teslimat nasıl olmalı?** Cevaplar kısa, hız doğal. Ünitenin sipariş ve kargo kelimelerini gerçek insanlardan duyacaksın.",
+   "nasil": [
+    "Aynı kişiler birkaç kez görünüyor. Her cevapta kısa not al: kim → neden (*mère → moins de temps*).",
+    "Teslimat bölümünde birkaç süre geçiyor; her sayının yanına kimin söylediğini yaz."
+   ],
+   "dinle": [
+    "*les courses, les vêtements, des baskets* — market alışverişi, giysiler, spor ayakkabı",
+    "*la livraison, le suivi, le délai* — teslimat, kargo takibi, süre",
+    "*se déplacer, faire livrer, un gardien* — bir yere gitmek, teslim ettirmek, kapıcı"
+   ],
+   "sorular": [
+    {
+     "t": "secme",
+     "s": "Un homme achète en ligne et aussi en magasin. Pourquoi ?",
+     "o": [
+      "Il compare les deux.",
+      "Il n'aime pas attendre.",
+      "Il habite près des magasins."
+     ],
+     "d": 0,
+     "a": "0:34 · « Je fais un comparatif magasin/internet, donc je fais les deux. » Un comparatif = karşılaştırma.",
+     "tr": "Bir adam hem internetten hem mağazadan alıyor. Neden?"
+    },
+    {
+     "t": "secme",
+     "s": "Une mère achète maintenant en ligne. Qu'est-ce qui a changé pour elle ?",
+     "o": [
+      "Elle a déménagé loin du centre.",
+      "Elle a moins de temps, parce qu'elle a des enfants.",
+      "Elle a perdu sa carte de magasin."
+     ],
+     "d": 1,
+     "a": "0:40 · « Depuis que j'ai des enfants, j'ai moins de temps… » Bu yüzden internet ona çok pratik geliyor.",
+     "tr": "Bir anne artık internetten alıyor. Onun için ne değişti?"
+    },
+    {
+     "t": "dy",
+     "s": "Pour un homme, un avantage d'internet, c'est de payer en plusieurs fois.",
+     "d": true,
+     "a": "0:54 · « On peut payer en deux, trois, quatre fois. » Mağazada ise hemen ödemek gerekiyor, diyor.",
+     "tr": "Bir adama göre internetin bir avantajı taksitle ödemek."
+    },
+    {
+     "t": "yaz",
+     "s": "Une femme veut une livraison rapide : 24 heures, ou ___ heures maximum.",
+     "k": [
+      "72",
+      "soixante-douze",
+      "72 h",
+      "72h",
+      "72 heures",
+      "soixante-douze heures"
+     ],
+     "a": "1:48 · « De 24 h à 72 h, grand maximum. » Hemen önce başka biri 48 saat diyor; onu değil, bunu soruyoruz.",
+     "tr": "Bir kadın hızlı teslimat istiyor: 24 saat, en çok … saat."
+    },
+    {
+     "t": "yaz",
+     "s": "Un homme n'est pas inquiet : avec le suivi, il peut voir où est le ___.",
+     "k": [
+      "colis",
+      "le colis",
+      "paquet",
+      "le paquet"
+     ],
+     "a": "2:04 · « Il y a un suivi qui permet de voir où est le colis. » Le suivi = kargo takibi.",
+     "tr": "Bir adam endişeli değil: takip sayesinde … nerede olduğunu görebiliyor."
+    },
+    {
+     "t": "secme",
+     "s": "Une femme n'est pas souvent chez elle. Où est-ce qu'elle fait livrer ses colis ?",
+     "o": [
+      "chez son gardien",
+      "à son travail",
+      "à La Poste ou dans un point relais"
+     ],
+     "d": 2,
+     "a": "2:24 · « Soit je fais livrer à La Poste ou en point relais. » Kapıcıdan (le gardien) söz eden başka biri.",
+     "tr": "Bir kadın sık sık evde olmuyor. Paketlerini nereye teslim ettiriyor?"
+    }
+   ]
+  },
+  {
+   "id": "u13-izle-3",
+   "u": 13,
+   "baslik": "Sokak röportajı: mağazadan mı, internetten mi?",
+   "kanal": "Easy French 202",
+   "yt": "nCzd9JC9s3M",
+   "bas": 328,
+   "son": 521,
+   "sure": "9:19",
+   "seviye": "B1 · zorlayıcı",
+   "neden": "Paris'te sokakta soruyorlar: **alışverişini nerede yapıyorsun, mağazada mı internette mi?** İnsanlar iki yolu karşılaştırıyor, tercihini ve nedenini söylüyor. Tam bu ünitenin karşılaştırma işi.",
+   "nasil": [
+    "Beş kişi konuşuyor. Her biri için iki not al: **nereden alıyor → neden**.",
+    "Vinted, ikinci el giysi satılan bir site; Gibert ve Boulinier, Paris'te kitapçı."
+   ],
+   "dinle": [
+    "*de seconde main* — ikinci el; *la librairie* — kitapçı",
+    "*ça coûte moins cher, économe* — daha ucuz, tutumlu",
+    "*je préfère en magasin, j'évite Internet* — mağazayı tercih ederim, internetten kaçınırım"
+   ],
+   "sorular": [
+    {
+     "t": "dy",
+     "s": "La jeune femme achète seulement des vêtements de seconde main.",
+     "d": true,
+     "a": "5:56 · « J'achète que ça, en fait. » Que = yalnız (ne… que). Hızlı modadan hiç almıyor.",
+     "tr": "Genç kadın yalnız ikinci el giysi alıyor."
+    },
+    {
+     "t": "dy",
+     "s": "L'homme aux mocassins achète souvent sur Vinted.",
+     "d": false,
+     "a": "6:28 · « C'était mon tout premier achat. » Siteyi yeni öğrenmiş, bir denemek istemiş.",
+     "tr": "Mokasen alan adam Vinted'den sık sık alışveriş yapıyor."
+    },
+    {
+     "t": "secme",
+     "s": "D'habitude, cet homme achète en magasin. Pourquoi ?",
+     "o": [
+      "La livraison est trop lente.",
+      "Pour lui, internet n'est pas très fiable.",
+      "Il veut essayer les vêtements."
+     ],
+     "d": 1,
+     "a": "6:50 · « Parce qu'Internet, c'est pas trop fiable. » Ama bu denemesi iyi gitmiş.",
+     "tr": "Bu adam normalde mağazadan alıyor. Neden?"
+    },
+    {
+     "t": "secme",
+     "s": "Un jeune homme est économe. Qui lui a transmis cette habitude ?",
+     "o": [
+      "son père",
+      "sa grand-mère",
+      "sa mère"
+     ],
+     "d": 2,
+     "a": "7:28 · « C'est quelque chose qu'on vous a transmis ? — Oui. Ma mère. » Économe = tutumlu.",
+     "tr": "Genç bir adam tutumlu. Bu alışkanlık ona kimden geçmiş?"
+    },
+    {
+     "t": "secme",
+     "s": "Il préfère les magasins. Mais pour quel achat est-ce que c'est difficile ?",
+     "o": [
+      "pour l'équipement",
+      "pour les livres",
+      "pour les cadeaux"
+     ],
+     "d": 0,
+     "a": "7:42 · « Pour l'équipement, c'est généralement difficile. » Bu yüzden interneti en az kullanıyor: « minimum Internet ».",
+     "tr": "Mağazayı tercih ediyor. Ama hangi alışverişte bu zor?"
+    },
+    {
+     "t": "yaz",
+     "s": "Une femme adore la librairie Gibert : il y a beaucoup de livres d'___.",
+     "k": [
+      "occasion",
+      "d'occasion",
+      "d occasion"
+     ],
+     "a": "8:16 · « Gibert qui est énorme et où y a beaucoup de livres d'occasion. » D'occasion = ikinci el.",
+     "tr": "Bir kadın Gibert kitapçısını çok seviyor: orada çok … kitap var."
+    }
+   ]
+  },
+  {
+   "id": "u13-izle-4",
+   "u": 13,
+   "baslik": "Bir kargocuyla bir gün: 195 paket",
+   "kanal": "Brut",
+   "yt": "N2byYYcXqk8",
+   "bas": 110,
+   "son": 282,
+   "sure": "5:27",
+   "seviye": "B1 · zorlayıcı",
+   "neden": "Sidya, Fransa'da paket dağıtıyor ve gününü anlatıyor: **bozuk zil, bağıran müşteri, eksik adres**. Konuşması hızlı ve günlük; hepsini anlaman gerekmiyor. Her olayda yalnız ne olduğunu yakala.",
+   "nasil": [
+    "Üç küçük olay var: zil, bağıran müşteri, eksik adres. Her birinde **sorun ne, Sidya ne yapıyor?**",
+    "Sonda iki farklı saat bilgisi geçiyor: biri müşteriye verilen aralık, biri depoya dönüş. Karıştırma."
+   ],
+   "dinle": [
+    "*la sonnette, sonner* — zil, zili çalmak",
+    "*un avis de passage* — “geldik, sizi bulamadık” kâğıdı",
+    "*le retard, le dépôt* — gecikme, depo; *livrer* — teslim etmek"
+   ],
+   "sorular": [
+    {
+     "t": "secme",
+     "s": "La sonnette d'une cliente est en panne. Qu'est-ce que la cliente a laissé au livreur ?",
+     "o": [
+      "ses clés",
+      "son numéro de téléphone",
+      "le code de la porte"
+     ],
+     "d": 1,
+     "a": "1:52 · « Elle me laisse son numéro pour l'appeler. » Sonnette en panne = zil bozuk.",
+     "tr": "Bir müşterinin zili bozuk. Kargocuya ne bırakmış?"
+    },
+    {
+     "t": "secme",
+     "s": "Un client crie derrière sa porte. Sidya part. Qu'est-ce qu'il écrit sur l'avis de passage ?",
+     "o": [
+      "client absent",
+      "adresse incorrecte",
+      "absence de respect"
+     ],
+     "d": 2,
+     "a": "2:41 · « J'ai marqué dessus \"absence de respect\". » Marquer = yazmak. Müşteri evdeydi, ama saygısızdı.",
+     "tr": "Bir müşteri kapının arkasından bağırıyor. Sidya kâğıda ne yazıyor?"
+    },
+    {
+     "t": "dy",
+     "s": "Il manque le numéro de maison sur un colis, alors Sidya ne peut pas le livrer.",
+     "d": false,
+     "a": "3:13 · Numara yok, ama adını tanıyor: « Je la livre souvent. » La = kadın müşteri. Paketi götürüyor.",
+     "tr": "Bir pakette ev numarası eksik, bu yüzden Sidya onu teslim edemiyor."
+    },
+    {
+     "t": "yaz",
+     "s": "Le livreur est en retard. Pour Sidya, il faut au moins ___ le client.",
+     "k": [
+      "prévenir",
+      "le prévenir",
+      "contacter",
+      "le contacter",
+      "appeler",
+      "l'appeler",
+      "informer",
+      "avertir"
+     ],
+     "a": "3:53 · « Le prévenir qu'il y aura du retard. » Hemen ardından « le contacter » da diyor. Le = müşteri.",
+     "tr": "Kargocu geç kalıyor. Sidya'ya göre en azından müşteriye ne yapmak gerek? (fiil)"
+    },
+    {
+     "t": "yaz",
+     "s": "Combien de colis est-ce que Sidya a aujourd'hui ? ___ colis",
+     "k": [
+      "195",
+      "cent quatre-vingt-quinze",
+      "cent quatre vingt quinze",
+      "195 colis",
+      "cent quatre-vingt-quinze colis"
+     ],
+     "a": "4:03 · « Aujourd'hui, j'en ai 195. » Cent quatre-vingt-quinze = 100 + 80 + 15.",
+     "tr": "Sidya'nın bugün kaç paketi var? (rakamla yazabilirsin)"
+    },
+    {
+     "t": "secme",
+     "s": "Sidya doit retourner au dépôt avant quelle heure ?",
+     "o": [
+      "8 h",
+      "13 h",
+      "17 h",
+      "19 h"
+     ],
+     "d": 2,
+     "a": "4:12 · « Il faut que j'arrive au dépôt avant 17h. » 8 ve 13, müşteriye verilen teslimat aralığı (3:40).",
+     "tr": "Sidya saat kaçtan önce depoya dönmek zorunda?"
+    }
+   ]
   }
  ]
 }
