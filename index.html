@@ -1790,9 +1790,6 @@ dialog.pratik .pr-govde {gap:14px;padding:20px 20px 28px;font-size:1.0625rem;lin
 .o-secim button small {margin-top:3px;color:var(--muted);line-height:1.35}
 .o-secim button[aria-pressed="true"] small {color:var(--ink)}
 .o-secim .o-oneri {font-weight:700}
-.ik-simdi {border:2px solid var(--accent);margin-bottom:14px}
-.ik-simdi .pr-h {margin:0}
-.ik-simdi p {margin:0}
 
 </style>
 <div class="app" id="app">
@@ -4639,25 +4636,18 @@ function xTekSon(EX,st,b,{git,bakildi,dogru,dolu}){const qs=b.sorular,bos=qs.fil
 /* İki kişi (24 Aralık 2026, Osman): üstteki kişi seçimi ve yalnız Osman'ın sayfasında çalışan parçalar.
    Osman sıfırdan, keyfi öğreniyor: sınav hedefi, süre, bildirim, biriken kart sayısı yok. Kayıtları ayrı (template.html başı DEPO, akademi.js GH.p).
    Plan işleri: dinle:<id> (İlknur anlatıyor) · birlikte:<id> (ikisinin kayıtlı konuşması) · yokla:<id> (kısa sınav) · yaz:<id> (kısa yazma).
-   İçerik icerik/osman/pratik.json. İlknur aynı anlatma ve konuşma ekranlarını kişi menüsünden açar; onun planına iş olarak girmez, kaydına yazılmaz. */
+   İçerik icerik/osman/pratik.json. İlknur'un anlattığı ve birlikte konuşulan ekranlar da yalnız Osman'ın hesabındadır. */
 const OSMAN=KISI==='osman',KISILER={ilknur:['İlknur','İ'],osman:['Osman','O']};
 
 /* --- üstteki kişi seçimi --- */
-const kisiOzet=()=>AKLS.get('fr-kisi-ozet',{});
-function kisiOzetYaz(D){try{if(!D?.aktif||!PLANJ)return;const o=kisiOzet(),y='Ünite '+PLANJ.unite+(D.sira<0?' · bitti':' · Bölüm '+(D.sira+1));if(o[KISI]!==y){o[KISI]=y;if(OSMAN)o.osmanT=Date.now();AKLS.set('fr-kisi-ozet',o)}}catch(e){}}
-// Osman'ın bulunduğu bölüm küçük bir dosyada durur (senkron dalı, kisiler/osman/yer.json: ünite ve bölüm numarası; puan, cevap yok).
-// Osman'ın sayfası yazar; İlknur'un sayfası yalnız okur, "Osman'a anlat" doğru konuyu öne alsın diye.
-async function oYerYaz(){const D=PLANJ&&bgDurum();if(!D?.aktif)return;const y={u:PLANJ.unite,b:D.sira<0?0:D.sira+1,n:D.B.length},im=y.u+'|'+y.b;if(AKLS.get('ak-yer','')===im)return;
-  const f=await senkDosya('yer.json');if(!f.veri||f.veri.u+'|'+f.veri.b!==im)await senkYazDosya('yer.json',{...y,t:Date.now()},f.sha,'Osman: Bölüm '+(y.b||'bitti'));AKLS.set('ak-yer',im)}
-let OYER=0;async function oYerAl(){if(OSMAN||!GH.ok()||Date.now()-OYER<60000)return;OYER=Date.now();
-  try{const r=await GH.req('contents/kisiler/osman/yer.json?ref='+SDAL,{ok404:true,zaman:8000}),v=r&&JSON.parse(b64oku(r.content)),o=kisiOzet();
-    if(v&&(v.t||0)>(o.osmanT||0)){o.osman='Ünite '+v.u+(v.b?' · Bölüm '+v.b:' · bitti');o.osmanT=v.t;AKLS.set('fr-kisi-ozet',o)}}catch(e){OYER=0}}
+// İki hesap birbirinden bağımsız (24 Aralık 2026, Osman): İlknur'un sayfasında Osman'ın ilerlemesi, işi ya da ekranı yoktur; yalnız kişi seçiminde adı geçer.
+try{DEPO.removeItem('fr-kisi-ozet');DEPO.removeItem('ak-yer')}catch(e){}   // bir günlük eski ortak özetin artığı
 document.documentElement.dataset.kisi=KISI;
-function kisiCiz(){const b=$('kisiAc'),m=$('kisiMenu');if(!b)return;const [ad,h]=KISILER[KISI],o=kisiOzet(),bas=(k,x)=>`<i class="kisi-harf" data-kisi="${k}" aria-hidden="true">${x}</i>`;
+function kisiCiz(){const b=$('kisiAc'),m=$('kisiMenu');if(!b)return;const [ad,h]=KISILER[KISI],bas=(k,x)=>`<i class="kisi-harf" data-kisi="${k}" aria-hidden="true">${x}</i>`;
   b.innerHTML=`${bas(KISI,h)}<span>${ad}</span>`;b.setAttribute('aria-label','Kişi: '+ad+'. Değiştir');b.dataset.kisi=KISI;
-  m.innerHTML=Object.entries(KISILER).map(([k,[a,x]])=>`<button data-kisi-sec="${k}" ${k===KISI?'aria-current="true"':''}>${bas(k,x)}<span><b>${a}${k===KISI?' ✓':''}</b><small>${esc(o[k]||(k==='osman'?'Ünite 1':'Kaldığı yer'))}</small></span></button>`).join('')
-    +`<button class="kisi-ikili" data-ikili>${window.FA5.simge('talk')}<span><b>${OSMAN?'İlknur’la çalış':'Osman’a anlat'}</b><small>${OSMAN?'Anlattıkları, birlikte konuşma':'Hazır anlatım, birlikte konuşma'}</small></span></button>`;
-  m.querySelectorAll('[data-kisi-sec]').forEach(x=>x.onclick=()=>kisiGec(x.dataset.kisiSec));m.querySelector('[data-ikili]').onclick=()=>{kisiMenu(false);ikiliAc()}}
+  m.innerHTML=Object.entries(KISILER).map(([k,[a,x]])=>`<button data-kisi-sec="${k}" ${k===KISI?'aria-current="true"':''}>${bas(k,x)}<span><b>${a}${k===KISI?' ✓':''}</b></span></button>`).join('')
+    +(OSMAN?`<button class="kisi-ikili" data-ikili>${window.FA5.simge('talk')}<span><b>İlknur’la çalış</b><small>Anlattıkları, birlikte konuşma</small></span></button>`:'');
+  m.querySelectorAll('[data-kisi-sec]').forEach(x=>x.onclick=()=>kisiGec(x.dataset.kisiSec));if(OSMAN)m.querySelector('[data-ikili]').onclick=()=>{kisiMenu(false);ikiliAc()}}
 function kisiMenu(ac){const b=$('kisiAc'),m=$('kisiMenu');if(ac)kisiCiz();m.hidden=!ac;b.setAttribute('aria-expanded',!!ac);if(ac)m.querySelector('button').focus({preventScroll:true})}
 async function kisiGec(k){if(k===KISI)return kisiMenu(false);if(PRREC)return toast('Önce kaydı bitir.',true);
   if(tab==='sinav'&&AS.view==='kos'&&!confirm('Açık bir sınav var. Kaldığın yer saklanır. Yine de geçilsin mi?'))return;
@@ -4669,19 +4659,15 @@ document.addEventListener('click',e=>{const m=$('kisiMenu');if(!m)return;if(e.ta
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('kisiMenu')&&!$('kisiMenu').hidden){kisiMenu(false);$('kisiAc').focus()}});
 queueMicrotask(()=>{kisiCiz();if(OSMAN)document.querySelectorAll('#araclar [data-rota="konusma"],#araclar [data-rota="sinav"]').forEach(b=>{b.hidden=true})});
 
-/* --- ikisinin ortak ekranları (içerik hep Osman'ınki) --- */
-let OPRJ=null;
-async function oVeri(){if(OSMAN)return prVeri();if(!OPRJ){try{OPRJ=await jget('icerik/osman/pratik.json')}catch(e){return {isler:[],konular:[]}}}return OPRJ}
+/* --- İlknur'la çalışma: yalnız Osman'ın hesabında --- */
 const oPR=(v,alt)=>({id:v.id,u:v.u,paket:v.paket,ac:'',ad:v.ad,alt});
-async function ikiliAc(){const [J]=await Promise.all([oVeri(),Promise.race([oYerAl(),new Promise(r=>setTimeout(r,2500))])]),L=J.isler.filter(x=>x.tur==='ogretmen'),B=J.isler.filter(x=>x.tur==='birlikte');
+async function ikiliAc(){const J=await prVeri(),L=J.isler.filter(x=>x.tur==='ogretmen'),B=J.isler.filter(x=>x.tur==='birlikte');
   if(!L.length)return toast('Açılamadı. İnternet bağlantını kontrol et.',true);
-  const yer=kisiOzet().osman||'',n=Number(/Bölüm (\d+)/.exec(yer)?.[1])||0,simdi=!OSMAN&&L.find(x=>x.no===n);PR={id:'ikili',u:1,ac:'',ad:OSMAN?'İlknur’la çalış':'Osman’a anlat',alt:'Ünite '+Math.max(...L.map(x=>x.u))};
-  const satir=x=>`<li><button data-ik="${esc(x.id)}"><span class="grow">${esc(x.ad)}<small class="ik-alt">${x.tur==='birlikte'?Math.round(x.sure/60)+' dakika, istersen kayıtla':'Bölüm '+x.no+' · '+x.dk+' dakika'+(x.no===n?' · Osman şu an burada':n&&x.no<n||/bitti/.test(yer)?' · Osman bu bölümü geçti':'')}</small></span>${window.FA5.simge('r')}</button></li>`;
-  const kart=simdi?`<div class="ik-kart ik-simdi"><p class="pr-k">Osman ${n}. durakta</p><h2 class="pr-h">${esc(simdi.ad)}</h2><p>${simdi.dk} dakika. Ne söyleyeceğin, örnekler ve üç soru hazır.</p><button class="big-btn" data-ik="${esc(simdi.id)}">Anlatmaya başla</button><p class="muted small">Bugün uygun değilse sorun değil; Osman aynı konuyu tek başına da bitirebilir.</p></div>`
-    :!OSMAN&&n===7?'<div class="ik-kart ik-simdi"><p class="pr-k">Osman son durakta</p><p>Konular bitti. Sırada ikinizin üç dakikalık tanışma konuşması var; aşağıda.</p></div>':'';
-  const d=prAdim({govde:`${kart||`<p>${OSMAN?'Burada İlknur’un anlatırken kullandığı ekranlar var. Telefonu ona ver, o seçsin.':'Osman’ın çalıştığı konular. Ne söyleyeceğin, örnekler ve soracağın sorular hazır. Yalnız istediğin gün; planına iş olarak girmez.'}</p>`}
-    <p class="pr-soru">${simdi?'Öbür konular':'Anlat'}</p><ul class="pr-hedefler">${L.filter(x=>x!==simdi).map(satir).join('')}</ul><p class="pr-soru">Birlikte konuşun</p><ul class="pr-hedefler">${B.map(satir).join('')}</ul>`,dug:'<button class="big-btn" id="prN">Kapat</button>'});
-  prGit('prN',prKapat);d.querySelectorAll('[data-ik]').forEach(b=>b.onclick=()=>{const v=J.isler.find(x=>x.id===b.dataset.ik);PR=oPR(v,v.tur==='birlikte'?'Birlikte konuşma':'Osman’a anlat');v.tur==='birlikte'?oBirlikte(v):oAnlat(v)})}
+  PR={id:'ikili',u:1,ac:'',ad:'İlknur’la çalış',alt:'Ünite '+Math.max(...L.map(x=>x.u))};
+  const satir=x=>`<li><button data-ik="${esc(x.id)}"><span class="grow">${esc(x.ad)}<small class="ik-alt">${x.tur==='birlikte'?Math.round(x.sure/60)+' dakika, istersen kayıtla':'Bölüm '+x.no+' · '+x.dk+' dakika'}</small></span>${window.FA5.simge('r')}</button></li>`;
+  const d=prAdim({govde:`<p>Burada İlknur’un anlatırken kullandığı ekranlar var. Telefonu ona ver, o seçsin.</p>
+    <p class="pr-soru">Anlat</p><ul class="pr-hedefler">${L.map(satir).join('')}</ul><p class="pr-soru">Birlikte konuşun</p><ul class="pr-hedefler">${B.map(satir).join('')}</ul>`,dug:'<button class="big-btn" id="prN">Kapat</button>'});
+  prGit('prN',prKapat);d.querySelectorAll('[data-ik]').forEach(b=>b.onclick=()=>{const v=J.isler.find(x=>x.id===b.dataset.ik);PR=oPR(v,v.tur==='birlikte'?'Birlikte konuşma':'İlknur anlatıyor');v.tur==='birlikte'?oBirlikte(v):oAnlat(v)})}
 
 // Anlatan kişinin ekranı: fikir, örnekler, takılacağı yer; sonra üç soru ve küçük bir oyun
 function oAnlat(v,bitti){prAdim({i:0,n:2,govde:`<p class="pr-k">Osman’a anlat · ${v.dk} dakika</p><h2 class="pr-h">${esc(v.ad)}</h2>
@@ -4694,7 +4680,7 @@ function oAnlat(v,bitti){prAdim({i:0,n:2,govde:`<p class="pr-k">Osman’a anlat 
     prGit('prG',()=>oAnlat(v,bitti));prGit('prB',()=>{if(bitti)return bitti();prSon(`<h2>Eline sağlık</h2><p>${mdi(v.kazanc)}</p>`,2)})})}
 // Osman'ın tarafı: İlknur varsa telefonu ona verir; yoksa aynı soruları kendisi sesli cevaplar
 function oDinle(v){prAdim({i:0,n:2,govde:`<p class="pr-k">İlknur anlatıyor</p><h2 class="pr-h">${esc(v.ad)}</h2><p>İlknur bu konuyu sana Türkçe anlatacak, sonra ${v.sorular.length} soru soracak. Bol bol “neden?” diye sor.</p>
-    <p class="muted">Kendi telefonunda da açabilir: üstte adına dokunup <b>Osman’a anlat</b>’ı seçsin.</p>`,dug:'<button class="btn" id="prG">Bugün tek başımayım</button><button class="big-btn" id="prN">Telefonu İlknur’a ver</button>'});
+    <p class="muted">Ne söyleyeceği, örnekler ve sorular ekranda hazır.</p>`,dug:'<button class="btn" id="prG">Bugün tek başımayım</button><button class="big-btn" id="prN">Telefonu İlknur’a ver</button>'});
   prGit('prN',()=>oAnlat(v,()=>{prBitir();prSon('<h2>Bu konuyu hem dinledin hem cevapladın</h2><p>İlknur’a teşekkür et: <span lang="fr"><b>Merci beaucoup !</b></span></p>',2)}));prGit('prG',()=>tek(0));
   const n=v.sorular.length,tek=j=>{const q=v.sorular[j];if(!q){prBitir();return prSon('<h2>Bitti</h2><p>Aynı soruları bir gün İlknur’a da cevapla.</p>',n)}
     prAdim({i:j,n,govde:`<p class="pr-k">Sesli cevap ver</p><p class="pr-soru">${esc(q.s)}</p><div id="prFb"></div>`,dug:'<button class="big-btn" id="prN">Cevabı göster</button>'});
@@ -4706,14 +4692,15 @@ function oBirlikte(v,kim=KISI){const g=v.gorev[kim],diger=kim==='osman'?'ilknur'
       <div class="seg ik-kim" role="group" aria-label="Kimin görevi">${['osman','ilknur'].map(k=>`<button data-kim="${k}" aria-pressed="${k===kim}">${KISILER[k][0]}</button>`).join('')}</div>
       <div class="ik-kart"><b>${KISILER[kim][0]}, senin görevin</b><ul class="pr-liste">${g.yap.map(x=>`<li>${mdi(x)}</li>`).join('')}</ul></div>
       <div class="ik-kart"><b>Sıkışırsan</b>${g.kalip.map((o,j)=>`<div class="pr-par"><button class="say sm pr-cal" data-prs="${v.id}:${kim}${j}" aria-label="Dinle">${I.say}</button><p><b lang="fr">${esc(o.fr)}</b><br><span class="muted">${esc(o.tr)}</span></p></div>`).join('')}</div>
-      <div id="prKap"></div><p class="muted small">Kaydı Claude ve Astra dinler, ikinize ayrı düzeltme yazar. İkiniz de istiyorsanız kaydedin; istemezseniz kayıtsız konuşun.</p>`,dug:'<button class="btn" id="prG">Kayıtsız konuştuk</button><span id="prDugler" class="pr-dugler"></span>'});
+      <div id="prKap"></div><p class="muted small">Kaydı Claude ve Astra dinler, ikinize ayrı düzeltme yazar. İkiniz de istiyorsanız kaydedin; istemezseniz kayıtsız konuşun.</p>${PR.isId!=null?'<button class="btn" id="prYok">İlknur bugün yok, geç</button>':''}`,dug:'<button class="btn" id="prG">Kayıtsız konuştuk</button><span id="prDugler" class="pr-dugler"></span>'});
     prDlg().querySelectorAll('[data-kim]').forEach(b=>b.onclick=()=>{if(!PRREC)oBirlikte(v,b.dataset.kim)});
-    prGit('prG',()=>{if(PRREC)return toast('Önce kaydı bitir.');if(OSMAN&&PR.isId!=null)prBitir();prSon('<h2>Güzel</h2><p>İki kişi, baştan sona Fransızca. Rolleri değiştirip bir kez daha deneyebilirsiniz.</p>',1)});
+    if($('prYok'))$('prYok').onclick=()=>{if(PRREC)return toast('Önce kaydı bitir.');prBitir();prSon('<h2>Tamam, geçtik</h2><p>Bölümün bunu beklemez. İstediğin gün üstte adına dokun, <b>İlknur’la çalış</b>’ı seç.</p>',1)};
+    prGit('prG',()=>{if(PRREC)return toast('Önce kaydı bitir.');if(PR.isId!=null)prBitir();prSon('<h2>Güzel</h2><p>İki kişi, baştan sona Fransızca. Rolleri değiştirip bir kez daha deneyebilirsiniz.</p>',1)});
     prKaydet($('prKap'),$('prDugler'),v.sure,dinle)};
   const dinle=k=>{prAdim({govde:'<p class="pr-soru">Kaydınız hazır</p><audio controls id="prA"></audio><p class="muted small">Gönderince gizli depoda durur.</p>',dug:'<button class="btn" id="prG">Yeniden</button><button class="big-btn" id="prN">Sakla ve gönder</button>'});
     $('prA').src=URL.createObjectURL(k.blob);prGit('prG',ac);
     prGit('prN',async()=>{const p=PR;$('prN').disabled=true;try{await prSakla(v.id,'konusma',k)}catch(e){$('prN').disabled=false;return toast('Kayıt saklanamadı: '+e.message,true)}
-      if(PR!==p)return;if(OSMAN&&p.isId!=null)prBitir();prSon(`<h2>Saklandı</h2><p>Sohbette Claude’a <b>“konuştuk, bak”</b> yazın; ikinize ayrı düzeltme gelir.</p>${prOynatici(v.id,'konusma','Konuşmanız')}`,1);prOynatBagla(prDlg())})};ac()}
+      if(PR!==p)return;if(p.isId!=null)prBitir();prSon(`<h2>Saklandı</h2><p>Sohbette Claude’a <b>“konuştuk, bak”</b> yazın; ikinize ayrı düzeltme gelir.</p>${prOynatici(v.id,'konusma','Konuşmanız')}`,1);prOynatBagla(prDlg())})};ac()}
 
 /* --- kısa yazma --- */
 function oYaz(v){const z=prKayit()[v.id]||{};prAdim({govde:`<p class="pr-soru">${esc(v.konu)}</p><ul class="pr-liste">${v.noktalar.map(x=>`<li>${mdi(x)}</li>`).join('')}</ul><p class="pr-kelimeler" lang="fr">${v.kelimeler.map(k=>`<span>${esc(k)}</span>`).join('')}</p>
@@ -4847,7 +4834,7 @@ if(OSMAN)window.FA7SAHNE=Object.freeze({1:{fr:'Bonjour Osman ! Ça va ?',tr:'
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='df758998d3';
+const AKV='0824cb48e6';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKLS={get(k,d){try{const v=DEPO.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{DEPO.setItem(k,JSON.stringify(v));return true}catch(e){yazmaHatasi(e);return false}},del(k){try{DEPO.removeItem(k)}catch(e){}}};
@@ -6011,7 +5998,7 @@ function A_calis(){
   bgYukle();
   const ekran=$('screen'),FA5=window.FA5,plan=PLANJ;
   const D=plan?bgDurum():null,unite=Number(plan?.unite),bolum=D?.B[D.sira];
-  kisiOzetYaz(D);if(OSMAN&&D&&(araEkran(D)||oSon(D)))return;   // ara verdiyse karşılama, ünite bittiyse ünite sonu (bilesenler9-kisi.js)
+  if(OSMAN&&D&&(araEkran(D)||oSon(D)))return;   // ara verdiyse karşılama, ünite bittiyse ünite sonu (bilesenler9-kisi.js)
   const etkin=D?.aktif?bolum:null,kopru=!!etkin?.kopru;
   const kayitlar=(SAHNE_KAYIT[unite]||[]).map(k=>({...k}));
   const sahne=window.FA.UNITELER.find(u=>u.unite===unite);
@@ -6333,7 +6320,6 @@ async function senkYaz(){const S_=senkDurum();if(!GH.ok())return;if(S_.yaziyor&&
       try{const r=await senkYazDosya('durum.json',govde,S_.sha,'Eşitleme: '+cihaz().ad);S_.sha=r.content.sha;S_.son=imza;S_.uzak=yerel;S_.sonYaz=Date.now();S_.durum='ok';S_.hata='';break}
       catch(e){if(/^(409|422)/.test(e.message)||(/^404/.test(e.message)&&S_.sha)){await senkCek();continue}throw e}}}
   catch(e){S_.durum='hata';S_.hata=e.message}
-  if(OSMAN&&S_.durum==='ok')oYerYaz().catch(()=>{});
   S_.yaziyor=false;if(S_.tekrar){S_.tekrar=false;senkPlanla(5000)}}
 // Değişiklik sonrası yazmayı zamanla: birkaç saniye içinde, en fazla 10 saniyede bir (ms verilirse o kadar sonra)
 function senkPlanla(ms){const S_=senkDurum();if(!GH.ok())return;const bekle=ms!=null?ms:Math.max(3000,10000-(Date.now()-S_.sonYaz));clearTimeout(S_.zaman);S_.zaman=setTimeout(senkYaz,bekle)}
@@ -8180,5 +8166,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=df758998d3').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=0824cb48e6').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
