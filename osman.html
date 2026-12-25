@@ -5113,7 +5113,7 @@ if(OSMAN)window.FA7SAHNE=Object.freeze({1:{fr:'Bonjour Osman ! Ça va ?',tr:'
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='7bcec700c7';
+const AKV='fdae57e1c9';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKBEL={};   // cihazda yer dolunca yazılamayan kayıtlar: uygulama açık kaldıkça bellekte durur, ekran yenilenince kaybolmaz
@@ -5856,15 +5856,15 @@ function xAstraCiz(EX,st,b,bitis){const cizim=ekranCizim,sc=$('screen'),FA=windo
   const qi=Math.min(st.qi[b.id]||0,qs.length-1),it=qs[qi],no=qi+1,key=xCOAnahtar(EX,st,it),sesli=b.tip==='co'&&it.ses;
   if(sesli)xCOTelafi(EX,st,it);
   const kapali=sesli&&st.faz[it.id]!=='cevap',kalan=sesli?Math.max(0,1-(st.dinle[it.id]||0)):0;
-  const otomatik=kapali&&kalan>0&&!XOTO.has(key),gizli=kapali&&!it.onceSoru,bekleSn=it.onceSoru?8:2;   // onceSoru: soru kayıttan önce görünür, okumaya vakit kalır
+  const otomatik=kapali&&kalan>0&&!XOTO.has(key),bekleSn=8;   // TCF düzeni (resmî örnekler): şıklar baştan görünür, soru kayıttan sonra okunur, yazısı da o zaman açılır
   const etkin=()=>cizim===ekranCizim&&tab==='sinav'&&AS.view==='kos'&&AS.id===EX.id;
   const sureVar=()=>!bitis||Date.now()<bitis;
   const cevaplar={},isaretli=[];
   qs.forEach((q,i)=>{if(st.ans[q.id]!=null)cevaplar[i+1]=st.ans[q.id];if(st.isaretli?.[q.id])isaretli.push(i+1)});
   const soruHTML=(b.talimat&&qi===0?`<div class="ak-note">${mdi(b.talimat)}</div>`:'')+
-    (kapali?`<div class="sv-bekle"><b>Écoutez le document.</b><div id="akCOBilgi" role="status">${otomatik?`Kayıt ${bekleSn} saniye içinde başlıyor…`:XCALAN===key?'Dinleniyor…':'Kayıt bir kez çalınır.'}</div><p>${gizli?'Soru ve şıklar kayıt bitince açılır.':'Önce soruyu ve şıkları oku. Dinlerken de cevaplayabilirsin.'}</p></div>`:'')+
+    (kapali?`<div class="sv-bekle"><b>Écoutez le document.</b><div id="akCOBilgi" role="status">${otomatik?`Kayıt ${bekleSn} saniye içinde başlıyor…`:XCALAN===key?'Dinleniyor…':'Kayıt bir kez çalınır.'}</div><p>Önce dört şıkkı oku. Soruyu kayıttan sonra duyacaksın.</p></div>`:'')+
     (it.metin?`<div class="ak-doc sv-belge">${mdr(frb(it.metin))}</div>`:'')+
-    (gizli?'':`<p class="sv-soru">${mdi(frb(it.soru))}</p><div class="ak-opts">${it.secenekler.map((o,i)=>`<button class="ak-opt" data-sik="${i}"><span class="ak-let">${LET[i]}</span><span>${mdi(frb(o))}</span></button>`).join('')}</div>`);
+    `${kapali?'':`<p class="sv-soru">${mdi(frb(it.soru))}</p>`}<div class="ak-opts">${it.secenekler.map((o,i)=>`<button class="ak-opt" data-sik="${i}"><span class="ak-let">${LET[i]}</span><span>${mdi(frb(o))}</span></button>`).join('')}</div>`;
   sc.innerHTML=`<div class="top sv-astra-ust"><span class="muted small grow">Bölüm ${st.bi+1} / ${EX.bolumler.length}</span><button class="icon" id="akq" aria-label="Sınavdan çık" title="Çık">${I.x}</button></div><div id="akSinav" tabindex="-1"></div>`;
   const kap=$('akSinav');let oto;
   $('akq').onclick=()=>{if(XCALAN===key)XCALAN=null;stopAudio();akRecStop();AS={view:'giris',id:EX.id};render()};
@@ -5882,7 +5882,7 @@ function xAstraCiz(EX,st,b,bitis){const cizim=ekranCizim,sc=$('screen'),FA=windo
     soruSayisi:qs.length,soruHTML,cevaplar,isaretli,sure_sn:bitis?Math.max(0,(bitis-Date.now())/1000):null,
     dinleme:sesli?{hak:1,kalan:kapali&&!otomatik?kalan:0}:null},{
     git,dinle,
-    cevap(n,sik){if(!etkin()||!sureVar()||gizli||n!==no)return;st.ans[it.id]=sik;xSave(st)},
+    cevap(n,sik){if(!etkin()||!sureVar()||n!==no)return;st.ans[it.id]=sik;xSave(st)},
     isaretle(n){if(!etkin()||!sureVar()||n!==no)return;st.isaretli=st.isaretli||{};if(st.isaretli[it.id])delete st.isaretli[it.id];else st.isaretli[it.id]=true;xSave(st)},
     bolumuBitir(){if(!etkin())return;if(XCALAN===key)XCALAN=null;akStop();xNextSection(EX,st,sureVar()?null:'Süre doldu: '+b.ad+' kapandı.',b)}
   });
@@ -8594,5 +8594,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=7bcec700c7').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=fdae57e1c9').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>

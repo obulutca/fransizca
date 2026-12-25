@@ -441,6 +441,11 @@
       "pierre",
       "siwis",
       "pierre"
+     ],
+     "d": [
+      "",
+      "cheerful",
+      "cheerful"
      ]
     },
     {
@@ -458,6 +463,12 @@
       "pierre",
       "siwis",
       "pierre"
+     ],
+     "d": [
+      "",
+      "",
+      "cheerful",
+      "cheerful"
      ]
     },
     {
@@ -555,6 +566,9 @@
      "tr": "« Kusura bakmayın hanımefendi. Şapkamı trende kaybettim. Sizi on dakikadır arıyoruz! » Paketi küçük kıza veriyorum. Hemen, garın ortasında açıyor.",
      "v": [
       "pierre"
+     ],
+     "d": [
+      "sad"
      ]
     },
     {
@@ -569,6 +583,9 @@
      "tr": "Monsieur Roussel bizi partiye davet ediyor. « Kocaman bir pastamız var, ama yeterince misafirimiz yok. Gelin! » Yiyoruz, şarkı söylüyoruz, Rose robotuyla dans ediyor.",
      "v": [
       "pierre"
+     ],
+     "d": [
+      "cheerful"
      ]
     },
     {
@@ -579,6 +596,12 @@
       "siwis",
       "jessica",
       "siwis"
+     ],
+     "d": [
+      "",
+      "cheerful",
+      "",
+      "cheerful"
      ]
     }
    ],
@@ -1890,32 +1913,38 @@
       {
        "v": "pierre",
        "fr": "Allô Nadia ? On va au parc du Mont-Royal dimanche, à midi ?",
-       "tr": "Alo Nadia? Pazar öğlen Mont-Royal parkına gidiyor muyuz?"
+       "tr": "Alo Nadia? Pazar öğlen Mont-Royal parkına gidiyor muyuz?",
+       "d": "happy"
       },
       {
        "v": "jessica",
        "fr": "Oui, mais midi, c'est trop tôt. Le matin, je travaille au café jusqu'à une heure.",
-       "tr": "Evet ama öğlen çok erken. Sabah saat bire kadar kafede çalışıyorum."
+       "tr": "Evet ama öğlen çok erken. Sabah saat bire kadar kafede çalışıyorum.",
+       "d": "hopeful"
       },
       {
        "v": "pierre",
        "fr": "D'accord, alors à deux heures, devant le lac. J'apporte le pain et le fromage.",
-       "tr": "Tamam, o zaman saat ikide, gölün önünde. Ekmekle peyniri ben getiriyorum."
+       "tr": "Tamam, o zaman saat ikide, gölün önünde. Ekmekle peyniri ben getiriyorum.",
+       "d": "happy"
       },
       {
        "v": "jessica",
        "fr": "Ah non, Karim ne mange pas de fromage. Fais plutôt ta salade de pâtes !",
-       "tr": "Yok, Karim peynir yemiyor. Sen en iyisi makarna salatanı yap!"
+       "tr": "Yok, Karim peynir yemiyor. Sen en iyisi makarna salatanı yap!",
+       "d": "confused"
       },
       {
        "v": "pierre",
        "fr": "Bonne idée, je vais la préparer samedi soir. Et toi, tu apportes le dessert ?",
-       "tr": "İyi fikir, onu cumartesi akşamı hazırlayacağım. Peki tatlıyı sen mi getiriyorsun?"
+       "tr": "İyi fikir, onu cumartesi akşamı hazırlayacağım. Peki tatlıyı sen mi getiriyorsun?",
+       "d": "excited"
       },
       {
        "v": "jessica",
        "fr": "Oui, un gâteau au chocolat. Cette fois, je ne vais pas le manger dans le métro, promis !",
-       "tr": "Evet, çikolatalı bir kek. Bu sefer onu metroda yemeyeceğim, söz!"
+       "tr": "Evet, çikolatalı bir kek. Bu sefer onu metroda yemeyeceğim, söz!",
+       "d": "joyful"
       }
      ],
      "sorular": [
@@ -2358,37 +2387,44 @@
       {
        "v": "jessica",
        "fr": "Bonjour Daniel, c'est Claire. La réunion de demain n'est plus à neuf heures.",
-       "tr": "Merhaba Daniel, ben Claire. Yarınki toplantı artık dokuzda değil."
+       "tr": "Merhaba Daniel, ben Claire. Yarınki toplantı artık dokuzda değil.",
+       "d": "hopeful"
       },
       {
        "v": "tom",
        "fr": "Ah bon ? Pourquoi ? Les clients d'Ottawa ne viennent pas ?",
-       "tr": "Öyle mi? Neden? Ottawa'daki müşteriler gelmiyor mu?"
+       "tr": "Öyle mi? Neden? Ottawa'daki müşteriler gelmiyor mu?",
+       "d": "surprised"
       },
       {
        "v": "jessica",
        "fr": "Si, ils viennent, mais leur avion arrive à dix heures. On commence donc à onze heures.",
-       "tr": "Geliyorlar ama uçakları onda iniyor. O yüzden on birde başlıyoruz."
+       "tr": "Geliyorlar ama uçakları onda iniyor. O yüzden on birde başlıyoruz.",
+       "d": "hopeful"
       },
       {
        "v": "tom",
        "fr": "D'accord. Et c'est toujours dans la petite salle, au deuxième étage ?",
-       "tr": "Tamam. Yine ikinci kattaki küçük salonda mı?"
+       "tr": "Tamam. Yine ikinci kattaki küçük salonda mı?",
+       "d": "confused"
       },
       {
        "v": "jessica",
        "fr": "Non, elle est trop petite, on est douze maintenant. On va dans la grande salle, au cinquième.",
-       "tr": "Hayır, orası çok küçük, artık on iki kişiyiz. Beşinci kattaki büyük salona geçiyoruz."
+       "tr": "Hayır, orası çok küçük, artık on iki kişiyiz. Beşinci kattaki büyük salona geçiyoruz.",
+       "d": "hopeful"
       },
       {
        "v": "tom",
        "fr": "Très bien. Alors demain, je peux dormir un peu plus !",
-       "tr": "Çok iyi. O zaman yarın biraz daha uyuyabilirim!"
+       "tr": "Çok iyi. O zaman yarın biraz daha uyuyabilirim!",
+       "d": "relieved"
       },
       {
        "v": "jessica",
        "fr": "Non, Daniel ! Tu arrives à neuf heures et tu prépares le café.",
-       "tr": "Hayır Daniel! Sen dokuzda geliyorsun ve kahveyi hazırlıyorsun."
+       "tr": "Hayır Daniel! Sen dokuzda geliyorsun ve kahveyi hazırlıyorsun.",
+       "d": "happy"
       }
      ],
      "sorular": [
@@ -2837,37 +2873,44 @@
       {
        "v": "tom",
        "fr": "Sarah, j'ai deux places pour le cinéma ce soir, à vingt heures !",
-       "tr": "Sarah, bu akşam saat sekize iki sinema biletim var!"
+       "tr": "Sarah, bu akşam saat sekize iki sinema biletim var!",
+       "d": "excited"
       },
       {
        "v": "jessica",
        "fr": "Super ! C'est le film d'horreur ?",
-       "tr": "Süper! Korku filmi mi?"
+       "tr": "Süper! Korku filmi mi?",
+       "d": "happy"
       },
       {
        "v": "tom",
        "fr": "Non, la comédie. Le film d'horreur passe à vingt-deux heures, c'est trop tard pour moi.",
-       "tr": "Hayır, komedi. Korku filmi gece onda, benim için çok geç."
+       "tr": "Hayır, komedi. Korku filmi gece onda, benim için çok geç.",
+       "d": "fearful"
       },
       {
        "v": "jessica",
        "fr": "D'accord. On se retrouve devant le cinéma à dix-neuf heures trente ?",
-       "tr": "Tamam. Yedi buçukta sinemanın önünde buluşalım mı?"
+       "tr": "Tamam. Yedi buçukta sinemanın önünde buluşalım mı?",
+       "d": "hopeful"
       },
       {
        "v": "tom",
        "fr": "Oui. Euh non, attends… Je regarde les billets. J'ai acheté des places pour vingt-deux heures !",
-       "tr": "Evet. Şey, hayır, dur… Biletlere bakıyorum. Gece onun biletlerini almışım!"
+       "tr": "Evet. Şey, hayır, dur… Biletlere bakıyorum. Gece onun biletlerini almışım!",
+       "d": "embarrassed"
       },
       {
        "v": "jessica",
        "fr": "Donc on va voir le film d'horreur ? Génial, je l'aime déjà !",
-       "tr": "Yani korku filmini mi izleyeceğiz? Harika, onu şimdiden sevdim!"
+       "tr": "Yani korku filmini mi izleyeceğiz? Harika, onu şimdiden sevdim!",
+       "d": "excited"
       },
       {
        "v": "tom",
        "fr": "Bon… Alors, rendez-vous à vingt et une heures trente. Et tu me tiens la main !",
-       "tr": "Peki… O zaman dokuz buçukta buluşuyoruz. Ve elimi tutuyorsun!"
+       "tr": "Peki… O zaman dokuz buçukta buluşuyoruz. Ve elimi tutuyorsun!",
+       "d": "fearful"
       }
      ],
      "sorular": [
@@ -3085,37 +3128,44 @@
       {
        "v": "pierre",
        "fr": "Selin, demain, c'est l'anniversaire de papa. On fait la fête surprise au restaurant ?",
-       "tr": "Selin, yarın babamın doğum günü. Sürpriz partiyi restoranda mı yapıyoruz?"
+       "tr": "Selin, yarın babamın doğum günü. Sürpriz partiyi restoranda mı yapıyoruz?",
+       "d": "happy"
       },
       {
        "v": "jessica",
        "fr": "Non, le restaurant est fermé le lundi. On la fait chez moi, à dix-neuf heures.",
-       "tr": "Hayır, restoran pazartesileri kapalı. Partiyi bende yapıyoruz, saat yedide."
+       "tr": "Hayır, restoran pazartesileri kapalı. Partiyi bende yapıyoruz, saat yedide.",
+       "d": "surprised"
       },
       {
        "v": "pierre",
        "fr": "Parfait. Moi, j'achète le gâteau, et toi, tu invites les voisins.",
-       "tr": "Harika. Ben pastayı alıyorum, sen de komşuları çağırıyorsun."
+       "tr": "Harika. Ben pastayı alıyorum, sen de komşuları çağırıyorsun.",
+       "d": "happy"
       },
       {
        "v": "jessica",
        "fr": "Ah non ! L'année dernière, tu as oublié le gâteau dans le bateau. Je vais l'acheter, et toi, invite les voisins.",
-       "tr": "Yok olmaz! Geçen yıl pastayı vapurda unuttun. Onu ben alacağım, komşuları da sen çağır."
+       "tr": "Yok olmaz! Geçen yıl pastayı vapurda unuttun. Onu ben alacağım, komşuları da sen çağır.",
+       "d": "joyful"
       },
       {
        "v": "pierre",
        "fr": "D'accord. Et maman, qu'est-ce qu'elle fait ?",
-       "tr": "Tamam. Peki annem ne yapıyor?"
+       "tr": "Tamam. Peki annem ne yapıyor?",
+       "d": "hopeful"
       },
       {
        "v": "jessica",
        "fr": "Elle se promène avec papa au bord du Bosphore, et ils arrivent à vingt heures.",
-       "tr": "Babamla Boğaz kıyısında geziyor, saat sekizde geliyorlar."
+       "tr": "Babamla Boğaz kıyısında geziyor, saat sekizde geliyorlar.",
+       "d": "happy"
       },
       {
        "v": "pierre",
        "fr": "Euh, Selin… Papa est à côté de moi. Il dit merci, et il préfère le chocolat !",
-       "tr": "Şey, Selin… Babam yanımda. Teşekkür ediyor, bir de çikolatalıyı tercih ediyormuş!"
+       "tr": "Şey, Selin… Babam yanımda. Teşekkür ediyor, bir de çikolatalıyı tercih ediyormuş!",
+       "d": "embarrassed"
       }
      ],
      "sorular": [
