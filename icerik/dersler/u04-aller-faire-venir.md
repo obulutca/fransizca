@@ -104,7 +104,7 @@ Okunuş Türk harfleriyle: **ö** = ağzı yuvarlak, hafif bir "ö"; **ü** = T�
 | le mari / la femme | lö mari / la fam | koca / kadın, karı |
 | les enfants (m) | le zaⁿfaⁿ | çocuklar |
 | la sœur | la sör | kız kardeş |
-| samedi / dimanche / lundi | samdi / dimaⁿş / löⁿdi | cumartesi / pazar / pazartesi (Ünite 3) |
+| samedi / dimanche / lundi | samdi / dimaⁿş / leⁿdi | cumartesi / pazar / pazartesi (Ünite 3) |
 | le matin / l'après-midi / le soir | lö mateⁿ / lapremidi / lö swar | sabah / öğleden sonra / akşam (Ünite 3) |
 | l'heure (f), les heures | lör | saat (Ünite 3) |
 | fatigué(e) | fatige | yorgun (Ünite 1) |
@@ -161,7 +161,7 @@ Okunuş Türk harfleriyle: **ö** = ağzı yuvarlak, hafif bir "ö"; **ü** = T�
 >
 > *une* ile *l'* aynı anda kullanılmaz: ya "bir fabrika" (*une usine*) ya "o fabrika" (*l'usine*).
 >
-> **Sayı ve yazım hatırlatması:** 72 = *soixante-douze* (60 + 12), 95 = *quatre-vingt-quinze* (80 + 15). 70'ten sonra hep 60 ya da 80'in üstüne 10–19 eklenir. *heure* her zaman **h-e-u-r-e**; çoğulu *heures*.
+> **Sayı ve yazım hatırlatması:** 72 = *soixante-douze* (60 + 12), 95 = *quatre-vingt-quinze* (80 + 15). 70–79 = 60 + 10–19; 80–99 = 80 + 1–19. *heure* her zaman **h-e-u-r-e**; çoğulu *heures*.
 
 > **Çözümlü örnek**
 >
@@ -229,7 +229,7 @@ Okunuş Türk harfleriyle: **ö** = ağzı yuvarlak, hafif bir "ö"; **ü** = T�
 >
 > | Zamir | aller | Okunuş | Türkçe | English |
 > | --- | --- | --- | --- | --- |
-> | je | *vais* | vö | gidiyorum | I go |
+> | je | *vais* | ve | gidiyorum | I go |
 > | tu | *vas* | va | gidiyorsun | you go |
 > | il / elle / on | *va* | va | gidiyor | he / she goes |
 > | nous | *allons* | nu zaloⁿ | gidiyoruz | we go |
@@ -286,8 +286,8 @@ Okunuş Türk harfleriyle: **ö** = ağzı yuvarlak, hafif bir "ö"; **ü** = T�
 
 > **Dikkat**
 >
-> - Ü4 testinde *en centre-ville* yazdın. *en* ulaşım araçları ve dişil ülkeler içindir; yer için à + artikel: *le centre-ville* → *au centre-ville*.
-> - *voiture* okunuşu **vwatür**: sonda "ü". Testte *vwatur* yazmıştın; *u* harfi Fransızcada hep "ü" okunur (*bus* = büs, *tu* = tü).
+> - Ü4 testinde *en centre-ville* yazdın. Fransa'da duyulur; Kanada'da alışılmış olan *au centre-ville*. Genel kural: yer için à + artikel (*le centre-ville* → *au centre-ville*); *en* ulaşım araçları ve dişil ülkeler için.
+> - *voiture* okunuşu **vwatür**: sonda "ü". Testte *vwatur* yazmıştın; *u* harfi tek başına "ü" okunur; ou, au, eu, un, qu ayrı seslerdir (*bus* = büs, *tu* = tü).
 
 > **Kendini dene 2**
 >
@@ -435,7 +435,7 @@ Okunuş Türk harfleriyle: **ö** = ağzı yuvarlak, hafif bir "ö"; **ü** = T�
 > | aller | *ils vont* | *vous allez* |
 > | faire | *ils font* | *vous faites* |
 >
-> *vous faites* ile *vous êtes* -es ile biten iki istisna. Diğer bütün fiillerde *vous* -ez ile biter.
+> *vous faites*, *vous êtes* ve *vous dites* (söylüyorsunuz) -es ile biten üç istisna. Diğer bütün fiillerde *vous* -ez ile biter.
 >
 > **faire ile günlük işler**
 >
@@ -512,7 +512,7 @@ Okunuş Türk harfleriyle: **ö** = ağzı yuvarlak, hafif bir "ö"; **ü** = T�
 > 5. Kar yağıyor. {{Il neige.}}
 > 6. Üşüyorum. {{J'ai froid.}}
 > 7. Ev temizliği yapmayacaklar. (erkekler) {{Ils ne vont pas faire le ménage.}}
-> 8. Yemek yapıyoruz. (faire la cuisine) {{Nous faisons la cuisine.|On fait la cuisine.}}
+> 8. Yemek yapıyoruz. (faire la cuisine) {{Nous faisons la cuisine.|On fait la cuisine.|Nous cuisinons.|On cuisine.}}
 > 9. Hava nasıl? {{Quel temps fait-il ?|Il fait quel temps ?}}
 > 10. Yarın hava güzel olacak. {{Demain, il va faire beau.|Il va faire beau demain.}}
 > 11. ils için faire {{font}}
@@ -601,8 +601,8 @@ Okunuş Türk harfleriyle: **ö** = ağzı yuvarlak, hafif bir "ö"; **ü** = T�
 > 3. Fransa'ya gidiyoruz. {{Nous allons en France.|On va en France.}}
 > 4. ABD'den geliyorlar. (erkekler) {{Ils viennent des États-Unis.}}
 > 5. Ontario'da {{en Ontario}}
-> 6. Nerelisiniz? {{D'où venez-vous ?|Vous venez d'où ?}}
-> 7. Québec'te {{au Québec}}
+> 6. Nerelisiniz? {{D'où venez-vous ?|Vous venez d'où ?|D'où est-ce que vous venez ?|Vous êtes d'où ?|D'où êtes-vous ?}}
+> 7. Québec eyaletinde {{au Québec}}
 > 8. Japonya'ya gidiyor. (o: kadın) {{Elle va au Japon.}}
 > 9. İstanbul'danım. {{Je viens d'Istanbul.|Je suis d'Istanbul.}}
 > 10. Türküm. (kadın) {{Je suis turque.}}
@@ -683,7 +683,7 @@ Okunuş Türk harfleriyle: **ö** = ağzı yuvarlak, hafif bir "ö"; **ü** = T�
 > 7. Saat kaçta başlıyorsunuz? {{À quelle heure est-ce que vous commencez ?}}
 > 8. Ne yapıyorsun? {{Qu'est-ce que tu fais ?}}
 > 9. Bu kim? {{Qui est-ce ?|C'est qui ?}}
-> 10. Québec'e ne zaman gidiyorsunuz? {{Quand est-ce que vous allez à Québec ?}}
+> 10. Québec'e (şehir) ne zaman gidiyorsunuz? {{Quand est-ce que vous allez à Québec ?}}
 > 11. Kaç makine var? {{Combien de machines est-ce qu'il y a ?|Il y a combien de machines ?|Combien de machines y a-t-il ?}}
 > 12. Neden eczaneye gidiyorsun? {{Pourquoi est-ce que tu vas à la pharmacie ?}}
 
@@ -772,7 +772,7 @@ TCF Canada'nın yazma bölümü kısa bir mesajla başlar: bir arkadaşı davet 
 
 *Je m'appelle Karim. Je viens du Maroc et maintenant, j'habite à Montréal avec ma femme, Sara, et notre fils. Je suis infirmier à l'hôpital. Cette semaine, je travaille beaucoup, mais ce week-end, je suis libre !*
 
-*Samedi matin, on va faire les courses à l'épicerie. Après, Sara va à la bibliothèque avec notre fils. Moi, je vais faire du sport au parc, parce qu'il va faire beau. Le soir, nous allons au restaurant au centre-ville. Nous allons en métro, parce qu'il n'y a pas de parking.*
+*Samedi matin, on va faire les courses à l'épicerie. Après, Sara va à la bibliothèque avec notre fils. Moi, je vais faire du sport au parc, parce qu'il va faire beau. Le soir, nous allons au restaurant au centre-ville en métro, parce qu'il n'y a pas de parking.*
 
 *Dimanche, il va pleuvoir. Nous n'allons pas sortir. Je vais faire la cuisine et on va regarder un film. Lundi, je commence à sept heures. Je vais au travail à vélo.*
 
@@ -786,7 +786,7 @@ TCF Canada'nın yazma bölümü kısa bir mesajla başlar: bir arkadaşı davet 
 | pleuvoir | plövwar | yağmur yağmak (*il pleut*'un mastarı) |
 | sortir | sortir | dışarı çıkmak |
 
-Türkçesi: Adım Karim. Fas'tan geliyorum ve şimdi karım Sara ve oğlumuzla Montréal'de yaşıyorum. Hastanede hemşireyim. Bu hafta çok çalışıyorum ama bu hafta sonu boşum! Cumartesi sabah bakkalda alışveriş yapacağız. Sonra Sara oğlumuzla kütüphaneye gidiyor. Ben parkta spor yapacağım, çünkü hava güzel olacak. Akşam şehir merkezinde restorana gidiyoruz. Metroyla gidiyoruz, çünkü otopark yok. Pazar günü yağmur yağacak. Dışarı çıkmayacağız. Ben yemek yapacağım ve film izleyeceğiz. Pazartesi saat yedide başlıyorum. İşe bisikletle gidiyorum.
+Türkçesi: Adım Karim. Fas'tan geliyorum ve şimdi karım Sara ve oğlumuzla Montréal'de yaşıyorum. Hastanede hemşireyim. Bu hafta çok çalışıyorum ama bu hafta sonu boşum! Cumartesi sabah bakkalda alışveriş yapacağız. Sonra Sara oğlumuzla kütüphaneye gidiyor. Ben parkta spor yapacağım, çünkü hava güzel olacak. Akşam metroyla şehir merkezinde bir restorana gidiyoruz, çünkü otopark yok. Pazar günü yağmur yağacak. Dışarı çıkmayacağız. Ben yemek yapacağım ve film izleyeceğiz. Pazartesi saat yedide başlıyorum. İşe bisikletle gidiyorum.
 
 > **Kendini dene 8**
 >
@@ -796,12 +796,12 @@ Türkçesi: Adım Karim. Fas'tan geliyorum ve şimdi karım Sara ve oğlumuzla M
 > 2. Şimdi nerede yaşıyor? {{Montréal|à Montréal|Montréal'de}}
 > 3. Cumartesi sabah ne yapacaklar? {{alışveriş|faire les courses|alışveriş yapacaklar}}
 > 4. Karim neden parkta spor yapacak? {{hava güzel olacak|parce qu'il va faire beau|çünkü hava güzel olacak}}
-> 5. Akşam restorana neyle gidiyorlar? {{metroyla|en métro|metro}}
+> 5. Akşam restorana neyle gidiyorlar? {{metroyla|en métro|metro|metro ile}}
 > 6. Neden metroyla gidiyorlar? {{otopark yok|parce qu'il n'y a pas de parking|çünkü otopark yok}}
 > 7. Pazar günü hava nasıl olacak? {{yağmurlu|yağmur yağacak|il va pleuvoir}}
-> 8. Pazartesi saat kaçta başlıyor? {{yedide|7|sept heures|à sept heures|7:00}}
-> 9. İşe nasıl gidiyor? {{bisikletle|à vélo|bisiklet}}
-> 10. Yapı avcılığı: metinde aller + mastar olan kaç cümle var? {{7|yedi}}
+> 8. Pazartesi saat kaçta başlıyor? {{yedide|7|sept heures|à sept heures|7:00|7'de|saat yedide|saat 7'de}}
+> 9. İşe nasıl gidiyor? {{bisikletle|à vélo|bisiklet|bisiklet ile}}
+> 10. Yapı avcılığı: metinde aller + mastar yapısı kaç kez geçiyor? {{7|yedi}}
 > 11. Bunlardan olumsuz olanı yaz. {{Nous n'allons pas sortir.}}
 
 ### Vendredi, au travail
@@ -813,7 +813,7 @@ Türkçesi: Adım Karim. Fas'tan geliyorum ve şimdi karım Sara ve oğlumuzla M
 | Marc | *Je vais au cinéma avec ma femme. Demain, on va à Québec.* | Karımla sinemaya gidiyorum. Yarın Québec'e gidiyoruz. |
 | Osman | *Ah oui ? Pourquoi ?* | Öyle mi? Neden? |
 | Marc | *Parce que ma sœur habite là-bas.* | Çünkü kız kardeşim orada oturuyor. |
-| Osman | *Vous allez comment ? En train ?* | Nasıl gidiyorsunuz? Trenle mi? |
+| Osman | *Vous partez comment ? En train ?* | Nasıl gidiyorsunuz? Trenle mi? |
 | Marc | *Non, en voiture. Ça prend trois heures.* | Hayır, arabayla. Üç saat sürüyor. |
 | Osman | *Il va faire froid à Québec. Il va neiger !* | Québec'te hava soğuk olacak. Kar yağacak! |
 | Marc | *Oui, je sais. Bon week-end !* | Evet, biliyorum. İyi hafta sonları! |
@@ -825,9 +825,9 @@ Türkçesi: Adım Karim. Fas'tan geliyorum ve şimdi karım Sara ve oğlumuzla M
 | Ça prend trois heures. | sa praⁿ trwa zör | Üç saat sürüyor. |
 | je sais | jö se | biliyorum |
 | toi aussi | twa osi | sana da |
-| À lundi ! | a löⁿdi | Pazartesi görüşürüz! |
+| À lundi ! | a leⁿdi | Pazartesi görüşürüz! |
 
-**Dikkat:** Marc *on va à Québec* diyor, Osman ise *Vous allez comment ?* diye soruyor. Marc karısıyla gidiyor, yani "siz" = *vous* (çoğul). *vous* burada saygı değil, iki kişi olduğu için.
+**Dikkat:** Marc *on va à Québec* diyor, Osman ise *Vous partez comment ?* diye soruyor. Marc karısıyla gidiyor, yani "siz" = *vous* (çoğul). *vous* burada saygı değil, iki kişi olduğu için.
 
 ## Dinleme ve konuşma
 

@@ -66,7 +66,7 @@ Yaklaşık **2 saat 30 dakika** ayır. İlk 10 dakikada A1'i yokla. Kelimelere 2
 > - Hareket fiili (*aller, venir, arriver, partir, entrer, sortir, rester…*) → *être*: *nous sommes allés* (✗ *nous avons allés*).
 > - Kendin için ortaç dişil: *je suis allée, je suis arrivée* (✗ *je suis allé*). Söylerken aynı duyulur, yazarken -e ekle.
 > - Küçüklüğünü, eskiden süren bir durumu anlatıyorsan imparfait: *Quand j'étais petite, j'habitais à Istanbul.* (✗ *j'ai habité*). Kontrol sorusu: **"Bir kez mi oldu, yoksa o zamanlar hep öyle miydi?"**
-> - *nager* bir hareket ama listede değil: *j'ai nagé* (✗ *je suis nagé*). Liste kısa; ezberle, gerisi *avoir*.
+> - *nager* bir hareket ama listede değil: *j'ai nagé* (✗ *je suis nagé*). Liste kısa; ezberle, gerisi *avoir* (dönüşlü fiiller hariç: *je me suis levée*).
 
 > **Kendini dene 1**
 >
@@ -113,7 +113,7 @@ Klinik veya bir kurum senden belge istediğinde bu sözcükleri duyabilirsin.
 | remplir un formulaire | raⁿplir eⁿ formüler | form doldurmak (remplir en ligne = internetten doldurmak) |
 | la signature | la sinyatür | imza (la signature du patient) |
 | le dossier | lö dosye | dosya (le dossier médical = hasta dosyası) |
-| la carte Santé | la kart saⁿte | Ontario sağlık kartı ((CA) Ontario'daki adı.) |
+| la carte Santé | la kart saⁿte | Ontario sağlık kartı (CA: Ontario'daki adı.) |
 | le numéro d'assurance maladie | lö nümero dasüraⁿs maladi | sağlık sigortası numarası (Ontario'da la carte Santé üzerinde bulunur.) |
 | la pièce d'identité | la pyes didaⁿtite | kimlik belgesi (un passeport, par exemple) |
 | la preuve d'adresse | la pröv dadres | adresi kanıtlayan belge (une facture, par exemple) |
@@ -131,9 +131,9 @@ Kanada'da sağlık hizmeti alacağın yerler ve klinikte karşılaşacağın ki�
 <!--TABLO:klinik/yer-->
 | Fransızca | Okunuş | Türkçe |
 | --- | --- | --- |
-| la clinique sans rendez-vous | la klinik saⁿ raⁿdevu | randevusuz hasta kabul eden klinik ((CA) sans rendez-vous = randevusuz) |
+| la clinique sans rendez-vous | la klinik saⁿ raⁿdevu | randevusuz hasta kabul eden klinik (CA: sans rendez-vous = randevusuz) |
 | le médecin de famille | lö medseⁿ dö famiy | aile hekimi (un rendez-vous avec le médecin de famille) |
-| la salle d'urgence | la sal dürjaⁿs | hastanenin acil servisi ((CA) le service des urgences de denir.) |
+| la salle d'urgence | la sal dürjaⁿs | hastanenin acil servisi (CA: le service des urgences de denir.) |
 | le réceptionniste / la réceptionniste | lö resepsyonist / la resepsyonist | danışma görevlisi (Klinikte seni danışmada karşılayan kişi.) |
 | la prise de sang | la priz dö saⁿ | kan alma, kan tahlili (faire une prise de sang = kan tahlili yaptırmak) |
 | le renouvellement d'ordonnance | lö rönuvelmaⁿ dordonaⁿs | reçete yenileme (demander un renouvellement d'ordonnance = reçete yenileme talebinde bulunmak) |
@@ -448,7 +448,7 @@ Telefon açarken, biriyle görüşmek isterken ve sesli mesaj bırakırken bu if
 | Fransızca | Okunuş | Türkçe |
 | --- | --- | --- |
 | composer un numéro | koⁿpoze eⁿ nümero | telefon numarası tuşlamak (composer le numéro de la clinique) |
-| rappeler | rapöle | geri aramak (Je vous rappelle. = Sizi geri ararım.) |
+| rappeler | raple | geri aramak (Je vous rappelle. = Sizi geri ararım.) |
 | raccrocher | rakroşe | telefonu kapatmak (Görüşmenin sonunda telefonu kapatırken kullan.) |
 | décrocher | dekroşe | telefonu açmak (Ça sonne, mais personne ne décroche.) |
 | la boîte vocale | la buat vokal | sesli mesaj kutusu (tomber sur la boîte vocale = telesekretere denk gelmek) |
@@ -456,8 +456,8 @@ Telefon açarken, biriyle görüşmek isterken ve sesli mesaj bırakırken bu if
 | joindre quelqu'un | jueⁿdr kelkeⁿ | birine ulaşmak (J'ai réussi à joindre la clinique.) |
 | la ligne est occupée | la liny et oküpe | hat meşgul (ligne dişil olduğu için occupée.) |
 | la ligne | la liny | telefon hattı (rester en ligne = hatta kalmak) |
-| le cellulaire | lö selüler | cep telefonu ((CA) le téléphone cellulaire de denir.) |
-| le texto | lö teksto | kısa mesaj, SMS ((CA) envoyer un texto) |
+| le cellulaire | lö selüler | cep telefonu (CA: le téléphone cellulaire de denir.) |
+| le texto | lö teksto | kısa mesaj, SMS (CA: envoyer un texto) |
 | un appel manqué | eⁿ napel maⁿke | cevapsız arama (Bir aramaya cevap veremediğinde telefonunda görebilirsin.) |
 | la messagerie vocale | la mesajri vokal | sesli mesaj sistemi (consulter sa messagerie vocale = sesli mesajlarını kontrol etmek) |
 | le coup de fil | lö ku dö fil | telefon görüşmesi, telefon etme (Gündelik dilde. donner un coup de fil à quelqu'un) |
@@ -470,12 +470,12 @@ Kısa bir resmî e-postanın konu satırını, isteğini ve kapanışını bu s�
 <!--TABLO:iletisim/yazili-->
 | Fransızca | Okunuş | Türkçe |
 | --- | --- | --- |
-| l'adresse courriel | ladres kuryel | e-posta adresi ((CA) dişil) |
+| l'adresse courriel | ladres kuryel | e-posta adresi (CA: dişil) |
 | l'objet | lobje | e-postanın konu satırı (eril · Objet : Confirmation du rendez-vous) |
 | la pièce jointe | la pyes jueⁿt | ek dosya (ouvrir la pièce jointe = ek dosyayı açmak) |
-| envoyer un courriel | aⁿvuaye eⁿ kuryel | e-posta göndermek ((CA) J'envoie un courriel.) |
-| répondre à un courriel | repoⁿdr a eⁿ kuryel | bir e-postaya yanıt vermek ((CA) répondre à + ileti) |
-| transférer un courriel | traⁿsfere eⁿ kuryel | e-postayı bir başkasına iletmek ((CA) transférer le courriel à la clinique) |
+| envoyer un courriel | aⁿvuaye eⁿ kuryel | e-posta göndermek (CA: J'envoie un courriel.) |
+| répondre à un courriel | repoⁿdr a eⁿ kuryel | bir e-postaya yanıt vermek (CA: répondre à + ileti) |
+| transférer un courriel | traⁿsfere eⁿ kuryel | e-postayı bir başkasına iletmek (CA: transférer le courriel à la clinique) |
 | le destinataire / la destinataire | lö destinater / la destinater | alıcı (E-postayı alan kişi.) |
 | Cordialement | kordyalmaⁿ | Saygılarımla (E-postanın sonunda, imzadan önce yazabilirsin.) |
 | Je vous écris pour… | jö vu zekri pur | … için size yazıyorum (pour + mastar) |

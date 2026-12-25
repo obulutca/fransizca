@@ -57,7 +57,7 @@ Okunuş Türk harfleriyle: ö = kısa, zayıf bir "ö"; ⁿ = sesliyi burundan v
 >
 > 1. Merhaba! {{Bonjour !|Bonjour}}
 > 2. Nasılsın? {{Ça va ?|Comment ça va ?}}
-> 3. İyiyim, teşekkürler. {{Ça va bien, merci.}}
+> 3. İyiyim, teşekkürler. {{Ça va bien, merci.|Ça va, merci.|Je vais bien, merci.}}
 > 4. Adım Osman. {{Je m'appelle Osman.}}
 > 5. Hoşça kal. {{Au revoir.}}
 
@@ -71,7 +71,7 @@ Okunuş Türk harfleriyle: ö = kısa, zayıf bir "ö"; ⁿ = sesliyi burundan v
 >
 > Fransızca yazıldığı gibi okunmaz, ama **kurallı** okunur. Kuralı bilince daha önce hiç görmediğin bir kelimeyi de okuyabilirsin.
 >
-> İyi haber: İngilizce konuşanların en çok zorlandığı sesler (ü, ö, ş, j) Türkçede zaten var. İngilizcen de boşa gitmiyor: *restaurant*, *message*, *possible*, *important*, *question* aynen yazılır, yalnız okunuşu değişir.
+> İyi haber: İngilizce konuşanların en çok zorlandığı iki ses (ü ve ö) Türkçede zaten var. İngilizcen de boşa gitmiyor: *restaurant*, *message*, *possible*, *important*, *question* aynen yazılır, yalnız okunuşu değişir.
 
 > **Kural**
 >
@@ -124,7 +124,7 @@ Okunuş Türk harfleriyle: ö = kısa, zayıf bir "ö"; ⁿ = sesliyi burundan v
 > 1. Sondaki sessiz harfler genelde okunmaz: *petit* (pöti), *restaurant* (restoraⁿ), *Paris* (pari), *est* (e), *nous* (nu).
 > 2. İstisna: sonda **C, R, F, L** genelde okunur. İngilizce *CaReFuL* ile hatırla: *avec* (avek), *bonjour* (boⁿjur), *chef* (şef), *il* (il).
 > 3. İstisnanın istisnası: -er ile biten fiillerde r okunmaz: *parler* (parle).
-> 4. Sondaki -e ve -es okunmaz: *France* (fraⁿs), *contentes* (koⁿtaⁿt). Yalnız tek heceli kısa kelimelerde (*je*, *le*, *de*, *ne*, *que*) kısa "ö" olur.
+> 4. Sondaki -e ve -es okunmaz: *France* (fraⁿs), *contentes* (koⁿtaⁿt). Yalnız tek heceli kısa kelimelerde (*je*, *le*, *de*, *ne*, *que*) kısa "ö" olur; *les, des, mes, es* ise "e" okunur.
 >
 > **Altın kural:** sondaki -e, kendinden önceki sessiz harfi "kurtarır", o harf okunur: *petit* (pöti) → *petite* (pötit). Uyum konusunda (6. bölüm) çok kullanacağız.
 
@@ -330,7 +330,7 @@ Okunuş Türk harfleriyle: ö = kısa, zayıf bir "ö"; ⁿ = sesliyi burundan v
 
 > **Dikkat**
 >
-> En sık iki hata: ✗ *tu est* → *tu es*; ✗ *Kerem es* → *Kerem est*. Okunuş aynı ("e"), yazım farklı. Kural: **tu → -s, il / elle / isim → -t.** Bu kural ileride bütün fiillerde tekrar edecek (*tu as*, *tu parles*).
+> En sık iki hata: ✗ *tu est* → *tu es*; ✗ *Kerem es* → *Kerem est*. Okunuş aynı ("e"), yazım farklı. Kural: **tu → -s**; bu -s çoğu fiilde tekrar edecek (*tu as*, *tu parles*). **il / elle / isim → est**: -t ise her fiilde gelmez (*il a*, *il parle*).
 
 > **Kendini dene 5**
 >
@@ -536,7 +536,7 @@ Okunuş Türk harfleriyle: ö = kısa, zayıf bir "ö"; ⁿ = sesliyi burundan v
 
 > **Fikir**
 >
-> Fransızcanın en çok kılık değiştiren harfi e. Yalnızken kısa bir "ö", üstünde aksan varken açık bir "e", yanında başka harf varken bambaşka bir ses. Aksan burada süs değil, okunuşu söyleyen bir işaret.
+> Fransızcanın en çok kılık değiştiren harfi e. Yalnızken kısa bir "ö", üstünde aksan varken belirgin bir "e", yanında başka harf varken bambaşka bir ses. Aksan burada süs değil, okunuşu söyleyen bir işaret.
 
 > **Kural**
 >
@@ -637,9 +637,9 @@ Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yaz
 > Soruya cevap ver:
 >
 > 4. *Tu n'es pas malade ?* — (Aslında hastayım.) {{Si, je suis malade.}}
-> 5. "Julie nerede?" {{Où est Julie ?}}
+> 5. "Julie nerede?" {{Où est Julie ?|Julie est où ?}}
 > 6. "Nasılsın?" {{Comment ça va ?|Ça va ?}}
-> 7. "Bu kim?" {{Qui est-ce ?}}
+> 7. "Bu kim?" {{Qui est-ce ?|C'est qui ?}}
 > 8. Est-ce que ile: Elle est malade. {{Est-ce qu'elle est malade ?}}
 > 9. *Vous êtes le chef ?* — (Hayır, şef ben değilim.) {{Non, je ne suis pas le chef.}}
 
@@ -726,7 +726,7 @@ Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yaz
 > | *français* | fraⁿse | *française* | fraⁿsez | s okunur oldu, z |
 > | *canadien* | kanadyeⁿ | *canadienne* | kanadyen | burun sesi kayboldu |
 >
-> Meslek ve milliyetlerde sık kalıplar: +e (*étudiant* → *étudiante*), -ien → -ienne (*technicien* → *technicienne*), -eur → -euse (*soudeur* → *soudeuse*), -teur → -trice (*opérateur* → *opératrice*), -e ile bitiyorsa değişmez (*collègue*, *malade*), düzensiz: *turc* → *turque*.
+> Meslek ve milliyetlerde sık kalıplar: +e (*étudiant* → *étudiante*), -ien → -ienne (*technicien* → *technicienne*), -eur → -euse (*soudeur* → *soudeuse*; ama *ingénieur* → *ingénieure*, *professeur* → *professeure*), -teur → -trice (*opérateur* → *opératrice*), -e ile bitiyorsa değişmez (*collègue*, *malade*), düzensiz: *turc* → *turque*.
 
 > **Dikkat**
 >
@@ -847,7 +847,7 @@ Yazılışı Türkçeden farklı olanlar:
 | é | dar e (gülümser gibi) | *été* | ete | yaz mevsimi |
 | è, ê | geniş e | *mère* / *être* | mer / etr | anne / olmak |
 | gn | ny | *Espagne* | espany | İspanya |
-| ill (sesliden sonra) | y | *travail* | travay | iş |
+| il, ill (sesliden sonra) | y | *travail* | travay | iş |
 | h | okunmaz | *hôtel* | otel | otel |
 | s (iki sesli arasında) | z | *maison* | mezoⁿ | ev |
 | ss | s | *aussi* | osi | de, da |

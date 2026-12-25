@@ -128,7 +128,7 @@ TCF'de karşılığı büyük: yazmanın ilk görevi çoğu zaman "bir olayı an
 >
 > **Nokta 3: Alışveriş listesinde du / de la.** Listedeki şeyler belirsiz miktardır: "tereyağı almak lazım" = biraz tereyağı. *le beurre* dersen "o belli tereyağını" demiş olursun.
 >
-> **Nokta 4: Soru kelimesi + est-ce que.** Soru kelimesi her zaman cümlenin başına gelir, *est-ce que* hemen arkasından.
+> **Nokta 4: Soru kelimesi + est-ce que.** *est-ce que* ile sorarken soru kelimesi cümlenin başına gelir, *est-ce que* hemen arkasından.
 
 > **Kural**
 >
@@ -173,7 +173,7 @@ TCF'de karşılığı büyük: yazmanın ilk görevi çoğu zaman "bir olayı an
 > 3. Ne zaman başlıyorsunuz? (est-ce que ile) {{Quand est-ce que vous commencez ?}}
 > 4. Olumsuz yap: Il achète des œufs. {{Il n'achète pas d'œufs.}}
 > 5. Tereyağı ve şeker almak lazım. (il faut) {{Il faut acheter du beurre et du sucre.}}
-> 6. Kahve ister misiniz? {{Vous voulez un café ?|Est-ce que vous voulez un café ?}}
+> 6. Kahve ister misiniz? {{Vous voulez un café ?|Est-ce que vous voulez un café ?|Vous voulez du café ?|Est-ce que vous voulez du café ?}}
 > 7. Kaç kişi var? (est-ce que ile) {{Combien de personnes est-ce qu'il y a ?}}
 > 8. Eti sevmem. {{Je n'aime pas la viande.}}
 
@@ -248,7 +248,7 @@ TCF'de karşılığı büyük: yazmanın ilk görevi çoğu zaman "bir olayı an
 > 5. Kocam yemek pişirdi. {{Mon mari a cuisiné.}}
 > 6. Hangisi geçmiş? Nous allons regarder un film / Nous avons regardé un film (ikincisi için 2 yaz) {{2}}
 > 7. vous için avoir {{avez}}
-> 8. Dün akşam bir film izledik. {{Hier soir, nous avons regardé un film.|Nous avons regardé un film hier soir.}}
+> 8. Dün akşam bir film izledik. {{Hier soir, nous avons regardé un film.|Nous avons regardé un film hier soir.|Hier soir, on a regardé un film.}}
 
 ## Konu 3 · -er fiilleri: sonu -é
 
@@ -316,7 +316,7 @@ TCF'de karşılığı büyük: yazmanın ilk görevi çoğu zaman "bir olayı an
 > Fransızca yaz:
 >
 > 5. Anneme telefon ettim. {{J'ai téléphoné à ma mère.}}
-> 6. Geçen cumartesi Montréal'i gezdik. {{Samedi dernier, nous avons visité Montréal.|Nous avons visité Montréal samedi dernier.}}
+> 6. Geçen cumartesi Montréal'i gezdik. {{Samedi dernier, nous avons visité Montréal.|Nous avons visité Montréal samedi dernier.|Samedi dernier, on a visité Montréal.}}
 > 7. Çantamı unuttum. {{J'ai oublié mon sac.}}
 > 8. Kartla mı ödediniz? {{Vous avez payé par carte ?|Est-ce que vous avez payé par carte ?}}
 > 9. Anahtarlarımı buldum. {{J'ai trouvé mes clés.}}
@@ -457,7 +457,7 @@ TCF'de karşılığı büyük: yazmanın ilk görevi çoğu zaman "bir olayı an
 > 5. Bu sabah kahve içmedim. {{Ce matin, je n'ai pas bu de café.|Je n'ai pas bu de café ce matin.}}
 > 6. Hiç poutine yemedim. {{Je n'ai jamais mangé de poutine.}}
 > 7. Hiçbir şey yemedim. {{Je n'ai rien mangé.}}
-> 8. Kim aradı? {{Qui a téléphoné ?}}
+> 8. Kim aradı? {{Qui a téléphoné ?|Qui a appelé ?}}
 > 9. Ne kadar ödedi? (o: erkek) {{Combien est-ce qu'il a payé ?|Il a payé combien ?}}
 > 10. Filmi beğenmedim. {{Je n'ai pas aimé le film.}}
 
@@ -514,7 +514,7 @@ TCF'de karşılığı büyük: yazmanın ilk görevi çoğu zaman "bir olayı an
 > **Kendini dene 6**
 >
 > 1. Sıraya koy: mangé / déjà / j'ai {{J'ai déjà mangé.}}
-> 2. Geçen yıl bir ev aldık. {{L'année dernière, nous avons acheté une maison.|Nous avons acheté une maison l'année dernière.}}
+> 2. Geçen yıl bir ev aldık. {{L'année dernière, nous avons acheté une maison.|Nous avons acheté une maison l'année dernière.|L'année dernière, on a acheté une maison.}}
 > 3. Bir saat önce telefon etti. (o: erkek) {{Il a téléphoné il y a une heure.}}
 > 4. Geçen hafta çok çalıştık. {{La semaine dernière, nous avons beaucoup travaillé.}}
 > 5. İyi uyudum. {{J'ai bien dormi.}}
@@ -581,7 +581,7 @@ TCF'de karşılığı büyük: yazmanın ilk görevi çoğu zaman "bir olayı an
 >
 > 1. Hâlâ ateş var → şimdiki zaman: *vous avez de la fièvre*.
 > 2. *Depuis quand est-ce que* başa.
-> 3. Sonuç: *Depuis quand est-ce que vous avez de la fièvre ?* ✗ *Depuis quand vous avez eu la fièvre* (Ü6 testindeki hatan: *depuis* ile geçmiş zaman olmaz).
+> 3. Sonuç: *Depuis quand est-ce que vous avez de la fièvre ?* ✗ *Depuis quand vous avez eu la fièvre* (Ü6 testindeki hatan: hâlâ süren durum *depuis* + şimdiki zaman ister).
 >
 > **3. "Geçen hafta hastaydım."**
 >
@@ -592,14 +592,14 @@ TCF'de karşılığı büyük: yazmanın ilk görevi çoğu zaman "bir olayı an
 >
 > 1. Dişlerim ağrıyor. {{J'ai mal aux dents.}}
 > 2. Karnım ağrıyor. {{J'ai mal au ventre.}}
-> 3. Ne zamandan beri öksürüyorsunuz? {{Depuis quand est-ce que vous toussez ?|Depuis quand toussez-vous ?}}
+> 3. Ne zamandan beri öksürüyorsunuz? {{Depuis quand est-ce que vous toussez ?|Depuis quand toussez-vous ?|Vous toussez depuis quand ?}}
 > 4. depuis mi, il y a mı? J'ai pris un médicament ___ une heure. {{il y a}}
 > 5. depuis mi, il y a mı? J'ai mal à la gorge ___ hier. {{depuis}}
 > 6. Kulağım ağrıyor. {{J'ai mal à l'oreille.}}
 > 7. Geçen hafta hastaydım. {{La semaine dernière, j'ai été malade.|J'ai été malade la semaine dernière.}}
 > 8. Dün akşam ateşim vardı. {{Hier soir, j'ai eu de la fièvre.}}
 > 9. Doktora göründüm. (voir) {{J'ai vu le médecin.}}
-> 10. Neyiniz var? {{Qu'est-ce qui ne va pas ?}}
+> 10. Neyiniz var? {{Qu'est-ce qui ne va pas ?|Qu'est-ce que vous avez ?}}
 
 ## Okuma, dinleme ve konuşma
 

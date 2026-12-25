@@ -362,9 +362,9 @@ Fiillerde okunuş mastar için; çekimli hali Konu 3'teki kurala göre okunur (*
 >
 > Fransızca yaz:
 >
-> 11. Robotları programlıyoruz. {{Nous programmons les robots.}}
-> 12. Mississauga'da oturuyorlar. {{Ils habitent à Mississauga.}}
-> 13. Makineleri kontrol ediyorlar. {{Ils vérifient les machines.}}
+> 11. Robotları programlıyoruz. {{Nous programmons les robots.|On programme les robots.}}
+> 12. Mississauga'da oturuyorlar. {{Ils habitent à Mississauga.|Elles habitent à Mississauga.}}
+> 13. Makineleri kontrol ediyorlar. {{Ils vérifient les machines.|Elles vérifient les machines.}}
 
 ## Konu 4 · Olumsuz, soru ve aimer
 
@@ -463,16 +463,16 @@ Fiillerde okunuş mastar için; çekimli hali Konu 3'teki kurala göre okunur (*
 > Fransızca yaz.
 >
 > 1. Cumartesileri çalışmam. {{Je ne travaille pas le samedi.}}
-> 2. Robot kullanmıyorum. {{Je n'utilise pas de robot.}}
+> 2. Robot kullanmıyorum. {{Je n'utilise pas de robot.|Je n'utilise pas de robots.}}
 > 3. Kahve severim. {{J'aime le café.}}
 > 4. Yemek yapmayı sevmez. (o: kadın) {{Elle n'aime pas cuisiner.}}
-> 5. Ne arıyorsun? {{Qu'est-ce que tu cherches ?}}
-> 6. Toplantı saat kaçta başlıyor? {{La réunion commence à quelle heure ?|À quelle heure commence la réunion ?}}
+> 5. Ne arıyorsun? {{Qu'est-ce que tu cherches ?|Tu cherches quoi ?|Que cherches-tu ?}}
+> 6. Toplantı saat kaçta başlıyor? {{La réunion commence à quelle heure ?|À quelle heure commence la réunion ?|À quelle heure est-ce que la réunion commence ?}}
 > 7. Toronto'da oturmuyor. (o: erkek) {{Il n'habite pas à Toronto.}}
 > 8. Fransızca konuşuyor mu? (devrik, erkek) {{Parle-t-il français ?}}
 > 9. Futbolu sevmez. (o: erkek) {{Il n'aime pas le soccer.}}
-> 10. Ne zaman başlıyorsun? {{Quand est-ce que tu commences ?}}
-> 11. Parça aramıyoruz. {{Nous ne cherchons pas de pièces.}}
+> 10. Ne zaman başlıyorsun? {{Quand est-ce que tu commences ?|Tu commences quand ?|Quand commences-tu ?}}
+> 11. Parça aramıyoruz. {{Nous ne cherchons pas de pièces.|Nous ne cherchons pas de pièce.|On ne cherche pas de pièces.}}
 > 12. Çalışmayı severim. {{J'aime travailler.}}
 
 ## Konu 5 · Sahiplik sıfatları
@@ -507,7 +507,7 @@ Fiillerde okunuş mastar için; çekimli hali Konu 3'teki kurala göre okunur (*
 > | *sa voiture* | voiture dişil | onun arabası (erkek de olabilir kadın da) |
 > | *ses enfants* | çoğul | onun çocukları |
 >
-> **Sesliden önce ma / ta / sa → mon / ton / son.** *ma amie* demek zor olduğu için dişil kelime sesliyle başlıyorsa eril form kullanılır ve bağlanır: *mon amie* (moⁿ nami) = kız arkadaşım · *mon usine* (moⁿ nüzin) = fabrikam · *son équipe* (soⁿ nekip) = onun ekibi.
+> **Sesliden önce ma / ta / sa → mon / ton / son.** *ma amie* demek zor olduğu için dişil kelime sesliyle başlıyorsa eril form kullanılır ve bağlanır: *mon amie* (moⁿ nami) = (kadın) arkadaşım · *mon usine* (moⁿ nüzin) = fabrikam · *son équipe* (soⁿ nekip) = onun ekibi.
 >
 > **Çoğulda bağlama:** *mes / tes / ses / nos / vos / leurs* + sesli → z: *mes enfants* (me zaⁿfaⁿ), *nos amis* (no zami).
 
@@ -737,17 +737,17 @@ Fiillerde okunuş mastar için; çekimli hali Konu 3'teki kurala göre okunur (*
 > Fransızca yaz (rakam yerine kelime).
 >
 > 1. Saat bir. {{Il est une heure.}}
-> 2. Saat sekiz buçuk. {{Il est huit heures et demie.}}
+> 2. Saat sekiz buçuk. {{Il est huit heures et demie.|Il est huit heures trente.}}
 > 3. Saat dokuza çeyrek var. {{Il est neuf heures moins le quart.}}
-> 4. Öğlen. {{Il est midi.}}
+> 4. Saat on iki. (öğlen) {{Il est midi.|À midi.|Midi.}}
 > 5. Pazartesileri çalışırım. {{Je travaille le lundi.}}
 > 6. Toplantı saat onda başlıyor. {{La réunion commence à dix heures.}}
 > 7. Saat yedi buçuk. {{Il est sept heures et demie.}}
 > 8. Öğlene çeyrek var. {{Il est midi moins le quart.}}
 > 9. Saat dokuzu çeyrek geçiyor. {{Il est neuf heures et quart.}}
-> 10. Saat kaç? {{Quelle heure est-il ?}}
-> 11. Cumartesileri futbol oynarım. {{Le samedi, je joue au soccer.|Je joue au soccer le samedi.}}
-> 12. 14 h 30 (kelimeyle) {{quatorze heures trente}}
+> 10. Saat kaç? {{Quelle heure est-il ?|Il est quelle heure ?}}
+> 11. Cumartesileri futbol oynarım. {{Le samedi, je joue au soccer.|Je joue au soccer le samedi.|Le samedi, je joue au foot.}}
+> 12. 14 h 30 (kelimeyle) {{quatorze heures trente|Il est quatorze heures trente.}}
 
 ## Okuma metni ve diyalog
 
@@ -767,7 +767,7 @@ Fiillerde okunuş mastar için; çekimli hali Konu 3'teki kurala göre okunur (*
 | --- | --- |
 | Julie | *Kerem, la réunion commence à quelle heure ?* |
 | Kerem | *À dix heures et quart.* |
-| Julie | *Et elle termine à quelle heure ?* |
+| Julie | *Et elle finit à quelle heure ?* |
 | Kerem | *À onze heures moins le quart.* |
 | Julie | *Est-ce que Marc travaille aujourd'hui ?* |
 | Kerem | *Non, il ne travaille pas le vendredi. Il reste à la maison avec ses enfants.* |
@@ -785,10 +785,10 @@ Fiillerde okunuş mastar için; çekimli hali Konu 3'teki kurala göre okunur (*
 >
 > Metne göre cevap ver (Fransızca, kısa).
 >
-> 1. Kerem nerede oturuyor? {{À Mississauga.|Il habite à Mississauga.}}
-> 2. Kerem saat kaçta başlıyor? {{À sept heures et demie.|Il commence à sept heures et demie.}}
-> 3. Marc ne yapıyor? {{Il programme les robots.}}
-> 4. Toplantı saat kaçta bitiyor? {{À onze heures moins le quart.}}
+> 1. Kerem nerede oturuyor? {{À Mississauga.|Il habite à Mississauga.|Kerem habite à Mississauga.}}
+> 2. Kerem saat kaçta başlıyor? {{À sept heures et demie.|Il commence à sept heures et demie.|Kerem commence à sept heures et demie.|À sept heures trente.}}
+> 3. Marc ne yapıyor? {{Il programme les robots.|Marc programme les robots.}}
+> 4. Toplantı saat kaçta bitiyor? {{À onze heures moins le quart.|Elle finit à onze heures moins le quart.|La réunion finit à onze heures moins le quart.|Elle se termine à onze heures moins le quart.}}
 > 5. Marc cumaları çalışıyor mu? (oui / non) {{non}}
 
 <details><summary>Türkçe çeviriyi göster</summary>

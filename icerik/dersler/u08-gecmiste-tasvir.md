@@ -318,8 +318,8 @@ Bu paragrafta ünitenin iki büyük fikri var: *il faisait*, *il y avait*, *j'é
 > **Kendini dene 6**
 >
 > 1. Metroya biniyorum. {{Je prends le métro.}}
-> 2. Otobüse biniyoruz. {{Nous prenons le bus.|On prend le bus.}}
-> 3. Onlar treni alıyor. (erkekler) {{Ils prennent le train.}}
+> 2. Otobüse biniyoruz. {{Nous prenons le bus.|On prend le bus.|Nous prenons l'autobus.|On prend l'autobus.}}
+> 3. Onlar trene biniyor. (erkekler) {{Ils prennent le train.}}
 > 4. Berri-UQAM'da aktarma yapıyorum. {{Je change à Berri-UQAM.}}
 > 5. Jean-Talon istasyonunda iniyorum. {{Je descends à la station Jean-Talon.|Je descends à Jean-Talon.}}
 > 6. Anlamıyorum. {{Je ne comprends pas.}}

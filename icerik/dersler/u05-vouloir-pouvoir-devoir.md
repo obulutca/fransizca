@@ -188,7 +188,7 @@ Okunuş Türk harfleriyle: **ö** = ağzı yuvarlak, hafif bir "ö" (*le*, *je*)
 > 4. O (erkek) çok uzun boylu. {{Il est très grand.}}
 > 5. Bankada sorun yok. (il y a) {{Il n'y a pas de problème à la banque.}}
 > 6. Bu bir kahve değil, bir çay. {{Ce n'est pas un café, c'est un thé.}}
-> 7. Biz (kadınlar) çok mutluyuz. (mutlu = content) {{Nous sommes très contentes.}}
+> 7. Biz (kadınlar) çok mutluyuz. (mutlu = content) {{Nous sommes très contentes.|On est très contentes.}}
 > 8. Hava çok soğuk. {{Il fait très froid.}}
 > 9. Çocuklar çok yiyor. {{Les enfants mangent beaucoup.}}
 > 10. Arabam yok. {{Je n'ai pas de voiture.}}
@@ -582,7 +582,7 @@ Okunuş Türk harfleriyle: **ö** = ağzı yuvarlak, hafif bir "ö" (*le*, *je*)
 
 > **Kendini dene 6**
 >
-> le, la, l', du, de la, de l', des ya da de?
+> le, la, l', du, de la, de l', des, de ya da d'?
 >
 > 1. Je voudrais ___ eau, s'il vous plaît. {{de l'}}
 > 2. Mon fils adore ___ fromage. {{le}}
@@ -749,7 +749,7 @@ Okunuş Türk harfleriyle: **ö** = ağzı yuvarlak, hafif bir "ö" (*le*, *je*)
 
 > **Dikkat**
 >
-> - Ü5 testinde 480'i *quatre-cent quatre-vingt* yazdın. *cent*'ten sonra tire yok ve *quatre-vingts* sonda olduğu için -s alır: *quatre cent quatre-vingts*.
+> - Ü5 testinde 480'i *quatre-cent quatre-vingt* yazdın. *cent*'ten sonra tire yok ve *quatre-vingts* sonda olduğu için -s alır: *quatre cent quatre-vingts*. (Yeni yazımda *quatre-cent-quatre-vingts* de doğru.)
 > - Dinlemede 235'i 203 sandın: *deux cent* duyunca durdun, *trente-cinq*'i kaçırdın. Sayının sonunu duymadan yazma; *dollars* ya da bir sonraki kelime gelince sayı bitmiştir.
 
 > **Kendini dene 8**
@@ -846,7 +846,7 @@ Alışveriş hep aynı sırayla ilerler. Her adımda satıcının ne diyeceğini
 >
 > 1. Bir miktar peynir: hangi artikel? {{du}}
 > 2. Sayılabilir, çoğul: yumurta için hangi artikel? {{des}}
-> 3. Toplam kaç dolar? (rakamla) {{14,80|14.80|14,80 $|14.80 $}}
+> 3. Toplam kaç dolar? (rakamla) {{14,80|14.80|14,80 $|14.80 $|14,80 dollars}}
 > 4. "Başka?" anlamındaki iki kelime {{Avec ça ?|Avec ça|Autre chose ?}}
 > 5. Ekmek kalmadı. {{Il n'y a plus de pain.}}
 > 6. Kartla ödeyebilir miyim? {{Est-ce que je peux payer par carte ?|Je peux payer par carte ?}}
@@ -883,7 +883,7 @@ Eşine ya da bir arkadaşına kısa bir mesaj yaz: bu akşam misafir geliyor ve 
 
 > **Çözümlü örnek**
 >
-> Örnek mesaj (68 kelime):
+> Örnek mesaj (74 kelime):
 >
 > *Salut Osman ! Ce soir, nos amis viennent à la maison. Je dois faire les courses. Je dois acheter un kilo de tomates, deux bouteilles d'eau, du fromage, du pain et un gâteau. Il n'y a plus de lait dans le frigo, alors je dois acheter un litre de lait aussi. Je ne peux pas aller à la boulangerie, parce que je travaille jusqu'à six heures. Est-ce que tu peux acheter le pain ? Merci ! Ilknur*
 >

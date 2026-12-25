@@ -33,7 +33,7 @@ Sıfatları hep **iki biçimiyle** öğren: eril / dişil (*grand / grande*). Ka
 | les cheveux (m) | le şövö | saç |
 | les yeux (m) | le zyö | gözler |
 | blond / blonde | bloⁿ / bloⁿd | sarışın, sarı |
-| brun / brune | bröⁿ / brün | esmer, koyu kahverengi |
+| brun / brune | breⁿ / brün | esmer, koyu kahverengi |
 | châtain | şateⁿ | kumral (saç) |
 | roux / rousse | ru / rus | kızıl |
 | longs / courts | loⁿ / kur | uzun / kısa (saç) |
@@ -143,7 +143,7 @@ Sıfatları hep **iki biçimiyle** öğren: eril / dişil (*grand / grande*). Ka
 | moins … que | mweⁿ … kö | …den daha az |
 | aussi … que | osi … kö | … kadar |
 | meilleur / meilleure | meyör | daha iyi |
-| quelqu'un | kelköⁿ | biri |
+| quelqu'un | kelkeⁿ | biri |
 
 ### Hatırlatma: önceki ünitelerden
 
@@ -211,7 +211,7 @@ Sıfatları hep **iki biçimiyle** öğren: eril / dişil (*grand / grande*). Ka
 >
 > 1. Sola dönün. {{Tournez à gauche.}}
 > 2. Dümdüz gidin. {{Allez tout droit.}}
-> 3. Gitmek istiyorum. {{Je veux aller.|Je veux partir.}}
+> 3. Gitmek istiyorum. {{Je veux partir.|Je veux y aller.}}
 > 4. Küçükken Adana'da otururdum. {{Quand j'étais petite, j'habitais à Adana.}}
 > 5. Annem evde kalırdı. {{Ma mère restait à la maison.}}
 > 6. Babam çok çalışırdı. {{Mon père travaillait beaucoup.}}
@@ -284,7 +284,7 @@ Sıfatları hep **iki biçimiyle** öğren: eril / dişil (*grand / grande*). Ka
 > 3. Mavi gözlerim var. {{J'ai les yeux bleus.}}
 > 4. Kahverengi gözleri var. (o: erkek) {{Il a les yeux marron.}}
 > 5. Gözlük takıyor. (o: erkek) {{Il porte des lunettes.}}
-> 6. Kocam nasıl biri? {{Mon mari est comment ?|Comment est mon mari ?}}
+> 6. Kocam nasıl biri? {{Mon mari est comment ?|Comment est mon mari ?|Il est comment, mon mari ?}}
 > 7. Babamın sakalı var. {{Mon père a une barbe.}}
 > 8. Kısa, sarı saçları var. (o: kadın) {{Elle a les cheveux courts et blonds.|Elle a les cheveux blonds et courts.}}
 > 9. Anneme benziyorum. {{Je ressemble à ma mère.}}
@@ -346,7 +346,7 @@ Sıfatları hep **iki biçimiyle** öğren: eril / dişil (*grand / grande*). Ka
 > 5. Çok iyi kalplisin. (kadına) {{Tu es très gentille.}}
 > 6. Bugün mutluyum. (İlknur) {{Aujourd'hui, je suis heureuse.|Je suis heureuse aujourd'hui.}}
 > 7. Korkuyorum. {{J'ai peur.}}
-> 8. O (erkek) ciddi ama komik. {{Il est sérieux, mais drôle.}}
+> 8. O (erkek) ciddi ama komik. {{Il est sérieux, mais drôle.|Il est sérieux, mais il est drôle.}}
 > 9. Endişeliyim. (İlknur) {{Je suis inquiète.}}
 > 10. Çocuklar fazla geveze! {{Les enfants sont trop bavards !}}
 
@@ -375,7 +375,7 @@ Sıfatları hep **iki biçimiyle** öğren: eril / dişil (*grand / grande*). Ka
 > | -er | -ère | *fier → fière*, *cher → chère* | gururlu, pahalı |
 > | -ien | -ienne | *canadien → canadienne* | Kanadalı |
 > | -on | -onne | *bon → bonne* | iyi |
-> | -et | -ète | *inquiet → inquiète* | endişeli |
+> | -et | -ète ya da -ette | *inquiet → inquiète*, *violet → violette* | endişeli, mor |
 >
 > **Ezberlenecek düzensizler:** *beau → belle* · *nouveau → nouvelle* · *vieux → vieille* · *blanc → blanche* · *long → longue* · *gentil → gentille* · *gros → grosse* · *roux → rousse*.
 >
@@ -447,7 +447,7 @@ Sıfatları hep **iki biçimiyle** öğren: eril / dişil (*grand / grande*). Ka
 > | *bon, mauvais* | *un bon restaurant* | iyi bir restoran |
 > | *grand, petit, gros* | *une petite ville* | küçük bir şehir |
 >
-> **Geri kalan hepsi arkada:** renkler (*une robe noire*), milliyetler (*un ami canadien*), şekiller, karakter (*un homme sympathique*), uzun sıfatlar (*une femme intelligente*), ortaçlar (*un enfant fatigué*).
+> **Geri kalan hepsi arkada:** renkler (*une robe noire*), milliyetler (*un ami canadien*), şekiller, karakter (*un homme sympathique*), uzun sıfatlar (*une femme intelligente*), ortaçlar (*un enfant fatigué*). Sıra sayıları ve *meilleur* ise öndedir: *le premier étage*, *mon meilleur ami*.
 >
 > **Önde üç özel biçim:** eril isim ünlüyle başlıyorsa *beau → bel*, *nouveau → nouvel*, *vieux → vieil*: *un bel homme* (yakışıklı bir adam), *un nouvel appartement* (yeni bir daire), *un vieil ami* (eski bir arkadaş). Ünite 4'teki *ce → cet* mantığı: iki ünlü yan yana gelmesin.
 >
@@ -649,7 +649,7 @@ Kanada'da kış -20 °C'yi bulur ve doğru giyinmek bir yaşam becerisidir. Rady
 
 > **Çözümlü örnek**
 >
-> **1. "Çocuğum için kışlık bot arıyorum. Numarası 32."**
+> **1. "Oğlum için kışlık bot arıyorum. Numarası 32."**
 >
 > 1. *Je cherche des bottes d'hiver pour mon fils.*
 > 2. Ayakkabı numarası = *la pointure*: *Il fait du 32.* ya da *Sa pointure, c'est 32.*
@@ -671,12 +671,12 @@ Kanada'da kış -20 °C'yi bulur ve doğru giyinmek bir yaşam becerisidir. Rady
 >
 > 1. Kışlık bir palto arıyorum. {{Je cherche un manteau d'hiver.}}
 > 2. Hangi beden? {{Quelle taille ?}}
-> 3. Denemek istiyorum. (essayer) {{Je voudrais essayer.|Je veux essayer.}}
+> 3. Denemek istiyorum. (essayer) {{Je voudrais essayer.|Je veux essayer.|Je voudrais l'essayer.|Je veux l'essayer.}}
 > 4. Fazla küçük. (il) {{Il est trop petit.}}
 > 5. Çok güzel! (il) {{Il est très beau !}}
 > 6. Bu ceket fazla pahalı. {{Cette veste est trop chère.}}
 > 7. Kabinler nerede? {{Où sont les cabines ?}}
-> 8. Bere takmak gerekiyor. (il faut, la tuque) {{Il faut porter une tuque.}}
+> 8. Bere takmak gerekiyor. (il faut, la tuque) {{Il faut porter une tuque.|Il faut mettre une tuque.|Il faut porter un bonnet.|Il faut mettre un bonnet.}}
 > 9. İndirimde. (il) {{Il est en solde.}}
 > 10. Alıyorum. (il → le) {{Je le prends.}}
 
@@ -723,7 +723,7 @@ Fransızca konuşan bir arkadaşına e-posta yaz: yarın havaalanında bir arkad
 >
 > *À bientôt ! Ilknur*
 >
-> (Selam Marc, yarın Léa'yı havaalanından aldığın için teşekkürler! Uzun boylu ve zayıf. Uzun, kızıl saçları ve yeşil gözleri var. Gözlük takıyor. Yarın koyu mavi bir palto ve beyaz bir bere giyecek. Çok sevimli ama başta biraz utangaç. Benden daha genç: yirmi sekiz yaşında. Uçağı saat on beşte iniyor. Yakında görüşürüz! İlknur) · 82 kelime.
+> (Selam Marc, yarın Léa'yı havaalanından aldığın için teşekkürler! Uzun boylu ve zayıf. Uzun, kızıl saçları ve yeşil gözleri var. Gözlük takıyor. Yarın koyu mavi bir palto ve beyaz bir bere giyecek. Çok sevimli ama başta biraz utangaç. Benden daha genç: yirmi sekiz yaşında. Uçağı saat on beşte iniyor. Yakında görüşürüz! İlknur) · 70 kelime.
 
 ## Formül özeti
 

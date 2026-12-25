@@ -43,7 +43,7 @@ Bu ünitede sekiz konu var: Ünite 1 tekrarı, isimlerin cinsiyeti, artikeller, 
 | le moteur | lö motör | motor | engine |
 | la pièce | la pyes | parça; oda | part; room |
 | le moule | lö mul | kalıp | mould |
-| la soudure | la südür | kaynak (dikiş) | weld |
+| la soudure | la sudür | kaynak (dikiş) | weld |
 | la production | la prodüksyoⁿ | üretim | production |
 | la qualité | la kalite | kalite | quality |
 | la sécurité | la sekürite | güvenlik | safety |
@@ -108,7 +108,7 @@ Okunuş istisnası: *ville* (vil), *mille* (mil): ill burada y değil, l okunur.
 
 > **Kural**
 >
-> **tu ile fiil hep -s ile biter:** *tu es*, *tu as* (bu ünite). il / elle / on / isim ile: *il est*, *il a*. Devrik soruda da: *Es-tu prêt ?* (*Est-tu* değil). *Kerem est soudeur.* (Kerem = il.)
+> **tu ile fiil neredeyse hep -s ile biter:** *tu es*, *tu as* (bu ünite). il / elle / on / isim ile: *il est*, *il a*. Devrik soruda da: *Es-tu prêt ?* (*Est-tu* değil). *Kerem est soudeur.* (Kerem = il.)
 >
 > **Uyum kontrolü, cümle bitince üç soru:**
 >
@@ -401,7 +401,7 @@ Okunuş istisnası: *ville* (vil), *mille* (mil): ill burada y değil, l okunur.
 > 5. 38 yaşındayım. {{J'ai trente-huit ans.}}
 > 6. Acıktım. {{J'ai faim.}}
 > 7. Acıktılar. (erkekler) {{Ils ont faim.}}
-> 8. Mühendisiz. {{Nous sommes ingénieurs.}}
+> 8. Mühendisiz. {{Nous sommes ingénieurs.|Nous sommes ingénieures.|On est ingénieurs.}}
 > 9. Yorgunlar. (kadınlar) {{Elles sont fatiguées.}}
 > 10. Bir köpeğin var mı? {{Tu as un chien ?|Est-ce que tu as un chien ?}}
 > 11. Kaç yaşındasınız? {{Quel âge avez-vous ?|Vous avez quel âge ?}}
@@ -580,11 +580,11 @@ Okunuş istisnası: *ville* (vil), *mille* (mil): ill burada y değil, l okunur.
 >
 > 1. Garajda bir araba var. {{Il y a une voiture dans le garage.}}
 > 2. Bir arabam var. {{J'ai une voiture.}}
-> 3. Fabrikada kahve yok. {{Il n'y a pas de café dans l'usine.}}
+> 3. Fabrikada kahve yok. {{Il n'y a pas de café dans l'usine.|Il n'y a pas de café à l'usine.}}
 > 4. Bir sorun var mı? {{Est-ce qu'il y a un problème ?|Il y a un problème ?}}
 > 5. Atölyede iki robot var. {{Il y a deux robots dans l'atelier.|Dans l'atelier, il y a deux robots.}}
 > 6. Julie'nin iki çocuğu var. {{Julie a deux enfants.}}
-> 7. Ofiste bilgisayar yok. {{Il n'y a pas d'ordinateur dans le bureau.}}
+> 7. Ofiste bilgisayar yok. {{Il n'y a pas d'ordinateur dans le bureau.|Il n'y a pas d'ordinateur au bureau.}}
 > 8. Bu bir robot. {{C'est un robot.}}
 > 9. Bizim bir toplantımız var. {{Nous avons une réunion.|On a une réunion.}}
 > 10. Şehirde bir fabrika var. {{Il y a une usine dans la ville.}}
@@ -664,4 +664,4 @@ Okunuş istisnası: *ville* (vil), *mille* (mil): ill burada y değil, l okunur.
 | -nin | isim + de + sahip | *le bureau de Julie* |
 | Devrik soru (il) | a-t-il / a-t-elle ? | *A-t-elle des enfants ?* |
 
-Akılda tutulacak 7 kural: her ismi artikeliyle öğren · çoğul s okunmaz, çoğulu artikel söyler · İngilizcenin artikelsiz çoğulu Fransızcada *des* · olumsuzda un / une / des → de (le / la / les ve être ile değişmez) · *ils sont* (s) ≠ *ils ont* (z) · yaş, açlık, susuzluk, soğuk, sıcak: avoir · tu ile fiil hep -s ile biter.
+Akılda tutulacak 7 kural: her ismi artikeliyle öğren · çoğul s okunmaz, çoğulu artikel söyler · İngilizcenin artikelsiz çoğulu Fransızcada *des* · olumsuzda un / une / des → de (le / la / les ve être ile değişmez) · *ils sont* (s) ≠ *ils ont* (z) · yaş, açlık, susuzluk, soğuk, sıcak: avoir · tu ile fiil neredeyse hep -s ile biter (*tu veux, tu peux* -x alır).

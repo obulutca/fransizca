@@ -180,7 +180,7 @@ Bu ünitenin kelimeleri her konunun başında, kendi tablosunda. Hepsi kartlarda
 
 > **Fikir**
 >
-> Kanada'da TCF'nin en sık konularından biri ev: kiralık daire ilanı (görev 2'de soru sorarsın), evini anlatmak (görev 1), oda arkadaşına mesaj (yazma). Kelimeleri bildiğin üç kalıpla kullanırsın: **il y a** (var), **dans / sur / sous / à côté de** (nerede), **au … étage** (kaçıncı kat). İngilizcedeki *floor* gibi Fransızcada *étage* zeminden sonra sayılır: *au premier étage* = birinci katta (Türkiye'de de öyle). Québec'te bazen zemin kata da *premier étage* denir; ilanda sorarsan karışmaz.
+> Kanada'da TCF'nin en sık konularından biri ev: kiralık daire ilanı (görev 2'de soru sorarsın), evini anlatmak (görev 1), oda arkadaşına mesaj (yazma). Kelimeleri bildiğin üç kalıpla kullanırsın: **il y a** (var), **dans / sur / sous / à côté de** (nerede), **au … étage** (kaçıncı kat). Fransızcada *étage* zeminden sonra sayılır: *au premier étage* = birinci katta (Türkiye'de de öyle). Québec'te bazen zemin kata da *premier étage* denir; ilanda sorarsan karışmaz.
 
 > **Çözümlü örnek**
 >
@@ -231,7 +231,7 @@ Bu ünitenin kelimeleri her konunun başında, kendi tablosunda. Hepsi kartlarda
 > Fransızcasını yaz (artikeliyle).
 >
 > 1. yatak odası {{la chambre}}
-> 2. banyo {{la salle de bain}}
+> 2. banyo {{la salle de bain|la salle de bains}}
 > 3. kanepe {{le canapé}}
 > 4. pencere {{la fenêtre}}
 > 5. bodrum {{le sous-sol}}
@@ -378,7 +378,7 @@ Bu ünitenin kelimeleri her konunun başında, kendi tablosunda. Hepsi kartlarda
 >
 > 7. Bir şirkette çalışıyorum. {{Je travaille dans une entreprise.}}
 > 8. Yarı zamanlı çalışıyorum. {{Je travaille à temps partiel.}}
-> 9. İş arıyorum. {{Je cherche un emploi.}}
+> 9. İş arıyorum. {{Je cherche un emploi.|Je cherche du travail.}}
 > 10. O (kadın) muhasebeci. {{Elle est comptable.}}
 > 11. Passé composé'yi biliyorum. {{Je connais le passé composé.}}
 > 12. Bir mesaj gönderdim. {{J'ai envoyé un message.}}
@@ -399,9 +399,9 @@ Bu ünitenin kelimeleri her konunun başında, kendi tablosunda. Hepsi kartlarda
 | Fransızca | Okunuş | Türkçe |
 | --- | --- | --- |
 | les loisirs | le luazir | boş zaman uğraşları, hobiler (eril çoğul) |
-| jouer au tennis | juve o tenis | tenis oynamak (spor → jouer au / à la) |
-| jouer du piano | juve dü pyano | piyano çalmak (çalgı → jouer du / de la) |
-| jouer de la guitare | juve dö la gitar | gitar çalmak |
+| jouer au tennis | jue o tenis | tenis oynamak (spor → jouer au / à la) |
+| jouer du piano | jue dü pyano | piyano çalmak (çalgı → jouer du / de la) |
+| jouer de la guitare | jue dö la gitar | gitar çalmak |
 | la natation | la natasyoⁿ | yüzme (faire de la natation) |
 | faire du yoga | fer dü yoga | yoga yapmak |
 | faire du ski | fer dü ski | kayak yapmak |
@@ -509,7 +509,7 @@ Bu ünitenin kelimeleri her konunun başında, kendi tablosunda. Hepsi kartlarda
 >
 > Fransızca yaz:
 >
-> 7. Bazen resim çizerim. {{Je dessine parfois.|Parfois, je dessine.|Je dessine quelquefois.}}
+> 7. Bazen resim çizerim. {{Je dessine parfois.|Parfois, je dessine.|Je dessine quelquefois.|Quelquefois, je dessine.}}
 > 8. Nadiren konsere giderim. {{Je vais rarement au concert.}}
 > 9. Pazarları teyzemi ziyaret ederim. {{Le dimanche, je rends visite à ma tante.|Je rends visite à ma tante le dimanche.}}
 > 10. Bavulum hazır. {{Ma valise est prête.}}
@@ -636,7 +636,7 @@ Bu ünitenin kelimeleri her konunun başında, kendi tablosunda. Hepsi kartlarda
 > 9. Nakit ödüyorum. {{Je paie en espèces.|Je paye en espèces.}}
 > 10. Çok lezzetli! {{C'est délicieux !}}
 > 11. Vejetaryen bir yemeğiniz var mı? {{Avez-vous un plat végétarien ?|Vous avez un plat végétarien ?}}
-> 12. Bir dilim peynir istiyorum. {{Je voudrais une tranche de fromage.}}
+> 12. Bir dilim peynir istiyorum. {{Je voudrais une tranche de fromage.|Je veux une tranche de fromage.}}
 
 > **Konuş**
 >
@@ -688,7 +688,7 @@ Bu ünitenin kelimeleri her konunun başında, kendi tablosunda. Hepsi kartlarda
 
 > **Fikir**
 >
-> Ünite 6'da *j'ai mal à la tête* öğrendin. Aynı kalıp bütün vücutta işler: *j'ai mal au genou, au cœur, aux doigts*. Kendini nasıl hissettiğini *se sentir* ile söylersin (dönüşlü, Ünite 7): *Je me sens bien. Je ne me sens pas bien.* Mevsimlerde edat kuralı: sesliyle başlayan üç mevsim *en* alır (*en été, en automne, en hiver*), ilkbahar *au* alır: *au printemps*.
+> Ünite 6'da *j'ai mal à la tête* öğrendin. Aynı kalıp bütün vücutta işler: *j'ai mal au genou, au dos, aux doigts*. Kendini nasıl hissettiğini *se sentir* ile söylersin (dönüşlü, Ünite 7): *Je me sens bien. Je ne me sens pas bien.* Mevsimlerde edat kuralı: sesliyle başlayan üç mevsim *en* alır (*en été, en automne, en hiver*), ilkbahar *au* alır: *au printemps*.
 
 > **Çözümlü örnek**
 >
@@ -812,7 +812,7 @@ Bu ünitenin kelimeleri her konunun başında, kendi tablosunda. Hepsi kartlarda
 <!--TABLO:sehir/ulke-->
 | Fransızca | Okunuş | Türkçe |
 | --- | --- | --- |
-| l'Europe | löröp | Avrupa (dişil: en Europe) |
+| l'Europe | lörop | Avrupa (dişil: en Europe) |
 | l'Angleterre | laⁿglöter | İngiltere (dişil: en Angleterre) |
 | allemand / allemande | almaⁿ / almaⁿd | Alman |
 | espagnol / espagnole | espanyol | İspanyol |
@@ -881,7 +881,7 @@ Bu ünitenin kelimeleri her konunun başında, kendi tablosunda. Hepsi kartlarda
 > 9. Bekârım. (kadın) {{Je suis célibataire.}}
 > 10. Mahallemde bir köprü var. {{Dans mon quartier, il y a un pont.|Il y a un pont dans mon quartier.}}
 > 11. İngiltere'de yaşıyor. (o: erkek) {{Il vit en Angleterre.|Il habite en Angleterre.}}
-> 12. Burada insanlar iyi. {{Ici, les gens sont gentils.|Les gens sont gentils ici.}}
+> 12. Burada insanlar iyi. {{Ici, les gens sont gentils.|Les gens sont gentils ici.|Les gens ici sont gentils.}}
 
 > **Konuş**
 >
@@ -916,14 +916,14 @@ Bu ünitenin kelimeleri her konunun başında, kendi tablosunda. Hepsi kartlarda
 
 > **Fikir**
 >
-> Ünite 9'un Claude görüşmesinde cevapların çoğu tek cümleydi; TCF'de konuşma puanının yarısı **ne kadar uzun ve bağlı** konuştuğuna bakar. Formül üç adım: **cevap + neden + örnek**. *Oui, j'aime le yoga* (cevap) *parce que c'est calme* (neden). *Par exemple, je fais du yoga le samedi matin* (örnek). Anlamadığında Türkçeye geçme; bu da bir cümle: *Pardon, vous pouvez répéter plus lentement ?* Sınav görevlisi tekrar eder, puan kaybetmezsin.
+> Ünite 9'un Claude görüşmesinde cevapların çoğu tek cümleydi; TCF'de konuşurken **uzun ve bağlı** cevap vermek puanını belirgin biçimde etkiler. Formül üç adım: **cevap + neden + örnek**. *Oui, j'aime le yoga* (cevap) *parce que c'est calme* (neden). *Par exemple, je fais du yoga le samedi matin* (örnek). Anlamadığında Türkçeye geçme; bu da bir cümle: *Pardon, vous pouvez répéter plus lentement ?* Sınav görevlisi tekrar eder, puan kaybetmezsin.
 
 > **Çözümlü örnek**
 >
 > **1. Soru: *Vous aimez votre quartier ?***
 >
 > 1. Cevap: *Oui, j'aime vraiment mon quartier.*
-> 2. Neden: *parce qu'il est calme et il y a un parc.*
+> 2. Neden: *parce qu'il est calme et qu'il y a un parc.*
 > 3. Örnek: *Par exemple, chaque dimanche, je fais une promenade au parc.*
 >
 > **2. Soru: *Qu'est-ce que vous faites le soir ?***
@@ -962,7 +962,7 @@ Bu ünitenin kelimeleri her konunun başında, kendi tablosunda. Hepsi kartlarda
 > 2. "Memnuniyetle" {{volontiers}}
 > 3. Uykum geldi. {{J'ai sommeil.}}
 > 4. Kahve içmek canım istiyor. {{J'ai envie d'un café.|J'ai envie de boire un café.}}
-> 5. Her gün {{chaque jour}}
+> 5. Her gün {{chaque jour|tous les jours}}
 > 6. Gerçekten güzel. {{C'est vraiment beau.|C'est vraiment joli.}}
 > 7. Yalnız yaşıyorum. (kadın) {{Je vis seule.|J'habite seule.}}
 > 8. Daha yavaş, lütfen. {{Plus lentement, s'il vous plaît.}}

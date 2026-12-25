@@ -485,7 +485,7 @@
       "Où est-ce que tu es ?",
       "T'es où ?"
      ],
-     "a": "Üçü de doğru; konuşurken en sık *Tu es où ?*"
+     "a": "*Où es-tu ?*, *Tu es où ?* ve *Où est-ce que tu es ?* aynı soru; konuşurken en sık *Tu es où ?*"
     }
    ],
    "sen": {
@@ -945,7 +945,7 @@
      "w": "je ne comprends pas",
      "o": "jö nö koⁿpraⁿ pa",
      "tr": "anlamıyorum",
-     "c": "Luc ne [[comprend]] pas.",
+     "c": "Luc [[ne comprend pas]].",
      "ctr": "Luc anlamıyor.",
      "y": "Pardon, je ne [[comprends]] pas.",
      "ytr": "Pardon, anlamıyorum.",
@@ -1299,7 +1299,7 @@
    "ad": "Marie'den sesli mesaj",
    "tr": "Dinle, sonra kendi cümlelerinle yaz",
    "sahne": "Cumartesiden bir gün önce Marie sesli mesaj bıraktı.",
-   "v": "jessica",
+   "v": "siwis",
    "metin": "Bonjour ! C'est Marie. Je suis au café avec Luc. Le café est petit, mais il est très bon. Nous sommes ici demain. Et vous ? Merci, au revoir !",
    "mtr": "Merhaba! Ben Marie. Luc'le kafedeyim. Kafe küçük ama çok iyi. Yarın buradayız. Ya siz? Teşekkürler, hoşça kalın!",
    "bilgi": [
@@ -1743,7 +1743,7 @@
    "no": 4,
    "ad": "Değilim: ne … pas",
    "dk": 10,
-   "fikir": "Olumsuzda fiili iki kelimeyle sararsın: önüne *ne*, arkasına *pas*. Sandviç gibi: *je* **ne** *suis* **pas**. Sesliden önce *ne* kısalır: *il* **n'***est* **pas**.",
+   "fikir": "Olumsuzda fiili iki kelimeyle sararsın: önüne *ne*, arkasına *pas*. Sandviç gibi: *je* **ne** *suis* **pas**. Sesliden önce *ne* kısalır: *il* **n'est pas**.",
    "ornek": [
     {
      "fr": "Je ne suis pas le chef.",

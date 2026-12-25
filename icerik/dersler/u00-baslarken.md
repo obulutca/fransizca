@@ -2,24 +2,23 @@
 
 Bu uygulama artık her şeyin tek yeri: kartlar, dersler, ödevler, sınavlar ve ilerleme kaydın. Bilgisayarda tarayıcıda, iPhone'da ana ekrandaki simgeden aynı uygulama açılır.
 
-## Beş sekme
+## Dört ana ekran
 
-| Sekme | Ne var? |
+| Ekran | Ne var? |
 | --- | --- |
-| **Bugün** | Günün işleri (ünitenin 6 günlük planı, tek "Başla" düğmesi), kartlar (FSRS), Serbest çalış, Sayı dinle |
-| **Dersler** | Ünite kılavuzları. Fransızca kelimelere dokununca sesli okunur. |
-| **Sınavlar** | Ödevler ve sınavlar, TCF Canada biçiminde. Bitince **Teslim et**. |
-| **Oku-Dinle** | Hikâyeler ve eski dinleme görevleri (Ünite 5–7, DTS 2) |
-| **İlerleme** | Puanların, seviye ve NCLC tahmini, yol haritası, değerlendirmeler |
+| **Çalış** | Sıradaki iş ve bölümün adımları. **Devam et** seni hep kaldığın yere götürür. |
+| **Yolum** | Ünitenin bölümleri: hangisi bitti, sırada ne var |
+| **İlerleme** | Puanların, seviye ve NCLC tahmini, soru soru değerlendirmeler, konuşma raporları |
+| **Araçlar** | Kartlar, sayı dinleme, telaffuz, serbest çalışma, ayarlar |
 
 ## Bir ünitenin akışı
 
-1. **Dersler** sekmesinde üniteyi oku. Altı noktalı Fransızca kelimeye dokun: *je me lève*, *nous sommes allés au parc*.
-2. **Bugün** sekmesinde günün işleri sırayla gelir; yeni kartlar kart tekrarında kendiliğinden başlar.
-3. **Sınavlar → Ödev**: süre yok, dinlemeleri 3 kez dinleyebilirsin.
-4. **Sınavlar → Test**: TCF kuralları geçerli. Bitince **Teslim et**.
-5. Bilgisayarda Claude Code'u aç ve **"bitti, bak"** yaz. Puanlarım; değerlendirme **İlerleme** sekmesinde görünür.
-6. Sen **"geçelim"** deyince yeni ünite uygulamaya eklenir.
+1. Ünite 7 bölümdür: altı içerik bölümü, son gün ödev ve sınav. Günde bir bölüm, haftada bir ünite.
+2. Her bölümde kart tekrarı, ders, alıştırma, dinleme ve konuşma sırayla gelir. Altı noktalı Fransızca kelimeye dokununca okunur: *je me lève*, *nous sommes allés au parc*.
+3. **Ödev:** süre yok, dinlemeleri yeniden dinleyebilirsin.
+4. **Bitiş sınavı:** TCF kuralları geçerli. Bitince **Teslim et**.
+5. Claude Code'a **"bitti, bak"** yazın. Değerlendirme **İlerleme** ekranına gelir.
+6. **"Geçelim"** deyince yeni ünite açılır.
 
 ## TCF Canada'nın yapısı
 

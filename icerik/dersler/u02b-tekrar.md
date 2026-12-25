@@ -157,7 +157,7 @@ Bu ünitedeki bütün örnekler bu kelimelerle. Artikeliyle birlikte öğren: ke
 > 7. ___ clé est dans le garage. {{la|La}}
 > 8. Il y a ___ pièces dans la machine. {{des}}
 > 9. C'est ___ chien de mon voisin. {{le}}
-> 10. Elle a ___ fils. {{un}}
+> 10. Elle a ___ fils. (bir) {{un}}
 > 11. ___ ingénieur est fatigué. {{l'|L'}}
 > 12. C'est ___ amie. (tanıtma) {{une}}
 
@@ -230,7 +230,7 @@ Bu ünitedeki bütün örnekler bu kelimelerle. Artikeliyle birlikte öğren: ke
 > 4. Toplantıdayım. (la réunion) {{Je suis à la réunion.}}
 > 5. ABD'deler. (les États-Unis, erkekler) {{Ils sont aux États-Unis.}}
 > 6. İşte. (le travail, o: kadın) {{Elle est au travail.}}
-> 7. Garajdayız. {{Nous sommes au garage.}}
+> 7. Garajdayız. {{Nous sommes au garage.|On est au garage.|Nous sommes dans le garage.|On est dans le garage.}}
 > 8. Kafedesin. {{Tu es au café.}}
 > 9. Atölyedeyim. {{Je suis à l'atelier.}}
 > 10. Toronto'dalar. (kadınlar) {{Elles sont à Toronto.}}
@@ -262,7 +262,7 @@ Bu ünitedeki bütün örnekler bu kelimelerle. Artikeliyle birlikte öğren: ke
 > | yaş (… ans) | avoir | *J'ai trente ans.* | Otuz yaşındayım. |
 > | faim, soif, froid, chaud | avoir | *Ils ont faim.* | Acıktılar. |
 >
-> **Kısa yol:** être'nin arkasından genelde **artikelsiz** bir kelime (sıfat, meslek) ya da bir **yer** gelir; avoir'ın arkasından **artikelli bir isim**. İstisna yalnız beş: yaş, faim, soif, froid, chaud.
+> **Kısa yol:** être'nin arkasından genelde **artikelsiz** bir kelime (sıfat, meslek) ya da bir **yer** gelir; avoir'ın arkasından **artikelli bir isim**. Şimdilik beş istisna yeter: yaş, faim, soif, froid, chaud.
 >
 > **Sesi benzeyen çiftler**
 >
@@ -325,7 +325,7 @@ Bu ünitedeki bütün örnekler bu kelimelerle. Artikeliyle birlikte öğren: ke
 > Fransızca yaz:
 >
 > 11. Acıktılar ve yorgunlar. (erkekler) {{Ils ont faim et ils sont fatigués.}}
-> 12. Fabrikada bir robot var. {{Il y a un robot dans l'usine.}}
+> 12. Fabrikada bir robot var. {{Il y a un robot dans l'usine.|Il y a un robot à l'usine.}}
 > 13. Çocuklar evde. {{Les enfants sont à la maison.}}
 
 ## Konu 4 · Özneyi Türkçe ekten bulmak
@@ -402,7 +402,7 @@ Bu ünitedeki bütün örnekler bu kelimelerle. Artikeliyle birlikte öğren: ke
 > 6. Yorgunsun. (kadına) {{Tu es fatiguée.}}
 > 7. Bir köpekleri var. {{Ils ont un chien.|Elles ont un chien.}}
 > 8. Julie'nin iki kızı var. Onlar evde. {{Julie a deux filles. Elles sont à la maison.}}
-> 9. Marc ve Julie memnun. {{Marc et Julie sont contents.}}
+> 9. Marc ve Julie memnun. {{Marc et Julie sont contents.|Julie et Marc sont contents.}}
 > 10. Susadınız mı? {{Vous avez soif ?|Est-ce que vous avez soif ?}}
 
 ## Konu 5 · Kesme ve pas de'nin sınırları
@@ -413,13 +413,13 @@ Bu ünitedeki bütün örnekler bu kelimelerle. Artikeliyle birlikte öğren: ke
 
 > **Fikir**
 >
-> **Kesme:** Fransızca iki sesliyi yan yana sevmez. Kısa bir kelime sesliyle biten ve arkasından sesliyle başlayan bir kelime geliyorsa, kısa kelime son harfini atar ve yerine kesme işareti koyar: *je ai* → *j'ai*. Türkçede de konuşurken "ne için" → "niçin" deriz; Fransızca bunu yazıya da geçirir.
+> **Kesme:** Fransızca iki sesliyi yan yana sevmez. Kısa bir kelime sesliyle bitiyor ve arkasından sesliyle başlayan bir kelime geliyorsa, kısa kelime son harfini atar ve yerine kesme işareti koyar: *je ai* → *j'ai*. Türkçede de konuşurken "ne için" → "niçin" deriz; Fransızca bunu yazıya da geçirir.
 >
 > **pas de:** *de* burada "hiç" demek. "Hiç köpeğim yok" mantıklı; ama "Bu hiç sorun değil" başka bir anlam. Bu yüzden *être* ile *de* kullanılmaz: *être* bir şeyin **ne olduğunu** söyler, miktarını değil.
 
 > **Kural**
 >
-> **Kesme yalnız bu yedi kısa kelimede:** je, ne, de, le, la, que, ce (sesliden ve okunmayan h'den önce).
+> **Kesme yalnız kısa kelimelerde:** je, ne, de, le, la, que, ce; ileride me, te, se de (*je m'appelle*). Sesliden ve okunmayan h'den önce olur. *si* yalnız il / ils önünde kısalır: *s'il vous plaît*.
 >
 > | Ayrı | Kesmeli | Örnek | Türkçe |
 > | --- | --- | --- | --- |
@@ -433,7 +433,7 @@ Bu ünitedeki bütün örnekler bu kelimelerle. Artikeliyle birlikte öğren: ke
 >
 > *nous, vous, les, des* **asla kesilmez**; sesliden önce z ile bağlanır: *nous avons* (nu zavoⁿ), *les amis* (le zami).
 >
-> **pas de yalnız sahiplik / varlık olumsuzunda**
+> **pas de: être dışındaki fiillerde un / une / des yerine**
 >
 > | Olumlu | Olumsuz | Kural |
 > | --- | --- | --- |
@@ -615,6 +615,6 @@ Dikkat: bu klavyede ' tuşu bekler. *l'usine* yazarken l, ', **Boşluk**, usine 
 | être | meslek, milliyet, sıfat, yer | *Nous sommes ingénieurs.* |
 | avoir | artikelli isim, yaş, faim / soif / froid / chaud | *Elle a deux enfants. J'ai trente ans.* |
 | Özne | Türkçe ek: -m → je, -iz → nous, -lar → ils / elles | *Ils ont faim.* |
-| Kesme | je, ne, de, le, la, que, ce + sesli | *j'ai, n'a, d'enfants, l'usine, qu'il* |
+| Kesme | je, ne, de, le, la, que, ce, me, te, se + sesli | *j'ai, n'a, d'enfants, l'usine, qu'il* |
 | pas de | avoir / il y a + un / une / des → de; être değişmez | *Je n'ai pas de chien. Ce n'est pas une machine.* |
 | é / è | è: sessiz + okunmayan e'den önce; é: hece sonu | *frère · café* |

@@ -31,7 +31,7 @@ Yaklaşık **3 saat** ayır. Tekrara 15 dakika, iki kelime bölümüne 25 dakika
 >
 > 1. Ne zaman? → Bu akşam: henüz olmadı, bir plan.
 > 2. Kural → Plan için *aller* (gitmek) çekimi + mastar.
-> 3. Biçim → *je vais* + *cuisiner* (kuizine, yemek yapmak).
+> 3. Biçim → *je vais* + *cuisiner* (küizine, yemek yapmak).
 > 4. Sonuç → *Ce soir, je vais cuisiner.* — Bu akşam yemek yapacağım. (✗ *j'ai cuisiné* = yemek yaptım)
 >
 > **2. «Randevum 14 Temmuz'da, saat on beşte.»**
@@ -65,13 +65,13 @@ Yaklaşık **3 saat** ayır. Tekrara 15 dakika, iki kelime bölümüne 25 dakika
 > | Saat | *à* + saat | *à 9 h 30* — 9.30'da |
 > | Mesajdaki yeni bilgi | *nous vous proposons / rappelez / le nouveau…* + sayı | *Rappelez après treize heures.* — 13.00'ten sonra arayın. |
 >
-> `Plan → je vais + mastar | Tarih → le + sayı + ay | Dinlerken → önce soru, sonra işaret fiil`
+> `Plan → je vais + mastar | Tarih → le + sayı + ay | Dinlerken → sayıyı yanındaki fiille not al`
 
 > **Dikkat**
 >
 > - *Je suis sur le point de cuisiner* = «tam şimdi yemek yapmak üzereyim». Hafta sonu planı için olmaz: *Ce week-end, je vais cuisiner.*
 > - *Le 14 juillet* yeter; *au 14 juillet* ya da *à 14 juillet* olmaz. Yalnız «bir tarihe ertelemek»te *déplacer au 20 juin* denir: *Je voudrais déplacer mon rendez-vous au 20 juin.*
-> - Telefon mesajında son duyduğun sayı genelde kapanış saati ya da telefon numarasıdır, cevap değil.
+> - Son duyduğun sayı cevap olabilir de olmayabilir de. Sırasına değil, yanındaki fiile bak.
 > - *Laisser une confirmation* yerine *envoyer une confirmation*; *courrier* (posta) yerine *courriel* (e-posta).
 
 > **Kendini dene 1**
@@ -85,8 +85,8 @@ Yaklaşık **3 saat** ayır. Tekrara 15 dakika, iki kelime bölümüne 25 dakika
 > 7. *Je voudrais déplacer mon rendez-vous ___ 20 juin.* — Randevumu 20 Haziran'a almak istiyorum. {{au}}
 > 8. *Pouvez-vous m'___ une confirmation par courriel ?* — Bana e-postayla onay gönderebilir misiniz? {{envoyer}}
 > 9. *Je vous ___ un message.* — Size bir mesaj bırakıyorum. {{laisse}}
-> 10. Mesaj: *La clinique ferme à 17 h. Rappelez demain après 13 h.* Ne zaman aramalısın? {{après 13 h|après 13 heures|13 h|13 heures|après treize heures}}
-> 11. Mesaj: *Votre rendez-vous du 3 mai est annulé. Nous vous proposons le 5 mai à 9 h.* Yeni randevu ne zaman? {{le 5 mai à 9 h|5 mai à 9 h|le 5 mai à 9 heures|5 mai 9 h}}
+> 10. Mesaj: *La clinique ferme à 17 h. Rappelez demain après 13 h.* Ne zaman aramalısın? (Fransızca ya da Türkçe) {{après 13 h|après 13 heures|13 h|13 heures|après treize heures|demain après 13 h|demain après 13 heures|yarın 13'ten sonra|yarın saat 13'ten sonra|saat 13'ten sonra|13'ten sonra}}
+> 11. Mesaj: *Votre rendez-vous du 3 mai est annulé. Nous vous proposons le 5 mai à 9 h.* Yeni randevu ne zaman? (Fransızca ya da Türkçe) {{le 5 mai à 9 h|5 mai à 9 h|le 5 mai à 9 heures|5 mai 9 h|5 Mayıs saat 9|5 Mayıs saat 9'da|5 Mayıs 9.00|le 5 mai à neuf heures|le cinq mai à neuf heures}}
 > 12. *Je suis vraiment ___ (désolé), je ne peux pas venir.* — Gerçekten üzgünüm, gelemiyorum. {{désolée}}
 
 <!-- fa6-kitap: k1 k2 k3 k4 k5; k6 k7 k8 k9 k10; k11 k12 k13 k14 k15; k16 k17 k18 k19 k20; k21 k22 k23 k24 -->
@@ -97,7 +97,7 @@ Yolculuğuna uygun aracı seçerken bu sözcükleri kullan.
 <!--TABLO:ulasim/arac-->
 | Fransızca | Okunuş | Türkçe |
 | --- | --- | --- |
-| le transport en commun | lö traⁿspor aⁿ kömeⁿ | toplu taşıma (Çoğul biçimi de yaygın: les transports en commun.) |
+| le transport en commun | lö traⁿspor aⁿ komeⁿ | toplu taşıma (Çoğul biçimi de yaygın: les transports en commun.) |
 | le tramway | lö tramue | tramvay (prendre le tramway = tramvaya binmek) |
 | le train de banlieue | lö treⁿ dö baⁿlyö | banliyö treni (Kentin merkeziyle çevresindeki yerleşimleri birbirine bağlar.) |
 | le quai | lö ke | peron (attendre sur le quai = peronda beklemek) |
@@ -121,14 +121,14 @@ Kart ve bilet alırken bu sözcükleri duyabilirsin.
 | Fransızca | Okunuş | Türkçe |
 | --- | --- | --- |
 | le titre de transport | lö titr dö traⁿspor | yolculuk hakkı sağlayan bilet veya kart (Taşıma duyurularında bilet ve kart için kullanılan genel ifade.) |
-| la carte PRESTO | la kart presto | PRESTO ulaşım kartı ((CA) Ontario'da, örneğin Toronto'da kullanılır.) |
-| la carte OPUS | la kart opüs | OPUS ulaşım kartı ((CA) Québec'te, örneğin Montréal'de kullanılır.) |
+| la carte PRESTO | la kart presto | PRESTO ulaşım kartı (CA: Ontario'da, örneğin Toronto'da kullanılır.) |
+| la carte OPUS | la kart opüs | OPUS ulaşım kartı (CA: Québec'te, örneğin Montréal'de kullanılır.) |
 | recharger sa carte | röşarje sa kart | kartına bakiye yüklemek (Kendi kartından söz ederken recharger ma carte diyebilirsin.) |
 | valider | valide | bileti ya da kartı yolculuk için onaylatmak (valider son titre de transport) |
 | le tarif | lö tarif | uygulanan ücret (le tarif adulte = yetişkin ücreti) |
 | le tarif réduit | lö tarif redüi | indirimli ücret (Duyuruda tarif réduit görürsen kimlerin yararlanabildiğine bak.) |
 | l'aller simple | lale seⁿpl | tek yön bilet (eril · un aller simple pour Ottawa) |
-| le laissez-passer mensuel | lö lese pase maⁿsüel | aylık ulaşım abonman kartı ((CA) mensuel = aylık) |
+| le laissez-passer mensuel | lö lese pase maⁿsüel | aylık ulaşım abonman kartı (CA: mensuel = aylık) |
 | le distributeur | lö distribütör | bilet otomatı (un distributeur de billets) |
 | la borne | la born | hizmet terminali (la borne de recharge = kart yükleme terminali) |
 | le contrôleur / la contrôleuse | lö koⁿtrolör / la koⁿtrolöz | bilet kontrol görevlisi (Görevli geçerli bir bilet ya da kart görmek isteyebilir.) |
@@ -567,14 +567,14 @@ Kütüphaneye, toplum merkezine veya belediyeye gittiğinde bu sözcükleri kull
 | le centre communautaire | lö saⁿtr komünoter | mahalle etkinlik merkezi (Spor, kurs ve buluşmalar için kullanılır.) |
 | la bibliothèque municipale | la bibliyotek münisipal | belediye kütüphanesi (municipale = belediyeye bağlı) |
 | la carte de bibliothèque | la kart dö bibliyotek | kütüphane üyelik kartı (demander une carte de bibliothèque) |
-| le service 311 | lö servis trua eⁿ eⁿ | 311 belediye bilgi hattı ((CA) Toronto gibi şehirlerde belediye hizmetleri hakkında bilgi verir.) |
+| le service 311 | lö servis trua eⁿ eⁿ | 311 belediye bilgi hattı (CA: Toronto gibi şehirlerde belediye hizmetleri hakkında bilgi verir.) |
 | la collecte des ordures | la kolekt dez ordür | evsel çöplerin toplanması (le jour de la collecte = toplama günü) |
 | le recyclage | lö rösiklaj | geri dönüşüm (le bac de recyclage = geri dönüşüm kutusu) |
-| le bac de compostage | lö bak dö koⁿpostaj | kompostlanabilir atık kutusu ((CA) Ontario'da le bac vert adını da duyabilirsin.) |
+| le bac de compostage | lö bak dö koⁿpostaj | kompostlanabilir atık kutusu (CA: Ontario'da le bac vert adını da duyabilirsin.) |
 | le déneigement | lö denejmaⁿ | kar temizliği (le déneigement des rues = sokaklardaki karın temizlenmesi) |
 | le permis | lö permi | izin belgesi (un permis de stationnement = park izni) |
 | la piscine municipale | la pisin münisipal | belediyeye ait yüzme havuzu (les cours à la piscine municipale) |
-| l'aréna | larena | kapalı buz pisti ve salonu ((CA) eril · Buz pateni veya hokey için kullanılır.) |
+| l'aréna | larena | kapalı buz pisti ve salonu (CA: eril · Buz pateni veya hokey için kullanılır.) |
 | s'inscrire | seⁿskrir | kaydolmak (s'inscrire à un cours = bir kursa kaydolmak) |
 | l'horaire | lorer | saat çizelgesi (eril · l'horaire du service) |
 | le jour férié | lö jur ferye | resmî tatil günü (Les horaires peuvent changer les jours fériés.) |
@@ -600,7 +600,7 @@ Bir duyuruda ya da tabelada nerede duracağını ve ne yapacağını bu sözcük
 | céder sa place | sede sa plas | yerini vermek (céder sa place à quelqu'un) |
 | la priorité | la priyorite | öncelik (donner la priorité aux piétons) |
 | les personnes à mobilité réduite | le person a mobilite redüit | hareket kabiliyeti kısıtlı kişiler (dişil çoğul · Toplu taşımada öncelikli koltuk işaretlerinde görebilirsin.) |
-| le stationnement | lö stasyonmaⁿ | araç park etme, park yeri ((CA) Bir levhada Stationnement interdit yazabilir.) |
+| le stationnement | lö stasyonmaⁿ | araç park etme, park yeri (CA: Bir levhada Stationnement interdit yazabilir.) |
 | l'accès | lakse | erişim, giriş imkânı (eril · Accès réservé au personnel. = Yalnızca personel girebilir.) |
 
 Şehirde yol gösterirken ve talimat verirken bu fiillerden yararlan.
@@ -745,7 +745,7 @@ Toronto ve Ottawa gibi Ontario belediyelerinde 311'i şehir hizmetleriyle ilgili
 >
 > Son satır resmîdir ve işin yapılmasının beklendiğini hissettirebilir. Görevliden kişisel bir yardım isterken soru biçimi daha doğal gelebilir. *Pourriez-vous répéter, s'il vous plaît ?* (purye vu repete sil vu ple) — Tekrar edebilir misiniz lütfen? Bu hazır rica cümlesini bütün olarak kullanabilirsin. Çekimini Ünite 18'de göreceksin.
 >
-> *Merci de garder le passage libre.* (mersi dö garde lö pasaj libr) — Lütfen geçişi açık tutun. Buradaki *merci de* (mersi dö, lütfen) yapılması beklenen işi kibarca bildirir. *N'oubliez pas de prendre votre billet.* (nübliye pa dö praⁿdr votr biye) — Biletinizi almayı unutmayın. Burada çekimli hatırlatmadan sonra *de* (dö, mastarı bağlayan sözcük) gelir.
+> *Merci de garder le passage libre.* (mersi dö garde lö pasaj libr) — Lütfen geçişi açık tutun. Buradaki *merci de* (mersi dö, lütfen) yapılması beklenen işi kibarca bildirir. *N'oubliez pas de prendre votre billet.* (nubliye pa dö praⁿdr votr biye) — Biletinizi almayı unutmayın. Burada çekimli hatırlatmadan sonra *de* (dö, mastarı bağlayan sözcük) gelir.
 >
 > **İstasyonda ve şehirde görebileceğin altı tabela örneği**
 >
@@ -754,7 +754,7 @@ Toronto ve Ottawa gibi Ontario belediyelerinde 311'i şehir hizmetleriyle ilgili
 > | *Ne pas se pencher.* | nö pa sö paⁿşe | Dışarı doğru eğilmeyin. Araç penceresinde. |
 > | *Défense de fumer.* | defaⁿs dö füme | Sigara içmek yasaktır. Bina girişinde. |
 > | *Interdit de traverser les voies.* | eⁿterdi dö traverse le vua | Raylardan geçmek yasaktır. Peronda. |
-> | *Veuillez laisser descendre les passagers.* | vöye lese desaⁿdr le pasajé | Lütfen inen yolculara öncelik verin. Araç kapısında. |
+> | *Veuillez laisser descendre les passagers.* | vöye lese desaⁿdr le pasaje | Lütfen inen yolculara öncelik verin. Araç kapısında. |
 > | *Merci de garder le passage libre.* | mersi dö garde lö pasaj libr | Lütfen geçişi açık tutun. Koridorda. |
 > | *N'oubliez pas de valider votre carte.* | nubliye pa dö valide votr kart | Kartınızı okutmayı unutmayın. Kart okuyucunun yanında. |
 
@@ -772,7 +772,7 @@ Toronto ve Ottawa gibi Ontario belediyelerinde 311'i şehir hizmetleriyle ilgili
 > 2. *Est-ce que vous ___ répéter ?* — Tekrar edebilir misiniz? {{pouvez}}
 > 3. *___ parler plus lentement, s'il vous plaît ?* (pouvoir, ters sıra) — Daha yavaş konuşabilir misiniz lütfen? {{pouvez-vous}}
 > 4. *Est-ce que nous ___ entrer ?* — Girebilir miyiz? {{pouvons}}
-> 5. *___ patienter.* (resmî yazılı rica) — Lütfen bekleyin. {{veuillez}}
+> 5. *___ patienter.* (resmî yazılı rica) — Lütfen bekleyin. {{veuillez|merci de}}
 > 6. *Veuillez ___ le signal vert.* (attendre) — Lütfen yeşil işareti bekleyin. {{attendre}}
 > 7. *Merci ___ le passage libre.* (garder) — Lütfen geçişi açık tutun. {{de garder}}
 > 8. *Merci ___ derrière la ligne jaune.* (attendre) — Lütfen sarı çizginin arkasında bekleyin. {{d'attendre|d’attendre}}
@@ -781,7 +781,7 @@ Toronto ve Ottawa gibi Ontario belediyelerinde 311'i şehir hizmetleriyle ilgili
 > 11. *Ne pas ___.* (se pencher, mastar) — Dışarı doğru eğilmeyin. {{se pencher}}
 > 12. *Défense ___.* (fumer) — Sigara içmek yasaktır. {{de fumer}}
 > 13. *Interdit ___ les voies.* (traverser) — Raylardan geçmek yasaktır. {{de traverser}}
-> 14. *___ répéter, s'il vous plaît ?* (vous, pouvoir) — Tekrar edebilir misiniz lütfen? {{pouvez-vous|pourriez-vous}}
+> 14. *___ répéter, s'il vous plaît ?* (vous, pouvoir) — Tekrar edebilir misiniz lütfen? {{pouvez-vous|pourriez-vous|vous pouvez|est-ce que vous pouvez|vous pourriez|est-ce que vous pourriez}}
 
 
 > **Konuş**
@@ -877,7 +877,7 @@ Yardımınız için çok teşekkür ederim!
 
 *Est-il préférable d'avoir une voiture ou de prendre les transports en commun au Canada ?* — Kanada'da araba sahibi olmak mı, toplu taşımayı kullanmak mı daha iyi?
 
-Görüşünü bir cümleyle söyle, nedenini açıkla, sonra günlük hayattan örnek ver. *Pour moi* (pur mua, bana göre) veya *À mon avis* (a mon avi, bence) ile başla. Ardından *parce que* (pars kö, çünkü) ile nedenini belirt ve *Par exemple* (par egzaⁿpl, örneğin) ile örneğe geç. İngilizcedeki *In my opinion*, *because*, *for example* sırası gibi düşünebilirsin. *Les transports en commun* (le traⁿspor aⁿ kömeⁿ), toplu taşıma demek.
+Görüşünü bir cümleyle söyle, nedenini açıkla, sonra günlük hayattan örnek ver. *Pour moi* (pur mua, bana göre) veya *À mon avis* (a mon avi, bence) ile başla. Ardından *parce que* (pars kö, çünkü) ile nedenini belirt ve *Par exemple* (par egzaⁿpl, örneğin) ile örneğe geç. İngilizcedeki *In my opinion*, *because*, *for example* sırası gibi düşünebilirsin. *Les transports en commun* (le traⁿspor aⁿ komeⁿ), toplu taşıma demek.
 
 > *À mon avis, les transports en commun sont un bon choix dans les grandes villes du Canada. Je préfère le métro parce que je peux lire pendant le trajet et je ne paie pas le stationnement. Par exemple, à Toronto, je peux prendre le métro pour aller à la bibliothèque et faire une partie du trajet à pied. Je comprends ton argument. À la campagne, la voiture est pratique. Dans certaines petites villes, les bus passent moins souvent. Pour moi, le choix dépend du quartier, des horaires de travail et du prix du trajet. Dans mon quartier, le bus reste mon premier choix.*
 >

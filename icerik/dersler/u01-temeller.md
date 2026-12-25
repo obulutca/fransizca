@@ -89,7 +89,7 @@ Okunuş Türk harfleriyle. ö = kısa, zayıf bir "ö" (*je*, *le*); ⁿ = sesli
 >
 > Fransızca yazıldığı gibi okunmaz, ama **kurallı** okunur. Bu kuralları bilince daha önce hiç görmediğin bir kelimeyi de doğru okuyabilirsin. Bu ünitenin en önemli konusu bu.
 >
-> İyi haber: İngilizce konuşanların en çok zorlandığı sesler (ü, ö, ş, j) Türkçede zaten var.
+> İyi haber: İngilizce konuşanların en çok zorlandığı iki ses (ü ve ö) Türkçede zaten var.
 
 > **Kural**
 >
@@ -173,7 +173,7 @@ Aksanlar yazımın parçasıdır. (Uygulamada aksan eksikliği puan kaybettirmez
 >
 > **Kesme (zorunlu):** kısa bir kelimenin son seslisi, sesliyle başlayan kelimeden önce düşer, yerine kesme işareti gelir: je + ai → *j'ai* · ne + est → *n'est* · ce + est → *c'est* · le + ami → *l'ami* · que + il → *qu'il* · me + appelle → *m'appelle*.
 >
-> **Bağlama (liaison):** normalde okunmayan son sessiz harf, sonraki kelime sesliyle başlıyorsa okunur ve ona bağlanır; -s ve -x burada z okunur: *vous êtes* (vu zet) · *les amis* (le zami) · *on est* (oⁿ ne). İngilizcedeki "a pear" ama "an apple" gibi: iki sesli arasına ses köprüsü.
+> **Bağlama (liaison):** normalde okunmayan son sessiz harf, sonraki kelime sesliyle başlıyorsa okunur ve ona bağlanır; -s ve -x burada z okunur: *vous êtes* (vu zet) · *les amis* (le zami) · *on est* (oⁿ ne). İngilizcedeki "a pear" ama "an apple" gibi: iki sesli arasına ses köprüsü. Tek yasak: *et* kelimesinden sonra bağlama yapılmaz (*et elle* = e el).
 >
 > **Vurgu:** bir kelime grubunun son hecesine düşer, Türkçedeki gibi. Fransızca kelime kelime değil, akan gruplar halinde okunur.
 
@@ -340,7 +340,7 @@ Aksanlar yazımın parçasıdır. (Uygulamada aksan eksikliği puan kaybettirmez
 
 > **Dikkat**
 >
-> Ünite 1 testindeki hataların: ✗ *tu est* → *tu es*; ✗ *Kerem es* → *Kerem est*. Okunuş aynı ("e"), yazım farklı. Kural: **tu → -s, il / elle / isim → -t.** Bu kural ileride bütün fiillerde tekrar edecek (*tu as*, *tu parles*).
+> Ünite 1 testindeki hataların: ✗ *tu est* → *tu es*; ✗ *Kerem es* → *Kerem est*. Okunuş aynı ("e"), yazım farklı. Kural: **tu → -s**; bu -s çoğu fiilde tekrar edecek (*tu as*, *tu parles*). **il / elle / isim → est**: -t ise her fiilde gelmez (*il a*, *il parle*).
 
 > **Kendini dene 3**
 >
@@ -360,7 +360,7 @@ Aksanlar yazımın parçasıdır. (Uygulamada aksan eksikliği puan kaybettirmez
 > 9. Toronto'dayız. {{Nous sommes à Toronto.|On est à Toronto.}}
 > 10. Kerem işte. {{Kerem est au travail.}}
 > 11. Sen yorgunsun. (erkeğe) {{Tu es fatigué.}}
-> 12. Doğru mu? {{C'est vrai ?}}
+> 12. Doğru mu? {{C'est vrai ?|Est-ce que c'est vrai ?|Est-ce vrai ?}}
 
 ## Konu 4 · Olumsuz cümle
 
@@ -417,7 +417,7 @@ Aksanlar yazımın parçasıdır. (Uygulamada aksan eksikliği puan kaybettirmez
 > Fransızca yaz:
 >
 > 9. Evde değilim. {{Je ne suis pas à la maison.}}
-> 10. Kerem Fransız değil, Türk. {{Kerem n'est pas français, il est turc.}}
+> 10. Kerem Fransız değil, Türk. {{Kerem n'est pas français, il est turc.|Kerem n'est pas français, mais turc.}}
 
 ## Konu 5 · Soru cümlesi
 
@@ -470,9 +470,9 @@ Aksanlar yazımın parçasıdır. (Uygulamada aksan eksikliği puan kaybettirmez
 > Soruya cevap ver:
 >
 > 4. *Tu n'es pas fatiguée ?* — (Hayır, aslında yorgunum.) {{Si, je suis fatiguée.}}
-> 5. "Julie nerede?" {{Où est Julie ?}}
-> 6. "Nasılsın?" {{Comment ça va ?|Ça va ?}}
-> 7. "Bu kim?" {{Qui est-ce ?}}
+> 5. "Julie nerede?" {{Où est Julie ?|Julie est où ?}}
+> 6. "Nasılsın?" {{Comment ça va ?|Ça va ?|Comment vas-tu ?|Tu vas bien ?}}
+> 7. "Bu kim?" {{Qui est-ce ?|C'est qui ?}}
 > 8. Est-ce que ile: Elle est malade. {{Est-ce qu'elle est malade ?}}
 > 9. *Vous n'êtes pas canadienne ?* — (Hayır, Kanadalı değilim.) {{Non, je ne suis pas canadienne.}}
 

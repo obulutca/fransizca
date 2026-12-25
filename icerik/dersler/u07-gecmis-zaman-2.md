@@ -38,7 +38,7 @@ Okunuş Türk harfleriyle. ö = ağzı yuvarlak, hafif bir "ö" (*le*, *je*, *me
 | naître | netr | doğmak | *né* (ne) |
 | mourir | murir | ölmek | *mort* (mor) |
 | rentrer | raⁿtre | eve dönmek | *rentré* |
-| retourner | rötürne | geri dönmek (bir yere) | *retourné* |
+| retourner | röturne | geri dönmek (bir yere) | *retourné* |
 | revenir | rövönir | geri gelmek | *revenu* |
 | devenir | dövönir | (bir şey) olmak | *devenu* |
 | passer (chez) | pase (şe) | (birine) uğramak | *passé* |
@@ -60,14 +60,14 @@ Okunuş Türk harfleriyle. ö = ağzı yuvarlak, hafif bir "ö" (*le*, *je*, *me
 | s'amuser | samüze | eğlenmek |
 | le réveil | lö reveyy | çalar saat |
 | le petit-déjeuner | lö pöti dejöne | kahvaltı |
-| le déjeuner | lö dejöne | öğle yemeği |
+| le déjeuner | lö dejöne | öğle yemeği (Québec'te çoğu zaman kahvaltı) |
 | tôt | to | erken |
 | tard | tar | geç |
 | en retard | aⁿ rötar | geç kalmış |
 | à l'heure | a lör | zamanında |
 | d'habitude | dabitüd | genellikle |
 | tous les jours | tu le jur | her gün |
-| le lundi | lö löⁿdi | pazartesileri |
+| le lundi | lö leⁿdi | pazartesileri |
 | en semaine | aⁿ sömen | hafta içi |
 | pressé(e) | prese | aceleci, acelesi olan |
 
@@ -120,7 +120,7 @@ Okunuş Türk harfleriyle. ö = ağzı yuvarlak, hafif bir "ö" (*le*, *je*, *me
 | le serveur / la serveuse | lö servör / la servöz | garson |
 | avoir raison | avuar rezoⁿ | haklı olmak |
 | la bibliothèque | la bibliyotek | kütüphane |
-| emprunter | aⁿpröⁿte | ödünç almak |
+| emprunter | aⁿpreⁿte | ödünç almak |
 | rendre | raⁿdr | geri vermek |
 | ouvert(e) / fermé(e) | uver(t) / ferme | açık / kapalı |
 | l'horaire | lorer | (çalışma) saatleri |
@@ -130,14 +130,14 @@ Okunuş Türk harfleriyle. ö = ağzı yuvarlak, hafif bir "ö" (*le*, *je*, *me
 | l'été / l'hiver | lete / liver | yaz / kış |
 | la neige / les feuilles | la nej / le föy | kar / yapraklar |
 | j'ai faim | je feⁿ | açım |
-| la nourriture | la nurütür | yiyecek |
+| la nourriture | la nuritür | yiyecek |
 
 ### Hatırlatma: önceki ünitelerden
 
 | Fransızca | Okunuş | Türkçe |
 | --- | --- | --- |
 | être: je suis, tu es, il est, nous sommes, vous êtes, ils sont | jö süi, tü e, il e, nu som, vu zet, il soⁿ | olmak (Ünite 1) |
-| avoir + ortaç: j'ai mangé, j'ai pris, j'ai fait | je moⁿje, je pri, je fe | yedim, aldım, yaptım (Ünite 6) |
+| avoir + ortaç: j'ai mangé, j'ai pris, j'ai fait | je maⁿje, je pri, je fe | yedim, aldım, yaptım (Ünite 6) |
 | hier, hier soir, la semaine dernière | yer, yer swar, la sömen dernyer | dün, dün akşam, geçen hafta (Ünite 6) |
 | il y a deux jours | il ya dö jur | iki gün önce (Ünite 6) |
 | à sept heures et demie | a set ör e dömi | yedi buçukta (Ünite 3) |
@@ -236,7 +236,7 @@ Artan iki fiil: *rester* (kalmak; yer değiştirmemek de bir yer bilgisidir) ve 
 
 > **Kendini dene 1**
 >
-> avoir mı être mi? Cümleyi geçmiş zamanda yaz. (Kadın özne uyumunu şimdilik görmezden gelebilirsin.)
+> avoir mı être mi? Cümleyi geçmiş zamanda yaz. (*être* alan fiilde özne kadınsa ortaca -e, çoğulsa -s ekle; nedeni Konu 2'de.)
 >
 > 1. Je (manger) une pomme. {{J'ai mangé une pomme.}}
 > 2. Nous (arriver) à dix heures. {{Nous sommes arrivé(e)s à dix heures.}}
@@ -286,7 +286,7 @@ Artan iki fiil: *rester* (kalmak; yer değiştirmemek de bir yer bilgisidir) ve 
 >
 > Okunuşta çoğu zaman fark duyulmaz: *allé*, *allée*, *allés*, *allées* dördü de "ale". Uyum daha çok yazıda önemli; TCF yazma bölümünde puan buradan gider. İstisna: ortaç ünsüzle bitiyorsa duyulur: *il est mort* (mor) / *elle est morte* (mort).
 >
-> **Sen ne yazacaksın?** Kendin hakkında yazarken her être cümlesinde -e ekle: *je suis allée*, *je suis née*, *je me suis levée*.
+> **Sen ne yazacaksın?** Kendin hakkında yazarken her être cümlesinde -e ekle: *je suis allée*, *je suis née*, *je me suis levée*. Tek istisna: dönüşlü fiilden sonra nesne gelirse ekleme (*je me suis brossé les dents*).
 
 > **Dikkat**
 >
@@ -395,18 +395,18 @@ Artan iki fiil: *rester* (kalmak; yer değiştirmemek de bir yer bilgisidir) ve 
 >
 > Fiili doğru zamir ve çekimle yaz (yalnız özne + fiil kısmı yeter).
 >
-> 1. Je (se réveiller) à six heures. {{Je me réveille}}
-> 2. Tu (s'habiller) vite. {{Tu t'habilles}}
-> 3. Nous (se coucher) tard le samedi. {{Nous nous couchons}}
-> 4. Elle (se doucher) le soir. {{Elle se douche}}
-> 5. Vous (se reposer) le dimanche ? {{Vous vous reposez}}
+> 1. Je (se réveiller) à six heures. {{Je me réveille|Je me réveille à six heures.}}
+> 2. Tu (s'habiller) vite. {{Tu t'habilles|Tu t'habilles vite.}}
+> 3. Nous (se coucher) tard le samedi. {{Nous nous couchons|Nous nous couchons tard le samedi.}}
+> 4. Elle (se doucher) le soir. {{Elle se douche|Elle se douche le soir.}}
+> 5. Vous (se reposer) le dimanche ? {{Vous vous reposez|Vous vous reposez le dimanche ?}}
 > 6. Olumsuz yap: Je me lève tôt. {{Je ne me lève pas tôt.}}
-> 7. Ils (se laver) les mains. {{Ils se lavent}}
-> 8. Je (s'appeler) İlknur. {{Je m'appelle}}
-> 9. Tu (s'amuser) ? {{Tu t'amuses}}
-> 10. Ils (se lever) à sept heures. {{Ils se lèvent}}
-> 11. Kahvaltı yaparım. (dönüşlü mü?) {{Je prends le petit-déjeuner.}}
-> 12. Yürüyüşe çıkıyoruz. {{Nous nous promenons.}}
+> 7. Ils (se laver) les mains. {{Ils se lavent|Ils se lavent les mains.}}
+> 8. Je (s'appeler) İlknur. {{Je m'appelle|Je m'appelle İlknur.|Je m'appelle Ilknur.}}
+> 9. Tu (s'amuser) ? {{Tu t'amuses|Tu t'amuses ?}}
+> 10. Ils (se lever) à sept heures. {{Ils se lèvent|Ils se lèvent à sept heures.}}
+> 11. Kahvaltı yaparım. (dönüşlü mü?) {{Je prends le petit-déjeuner.|Je prends mon petit-déjeuner.}}
+> 12. Yürüyüşe çıkıyoruz. {{Nous nous promenons.|On se promène.}}
 
 ## Konu 4 · Dönüşlü fiiller geçmişte ve yakın gelecekte
 
@@ -416,7 +416,7 @@ Artan iki fiil: *rester* (kalmak; yer değiştirmemek de bir yer bilgisidir) ve 
 
 > **Fikir**
 >
-> Dönüşlü fiilde eylem öznenin kendisine döner: kalkan da, kaldırılan da sensin. Başka bir şey etkilenmiyor; değişen öznenin kendi durumu. Konu 1'deki mantıkla aynı: öznenin durumu değişiyorsa Fransız être kullanır. Bu yüzden **bütün dönüşlü fiiller geçmişte être alır**, istisnasız. être olunca da Konu 2'deki uyum gelir.
+> Dönüşlü fiilde eylem öznenin kendisine döner: kalkan da, kaldırılan da sensin. Başka bir şey etkilenmiyor; değişen öznenin kendi durumu. Konu 1'deki mantıkla aynı: öznenin durumu değişiyorsa Fransız être kullanır. Bu yüzden **bütün dönüşlü fiiller geçmişte être alır**, istisnasız. être olunca da Konu 2'deki uyum gelir; yalnız arkadan nesne gelirse uyum olmaz (*elle s'est lavé les mains*).
 
 > **Kural**
 >
@@ -432,7 +432,7 @@ Artan iki fiil: *rester* (kalmak; yer değiştirmemek de bir yer bilgisidir) ve 
 > | ils / elles | *ils se sont levés* / *elles se sont levées* | kalktılar |
 >
 > - Zamir yine fiilin hemen önünde, bu sefer yardımcı fiil être'nin önünde: *je me suis*, *il s'est*.
-> - Olumsuz: ne zamirden önce, pas yardımcı fiilden sonra: *Je ne me suis pas réveillée.* (Uyanamadım.)
+> - Olumsuz: ne zamirden önce, pas yardımcı fiilden sonra: *Je ne me suis pas réveillée.* (Uyanmadım.)
 > - Soru: *Tu t'es levée à quelle heure ?* · *Est-ce que tu t'es amusé ?* (Eğlendin mi?)
 >
 > **Yakın gelecek:** Ünite 4'teki aller + mastar kalıbı aynen kalır; zamir mastarın önüne gelir ve özneye uyar.
@@ -484,7 +484,7 @@ Artan iki fiil: *rester* (kalmak; yer değiştirmemek de bir yer bilgisidir) ve 
 >
 > 7. Saat kaçta kalktın? (kadına) {{Tu t'es levée à quelle heure ?|À quelle heure est-ce que tu t'es levée ?}}
 > 8. Uyanmadım. (İlknur) {{Je ne me suis pas réveillée.}}
-> 9. Dün akşam geç yattık. (Osman ve İlknur) {{Hier soir, nous nous sommes couchés tard.}}
+> 9. Dün akşam geç yattık. (Osman ve İlknur) {{Hier soir, nous nous sommes couchés tard.|Hier soir, on s'est couchés tard.}}
 > 10. Eğlendiniz mi? (çocuklara) {{Vous vous êtes amusés ?|Est-ce que vous vous êtes amusés ?}}
 > 11. Dinleneceğim. {{Je vais me reposer.}}
 > 12. Kızlar giyindi. {{Les filles se sont habillées.}}
@@ -551,12 +551,12 @@ Artan iki fiil: *rester* (kalmak; yer değiştirmemek de bir yer bilgisidir) ve 
 > Fransızca yaz.
 >
 > 1. Önce duş alırım. {{D'abord, je me douche.}}
-> 2. İşten sonra parkta yürüyüşe çıkarım. {{Après le travail, je me promène au parc.}}
+> 2. İşten sonra parkta yürüyüşe çıkarım. {{Après le travail, je me promène au parc.|Après le travail, je me promène dans le parc.}}
 > 3. Akşam yemeğinden önce dinlenirim. {{Avant le dîner, je me repose.}}
 > 4. Genellikle erken yatarım. {{D'habitude, je me couche tôt.}}
 > 5. Geç kaldım! {{Je suis en retard !}}
 > 6. Son olarak dişlerimi fırçaladım. (İlknur) {{Enfin, je me suis brossé les dents.}}
-> 7. Cumartesi bir partiye gittik. {{Samedi, nous sommes allés à une fête.}}
+> 7. Cumartesi bir partiye gittik. {{Samedi, nous sommes allés à une fête.|Samedi, on est allés à une fête.}}
 > 8. Sabahları kahve içerim. {{Le matin, je bois du café.}}
 
 > **Konuş**
@@ -643,7 +643,7 @@ Son satıra dikkat: doğum geçmişte olmuş bir olay ve naître Konu 1'deki lis
 | Ne duyuyorsun? | Ne anlamalısın? | Neden |
 | --- | --- | --- |
 | "il soⁿ parti" | *ils sont partis* (être) | s sesi = sont |
-| "ilzoⁿ moⁿje" | *ils ont mangé* (avoir) | z sesi = ont |
+| "ilzoⁿ maⁿje" | *ils ont mangé* (avoir) | z sesi = ont |
 | "jö süi ale" | *je suis allé(e)* | allé ve allée aynı okunur; cinsiyeti konuşandan anlarsın |
 | "el se kuşe" | *elle s'est couchée* | s'est "se" okunur; c'est ile aynı ses |
 | "nu nu…" | *nous nous* + fiil | arka arkaya iki nous = dönüşlü fiil |

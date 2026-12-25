@@ -268,7 +268,13 @@
       "vendredi à 17 h 30",
       "vendredi à dix-sept heures trente",
       "cinq heures et demie",
-      "à cinq heures et demie"
+      "à cinq heures et demie",
+      "17 heures 30",
+      "à 17 heures 30",
+      "vendredi à 17h30",
+      "Elles se retrouvent à 17 h 30.",
+      "Elles se retrouvent à dix-sept heures trente.",
+      "5 h 30"
      ],
      "a": "Önce perşembe 18.00 önerildi, sonra cuma 17.30'da anlaştılar. Son söylenen geçerli."
     },
@@ -380,7 +386,10 @@
       "samedi",
       "demain",
       "le matin",
-      "elle appelle demain matin"
+      "elle appelle demain matin",
+      "Elle appelle Camille demain matin.",
+      "Demain matin, elle appelle Camille.",
+      "Elle appelle Camille samedi matin."
      ],
      "a": "Numarayı bu akşam arıyor, telefonu yarın sabah açacak."
     },
@@ -468,7 +477,15 @@
       "13:40",
       "treize heures quarante",
       "à treize heures quarante",
-      "à 1 h 40"
+      "à 1 h 40",
+      "13 heures 40",
+      "à 13 heures 40",
+      "1 h 40",
+      "1h40",
+      "Le train arrive à 13 h 40.",
+      "Il arrive à 13 h 40.",
+      "Le train arrive à treize heures quarante.",
+      "Il arrive à treize heures quarante."
      ],
      "a": "Önce 13.10 dedi, sonra düzeltti: 13.40. « Non, attendez » duyunca yeni saati bekle."
     },
@@ -589,7 +606,13 @@
       "il y a un petit robot bleu",
       "c'est un robot",
       "le robot",
-      "robot"
+      "robot",
+      "Il y a un robot.",
+      "Il y a un petit robot.",
+      "Il y a un robot bleu.",
+      "Il y a un petit robot bleu.",
+      "C'est un robot.",
+      "C'est un petit robot bleu."
      ],
      "a": "Öten şey robotmuş; pili zaten takılıymış."
     },
@@ -790,9 +813,18 @@
      "tuzak": "Önce on dedi, sonra düzeltti: on bir."
     },
     {
-     "ad": "Yanında ne getireceksin?",
+     "ad": "Alışverişten hangi belgeyi getireceksin?",
      "k": [
       "facture"
+     ]
+    },
+    {
+     "ad": "Başka hangi belge gerekiyor?",
+     "k": [
+      "piece d'identite",
+      "carte d'identite",
+      "identite",
+      "passeport"
      ]
     },
     {
@@ -824,7 +856,12 @@
       "trop chere",
       "180",
       "cent quatre-vingt",
-      "cent quatre vingt"
+      "cent quatre vingt",
+      "tres cher",
+      "tres chere",
+      "sont cher",
+      "sont chere",
+      "180 dollars"
      ]
     },
     {
@@ -935,9 +972,9 @@
    "id": "u13-ogret",
    "u": 13,
    "tur": "ogret",
-   "ad": "Osman'a öğret: onu, onları",
+   "ad": "Birine öğret: onu, onları",
    "dk": 5,
-   "konu": "Osman'a **Türkçe** anlat: Fransızcada *onu* ve *onları* nasıl denir, cümlede nereye konur? Üç örnek ver.",
+   "konu": "Birine **Türkçe** anlat (evde kim varsa; yoksa kendi kendine): Fransızcada *onu* ve *onları* nasıl denir, cümlede nereye konur? Üç örnek ver.",
    "liste": [
     "*le, la, l', les*: hangisi ne zaman",
     "Yeri: fiilden **önce** (*je le prends*)",
@@ -945,11 +982,11 @@
    ],
    "sorular": [
     {
-     "s": "Osman sorar: \"Paketleri açıyorum\" yerine \"onları açıyorum\" nasıl denir?",
+     "s": "\"Paketleri açıyorum\" yerine \"onları açıyorum\" nasıl denir?",
      "c": "Je les ouvre."
     },
     {
-     "s": "Osman sorar: \"Adresi bilmiyorum\" yerine \"onu bilmiyorum\"? (connaître)",
+     "s": "\"Adresi bilmiyorum\" yerine \"onu bilmiyorum\"? (connaître)",
      "c": "Je ne la connais pas."
     }
    ]
@@ -963,7 +1000,7 @@
    "kelimeler": [
     {
      "w": "un colis",
-     "o": "öⁿ koli",
+     "o": "eⁿ koli",
      "tr": "paket, koli",
      "c": "Devant ma porte, il y a deux [[colis]].",
      "ctr": "Kapımın önünde iki paket var.",
@@ -1047,7 +1084,7 @@
     },
     {
      "w": "un bruit",
-     "o": "öⁿ brüi",
+     "o": "eⁿ brüi",
      "tr": "ses, gürültü",
      "c": "Et là, j'entends un [[bruit]].",
      "ctr": "Ve o anda bir ses duyuyorum.",
@@ -1097,7 +1134,7 @@
     },
     {
      "w": "un numéro de commande",
-     "o": "öⁿ nümero dö komaⁿd",
+     "o": "eⁿ nümero dö komaⁿd",
      "tr": "sipariş numarası",
      "c": "Vous avez le [[numéro de commande]] ?",
      "ctr": "Sipariş numarası sizde mi?",
@@ -1169,7 +1206,7 @@
     },
     {
      "w": "un cadeau",
-     "o": "öⁿ kado",
+     "o": "eⁿ kado",
      "tr": "hediye",
      "c": "C'est un [[cadeau]] d'anniversaire.",
      "ctr": "Bu bir doğum günü hediyesi.",
@@ -1255,7 +1292,7 @@
     },
     {
      "w": "un arrêt",
-     "o": "öⁿ nare",
+     "o": "eⁿ nare",
      "tr": "durak",
      "c": "Je t'attends devant l'[[arrêt]].",
      "ctr": "Seni durağın önünde bekliyorum.",
@@ -1376,7 +1413,7 @@
     },
     {
      "w": "un jouet",
-     "o": "öⁿ jue",
+     "o": "eⁿ jue",
      "tr": "oyuncak",
      "c": "C'est un magasin de [[jouets]] !",
      "ctr": "Burası bir oyuncak mağazası!",
@@ -1534,7 +1571,7 @@
     },
     {
      "w": "un chapeau",
-     "o": "öⁿ şapo",
+     "o": "eⁿ şapo",
      "tr": "şapka",
      "c": "J'ai aussi un [[chapeau]] rouge.",
      "ctr": "Kırmızı bir şapkam da var.",
