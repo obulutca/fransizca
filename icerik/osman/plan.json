@@ -64,6 +64,22 @@
      "dk": 6
     },
     {
+     "id": "o1-b1-t",
+     "tur": "taktik",
+     "ad": "Taktik: Selamda önce yönü bul",
+     "ac": "taktik:o1-t1",
+     "dk": 3,
+     "oturum": 2
+    },
+    {
+     "id": "o1-b1-g",
+     "tur": "gunluk",
+     "ad": "Günün dinlemesi 1",
+     "ac": "gunluk:o1-g1",
+     "dk": 6,
+     "oturum": 2
+    },
+    {
      "id": "o1-b1-6",
      "oturum": 3,
      "tur": "kart",
@@ -159,6 +175,22 @@
      "ad": "Alıştırma: zamirler, tu / vous",
      "ac": "calisma:o01-calisma#b1,b2",
      "dk": 5
+    },
+    {
+     "id": "o1-b2-g",
+     "tur": "gunluk",
+     "ad": "Günün dinlemesi 2",
+     "ac": "gunluk:o1-g2",
+     "dk": 6,
+     "oturum": 2
+    },
+    {
+     "id": "o1-b2-t",
+     "tur": "taktik",
+     "ad": "Taktik: Anlamayınca üç cümle",
+     "ac": "taktik:o1-t2",
+     "dk": 3,
+     "oturum": 3
     },
     {
      "id": "o1-b2-8",
@@ -259,6 +291,22 @@
      "dk": 5
     },
     {
+     "id": "o1-b3-t",
+     "tur": "taktik",
+     "ad": "Taktik: Tanıdık kelime yetmez, cümleye bak",
+     "ac": "taktik:o1-t3",
+     "dk": 3,
+     "oturum": 2
+    },
+    {
+     "id": "o1-b3-g",
+     "tur": "gunluk",
+     "ad": "Günün dinlemesi 3",
+     "ac": "gunluk:o1-g3",
+     "dk": 6,
+     "oturum": 2
+    },
+    {
      "id": "o1-b3-6",
      "oturum": 3,
      "tur": "ilknur",
@@ -349,6 +397,22 @@
      "dk": 5
     },
     {
+     "id": "o1-b4-t",
+     "tur": "taktik",
+     "ad": "Taktik: « Pas » avı",
+     "ac": "taktik:o1-t4",
+     "dk": 3,
+     "oturum": 2
+    },
+    {
+     "id": "o1-b4-g",
+     "tur": "gunluk",
+     "ad": "Günün dinlemesi 4",
+     "ac": "gunluk:o1-g4",
+     "dk": 6,
+     "oturum": 2
+    },
+    {
      "id": "o1-b4-8",
      "oturum": 3,
      "tur": "ilknur",
@@ -421,6 +485,22 @@
      "ad": "Alıştırma: soru, oui / non / si",
      "ac": "calisma:o01-calisma#e1,e3,e4",
      "dk": 6
+    },
+    {
+     "id": "o1-b5-g",
+     "tur": "gunluk",
+     "ad": "Günün dinlemesi 5",
+     "ac": "gunluk:o1-g5",
+     "dk": 6,
+     "oturum": 2
+    },
+    {
+     "id": "o1-b5-t",
+     "tur": "taktik",
+     "ad": "Taktik: Cevap ver, soruyu geri çevir",
+     "ac": "taktik:o1-t5",
+     "dk": 3,
+     "oturum": 3
     },
     {
      "id": "o1-b5-6",
@@ -503,6 +583,22 @@
      "ad": "Alıştırma: uyum",
      "ac": "calisma:o01-calisma#f1,f2",
      "dk": 7
+    },
+    {
+     "id": "o1-b6-g",
+     "tur": "gunluk",
+     "ad": "Günün dinlemesi 6",
+     "ac": "gunluk:o1-g6",
+     "dk": 6,
+     "oturum": 2
+    },
+    {
+     "id": "o1-b6-t",
+     "tur": "taktik",
+     "ad": "Taktik: Üç parçalık mesaj",
+     "ac": "taktik:o1-t6",
+     "dk": 3,
+     "oturum": 3
     },
     {
      "id": "o1-b6-6",

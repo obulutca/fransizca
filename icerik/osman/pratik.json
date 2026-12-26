@@ -428,6 +428,11 @@
       "pierre",
       "tom",
       "pierre"
+     ],
+     "d": [
+      "",
+      "",
+      "cheerful"
      ]
     },
     {
@@ -444,6 +449,10 @@
      "v": [
       "tom",
       "pierre"
+     ],
+     "d": [
+      "",
+      "cheerful"
      ]
     }
    ],
@@ -524,6 +533,10 @@
      "v": [
       "tom",
       "pierre"
+     ],
+     "d": [
+      "",
+      "cheerful"
      ]
     },
     {
@@ -533,6 +546,11 @@
       "siwis",
       "jessica",
       "siwis"
+     ],
+     "d": [
+      "cheerful",
+      "",
+      ""
      ]
     },
     {
@@ -1987,6 +2005,2969 @@
      ]
     }
    }
+  },
+  {
+   "id": "o1-g1",
+   "u": 1,
+   "paket": "p-o1",
+   "tur": "gunluk",
+   "ad": "Günün dinlemesi 1",
+   "kayitlar": [
+    {
+     "id": "a",
+     "seviye": 1,
+     "konu": "Kapı zili",
+     "tema": "şehir",
+     "not": "İlk selam, günün hangi vakti olduğunu ele veriyor.",
+     "parca": [
+      {
+       "v": "tom",
+       "fr": "Bonsoir, c'est le taxi !",
+       "tr": "İyi akşamlar, taksi geldi!"
+      },
+      {
+       "v": "siwis",
+       "fr": "Un taxi, pour moi ?",
+       "tr": "Taksi mi, benim için mi?"
+      },
+      {
+       "v": "tom",
+       "fr": "Ah non, excusez-moi, au revoir !",
+       "tr": "Ah hayır, affedersiniz, hoşça kalın!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Kapıdaki adam kim?",
+       "o": [
+        "Taksi şoförü",
+        "Bir komşu",
+        "Restorandan gelen kurye"
+       ],
+       "d": 0,
+       "p": 0,
+       "a": "« C'est le taxi ! » sözü gelenin taksici olduğunu söylüyor.",
+       "n": [
+        "« C'est le taxi ! » diye kendini tanıtıyor.",
+        "Komşu olduğunu söylemiyor, « le taxi » diyor.",
+        "« Restaurant » hiç geçmiyor, « taxi » geçiyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Günün hangi vakti?",
+       "o": [
+        "Öğle",
+        "Akşam",
+        "Sabah"
+       ],
+       "d": 1,
+       "p": 0,
+       "a": "Adam « Bonsoir » diye selam veriyor, bu akşam selamı.",
+       "n": [
+        "Öğlen de « bonjour » denir, « bonsoir » denmez.",
+        "« Bonsoir » içinde « soir » var, akşam demek.",
+        "Sabah olsaydı « bonjour » duyardın."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Adam sonunda ne yapıyor?",
+       "o": [
+        "Teşekkür edip bekliyor",
+        "Kadının adını soruyor",
+        "Özür dileyip vedalaşıyor"
+       ],
+       "d": 2,
+       "p": 2,
+       "a": "« Excusez-moi » özür, « au revoir » veda sözü.",
+       "n": [
+        "« Merci » demiyor, « au revoir » deyip gidiyor.",
+        "Ad sorusu yok, « comment » duymuyorsun.",
+        "« Excusez-moi, au revoir ! » tam olarak bunu yapıyor."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "seviye": 2,
+     "konu": "Montréal'den telefon mesajı",
+     "tema": "yemek",
+     "not": "« Je m'appelle » arayanı, « pour » mesajın kime olduğunu söyler.",
+     "parca": [
+      {
+       "v": "siwis",
+       "fr": "Bonjour, je m'appelle Julie.",
+       "tr": "Merhaba, adım Julie."
+      },
+      {
+       "v": "siwis",
+       "fr": "C'est un message pour Luc.",
+       "tr": "Bu, Luc için bir mesaj."
+      },
+      {
+       "v": "siwis",
+       "fr": "À demain, au restaurant !",
+       "tr": "Yarın restoranda görüşürüz!"
+      },
+      {
+       "v": "siwis",
+       "fr": "Merci beaucoup, au revoir !",
+       "tr": "Çok teşekkürler, hoşça kal!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Kim arıyor?",
+       "o": [
+        "Marie",
+        "Julie",
+        "Luc"
+       ],
+       "d": 1,
+       "p": 0,
+       "a": "« Je m'appelle Julie » cümlesi arayanın adını veriyor.",
+       "n": [
+        "Marie adı kayıtta hiç geçmiyor.",
+        "« Je m'appelle Julie » diye adını söylüyor.",
+        "Luc'ün adı « pour » ile geçiyor, mesaj ona."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Mesaj kimin için?",
+       "o": [
+        "Julie için",
+        "Bütün restoran için",
+        "Luc için"
+       ],
+       "d": 2,
+       "p": 1,
+       "a": "« Un message pour Luc » sözünde « pour » için demek.",
+       "n": [
+        "Julie mesajı bırakan kişi, « je m'appelle Julie » diyor.",
+        "Restoran buluşma yeri, « pour » sözünden sonra Luc geliyor.",
+        "« Pour Luc » Luc için demek."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Ne zaman, nerede görüşecekler?",
+       "o": [
+        "Yarın, restoranda",
+        "Yarın, kafede",
+        "Bu akşam, restoranda"
+       ],
+       "d": 0,
+       "p": 2,
+       "a": "« À demain » yarını, « au restaurant » restoranı gösteriyor.",
+       "n": [
+        "« À demain, au restaurant ! » ikisini birden söylüyor.",
+        "Gün doğru ama « café » değil « restaurant » duyuluyor.",
+        "Yer doğru ama « ce soir » değil « à demain » diyor."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "seviye": 3,
+     "konu": "Paris'te asansör",
+     "tema": "insanlar",
+     "not": "İki komşu ilk kez konuşuyor. Kim hangi adı söylüyor?",
+     "parca": [
+      {
+       "v": "pierre",
+       "fr": "Bonjour, ça va ?",
+       "tr": "Merhaba, nasılsınız?"
+      },
+      {
+       "v": "jessica",
+       "fr": "Ça va bien, merci, et vous ?",
+       "tr": "İyiyim, teşekkürler, ya siz?"
+      },
+      {
+       "v": "pierre",
+       "fr": "Ça va, je m'appelle Paul.",
+       "tr": "İyiyim, adım Paul."
+      },
+      {
+       "v": "jessica",
+       "fr": "Enchantée, moi, c'est Marie.",
+       "tr": "Memnun oldum, ben Marie."
+      },
+      {
+       "v": "pierre",
+       "fr": "Enchanté, bonne journée, Marie !",
+       "tr": "Memnun oldum, iyi günler Marie!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Kadın « Ça va ? » sorusuna ne cevap veriyor?",
+       "o": [
+        "Yalnız adını söylüyor",
+        "Özür diliyor",
+        "İyi olduğunu söylüyor"
+       ],
+       "d": 2,
+       "p": 1,
+       "a": "« Ça va bien, merci » iyiyim, teşekkürler demek.",
+       "n": [
+        "Adını daha sonra, « moi, c'est Marie » derken söylüyor.",
+        "« Merci » teşekkür sözü, özür değil.",
+        "« Ça va bien » iyiyim demek."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Adamın adı ne?",
+       "o": [
+        "Paul",
+        "Luc",
+        "Marie"
+       ],
+       "d": 0,
+       "p": 2,
+       "a": "Adam « je m'appelle Paul » diyerek adını söylüyor.",
+       "n": [
+        "« Je m'appelle Paul » cümlesini adam söylüyor.",
+        "Luc adı bu konuşmada geçmiyor.",
+        "« Moi, c'est Marie » diyen kadın."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Adam ayrılırken ne diliyor?",
+       "o": [
+        "İyi akşamlar",
+        "İyi günler",
+        "Yarın görüşürüz"
+       ],
+       "d": 1,
+       "p": 4,
+       "a": "« Bonne journée » ayrılırken söylenen iyi günler sözü.",
+       "n": [
+        "İyi akşamlar « bonsoir » olurdu, burada « journée » var.",
+        "« Bonne journée » iyi günler demek.",
+        "« À demain » demiyor, yarından söz yok."
+       ]
+      }
+     ]
+    }
+   ],
+   "isin": [
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "Bonsoir, ça va ?",
+       "tr": "İyi akşamlar, nasılsın?"
+      }
+     ],
+     "o": [
+      "İyi akşamlar, nasılsın?",
+      "İyi akşamlar, adın ne?",
+      "İyi akşamlar, yarın görüşürüz!"
+     ],
+     "d": 0,
+     "a": "« Bonsoir » akşam selamı, « ça va ? » ise nasılsın demek.",
+     "n": [
+      "« Bonsoir » iyi akşamlar, « ça va ? » nasılsın demek.",
+      "Selam doğru ama ad sormak için « comment tu t'appelles ? » derdi.",
+      "Yarın görüşürüz « à demain » olurdu, burada « ça va ? » var."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "tom",
+       "fr": "Je m'appelle Marc.",
+       "tr": "Adım Marc."
+      }
+     ],
+     "o": [
+      "Hoşça kal Marc!",
+      "Adım Marc.",
+      "Merhaba Marc!"
+     ],
+     "d": 1,
+     "a": "« Je m'appelle » adım demek, arkasından kendi adı geliyor.",
+     "n": [
+      "Vedalaşsaydı « au revoir » derdi.",
+      "« Je m'appelle » ile kendi adını söylüyor.",
+      "Selam yok, « bonjour » ya da « salut » duymuyorsun."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "jessica",
+       "fr": "Un café, s'il vous plaît.",
+       "tr": "Bir kahve, lütfen."
+      }
+     ],
+     "o": [
+      "Kahve için teşekkürler.",
+      "Bir taksi, lütfen.",
+      "Bir kahve, lütfen."
+     ],
+     "d": 2,
+     "a": "« Un café » bir kahve, « s'il vous plaît » lütfen demek.",
+     "n": [
+      "Teşekkür etseydi « merci » duyardın.",
+      "Lütfen doğru ama « un taxi » değil « un café » diyor.",
+      "« Un café » istediği şey, « s'il vous plaît » lütfen."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "pierre",
+       "fr": "Au revoir, à demain !",
+       "tr": "Hoşça kal, yarın görüşürüz!"
+      }
+     ],
+     "o": [
+      "Merhaba, nasılsın?",
+      "Hoşça kal, yarın görüşürüz!",
+      "Hoşça kal, iyi günler!"
+     ],
+     "d": 1,
+     "a": "« Au revoir » vedalaşma sözü, « à demain » yarın görüşürüz demek.",
+     "n": [
+      "« Au revoir » ayrılırken söylenir, karşılaşınca değil.",
+      "« À demain » sözü yarını gösteriyor.",
+      "Veda doğru ama iyi günler « bonne journée » olurdu."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "C'est un message très drôle.",
+       "tr": "Bu çok komik bir mesaj."
+      }
+     ],
+     "o": [
+      "Bu çok komik bir mesaj.",
+      "Bu çok komik bir restoran.",
+      "Mesaj için çok teşekkürler."
+     ],
+     "d": 0,
+     "a": "« Un message » mesaj, « très drôle » çok komik demek.",
+     "n": [
+      "« Message » mesaj, « très drôle » çok komik.",
+      "Çok komik doğru ama « restaurant » değil « message » duyuluyor.",
+      "Teşekkür yok, « merci beaucoup » demiyor."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "o1-g2",
+   "u": 1,
+   "paket": "p-o1",
+   "tur": "gunluk",
+   "ad": "Günün dinlemesi 2",
+   "kayitlar": [
+    {
+     "id": "a",
+     "seviye": 1,
+     "konu": "Bir fotoğraf, bir mesaj",
+     "tema": "kültür",
+     "not": "Küçük bir ipucu: « de » burada -in, -ın demek.",
+     "parca": [
+      {
+       "v": "jessica",
+       "fr": "Salut, c'est une photo de Lyon !",
+       "tr": "Selam, bu bir Lyon fotoğrafı!"
+      },
+      {
+       "v": "jessica",
+       "fr": "Je suis avec Sophie.",
+       "tr": "Sophie'yleyim."
+      },
+      {
+       "v": "jessica",
+       "fr": "Elle est très drôle !",
+       "tr": "O çok komik!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Fotoğraf hangi şehrin?",
+       "o": [
+        "Montréal",
+        "Paris",
+        "Lyon"
+       ],
+       "d": 2,
+       "p": 0,
+       "a": "« Une photo de Lyon » sözü şehrin adını veriyor.",
+       "n": [
+        "Montréal denmiyor, « de Lyon » deniyor.",
+        "Paris adı kayıtta geçmiyor, « Lyon » geçiyor.",
+        "« Une photo de Lyon » Lyon fotoğrafı demek."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Konuşan kişi yalnız mı?",
+       "o": [
+        "Hayır, Luc'le",
+        "Hayır, Sophie'yle",
+        "Evet, yalnız"
+       ],
+       "d": 1,
+       "p": 1,
+       "a": "« Avec Sophie » Sophie'yle birlikte olduğunu gösteriyor.",
+       "n": [
+        "« Avec » sözünden sonra Luc değil Sophie geliyor.",
+        "« Je suis avec Sophie » Sophie'yleyim demek.",
+        "« Avec » biriyle birlikte olduğunu söylüyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Sophie için ne diyor?",
+       "o": [
+        "Çok komik",
+        "Çok yorgun",
+        "Çok kısa boylu"
+       ],
+       "d": 0,
+       "p": 2,
+       "a": "« Elle est très drôle » cümlesinde « drôle » komik demek.",
+       "n": [
+        "« Très drôle » çok komik demek.",
+        "Yorgun « fatiguée » olurdu, burada geçmiyor.",
+        "Kısa boylu « petite » olurdu, « drôle » duyuluyor."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "seviye": 2,
+     "konu": "Québec'te bir restoranın kapısı",
+     "tema": "yemek",
+     "not": "Bir sayı ve iki ad duyacaksın.",
+     "parca": [
+      {
+       "v": "siwis",
+       "fr": "Bonsoir, vous êtes avec Luc ?",
+       "tr": "İyi akşamlar, Luc'le misiniz?"
+      },
+      {
+       "v": "pierre",
+       "fr": "Oui, nous sommes dix ce soir.",
+       "tr": "Evet, bu akşam on kişiyiz."
+      },
+      {
+       "v": "siwis",
+       "fr": "Luc est là, avec Marie.",
+       "tr": "Luc orada, Marie'yle."
+      },
+      {
+       "v": "pierre",
+       "fr": "Merci beaucoup !",
+       "tr": "Çok teşekkürler!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Grup kaç kişi?",
+       "o": [
+        "İki",
+        "On",
+        "Beş"
+       ],
+       "d": 1,
+       "p": 1,
+       "a": "« Nous sommes dix » cümlesindeki « dix » on demek.",
+       "n": [
+        "İki ad geçiyor ama söylenen sayı « dix ».",
+        "« Dix » on demek, sonu s gibi okunur.",
+        "Beş « cinq » olurdu, burada « dix » var."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Luc şu anda kiminle?",
+       "o": [
+        "Marie'yle",
+        "Tek başına",
+        "Şefle"
+       ],
+       "d": 0,
+       "p": 2,
+       "a": "« Avec Marie » sözü Luc'ün yanındakini söylüyor.",
+       "n": [
+        "« Luc est là, avec Marie » Luc'ün Marie'yle olduğunu söylüyor.",
+        "« Avec » yanında biri olduğunu gösteriyor.",
+        "« Chef » bu konuşmada hiç geçmiyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Konuşma ne zaman geçiyor?",
+       "o": [
+        "Sabah",
+        "Öğlen",
+        "Akşam"
+       ],
+       "d": 2,
+       "p": [
+        0,
+        1
+       ],
+       "a": "« Bonsoir » ve « ce soir » ikisi de akşamı gösteriyor.",
+       "n": [
+        "Sabah « bonjour » denirdi, burada « bonsoir » var.",
+        "« Ce soir » bu akşam demek, öğlen değil.",
+        "« Soir » akşam demek, iki kez duyuluyor."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "seviye": 3,
+     "konu": "Telefonda: şef kim?",
+     "tema": "iş",
+     "not": "Önce kim kiminle, sonra şef kim?",
+     "parca": [
+      {
+       "v": "tom",
+       "fr": "Allô Marie, tu es là ?",
+       "tr": "Alo Marie, orada mısın?"
+      },
+      {
+       "v": "jessica",
+       "fr": "Oui, je suis là, avec Julie.",
+       "tr": "Evet, buradayım, Julie'yle."
+      },
+      {
+       "v": "tom",
+       "fr": "Vous êtes au restaurant ?",
+       "tr": "Restoranda mısınız?"
+      },
+      {
+       "v": "jessica",
+       "fr": "Oui, et Paul est le chef !",
+       "tr": "Evet, şef de Paul!"
+      },
+      {
+       "v": "tom",
+       "fr": "Non, le chef, c'est moi !",
+       "tr": "Hayır, şef benim!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Marie, yanında kim olduğunu söylüyor?",
+       "o": [
+        "Julie",
+        "Hiç kimse",
+        "Luc"
+       ],
+       "d": 0,
+       "p": 1,
+       "a": "« Je suis là, avec Julie » cümlesinde yanındaki kişi Julie.",
+       "n": [
+        "« Avec Julie » Julie'yle demek.",
+        "« Avec » yanında biri olduğunu söylüyor.",
+        "Luc adı geçmiyor, « avec Julie » deniyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Marie nerede?",
+       "o": [
+        "Evde",
+        "Restoranda",
+        "Kafede"
+       ],
+       "d": 1,
+       "p": [
+        2,
+        3
+       ],
+       "a": "Adam « au restaurant ? » diye soruyor, Marie « oui » diyor.",
+       "n": [
+        "« À la maison » hiç duyulmuyor.",
+        "« Vous êtes au restaurant ? » sorusuna « oui » diyor.",
+        "« Café » geçmiyor, sorulan yer « restaurant »."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Arayan adama göre şef kim?",
+       "o": [
+        "Marie",
+        "Paul",
+        "Kendisi"
+       ],
+       "d": 2,
+       "p": 4,
+       "a": "« Le chef, c'est moi ! » sözünde « moi » konuşanın kendisi.",
+       "n": [
+        "Sen deseydi « c'est toi » duyardın.",
+        "Paul adını Marie söylüyor, adam « non » diye karşı çıkıyor.",
+        "« C'est moi » o benim demek."
+       ]
+      }
+     ]
+    }
+   ],
+   "isin": [
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "tom",
+       "fr": "Luc, tu es là ?",
+       "tr": "Luc, orada mısın?"
+      }
+     ],
+     "o": [
+      "Luc, bu bir fotoğraf mı?",
+      "Luc, ben buradayım.",
+      "Luc, orada mısın?"
+     ],
+     "d": 2,
+     "a": "« Tu es là ? » orada mısın demek, sesin sonda yükselmesi soruyu gösterir.",
+     "n": [
+      "« Photo » geçmiyor, « là » yer söylüyor.",
+      "Ben deseydi « je suis » duyardın, burada « tu es » var.",
+      "« Tu » sen, « là » orada. Ses sonda yükseliyor."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "Nous sommes dix ce soir.",
+       "tr": "Bu akşam on kişiyiz."
+      }
+     ],
+     "o": [
+      "Bu akşam on kişiyiz.",
+      "Bu akşam on kişiler.",
+      "Yarın on kişiyiz."
+     ],
+     "d": 0,
+     "a": "« Nous sommes dix » on kişiyiz, « ce soir » bu akşam demek.",
+     "n": [
+      "« Nous » biz, « dix » on, « ce soir » bu akşam.",
+      "Onlar için « ils sont » derdi, burada « nous sommes » var.",
+      "Sayı doğru ama « demain » değil « ce soir » diyor."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "jessica",
+       "fr": "C'est une photo de Montréal.",
+       "tr": "Bu bir Montréal fotoğrafı."
+      }
+     ],
+     "o": [
+      "Bu Montréal'den bir mesaj.",
+      "Bu bir Montréal fotoğrafı.",
+      "Bu bir Montréal restoranı."
+     ],
+     "d": 1,
+     "a": "« Une photo » bir fotoğraf, « de Montréal » hangi şehrin olduğunu söylüyor.",
+     "n": [
+      "« Message » duyulmuyor, söylenen « photo ».",
+      "« Une photo de Montréal » tam bu anlamda.",
+      "Şehir doğru ama « restaurant » değil « photo » diyor."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "pierre",
+       "fr": "Elle est au restaurant avec Luc.",
+       "tr": "O (kadın) Luc'le restoranda."
+      }
+     ],
+     "o": [
+      "O (kadın) Luc'le restoranda.",
+      "O (erkek) Luc'le restoranda.",
+      "O (kadın) Luc'le evde."
+     ],
+     "d": 0,
+     "a": "« Elle » bir kadını, « au restaurant » yeri, « avec Luc » yanındakini söylüyor.",
+     "n": [
+      "« Elle » kadın, « avec Luc » Luc'le demek.",
+      "Erkek için « il » derdi, « elle » duyuluyor.",
+      "Ev « à la maison » olurdu, burada « au restaurant » var."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "tom",
+       "fr": "Le chef, c'est moi !",
+       "tr": "Şef benim!"
+      }
+     ],
+     "o": [
+      "Şef orada!",
+      "Şef sensin!",
+      "Şef benim!"
+     ],
+     "d": 2,
+     "a": "Cümlenin sonundaki « moi » ben demek, şef konuşan kişi.",
+     "n": [
+      "Orada « là » demek, cümle « moi » ile bitiyor.",
+      "Sensin deseydi sonda « toi » duyardın.",
+      "« C'est moi » o benim demek."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "o1-g3",
+   "u": 1,
+   "paket": "p-o1",
+   "tur": "gunluk",
+   "ad": "Günün dinlemesi 3",
+   "kayitlar": [
+    {
+     "id": "a",
+     "seviye": 1,
+     "konu": "Yola çıkarken",
+     "tema": "şehir",
+     "not": "Bir şehir, bir araç, bir durum: üçünü yakala.",
+     "parca": [
+      {
+       "v": "tom",
+       "fr": "Salut Julie, je suis à Paris !",
+       "tr": "Selam Julie, Paris'teyim!"
+      },
+      {
+       "v": "tom",
+       "fr": "Le taxi est là.",
+       "tr": "Taksi burada."
+      },
+      {
+       "v": "tom",
+       "fr": "Je suis prêt !",
+       "tr": "Hazırım!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Adam hangi şehirde?",
+       "o": [
+        "Lyon",
+        "Toronto",
+        "Paris"
+       ],
+       "d": 2,
+       "p": 0,
+       "a": "« Je suis à Paris » cümlesi şehri söylüyor.",
+       "n": [
+        "Lyon adı geçmiyor, « à Paris » diyor.",
+        "Toronto denmiyor, duyulan şehir « Paris ».",
+        "« À Paris » Paris'te demek."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Ne gelmiş?",
+       "o": [
+        "Taksi",
+        "Kahve",
+        "Bir mesaj"
+       ],
+       "d": 0,
+       "p": 1,
+       "a": "« Le taxi est là » taksi burada demek.",
+       "n": [
+        "« Le taxi est là » taksinin orada olduğunu söylüyor.",
+        "« Café » geçmiyor, gelen « le taxi ».",
+        "« Message » duyulmuyor, « taxi » duyuluyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Adam kendisi için ne diyor?",
+       "o": [
+        "Yorgun olduğunu",
+        "Hazır olduğunu",
+        "Evde olduğunu"
+       ],
+       "d": 1,
+       "p": 2,
+       "a": "« Je suis prêt » cümlesinde « prêt » hazır demek.",
+       "n": [
+        "Yorgun « fatigué » olurdu, « prêt » duyuluyor.",
+        "« Prêt » hazır demek.",
+        "« À la maison » demiyor, Paris'te taksiye biniyor."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "seviye": 2,
+     "konu": "İstanbul'la görüntülü arama",
+     "tema": "insanlar",
+     "not": "İki kişi iki ayrı yerde. Kim nerede?",
+     "parca": [
+      {
+       "v": "jessica",
+       "fr": "Bonjour Kerem, tu es à Istanbul ?",
+       "tr": "Merhaba Kerem, İstanbul'da mısın?"
+      },
+      {
+       "v": "pierre",
+       "fr": "Oui, je suis à la maison.",
+       "tr": "Evet, evdeyim."
+      },
+      {
+       "v": "jessica",
+       "fr": "Nous sommes au café, à Toronto.",
+       "tr": "Biz Toronto'da, kafedeyiz."
+      },
+      {
+       "v": "pierre",
+       "fr": "Le café est plein !",
+       "tr": "Kafe dolu!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Kerem nerede?",
+       "o": [
+        "İstanbul'da, evde",
+        "Toronto'da, evde",
+        "İstanbul'da, kafede"
+       ],
+       "d": 0,
+       "p": [
+        0,
+        1
+       ],
+       "a": "İstanbul sorusuna « oui » diyor, « à la maison » diye ekliyor.",
+       "n": [
+        "« Oui, je suis à la maison » evde olduğunu söylüyor.",
+        "Evde doğru ama Toronto'da olan kadın.",
+        "Şehir doğru ama « au café » diyen kadın."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Kadın nerede?",
+       "o": [
+        "Evde",
+        "İşte",
+        "Kafede"
+       ],
+       "d": 2,
+       "p": 2,
+       "a": "« Nous sommes au café, à Toronto » kadının yerini söylüyor.",
+       "n": [
+        "« À la maison » diyen Kerem.",
+        "« Au travail » bu konuşmada geçmiyor.",
+        "« Au café » kafede demek."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Kerem ekranda kafeyi görünce ne diyor?",
+       "o": [
+        "Küçük olduğunu",
+        "Dolu olduğunu",
+        "Komik olduğunu"
+       ],
+       "d": 1,
+       "p": 3,
+       "a": "« Le café est plein » cümlesinde « plein » dolu demek.",
+       "n": [
+        "Küçük « petit » olurdu, burada geçmiyor.",
+        "« Plein » dolu demek.",
+        "Komik « drôle » olurdu, « plein » duyuluyor."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "seviye": 3,
+     "konu": "Québec'ten sesli mesaj",
+     "tema": "iş",
+     "not": "Bir iş günü. « Le chef » burada iş yerindeki şef.",
+     "parca": [
+      {
+       "v": "siwis",
+       "fr": "Salut Marc, c'est Sophie.",
+       "tr": "Selam Marc, ben Sophie."
+      },
+      {
+       "v": "siwis",
+       "fr": "Je suis à Québec maintenant.",
+       "tr": "Şimdi Québec'teyim."
+      },
+      {
+       "v": "siwis",
+       "fr": "Aujourd'hui, je suis au travail.",
+       "tr": "Bugün işteyim."
+      },
+      {
+       "v": "siwis",
+       "fr": "Le chef est très drôle.",
+       "tr": "Şef çok komik."
+      },
+      {
+       "v": "siwis",
+       "fr": "Il écrit en français, c'est facile !",
+       "tr": "Fransızca yazıyor, kolay!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Sophie bugün nerede?",
+       "o": [
+        "Evde",
+        "Marc'ın yanında",
+        "İşte"
+       ],
+       "d": 2,
+       "p": 2,
+       "a": "« Aujourd'hui, je suis au travail » bugün işteyim demek.",
+       "n": [
+        "« À la maison » demiyor, « au travail » diyor.",
+        "Marc'a sesli mesaj bırakıyor, « avec Marc » demiyor.",
+        "« Au travail » işte demek."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Şef nasıl biri?",
+       "o": [
+        "Çok kısa boylu",
+        "Çok komik",
+        "Çok yorgun"
+       ],
+       "d": 1,
+       "p": 3,
+       "a": "« Le chef est très drôle » cümlesinde « drôle » komik demek.",
+       "n": [
+        "Kısa boylu « petit » olurdu, « drôle » duyuluyor.",
+        "« Très drôle » çok komik demek.",
+        "Yorgun « fatigué » olurdu, kayıtta yok."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Şefin Fransızca yazması Sophie'ye nasıl geliyor?",
+       "o": [
+        "Kolay",
+        "Komik",
+        "Zor"
+       ],
+       "d": 0,
+       "p": 4,
+       "a": "« En français, c'est facile » sözünde « facile » kolay demek.",
+       "n": [
+        "« C'est facile » kolay demek.",
+        "« Drôle » şefin kendisi için söyleniyor, yazısı için « facile ».",
+        "« Facile » bunun tam tersi, kolay demek."
+       ]
+      }
+     ]
+    }
+   ],
+   "isin": [
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "Je suis au travail aujourd'hui.",
+       "tr": "Bugün işteyim."
+      }
+     ],
+     "o": [
+      "Bugün evdeyim.",
+      "Bugün işteyim.",
+      "Yarın işteyim."
+     ],
+     "d": 1,
+     "a": "« Au travail » işte, « aujourd'hui » bugün demek.",
+     "n": [
+      "Ev « à la maison » olurdu, burada « au travail » var.",
+      "« Je suis au travail » işteyim, « aujourd'hui » bugün.",
+      "Yer doğru ama « demain » değil « aujourd'hui » diyor."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "pierre",
+       "fr": "Le restaurant est plein ce soir.",
+       "tr": "Restoran bu akşam dolu."
+      }
+     ],
+     "o": [
+      "Restoran yarın dolu.",
+      "Restoran bu akşam hazır.",
+      "Restoran bu akşam dolu."
+     ],
+     "d": 2,
+     "a": "« Plein » dolu, « ce soir » bu akşam demek.",
+     "n": [
+      "Dolu doğru ama « demain » değil « ce soir » diyor.",
+      "Hazır « prêt » olurdu, « plein » duyuluyor.",
+      "« Plein » dolu demek, zaman « ce soir »."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "jessica",
+       "fr": "Dix minutes, s'il vous plaît !",
+       "tr": "On dakika, lütfen!"
+      }
+     ],
+     "o": [
+      "On dakika, lütfen!",
+      "Beş dakika, lütfen!",
+      "On kahve, lütfen!"
+     ],
+     "d": 0,
+     "a": "« Dix » on, « minutes » dakika demek.",
+     "n": [
+      "« Dix minutes » on dakika demek.",
+      "Beş « cinq » olurdu, burada « dix » var.",
+      "Sayı doğru ama « cafés » değil « minutes » diyor."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "tom",
+       "fr": "Ils sont à la maison.",
+       "tr": "Onlar evde."
+      }
+     ],
+     "o": [
+      "Onlar işte.",
+      "Biz evdeyiz.",
+      "Onlar evde."
+     ],
+     "d": 2,
+     "a": "« Ils sont » onları, « à la maison » evi gösteriyor.",
+     "n": [
+      "İş « au travail » olurdu, « à la maison » duyuluyor.",
+      "Biz için « nous sommes » ya da « on est » derdi.",
+      "« Ils sont » onlar için, « à la maison » evde demek."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "Le message est en français.",
+       "tr": "Mesaj Fransızca."
+      }
+     ],
+     "o": [
+      "Mesaj çok kolay.",
+      "Mesaj Fransızca.",
+      "Mesaj çok komik."
+     ],
+     "d": 1,
+     "a": "« En français » mesajın dilini söylüyor: Fransızca.",
+     "n": [
+      "Kolay « facile » olurdu, burada geçmiyor.",
+      "« En français » Fransızca olarak demek.",
+      "Komik « drôle » olurdu, « français » duyuluyor."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "o1-g4",
+   "u": 1,
+   "paket": "p-o1",
+   "tur": "gunluk",
+   "ad": "Günün dinlemesi 4",
+   "kayitlar": [
+    {
+     "id": "a",
+     "seviye": 1,
+     "konu": "Yanlış numara",
+     "tema": "insanlar",
+     "not": "« Pas » duyunca cümleyi tersine çevir.",
+     "parca": [
+      {
+       "v": "siwis",
+       "fr": "Bonjour, c'est le restaurant ?",
+       "tr": "Merhaba, orası restoran mı?"
+      },
+      {
+       "v": "tom",
+       "fr": "Non, ce n'est pas le restaurant.",
+       "tr": "Hayır, burası restoran değil."
+      },
+      {
+       "v": "siwis",
+       "fr": "Pardon, c'est une erreur !",
+       "tr": "Pardon, bir yanlışlık oldu!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Kadın nereyi arıyor?",
+       "o": [
+        "Restoranı",
+        "Taksiyi",
+        "Oteli"
+       ],
+       "d": 0,
+       "p": 0,
+       "a": "« C'est le restaurant ? » sorusu aradığı yeri söylüyor.",
+       "n": [
+        "« Le restaurant » aradığı yer.",
+        "« Taxi » duyulmuyor, sorulan « le restaurant ».",
+        "« Hôtel » hiç geçmiyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Adam ne cevap veriyor?",
+       "o": [
+        "Restoran dolu.",
+        "Burası restoran değil.",
+        "Evet, burası restoran."
+       ],
+       "d": 1,
+       "p": 1,
+       "a": "« Ce n'est pas le restaurant » burası restoran değil demek.",
+       "n": [
+        "Dolu « plein » olurdu, burada geçmiyor.",
+        "« Ce n'est pas » bu değil demek.",
+        "« Non » ve « pas » bunun tersini söylüyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Kadın sonunda ne diyor?",
+       "o": [
+        "Anlamadığını",
+        "Geç kaldığını",
+        "Yanlışlık olduğunu"
+       ],
+       "d": 2,
+       "p": 2,
+       "a": "« C'est une erreur » bu bir yanlışlık demek.",
+       "n": [
+        "« Je ne comprends pas » demiyor, durumu anlıyor.",
+        "« En retard » demiyor, « une erreur » diyor.",
+        "« Une erreur » yanlışlık demek."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "seviye": 2,
+     "konu": "İş yerine sesli mesaj",
+     "tema": "sağlık",
+     "not": "Nerede değil, nerede? Nedeni ne?",
+     "parca": [
+      {
+       "v": "jessica",
+       "fr": "Bonjour, c'est Nadia.",
+       "tr": "Merhaba, ben Nadia."
+      },
+      {
+       "v": "jessica",
+       "fr": "Je ne suis pas au travail.",
+       "tr": "İşte değilim."
+      },
+      {
+       "v": "jessica",
+       "fr": "Je suis malade et très fatiguée.",
+       "tr": "Hastayım ve çok yorgunum."
+      },
+      {
+       "v": "jessica",
+       "fr": "Je suis à la maison, désolée !",
+       "tr": "Evdeyim, kusura bakmayın!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Nadia nerede?",
+       "o": [
+        "İşte",
+        "Evde",
+        "Yolda"
+       ],
+       "d": 1,
+       "p": [
+        1,
+        3
+       ],
+       "a": "« Pas au travail » işi eliyor, « à la maison » evi söylüyor.",
+       "n": [
+        "« Au travail » geçiyor ama önünde « pas » var.",
+        "« Je suis à la maison » evdeyim demek.",
+        "Yoldan söz etmiyor, « à la maison » diyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Nesi var?",
+       "o": [
+        "Hasta ama yorgun değil",
+        "Endişeli ve yorgun",
+        "Hasta ve yorgun"
+       ],
+       "d": 2,
+       "p": 2,
+       "a": "« Malade » hasta, « très fatiguée » çok yorgun demek.",
+       "n": [
+        "« Pas » yalnız iş cümlesinde, yorgunluk için « très » var.",
+        "Yorgun doğru ama endişeli demiyor, « malade » diyor.",
+        "« Malade et très fatiguée » ikisini birden söylüyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Mesajı nasıl bitiriyor?",
+       "o": [
+        "Özür dileyerek",
+        "Teşekkür ederek",
+        "İyi günler dileyerek"
+       ],
+       "d": 0,
+       "p": 3,
+       "a": "Son söz « désolée », yani üzgünüm, kusura bakmayın.",
+       "n": [
+        "« Désolée » özür dilerken söylenir.",
+        "« Merci » bu mesajda geçmiyor.",
+        "« Bonne journée » demiyor, « désolée » diyor."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "seviye": 3,
+     "konu": "Lyon'da otel girişi",
+     "tema": "şehir",
+     "not": "« Madame » hanımefendi demek. Son cümlede küçük bir sürpriz var.",
+     "parca": [
+      {
+       "v": "pierre",
+       "fr": "Bonjour, vous êtes madame Demir ?",
+       "tr": "Merhaba, Demir Hanım siz misiniz?"
+      },
+      {
+       "v": "siwis",
+       "fr": "Oui, mais je suis en retard.",
+       "tr": "Evet, ama geç kaldım."
+      },
+      {
+       "v": "pierre",
+       "fr": "Vous êtes française ?",
+       "tr": "Fransız mısınız?"
+      },
+      {
+       "v": "siwis",
+       "fr": "Non, je suis turque et fatiguée !",
+       "tr": "Hayır, Türküm ve yorgunum!"
+      },
+      {
+       "v": "pierre",
+       "fr": "Pardon, mais l'hôtel est plein !",
+       "tr": "Pardon ama otel dolu!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Kadın önce hangi sorunu söylüyor?",
+       "o": [
+        "Bir yanlışlık olduğunu",
+        "Hasta olduğunu",
+        "Geç kaldığını"
+       ],
+       "d": 2,
+       "p": 1,
+       "a": "« Mais je suis en retard » ama geç kaldım demek.",
+       "n": [
+        "« Erreur » demiyor, adını « oui » diye doğruluyor.",
+        "« Malade » hiç geçmiyor, « en retard » geçiyor.",
+        "« En retard » geç kalmış demek."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Kadın nereli?",
+       "o": [
+        "Türk",
+        "Fransız",
+        "Kanadalı"
+       ],
+       "d": 0,
+       "p": 3,
+       "a": "« Non, je suis turque » hayır, Türküm demek.",
+       "n": [
+        "« Je suis turque » Türküm demek.",
+        "« Française » adamın sorusu, kadın « non » diyor.",
+        "« Canadienne » bu konuşmada geçmiyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Sondaki sürpriz ne?",
+       "o": [
+        "Görevli hasta",
+        "Otel dolu",
+        "Otel hazır değil"
+       ],
+       "d": 1,
+       "p": 4,
+       "a": "« L'hôtel est plein » otel dolu demek.",
+       "n": [
+        "« Malade » duyulmuyor, son cümle oteli anlatıyor.",
+        "« Plein » dolu demek.",
+        "« Prêt » ya da « pas » yok, « plein » var."
+       ]
+      }
+     ]
+    }
+   ],
+   "isin": [
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "pierre",
+       "fr": "Je ne suis pas malade.",
+       "tr": "Hasta değilim."
+      }
+     ],
+     "o": [
+      "Hasta değilim.",
+      "Geç kalmadım.",
+      "Hastayım."
+     ],
+     "d": 0,
+     "a": "« Ne … pas » cümleyi olumsuz yapıyor, « malade » hasta demek.",
+     "n": [
+      "« Pas » duyuluyor, yani hasta değil.",
+      "Olumsuz doğru ama « en retard » değil « malade » diyor.",
+      "« Pas » olmasaydı doğru olurdu."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "Pardon, je ne comprends pas.",
+       "tr": "Pardon, anlamıyorum."
+      }
+     ],
+     "o": [
+      "Pardon, bu bir yanlışlık.",
+      "Pardon, geç kaldım.",
+      "Pardon, anlamıyorum."
+     ],
+     "d": 2,
+     "a": "« Je ne comprends pas » anlamıyorum demek, çok işine yarar.",
+     "n": [
+      "Yanlışlık « une erreur » olurdu, burada geçmiyor.",
+      "Geç kalmış « en retard » olurdu, « comprends » duyuluyor.",
+      "« Comprends » anlamak, « ne … pas » değil anlamı katıyor."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "jessica",
+       "fr": "Elle n'est pas canadienne.",
+       "tr": "O (kadın) Kanadalı değil."
+      }
+     ],
+     "o": [
+      "O Fransız değil.",
+      "O Kanadalı değil.",
+      "O Kanadalı."
+     ],
+     "d": 1,
+     "a": "« N'est pas » değil, « canadienne » Kanadalı demek.",
+     "n": [
+      "Olumsuz doğru ama « française » değil « canadienne » diyor.",
+      "« Pas » cümleyi olumsuz yapıyor.",
+      "« Pas » duyulduğu için cümle olumsuz."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Kadın ne cevap veriyor?",
+     "l": [
+      {
+       "v": "tom",
+       "fr": "Tu es en retard ?",
+       "tr": "Geç mi kaldın?"
+      },
+      {
+       "v": "siwis",
+       "fr": "Non, je suis là !",
+       "tr": "Hayır, buradayım!"
+      }
+     ],
+     "o": [
+      "Hayır, buradayım.",
+      "Hayır, evdeyim.",
+      "Evet, geç kaldım."
+     ],
+     "d": 0,
+     "a": "« Non » hayır, « je suis là » buradayım demek.",
+     "n": [
+      "« Je suis là » buradayım demek.",
+      "Hayır doğru ama « à la maison » değil « là » diyor.",
+      "« En retard » adamın sorusunda, kadın « non » diyor."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Adam ne cevap veriyor?",
+     "l": [
+      {
+       "v": "jessica",
+       "fr": "Tu n'es pas Paul ?",
+       "tr": "Sen Paul değil misin?"
+      },
+      {
+       "v": "pierre",
+       "fr": "Si, c'est moi !",
+       "tr": "Evet, benim!"
+      }
+     ],
+     "o": [
+      "Paul burada değil.",
+      "Hayır, Paul değilim.",
+      "Evet, Paul benim."
+     ],
+     "d": 2,
+     "a": "« Si » olumsuz soruya evet demek, « c'est moi » bunu doğruluyor.",
+     "n": [
+      "« Là » ya da « ici » yok, « c'est moi » var.",
+      "Hayır deseydi « non » duyardın, « si » evet demek.",
+      "« Si, c'est moi » evet, o benim demek."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "o1-g5",
+   "u": 1,
+   "paket": "p-o1",
+   "tur": "gunluk",
+   "ad": "Günün dinlemesi 5",
+   "kayitlar": [
+    {
+     "id": "a",
+     "seviye": 1,
+     "konu": "Montréal'de taksi",
+     "tema": "şehir",
+     "not": "Üç kısa söz, iki ad. Yolcu kim?",
+     "parca": [
+      {
+       "v": "jessica",
+       "fr": "Bonjour, vous êtes le taxi ?",
+       "tr": "Merhaba, taksi siz misiniz?"
+      },
+      {
+       "v": "tom",
+       "fr": "Oui, est-ce que vous êtes Marie ?",
+       "tr": "Evet, siz Marie misiniz?"
+      },
+      {
+       "v": "jessica",
+       "fr": "Non, moi, c'est Julie !",
+       "tr": "Hayır, ben Julie!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Kadın ne soruyor?",
+       "o": [
+        "Otel nerede?",
+        "Adınız ne?",
+        "Taksi siz misiniz?"
+       ],
+       "d": 2,
+       "p": 0,
+       "a": "« Vous êtes le taxi ? » taksi siz misiniz demek.",
+       "n": [
+        "« Où » ve « hôtel » duyulmuyor.",
+        "Ad sormuyor, « le taxi » diyor.",
+        "« Le taxi » ve yükselen ses bunu soruyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Şoför kimi bekliyor?",
+       "o": [
+        "Yeni şefi",
+        "Marie'yi",
+        "Julie'yi"
+       ],
+       "d": 1,
+       "p": 1,
+       "a": "« Vous êtes Marie ? » sorusu beklediği kişiyi gösteriyor.",
+       "n": [
+        "« Chef » bu konuşmada geçmiyor.",
+        "Şoför Marie adını soruyor.",
+        "Julie adını kadın sonra kendisi söylüyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Kadın kim?",
+       "o": [
+        "Julie",
+        "Marie",
+        "Şoför"
+       ],
+       "d": 0,
+       "p": 2,
+       "a": "« Moi, c'est Julie » ben Julie'yim demek.",
+       "n": [
+        "« Non, moi, c'est Julie » diye adını söylüyor.",
+        "Marie adını duyunca « non » diyor.",
+        "« Le taxi » diye sorduğu kişi şoför, kendisi yolcu."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "seviye": 2,
+     "konu": "Kafeden telefon mesajı",
+     "tema": "insanlar",
+     "not": "Bir bilgi, iki soru var. « Où » yeri sorar.",
+     "parca": [
+      {
+       "v": "pierre",
+       "fr": "Salut Nadia, c'est Paul.",
+       "tr": "Selam Nadia, ben Paul."
+      },
+      {
+       "v": "pierre",
+       "fr": "Je suis au café, à Lyon.",
+       "tr": "Lyon'da, kafedeyim."
+      },
+      {
+       "v": "pierre",
+       "fr": "Où es-tu maintenant ?",
+       "tr": "Şimdi neredesin?"
+      },
+      {
+       "v": "pierre",
+       "fr": "Est-ce que tu es en retard ?",
+       "tr": "Geç mi kaldın?"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Paul nerede?",
+       "o": [
+        "Evde",
+        "Kafede",
+        "İşte"
+       ],
+       "d": 1,
+       "p": 1,
+       "a": "« Je suis au café, à Lyon » Paul'ün yerini söylüyor.",
+       "n": [
+        "« À la maison » bu mesajda geçmiyor.",
+        "« Au café » kafede demek.",
+        "« Au travail » demiyor, « au café » diyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Nadia'ya önce ne soruyor?",
+       "o": [
+        "Nerede olduğunu",
+        "Nasıl olduğunu",
+        "Kiminle olduğunu"
+       ],
+       "d": 0,
+       "p": 2,
+       "a": "« Où es-tu maintenant ? » şimdi neredesin demek.",
+       "n": [
+        "« Où » nerede demek.",
+        "Nasıl « comment » olurdu, burada « où » var.",
+        "« Avec qui » demiyor, « où » diye soruyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Son soruda neyi öğrenmek istiyor?",
+       "o": [
+        "Hazır olup olmadığını",
+        "Hasta olup olmadığını",
+        "Geç kalıp kalmadığını"
+       ],
+       "d": 2,
+       "p": 3,
+       "a": "« En retard » geç kalmış demek, « est-ce que » soru yapıyor.",
+       "n": [
+        "Hazır « prête » olurdu, burada geçmiyor.",
+        "Hasta « malade » olurdu, « en retard » duyuluyor.",
+        "« Tu es en retard » geç kaldın demek."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "seviye": 3,
+     "konu": "Québec'te apartman girişi",
+     "tema": "insanlar",
+     "not": "Biri yeni taşınmış. Kim nereli?",
+     "parca": [
+      {
+       "v": "siwis",
+       "fr": "Bonjour, vous êtes nouveau ici ?",
+       "tr": "Merhaba, burada yeni misiniz?"
+      },
+      {
+       "v": "tom",
+       "fr": "Oui, je m'appelle Kerem.",
+       "tr": "Evet, adım Kerem."
+      },
+      {
+       "v": "siwis",
+       "fr": "Enchantée, vous êtes de Turquie ?",
+       "tr": "Memnun oldum, Türkiye'den misiniz?"
+      },
+      {
+       "v": "tom",
+       "fr": "Oui, et vous, vous êtes québécoise ?",
+       "tr": "Evet, ya siz, Quebecli misiniz?"
+      },
+      {
+       "v": "siwis",
+       "fr": "Oui, et un peu turque aussi !",
+       "tr": "Evet, biraz da Türküm!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Kerem için hangisi doğru?",
+       "o": [
+        "Burada yeni",
+        "Geç kalmış",
+        "Quebecli"
+       ],
+       "d": 0,
+       "p": [
+        0,
+        1
+       ],
+       "a": "« Nouveau ici ? » sorusuna « oui » diyor, yani burada yeni.",
+       "n": [
+        "« Vous êtes nouveau ici ? » sorusuna « oui » diyor.",
+        "« En retard » konuşmada geçmiyor.",
+        "« Québécoise » sözünü kadın için soruyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Kadın Kerem'in adını duyunca ne soruyor?",
+       "o": [
+        "Nerede çalıştığını",
+        "Türkiye'den olup olmadığını",
+        "Türkçe konuşup konuşmadığını"
+       ],
+       "d": 1,
+       "p": 2,
+       "a": "« Vous êtes de Turquie ? » Türkiye'den misiniz demek.",
+       "n": [
+        "« Travail » geçmiyor, soru « Turquie » üzerine.",
+        "« De Turquie » Türkiye'den demek.",
+        "« Parlez » duyulmuyor, « de Turquie » ülkeyi soruyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Kadın kendisi için ne diyor?",
+       "o": [
+        "Yalnız Quebecli",
+        "Quebecli, biraz da Fransız",
+        "Quebecli, biraz da Türk"
+       ],
+       "d": 2,
+       "p": [
+        3,
+        4
+       ],
+       "a": "Quebecli sorusuna « oui » diyor, « un peu turque aussi » diye ekliyor.",
+       "n": [
+        "Quebecli doğru ama « un peu turque aussi » diye ekliyor.",
+        "Ekledikleri arasında « française » yok, « turque » var.",
+        "« Oui » birincisini, « un peu turque aussi » ikincisini söylüyor."
+       ]
+      }
+     ]
+    }
+   ],
+   "isin": [
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "tom",
+       "fr": "Où est la cuisine ?",
+       "tr": "Mutfak nerede?"
+      }
+     ],
+     "o": [
+      "Mutfak küçük mü?",
+      "Şef nerede?",
+      "Mutfak nerede?"
+     ],
+     "d": 2,
+     "a": "« Où » nerede, « la cuisine » mutfak demek.",
+     "n": [
+      "Küçük « petite » olurdu, burada « où » var.",
+      "Nerede doğru ama « le chef » değil « la cuisine » diyor.",
+      "« Où » yeri soruyor, « la cuisine » mutfak."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "jessica",
+       "fr": "Est-ce que tu parles turc ?",
+       "tr": "Türkçe konuşuyor musun?"
+      }
+     ],
+     "o": [
+      "Fransızca konuşuyor musun?",
+      "Türkçe konuşuyor musun?",
+      "Türkiye'de misin?"
+     ],
+     "d": 1,
+     "a": "« Tu parles » konuşuyorsun, « turc » burada Türkçe demek.",
+     "n": [
+      "Konuşmak doğru ama « français » değil « turc » diyor.",
+      "« Tu parles turc » başına « est-ce que » alınca soru oluyor.",
+      "Ülke « Turquie » olurdu, « parles » konuşmayı anlatıyor."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "pierre",
+       "fr": "C'est le numéro de Marie ?",
+       "tr": "Bu Marie'nin numarası mı?"
+      }
+     ],
+     "o": [
+      "Bu Marie'nin numarası mı?",
+      "Bu Marie'nin fotoğrafı mı?",
+      "Marie nerede?"
+     ],
+     "d": 0,
+     "a": "« Le numéro de Marie » Marie'nin numarası demek, ses sonda yükseliyor.",
+     "n": [
+      "« C'est » bu, « numéro » numara demek.",
+      "Marie doğru ama « photo » değil « numéro » diyor.",
+      "Nerede « où » olurdu, burada « numéro » var."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Adam ne cevap veriyor?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "Qui est-ce ?",
+       "tr": "Bu kim?"
+      },
+      {
+       "v": "tom",
+       "fr": "C'est le nouveau chef.",
+       "tr": "Bu yeni şef."
+      }
+     ],
+     "o": [
+      "Şef mutfakta.",
+      "Bu yeni şef.",
+      "Bu yeni restoran."
+     ],
+     "d": 1,
+     "a": "« Le nouveau chef » yeni şef demek, « qui » kim sorusunun cevabı.",
+     "n": [
+      "« Cuisine » geçmiyor, « c'est » kişiyi tanıtıyor.",
+      "« Nouveau » yeni, « chef » şef demek.",
+      "Yeni doğru ama « restaurant » değil « chef » diyor."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Kadının mesleği ne?",
+     "l": [
+      {
+       "v": "pierre",
+       "fr": "Vous êtes médecin ?",
+       "tr": "Doktor musunuz?"
+      },
+      {
+       "v": "siwis",
+       "fr": "Non, je suis ingénieure.",
+       "tr": "Hayır, mühendisim."
+      }
+     ],
+     "o": [
+      "Mühendis",
+      "Doktor",
+      "Öğretmen"
+     ],
+     "d": 0,
+     "a": "« Non » doktoru eliyor, « ingénieure » mühendis demek.",
+     "n": [
+      "« Je suis ingénieure » mühendisim demek.",
+      "« Médecin » adamın sorusunda, kadın « non » diyor.",
+      "Öğretmen « professeure » olurdu, burada geçmiyor."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "o1-g6",
+   "u": 1,
+   "paket": "p-o1",
+   "tur": "gunluk",
+   "ad": "Günün dinlemesi 6",
+   "kayitlar": [
+    {
+     "id": "a",
+     "seviye": 1,
+     "konu": "Paris'te bir kafe",
+     "tema": "yemek",
+     "not": "Garson bir şey öneriyor. Müşteri ne istiyor?",
+     "parca": [
+      {
+       "v": "siwis",
+       "fr": "Bonjour, un café pour vous ?",
+       "tr": "Merhaba, size bir kahve mi?"
+      },
+      {
+       "v": "pierre",
+       "fr": "Non, un thé, s'il vous plaît.",
+       "tr": "Hayır, bir çay lütfen."
+      },
+      {
+       "v": "siwis",
+       "fr": "Deux minutes, s'il vous plaît !",
+       "tr": "İki dakika lütfen!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Garson ne öneriyor?",
+       "o": [
+        "Yemek",
+        "Çay",
+        "Kahve"
+       ],
+       "d": 2,
+       "p": 0,
+       "a": "« Un café pour vous ? » size bir kahve mi demek.",
+       "n": [
+        "Yemek adı geçmiyor, « un café » diyor.",
+        "« Un thé » sözünü müşteri söylüyor.",
+        "« Un café » bir kahve demek."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Müşteri ne istiyor?",
+       "o": [
+        "Çay",
+        "Kahve",
+        "Bir kahve, bir çay"
+       ],
+       "d": 0,
+       "p": 1,
+       "a": "« Non » kahveyi eliyor, « un thé » çay demek.",
+       "n": [
+        "« Un thé, s'il vous plaît » bir çay istiyor.",
+        "« Café » garsonun önerisi, müşteri « non » diyor.",
+        "Kahveye « non » diyor, yalnız « un thé » istiyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Garson ne kadar süre istiyor?",
+       "o": [
+        "On dakika",
+        "İki dakika",
+        "Beş dakika"
+       ],
+       "d": 1,
+       "p": 2,
+       "a": "« Deux minutes » iki dakika demek.",
+       "n": [
+        "On « dix » olurdu, burada « deux » var.",
+        "« Deux » iki demek.",
+        "Beş « cinq » olurdu, « deux » duyuluyor."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "seviye": 2,
+     "konu": "Toronto'dan video mesajı",
+     "tema": "hava",
+     "not": "Dışarısı başka, kafenin içi başka.",
+     "parca": [
+      {
+       "v": "tom",
+       "fr": "Salut, c'est Marc, à Toronto.",
+       "tr": "Selam, ben Marc, Toronto'dayım."
+      },
+      {
+       "v": "tom",
+       "fr": "Il neige, mais je suis content.",
+       "tr": "Kar yağıyor ama keyfim yerinde."
+      },
+      {
+       "v": "tom",
+       "fr": "Le café est petit et chaud.",
+       "tr": "Kafe küçük ve sıcak."
+      },
+      {
+       "v": "tom",
+       "fr": "Et la serveuse est québécoise !",
+       "tr": "Garson da Quebecli!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Dışarıda hava nasıl?",
+       "o": [
+        "Kar yağıyor",
+        "Hava sıcak",
+        "Yağmur yağıyor"
+       ],
+       "d": 0,
+       "p": 1,
+       "a": "« Il neige » kar yağıyor demek.",
+       "n": [
+        "« Il neige » bunu söylüyor.",
+        "« Chaud » dışarısı için değil, kafe için söyleniyor.",
+        "Yağmurdan söz etmiyor, « il neige » diyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Marc kendini nasıl hissediyor?",
+       "o": [
+        "Endişeli",
+        "Yorgun",
+        "Memnun"
+       ],
+       "d": 2,
+       "p": 1,
+       "a": "« Je suis content » memnunum, mutluyum demek.",
+       "n": [
+        "Endişeli « inquiet » olurdu, burada geçmiyor.",
+        "Yorgun « fatigué » olurdu, « content » duyuluyor.",
+        "« Content » memnun demek."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Garson nereli?",
+       "o": [
+        "Fransız",
+        "Quebecli",
+        "Türk"
+       ],
+       "d": 1,
+       "p": 3,
+       "a": "« La serveuse est québécoise » garson Quebecli demek.",
+       "n": [
+        "Fransız « française » olurdu, burada geçmiyor.",
+        "« Québécoise » Quebecli bir kadın için söylenir.",
+        "Türk « turque » olurdu, « québécoise » duyuluyor."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "seviye": 3,
+     "konu": "Lyon'la görüntülü görüşme",
+     "tema": "insanlar",
+     "not": "Üç kişi, üç sıfat. Hangisi kimin?",
+     "parca": [
+      {
+       "v": "jessica",
+       "fr": "Salut Paul, tu es où ?",
+       "tr": "Selam Paul, neredesin?"
+      },
+      {
+       "v": "pierre",
+       "fr": "À Lyon, avec Julie et Marc.",
+       "tr": "Lyon'da, Julie ve Marc'la."
+      },
+      {
+       "v": "jessica",
+       "fr": "Est-ce qu'ils sont gentils ?",
+       "tr": "Nazikler mi?"
+      },
+      {
+       "v": "pierre",
+       "fr": "Julie est gentille, Marc est drôle.",
+       "tr": "Julie nazik, Marc komik."
+      },
+      {
+       "v": "jessica",
+       "fr": "Et toi, tu es fatigué !",
+       "tr": "Sen de yorgunsun!"
+      }
+     ],
+     "sorular": [
+      {
+       "t": "secme",
+       "s": "Paul nerede?",
+       "o": [
+        "Montréal'de",
+        "Paris'te",
+        "Lyon'da"
+       ],
+       "d": 2,
+       "p": [
+        0,
+        1
+       ],
+       "a": "« Tu es où ? » sorusuna « à Lyon » diye cevap veriyor.",
+       "n": [
+        "Montréal denmiyor, duyulan şehir « Lyon ».",
+        "Paris adı geçmiyor, « à Lyon » diyor.",
+        "« À Lyon » Lyon'da demek."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Paul, Julie için ne diyor?",
+       "o": [
+        "Komik",
+        "Nazik",
+        "Yorgun"
+       ],
+       "d": 1,
+       "p": 3,
+       "a": "« Julie est gentille » cümlesinde « gentille » nazik demek.",
+       "n": [
+        "« Drôle » sözü Marc için geçiyor.",
+        "« Gentille » nazik demek.",
+        "« Fatigué » sözünü kadın Paul için söylüyor."
+       ]
+      },
+      {
+       "t": "secme",
+       "s": "Kadın ekranda Paul'ü nasıl görüyor?",
+       "o": [
+        "Yorgun",
+        "Hasta",
+        "Komik"
+       ],
+       "d": 0,
+       "p": 4,
+       "a": "« Et toi, tu es fatigué ! » sen de yorgunsun demek.",
+       "n": [
+        "« Tu es fatigué » yorgunsun demek.",
+        "Hasta « malade » olurdu, burada geçmiyor.",
+        "« Drôle » Marc için söyleniyor."
+       ]
+      }
+     ]
+    }
+   ],
+   "isin": [
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "siwis",
+       "fr": "Il neige aujourd'hui à Montréal.",
+       "tr": "Bugün Montréal'de kar yağıyor."
+      }
+     ],
+     "o": [
+      "Yarın Montréal'de kar yağacak.",
+      "Bugün Montréal'de kar yağıyor.",
+      "Bugün Montréal sıcak."
+     ],
+     "d": 1,
+     "a": "« Il neige » kar yağıyor, « aujourd'hui » bugün demek.",
+     "n": [
+      "Kar doğru ama « demain » değil « aujourd'hui » diyor.",
+      "« Il neige » kar yağıyor demek.",
+      "Sıcak « chaud » olurdu, « neige » duyuluyor."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "tom",
+       "fr": "Le café est très chaud.",
+       "tr": "Kahve çok sıcak."
+      }
+     ],
+     "o": [
+      "Kahve çok sıcak.",
+      "Kahve çok güzel.",
+      "Çay çok sıcak."
+     ],
+     "d": 0,
+     "a": "« Très chaud » çok sıcak demek, « le café » burada içtiğin kahve.",
+     "n": [
+      "« Chaud » sıcak demek, sondaki d susar.",
+      "Söylenen « chaud », tadından söz etmiyor.",
+      "Sıcak doğru ama « le thé » değil « le café » diyor."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Ne dedi?",
+     "l": [
+      {
+       "v": "jessica",
+       "fr": "La serveuse est très gentille.",
+       "tr": "Garson (kadın) çok nazik."
+      }
+     ],
+     "o": [
+      "Kadın garson çok yorgun.",
+      "Erkek garson çok nazik.",
+      "Kadın garson çok nazik."
+     ],
+     "d": 2,
+     "a": "« La serveuse » kadın garson, « gentille » nazik demek.",
+     "n": [
+      "Yorgun « fatiguée » olurdu, « gentille » duyuluyor.",
+      "Erkek olsaydı « le serveur est gentil » duyardın.",
+      "« Serveuse » ve « gentille » kadın için kullanılan biçimler."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Luc ne zaman geliyor?",
+     "l": [
+      {
+       "v": "jessica",
+       "fr": "Luc est à Toronto ?",
+       "tr": "Luc Toronto'da mı?"
+      },
+      {
+       "v": "pierre",
+       "fr": "Non, il arrive samedi.",
+       "tr": "Hayır, cumartesi geliyor."
+      }
+     ],
+     "o": [
+      "Bugün",
+      "Yarın",
+      "Cumartesi"
+     ],
+     "d": 2,
+     "a": "« Il arrive samedi » cümlesinde « samedi » cumartesi demek.",
+     "n": [
+      "« Aujourd'hui » demiyor, « samedi » diyor.",
+      "« Demain » duyulmuyor, söylenen gün « samedi ».",
+      "« Samedi » cumartesi demek."
+     ]
+    },
+    {
+     "t": "secme",
+     "s": "Marie'nin boyu nasıl?",
+     "l": [
+      {
+       "v": "tom",
+       "fr": "Marie est grande ?",
+       "tr": "Marie uzun boylu mu?"
+      },
+      {
+       "v": "jessica",
+       "fr": "Non, elle est petite.",
+       "tr": "Hayır, kısa boylu."
+      }
+     ],
+     "o": [
+      "Orta",
+      "Kısa",
+      "Uzun"
+     ],
+     "d": 1,
+     "a": "« Non » uzunu eliyor, « petite » kısa boylu demek.",
+     "n": [
+      "İki sözden biri « grande », öbürü « petite », orta denmiyor.",
+      "« Elle est petite » kısa boylu demek.",
+      "« Grande » soruda geçiyor, cevap « non »."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "o1-t1",
+   "u": 1,
+   "paket": "p-o1",
+   "tur": "taktik",
+   "ad": "Selamda önce yönü bul",
+   "dk": 3,
+   "beceri": "co",
+   "tuzak": {
+    "m": "Asansörde biri sana « Bonsoir ! Ça va ? » dedi. Hepsi bir anda geçti.",
+    "s": "İlk neyi ararsın?",
+    "o": [
+     "Her kelimenin tek tek Türkçesini.",
+     "Bir karşılama mı, vedalaşma mı olduğunu.",
+     "Karşımdakinin adını."
+    ],
+    "d": 1,
+    "a": "« Ça va ? » konuşmayı açar, sıra sana gelir. « Au revoir » ise kapatır. Yönü bilince ne diyeceğini de bilirsin."
+   },
+   "taktik": "Selamı duyunca önce yönünü bul → geliş mi, gidiş mi?",
+   "adimlar": [
+    "Geliş mi (« Bonjour »), gidiş mi (« Au revoir »)?",
+    "Gündüz mü (« jour »), akşam mı (« soir »)?",
+    "Sonunda « Ça va ? » var mı? Varsa sıra sende."
+   ],
+   "neden": "Selamlar kısa ve hep aynıdır. Yönünü yakalarsan arada bir kelime kaçsa bile doğru karşılığı verirsin.",
+   "gor": {
+    "m": "İlk sözle son sözü yakala. Soru → Hangisi vedalaşma? Cevap → « Au revoir ! À demain ! »",
+    "parca": [
+     {
+      "v": "jessica",
+      "fr": "Salut Luc ! Ça va ?",
+      "tr": "Selam Luc! Nasılsın?"
+     },
+     {
+      "v": "tom",
+      "fr": "Ça va bien, merci. Et toi ?",
+      "tr": "İyiyim, teşekkürler. Ya sen?"
+     },
+     {
+      "v": "jessica",
+      "fr": "Ça va, merci.",
+      "tr": "İyiyim, teşekkürler."
+     },
+     {
+      "v": "tom",
+      "fr": "Au revoir ! À demain !",
+      "tr": "Hoşça kal! Yarın görüşürüz!"
+     }
+    ],
+    "not": [
+     [
+      "Salut",
+      "geliş, samimi"
+     ],
+     [
+      "Ça va ? / Et toi ?",
+      "soru → sıra sende"
+     ],
+     [
+      "Au revoir",
+      "gidiş"
+     ]
+    ]
+   },
+   "dene": {
+    "tip": "dinle",
+    "m": "Bir otelin girişindesin. Görevli ile bir müşteri konuşuyor. İlk ve son sözü yakala.",
+    "parca": [
+     {
+      "v": "pierre",
+      "fr": "Bonsoir ! Comment ça va ?",
+      "tr": "İyi akşamlar! Nasılsınız?"
+     },
+     {
+      "v": "siwis",
+      "fr": "Bonsoir ! Ça va bien, merci. Et vous ?",
+      "tr": "İyi akşamlar! İyiyim, teşekkürler. Ya siz?"
+     },
+     {
+      "v": "pierre",
+      "fr": "Ça va, merci. C'est un message pour vous.",
+      "tr": "İyiyim, teşekkürler. Size bir mesaj var."
+     },
+     {
+      "v": "siwis",
+      "fr": "Merci beaucoup ! À demain !",
+      "tr": "Çok teşekkürler! Yarın görüşürüz!"
+     }
+    ],
+    "sorular": [
+     {
+      "t": "secme",
+      "s": "Quel est le premier mot ?",
+      "str": "İlk söz hangisi?",
+      "o": [
+       "Bonjour !",
+       "Salut !",
+       "Bonsoir !",
+       "Merci !"
+      ],
+      "d": 2,
+      "a": "Görevli konuşmayı « Bonsoir ! » diye açıyor, yani vakit akşam.",
+      "n": [
+       "« Bonjour » gündüz selamıdır. Burada « soir » duyuluyor.",
+       "« Salut » samimi bir selamdır, bu konuşmada hiç geçmiyor.",
+       "Görevlinin ilk sözü « Bonsoir ! », müşteri de aynısını söylüyor.",
+       "« Merci » geçiyor ama ilk söz değil, cevabın içinde."
+      ]
+     },
+     {
+      "t": "secme",
+      "s": "Et à la fin ?",
+      "str": "Peki kadın en sonda ne diyor?",
+      "o": [
+       "Et vous ?",
+       "À demain !",
+       "Comment ça va ?",
+       "Ça va bien !"
+      ],
+      "d": 1,
+      "a": "Kadının son sözü « À demain ! », yani yarın görüşürüz.",
+      "n": [
+       "« Et vous ? » kadının ilk cevabında, soruyu geri verirken geçiyor.",
+       "« À demain ! » bir vedalaşma ve kadının son sözü.",
+       "« Comment ça va ? » konuşmanın başında, görevlinin sorusu.",
+       "« Ça va bien » kadının ilk cevabı, vedası değil."
+      ]
+     }
+    ],
+    "uret": null
+   },
+   "defter": "Selam duyunca sor → geliş mi, gidiş mi, sıra bende mi?",
+   "kaynak": [
+    "Genel dil öğretimi bilgisi: selamlaşma kalıpları tek tek kelime olarak değil, bütün olarak tanınır."
+   ]
+  },
+  {
+   "id": "o1-t2",
+   "u": 1,
+   "paket": "p-o1",
+   "tur": "taktik",
+   "ad": "Anlamayınca üç cümle",
+   "dk": 3,
+   "beceri": "eo",
+   "tuzak": {
+    "m": "Bir mağazadasın. Görevli hızlı bir cümle kurdu, hiçbir şey yakalayamadın.",
+    "s": "Ne yaparsın?",
+    "o": [
+     "Gülümser, anlamış gibi yaparım.",
+     "Hemen İngilizceye geçerim.",
+     "Kısa bir Fransızca cümleyle tekrarını isterim."
+    ],
+    "d": 2,
+    "a": "Tek bir « Pardon ? » konuşmayı Fransızca sürdürür. Karşındaki de çoğu zaman daha kısa ve daha yavaş söyler."
+   },
+   "taktik": "Anlamayınca susma, hazır üç cümleden birini söyle.",
+   "adimlar": [
+    "« Pardon ? » de, zaman kazan.",
+    "« Encore une fois, s'il vous plaît. » ile tekrarını iste.",
+    "« Plus lentement, s'il vous plaît. » ile yavaşlat."
+   ],
+   "neden": "Anlamamak konuşmanın sonu değil, bir parçası. Bu üç cümle ağzında hazır olursa düşünmeden söylersin. Arkadaşınla « s'il te plaît » dersin.",
+   "gor": {
+    "m": "Restoranda bir müşteri kaç kişi olduklarını söylüyor. Görevli iki cümleyle sayıyı yakalıyor → dix.",
+    "parca": [
+     {
+      "v": "tom",
+      "fr": "Bonsoir ! Nous sommes dix ce soir.",
+      "tr": "İyi akşamlar! Bu akşam on kişiyiz."
+     },
+     {
+      "v": "jessica",
+      "fr": "Pardon ? Encore une fois, s'il vous plaît.",
+      "tr": "Efendim? Bir kez daha, lütfen."
+     },
+     {
+      "v": "tom",
+      "fr": "Nous sommes dix ce soir.",
+      "tr": "Bu akşam on kişiyiz."
+     },
+     {
+      "v": "jessica",
+      "fr": "Plus lentement, s'il vous plaît.",
+      "tr": "Daha yavaş, lütfen."
+     },
+     {
+      "v": "tom",
+      "fr": "Nous sommes dix.",
+      "tr": "On kişiyiz."
+     },
+     {
+      "v": "jessica",
+      "fr": "Ah, dix ! Merci beaucoup !",
+      "tr": "Ha, on! Çok teşekkürler!"
+     }
+    ],
+    "not": [
+     [
+      "Pardon ?",
+      "efendim? (ses sonda yükselir)"
+     ],
+     [
+      "Encore une fois",
+      "bir kez daha"
+     ],
+     [
+      "Plus lentement",
+      "daha yavaş"
+     ]
+    ]
+   },
+   "dene": {
+    "tip": "soyle",
+    "m": "Telefon çaldı. Karşındaki hızlı hızlı Fransızca konuşuyor ve sen yakalayamıyorsun.",
+    "parca": [],
+    "sorular": [],
+    "uret": {
+     "istek": "Üç cümleyi sırayla, sesli söyle. Her birinden sonra dur, karşındakinin tekrar ettiğini hayal et. Sonunda teşekkür et.",
+     "kontrol": [
+      "« Pardon ? » derken sesin sonda yükseldi mi?",
+      "Tekrarını ve daha yavaş söylemesini ayrı ayrı istedin mi?",
+      "« s'il vous plaît » demeyi unutmadın mı?"
+     ],
+     "ornek": {
+      "fr": "Pardon ? Encore une fois, s'il vous plaît. Plus lentement, s'il vous plaît. Merci beaucoup !",
+      "tr": "Efendim? Bir kez daha, lütfen. Daha yavaş, lütfen. Çok teşekkürler!"
+     }
+    }
+   },
+   "defter": "Pardon ? → Encore une fois. → Plus lentement, s'il vous plaît.",
+   "kaynak": [
+    "Genel dil öğretimi bilgisi: tekrar ve yavaşlatma isteyen hazır kalıplar, yeni başlayanın konuşmada kalmasını sağlar."
+   ]
+  },
+  {
+   "id": "o1-t3",
+   "u": 1,
+   "paket": "p-o1",
+   "tur": "taktik",
+   "ad": "Tanıdık kelime yetmez, cümleye bak",
+   "dk": 3,
+   "beceri": "co",
+   "tuzak": {
+    "m": "Arkadaşın telefonda « Marie est au restaurant. Je suis à la maison. » dedi. Kulağın hemen « restaurant » kelimesini yakaladı.",
+    "s": "Arkadaşının yerini nasıl bulursun?",
+    "o": [
+     "« Je suis » sözünün arkasına bakarım.",
+     "Duyduğum ilk yeri alırım.",
+     "Bana en tanıdık gelen yeri alırım."
+    ],
+    "d": 0,
+    "a": "Restoranda olan Marie. Arkadaşın kendisi için « je suis à la maison » dedi, yani evde."
+   },
+   "taktik": "Tanıdık kelimeyi duyunca sor → Bu kimin için söylendi?",
+   "adimlar": [
+    "Tanıdık kelimeyi aklında tut.",
+    "Önündeki kişiyi bul → « je », « il », « Marie »…",
+    "Kişiyle yeri birleştir, sonra karar ver."
+   ],
+   "neden": "« Restaurant », « message », « photo » kulağa hemen takılır. Ama kimin nerede olduğunu kelime değil, cümle söyler.",
+   "gor": {
+    "m": "Üç yer duyacaksın. Her birinin yanına bir kişi koy. Soru → Où est Luc ? Luc nerede? Cevap → À la maison.",
+    "parca": [
+     {
+      "v": "jessica",
+      "fr": "Bonsoir Luc ! Tu es au restaurant ?",
+      "tr": "İyi akşamlar Luc! Restoranda mısın?"
+     },
+     {
+      "v": "tom",
+      "fr": "Non, je suis à la maison. Marie est au restaurant.",
+      "tr": "Hayır, evdeyim. Marie restoranda."
+     },
+     {
+      "v": "jessica",
+      "fr": "Et le chef ?",
+      "tr": "Peki şef?"
+     },
+     {
+      "v": "tom",
+      "fr": "Le chef est à Montréal.",
+      "tr": "Şef Montréal'de."
+     }
+    ],
+    "not": [
+     [
+      "au restaurant",
+      "Marie"
+     ],
+     [
+      "à la maison",
+      "je → Luc"
+     ],
+     [
+      "à Montréal",
+      "le chef"
+     ]
+    ]
+   },
+   "dene": {
+    "tip": "dinle",
+    "m": "Julie ile Kerem telefonda. Her yerin yanına bir kişi koy, sonra soruları cevapla.",
+    "parca": [
+     {
+      "v": "siwis",
+      "fr": "Bonsoir Kerem ! Tu es au travail ?",
+      "tr": "İyi akşamlar Kerem! İşte misin?"
+     },
+     {
+      "v": "pierre",
+      "fr": "Bonsoir Julie ! Non, je suis au restaurant avec Marie. Et toi ?",
+      "tr": "İyi akşamlar Julie! Hayır, Marie ile restorandayım. Ya sen?"
+     },
+     {
+      "v": "siwis",
+      "fr": "Je suis à la maison. Luc est au travail, à Montréal.",
+      "tr": "Evdeyim. Luc işte, Montréal'de."
+     }
+    ],
+    "sorular": [
+     {
+      "t": "secme",
+      "s": "Où est Kerem ?",
+      "str": "Kerem nerede?",
+      "o": [
+       "Au travail.",
+       "Au restaurant.",
+       "À la maison.",
+       "À Montréal."
+      ],
+      "d": 1,
+      "a": "Kerem kendisi için « je suis au restaurant avec Marie » diyor.",
+      "n": [
+       "Bu Julie'nin sorusu. Kerem « Non » diye cevap veriyor.",
+       "Kerem « je suis au restaurant » diyor, yani yer restoran.",
+       "Julie kendisi için « je suis à la maison » diyor, evde olan o.",
+       "« À Montréal » sözü Luc için söyleniyor."
+      ]
+     },
+     {
+      "t": "secme",
+      "s": "Qui est au travail ?",
+      "str": "Kim işte?",
+      "o": [
+       "Kerem.",
+       "Julie.",
+       "Marie.",
+       "Luc."
+      ],
+      "d": 3,
+      "a": "Julie son cümlede « Luc est au travail » diyor.",
+      "n": [
+       "Kerem'e soruluyor ama cevabı « Non ». Kerem restoranda.",
+       "Julie « je suis à la maison » diyor, yani evde.",
+       "Marie restoranda, Kerem « avec Marie » diyor.",
+       "« Luc est au travail » sözü işte olanın Luc olduğunu söylüyor."
+      ]
+     }
+    ],
+    "uret": null
+   },
+   "defter": "Tanıdık kelimeyi duyunca sor → Kimin için söylendi?",
+   "kaynak": [
+    "Genel dil öğretimi bilgisi: yeni başlayanlar dinlerken tek kelimeye tutunur. Kişiyle bilgiyi eşleştirmek anlamayı sağlamlaştırır."
+   ]
+  },
+  {
+   "id": "o1-t4",
+   "u": 1,
+   "paket": "p-o1",
+   "tur": "taktik",
+   "ad": "« Pas » avı",
+   "dk": 3,
+   "beceri": "co",
+   "tuzak": {
+    "m": "Bir arkadaşın hızlıca « Je suis pas malade » dedi. « Ne » duymadın.",
+    "s": "Ne anlarsın?",
+    "o": [
+     "Hasta olduğunu.",
+     "Kararsız olduğunu.",
+     "Hasta olmadığını."
+    ],
+    "d": 2,
+    "a": "Konuşurken « ne » çoğu zaman düşer, « pas » kalır. « Pas » duyduysan cümle olumsuzdur."
+   },
+   "taktik": "Konuşmada « ne » kaybolur, « pas » kalır. Kulağın « pas » arasın.",
+   "adimlar": [
+    "Fiili yakala → « suis », « es », « est »…",
+    "Hemen arkasında « pas » var mı?",
+    "Varsa cümleyi « değil » ile bitir."
+   ],
+   "neden": "« Ne » kısa ve zayıftır, hızlı konuşmada yutulur. « Pas » ise kalır ve anlamı tersine çevirir. Yazarken ikisini de yaz.",
+   "gor": {
+    "m": "İki cümlede « pas » var, ikisinde de « ne » düşmüş. Soru → Luc orada mı? Cevap → Hayır, « il est pas là ».",
+    "parca": [
+     {
+      "v": "tom",
+      "fr": "Tu es au restaurant ?",
+      "tr": "Restoranda mısın?"
+     },
+     {
+      "v": "jessica",
+      "fr": "Non, je suis pas au restaurant. Je suis au travail.",
+      "tr": "Hayır, restoranda değilim. İşteyim."
+     },
+     {
+      "v": "tom",
+      "fr": "Et Luc, il est là ?",
+      "tr": "Peki Luc orada mı?"
+     },
+     {
+      "v": "jessica",
+      "fr": "Non, il est pas là. Il est malade.",
+      "tr": "Hayır, burada değil. Hasta."
+     }
+    ],
+    "not": [
+     [
+      "je suis pas",
+      "yazıda → je ne suis pas"
+     ],
+     [
+      "il est pas",
+      "yazıda → il n'est pas"
+     ],
+     [
+      "il est malade",
+      "« pas » yok → hasta"
+     ]
+    ]
+   },
+   "dene": {
+    "tip": "dinle",
+    "m": "Kerem, Julie'yi arıyor. Her « pas » duyduğunda o kelimenin üstünü aklında çiz.",
+    "parca": [
+     {
+      "v": "pierre",
+      "fr": "Julie, tu es fatiguée ?",
+      "tr": "Julie, yorgun musun?"
+     },
+     {
+      "v": "siwis",
+      "fr": "Non, je suis pas fatiguée. Je suis malade.",
+      "tr": "Hayır, yorgun değilim. Hastayım."
+     },
+     {
+      "v": "pierre",
+      "fr": "Et Marc ? Il est malade aussi ?",
+      "tr": "Peki Marc? O da mı hasta?"
+     },
+     {
+      "v": "siwis",
+      "fr": "Non, il est pas malade. Il est en retard.",
+      "tr": "Hayır, hasta değil. Geç kaldı."
+     }
+    ],
+    "sorular": [
+     {
+      "t": "secme",
+      "s": "Julie est comment ?",
+      "str": "Julie'nin durumu ne?",
+      "o": [
+       "Elle est malade.",
+       "Elle est fatiguée.",
+       "Elle est en retard.",
+       "Elle est fatiguée et malade."
+      ],
+      "d": 0,
+      "a": "Julie « je suis malade » diyor, bu cümlede « pas » yok.",
+      "n": [
+       "« Je suis malade » cümlesinde « pas » yok, yani Julie hasta.",
+       "« Je suis pas fatiguée » diyor. « Pas » yorgunluğu siliyor.",
+       "« En retard » Marc için söyleniyor, Julie için değil.",
+       "Hasta olduğu doğru ama « pas fatiguée » yorgun olmadığını söylüyor."
+      ]
+     },
+     {
+      "t": "secme",
+      "s": "Et Marc ?",
+      "str": "Peki Marc'ın durumu ne?",
+      "o": [
+       "Il est malade.",
+       "Il est fatigué.",
+       "Il est en retard.",
+       "Il est malade et en retard."
+      ],
+      "d": 2,
+      "a": "Julie, Marc için « il est en retard » diyor, bu cümlede « pas » yok.",
+      "n": [
+       "« Il est pas malade » deniyor. « Pas » hastalığı siliyor.",
+       "Yorgunluk yalnız Julie'ye soruluyor, Marc için geçmiyor.",
+       "« Il est en retard » cümlesinde « pas » yok, yani Marc geç kaldı.",
+       "Geç kaldığı doğru ama « il est pas malade » hasta olmadığını söylüyor."
+      ]
+     }
+    ],
+    "uret": null
+   },
+   "defter": "« Pas » duydun mu, cümle olumsuz.",
+   "kaynak": [
+    "Genel dil öğretimi bilgisi: günlük Fransızcada « ne » sık sık düşer, olumsuzluğu « pas » taşır."
+   ]
+  },
+  {
+   "id": "o1-t5",
+   "u": 1,
+   "paket": "p-o1",
+   "tur": "taktik",
+   "ad": "Cevap ver, soruyu geri çevir",
+   "dk": 3,
+   "beceri": "eo",
+   "tuzak": {
+    "m": "Bir kafede yeni tanıştığın biri « Tu es de Turquie ? » diye sordu.",
+    "s": "Hangisi sohbeti sürdürür?",
+    "o": [
+     "« Oui. »",
+     "« Oui, je suis de Turquie. Et toi ? »",
+     "« Et toi ? »"
+    ],
+    "d": 1,
+    "a": "Küçük bir cümle bilgi verir, « Et toi ? » sırayı karşındakine geçirir. Tek « Oui » sohbeti durdurur, yalnız « Et toi ? » soruyu cevapsız bırakır."
+   },
+   "taktik": "Tek kelimeyle bırakma → küçük bir cümle kur, sonra soruyu geri ver.",
+   "adimlar": [
+    "« Oui » ya da « Non » ile başla.",
+    "Kısa bir cümle ekle → « Je suis… »",
+    "« Et toi ? » ile bitir, resmî konuşmada « Et vous ? »."
+   ],
+   "neden": "Sen kısa bir bilgi verince karşındaki tutunacak bir şey bulur. O konuşurken sen de bir sonraki cümleni düşünürsün.",
+   "gor": {
+    "m": "Montréal'de iki kişi tanışıyor. Her cevapta üç parçayı bul → oui / non, küçük cümle, « Et toi ? »",
+    "parca": [
+     {
+      "v": "tom",
+      "fr": "Bonjour ! Est-ce que tu es de Montréal ?",
+      "tr": "Merhaba! Montréalli misin?"
+     },
+     {
+      "v": "jessica",
+      "fr": "Non, je suis de Toronto. Et toi ?",
+      "tr": "Hayır, Torontoluyum. Ya sen?"
+     },
+     {
+      "v": "tom",
+      "fr": "Moi, je suis de Montréal. Tu es étudiante ?",
+      "tr": "Ben Montréalliyim. Öğrenci misin?"
+     },
+     {
+      "v": "jessica",
+      "fr": "Non, je suis ingénieure. Et toi ?",
+      "tr": "Hayır, mühendisim. Ya sen?"
+     },
+     {
+      "v": "tom",
+      "fr": "Je suis professeur.",
+      "tr": "Öğretmenim."
+     }
+    ],
+    "not": [
+     [
+      "Non",
+      "kısa cevap"
+     ],
+     [
+      "je suis de Toronto",
+      "küçük cümle"
+     ],
+     [
+      "Et toi ?",
+      "sıra karşıda"
+     ]
+    ]
+   },
+   "dene": {
+    "tip": "soyle",
+    "m": "Bir kafede yanındaki kişi sana iki soru soruyor → « Tu es de Turquie ? » ve « Tu parles français ? »",
+    "parca": [],
+    "sorular": [],
+    "uret": {
+     "istek": "İki soruya da sesli cevap ver. Her cevaba küçük bir cümle ekle ve soruyu geri çevir.",
+     "kontrol": [
+      "« Oui » ya da « Non » dedikten sonra bir cümle ekledin mi?",
+      "İki cevabın sonunda da soruyu geri verdin mi?",
+      "Geri sorarken sesin sonda yükseldi mi?"
+     ],
+     "ornek": {
+      "fr": "Oui, je suis de Turquie. Et toi ? Oui, un peu. C'est nouveau ! Et toi, tu parles turc ?",
+      "tr": "Evet, Türkiye'denim. Ya sen? Evet, biraz. Benim için yeni! Peki sen, Türkçe konuşuyor musun?"
+     }
+    }
+   },
+   "defter": "Oui / non → küçük cümle → « Et toi ? »",
+   "kaynak": [
+    "Genel dil öğretimi bilgisi: cevaba bir bilgi ve bir karşı soru eklemek, kısa sohbetleri sürdürmenin en kolay yoludur."
+   ]
+  },
+  {
+   "id": "o1-t6",
+   "u": 1,
+   "paket": "p-o1",
+   "tur": "taktik",
+   "ad": "Üç parçalık mesaj",
+   "dk": 3,
+   "beceri": "ee",
+   "tuzak": {
+    "m": "Yeni tanıştığın Marie'ye ilk Fransızca mesajını yazacaksın. Boş ekrana bakıyorsun.",
+    "s": "Nasıl başlarsın?",
+    "o": [
+     "Bir selam, bir bilgi, bir soru yazarım.",
+     "Uzun bir Türkçe mesaj yazıp çeviririm.",
+     "Yalnız « Salut ! » yazıp beklerim."
+    ],
+    "d": 0,
+    "a": "Üç kısa parça bildiğin kelimelerle kurulur ve sondaki soru cevap getirir. Uzun çeviri bilmediğin kelimelere takılır, yalnız selam da Marie'ye yazacak bir şey bırakmaz."
+   },
+   "taktik": "Mesajı üç parçada yaz → selam, bilgi, soru.",
+   "adimlar": [
+    "Selam ver, karşındakinin adını ekle → « Salut Marie ! »",
+    "Kendinden tek bir bilgi ver → « Je suis… »",
+    "Kısa bir soruyla bitir → « Et toi ? »"
+   ],
+   "neden": "Üç parça olunca ne yazacağını düşünmezsin, yalnız boşlukları doldurursun. Soru da karşındakine kolay bir cevap yolu açar.",
+   "gor": {
+    "m": "Julie, Luc'e yazıyor. Her satır bir parça → selam, bilgi, soru.",
+    "parca": [
+     {
+      "v": "jessica",
+      "fr": "Salut Luc !",
+      "tr": "Selam Luc!"
+     },
+     {
+      "v": "jessica",
+      "fr": "Je suis au café avec Marie.",
+      "tr": "Marie ile kafedeyim."
+     },
+     {
+      "v": "jessica",
+      "fr": "Est-ce que tu es au travail ?",
+      "tr": "İşte misin?"
+     }
+    ],
+    "not": [
+     [
+      "1. Selam",
+      "Salut Luc !"
+     ],
+     [
+      "2. Bilgi",
+      "Je suis au café avec Marie."
+     ],
+     [
+      "3. Soru",
+      "Est-ce que tu es au travail ?"
+     ]
+    ]
+   },
+   "dene": {
+    "tip": "yaz",
+    "m": "Toronto'da karlı bir gün. Montréal'deki Marie'ye kısa bir mesaj yazıyorsun.",
+    "parca": [],
+    "sorular": [],
+    "uret": {
+     "istek": "Fransızca yaz → bir selam, nerede olduğun ya da havanın nasıl olduğu, bir soru. Üç kısa cümle yeter.",
+     "kontrol": [
+      "Selamla başlayıp Marie'nin adını yazdın mı?",
+      "Kendinden ya da havadan bir bilgi verdin mi?",
+      "Mesajın bir soruyla bitiyor mu?"
+     ],
+     "ornek": {
+      "fr": "Salut Marie ! Il neige à Toronto et je suis à la maison. Et toi, tu es au travail ?",
+      "tr": "Selam Marie! Toronto'da kar yağıyor ve ben evdeyim. Ya sen, işte misin?"
+     }
+    }
+   },
+   "defter": "Kısa mesaj → selam, bilgi, soru.",
+   "kaynak": [
+    "Genel dil öğretimi bilgisi: yeni başlayan için sabit bir mesaj iskeleti, yazmaya başlamayı kolaylaştırır."
+   ]
   }
  ],
  "konular": [
