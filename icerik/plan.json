@@ -170,6 +170,14 @@
      "dk": 11
     },
     {
+     "id": "u13-t1",
+     "oturum": 2,
+     "tur": "taktik",
+     "ad": "TCF taktiği: kelimeyi duyunca cümleyi tamamla",
+     "ac": "taktik:u13-t1",
+     "dk": 4
+    },
+    {
      "id": "u13-b1-6",
      "oturum": 2,
      "tur": "alistirma",
@@ -272,6 +280,14 @@
      "ad": "Günün dinlemesi 3",
      "ac": "gunluk:u13-g3",
      "dk": 11
+    },
+    {
+     "id": "u13-t2",
+     "oturum": 2,
+     "tur": "taktik",
+     "ad": "TCF taktiği: önce ne aradığını bul",
+     "ac": "taktik:u13-t2",
+     "dk": 4
     },
     {
      "id": "u13-b2-6",
@@ -411,6 +427,14 @@
      "dk": 8
     },
     {
+     "id": "u13-t3",
+     "oturum": 3,
+     "tur": "taktik",
+     "ad": "TCF taktiği: beş soruyla konuşmayı sürdür",
+     "ac": "taktik:u13-t3",
+     "dk": 4
+    },
+    {
      "id": "u13-b3-10",
      "oturum": 3,
      "tur": "konusma",
@@ -515,6 +539,14 @@
      "ad": "Kısalan anlatım: 120, 90, 60 saniye",
      "ac": "anlat:u13-anlat",
      "dk": 15
+    },
+    {
+     "id": "u13-t4",
+     "oturum": 3,
+     "tur": "taktik",
+     "ad": "TCF taktiği: her maddeye bir cümle",
+     "ac": "taktik:u13-t4",
+     "dk": 4
     },
     {
      "id": "u13-b4-10",
@@ -639,6 +671,14 @@
      "dk": 10
     },
     {
+     "id": "u13-t5",
+     "oturum": 3,
+     "tur": "taktik",
+     "ad": "TCF taktiği: başladığın tarafta bitir",
+     "ac": "taktik:u13-t5",
+     "dk": 4
+    },
+    {
      "id": "u13-b5-11",
      "oturum": 3,
      "tur": "konusma",
@@ -672,6 +712,14 @@
     "son": "İlk gün ile son gün kaydını art arda dinleyeceksin."
    },
    "isler": [
+    {
+     "id": "u13-t6",
+     "oturum": 1,
+     "tur": "taktik",
+     "ad": "TCF taktiği: ne zaman geçeceğini belirle",
+     "ac": "taktik:u13-t6",
+     "dk": 4
+    },
     {
      "id": "u13-son-1",
      "oturum": 1,

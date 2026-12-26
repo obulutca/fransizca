@@ -249,7 +249,7 @@
      "o": [
       "Le livreur a confondu l'est et l'ouest",
       "Le magasin a changé l'adresse",
-      "Inès l'a commandé"
+      "Inès a commandé le colis."
      ],
      "d": 0,
      "a": "Aynı numara, aynı daire; yalnız Est / Ouest farklı."
@@ -274,7 +274,8 @@
       "vendredi à 17h30",
       "Elles se retrouvent à 17 h 30.",
       "Elles se retrouvent à dix-sept heures trente.",
-      "5 h 30"
+      "5 h 30",
+      "à cinq heures et demie de l'après-midi"
      ],
      "a": "Önce perşembe 18.00 önerildi, sonra cuma 17.30'da anlaştılar. Son söylenen geçerli."
     },
@@ -298,7 +299,7 @@
    ],
    "sen": {
     "s": "Tramvayda paket öterken sürücüye ne derdin?",
-    "ornek": "Excusez-moi, monsieur. C'est un cadeau, je ne le connais pas !"
+    "ornek": "Excusez-moi, monsieur. C'est un cadeau. Je ne sais pas ce qu'il y a dans la boîte."
    },
    "yarin": "Sürücü tramvayı durduruyor ve onlara doğru yürüyor."
   },
@@ -379,7 +380,7 @@
     },
     {
      "t": "yaz",
-     "s": "La dame appelle Camille quand ?",
+     "s": "La dame dit « Je vous appelle… » Complète avec les deux mots du texte.",
      "k": [
       "demain matin",
       "samedi matin",
@@ -391,7 +392,7 @@
       "Demain matin, elle appelle Camille.",
       "Elle appelle Camille samedi matin."
      ],
-     "a": "Numarayı bu akşam arıyor, telefonu yarın sabah açacak."
+     "a": "Kadın Camille'i ertesi sabah arayacağını söylüyor."
     },
     {
      "t": "secme",
@@ -496,7 +497,8 @@
       "Le train arrive à 13 h 40.",
       "Il arrive à 13 h 40.",
       "Le train arrive à treize heures quarante.",
-      "Il arrive à treize heures quarante."
+      "Il arrive à treize heures quarante.",
+      "à une heure quarante de l'après-midi"
      ],
      "a": "Önce 13.10 dedi, sonra düzeltti: 13.40. « Non, attendez » duyunca yeni saati bekle."
     },
@@ -610,7 +612,7 @@
      "t": "secme",
      "s": "Pourquoi est-ce que Camille ne voit pas le chapeau rouge ?",
      "o": [
-      "Monsieur Roussel l'a perdu dans le train",
+      "Monsieur Roussel a perdu son chapeau dans le train",
       "Rose le porte",
       "Il est dans la boîte"
      ],
@@ -659,7 +661,7 @@
    ],
    "sen": {
     "s": "Hikâyeyi üç cümleyle özetle: ne geldi, Camille ne yaptı, sonunda ne oldu?",
-    "ornek": "Camille a reçu un colis de trop. Elle l'a gardé et elle a cherché monsieur Roussel. À la fin, Rose a eu son robot."
+    "ornek": "Camille a reçu un colis de trop. Elle a gardé le colis et elle a cherché monsieur Roussel. À la fin, Rose a eu son robot."
    },
    "yarin": ""
   },
@@ -735,7 +737,7 @@
    "tur": "kulak",
    "ad": "Fiyat ve saat",
    "tr": "vingt mi, cent mı?",
-   "ipucu": "**vingt**: dudaklar yana açık, burundan *en*. **cent**: ağız açık, burundan *an*; başında *s* var. **-ze** ile bitenler (treize, seize) 11–16 arası; **-ante / -ente** ile bitenler onluk.",
+   "ipucu": "**vingt**: dudaklar yana açık, burundan *en*. **cent**: ağız açık, burundan *an*; başında *s* var. Onze, douze, treize, quatorze, quinze, seize tek başına 11–16'dır. Önce sayının başını dinle. Quinze 15, soixante-quinze 75.",
    "ciftler": [
     {
      "a": "vingt dollars",
@@ -884,7 +886,10 @@
       "tres chere",
       "sont cher",
       "sont chere",
-      "180 dollars"
+      "180 dollars",
+      "cent quatre-vingts",
+      "cent quatre-vingts dollars",
+      "elles sont trop chères"
      ]
     },
     {
@@ -946,7 +951,7 @@
     "mais",
     "alors",
     "finalement",
-    "je l'ai rapporté",
+    "j'ai rapporté le pull",
     "la facture",
     "échanger"
    ],
@@ -967,11 +972,11 @@
     },
     {
      "ad": "Üçüncü turda bunu ekle: bağla",
-     "m": "Cümleleri tek tek bırakma: *d'abord… ensuite… finalement…* Aynı ismi yineleme, *le / la / les* kullan.",
+     "m": "Cümleleri tek tek bırakma: *d'abord… ensuite… finalement…* Geçmişte ismi söyle. Şimdiki zamanda zamir kullanabilirsin.",
      "ornek": [
       {
-       "fr": "Ensuite, je l'ai rapporté au magasin.",
-       "tr": "Sonra onu mağazaya geri götürdüm."
+       "fr": "Ensuite, j'ai rapporté le pull au magasin.",
+       "tr": "Sonra kazağı mağazaya geri götürdüm."
       },
       {
        "fr": "Finalement, j'ai trouvé la bonne taille.",
@@ -1741,7 +1746,7 @@
      "kok": [
       "perdu"
      ],
-     "ornek": "J'ai perdu mes gants dans le métro. Je ne les ai pas trouvés."
+     "ornek": "J'ai perdu mes gants dans le métro. J'ai cherché partout, sans succès."
     }
    ]
   },
@@ -1795,7 +1800,12 @@
        ],
        "d": 1,
        "p": 2,
-       "a": "« J'ai une soupe bien chaude pour toi » diyor: çorba getirmiş."
+       "a": "« J'ai une soupe bien chaude pour toi » diyor: çorba getirmiş.",
+       "n": [
+        "Julie gezmekten söz etmiyor, birazdan işe gidecek.",
+        "« Une soupe bien chaude » Maya için getirdiği sıcacık çorba.",
+        "Zili çalıyor ama anahtardan söz etmiyor."
+       ]
       },
       {
        "t": "secme",
@@ -1807,7 +1817,12 @@
        ],
        "d": 0,
        "p": 2,
-       "a": "« parce que tu es malade »: hasta olduğu için."
+       "a": "« parce que tu es malade »: hasta olduğu için.",
+       "n": [
+        "Julie « tu es malade » derken Maya’ya hasta olduğunu söylüyor.",
+        "Sınavla ilgili bir şey duymuyorsun.",
+        "Toronto’da olduklarını öğreniyorsun ama taşınmadan söz edilmiyor."
+       ]
       },
       {
        "t": "secme",
@@ -1819,7 +1834,12 @@
        ],
        "d": 2,
        "p": 3,
-       "a": "« Je laisse la soupe chez ton voisin »: komşu Bay Chen'e bırakıyor."
+       "a": "« Je laisse la soupe chez ton voisin »: komşu Bay Chen'e bırakıyor.",
+       "n": [
+        "Kapının önünde duran Julie. Çorbayı orada bırakmıyor.",
+        "Julie işe gidecek ama önce çorbayı bırakıyor.",
+        "« Chez ton voisin » sözünden çorbanın komşu Bay Chen’de olduğunu anlıyorsun."
+       ]
       }
      ]
     },
@@ -1872,7 +1892,12 @@
        ],
        "d": 2,
        "p": 0,
-       "a": "« Voici la météo de votre samedi » diye başlıyor."
+       "a": "« Voici la météo de votre samedi » diye başlıyor.",
+       "n": [
+        "İki şehrin adı geçiyor ama trafik bilgisi verilmiyor.",
+        "Maç ya da skor duymuyorsun.",
+        "« La météo » hava durumu demek. Ardından yağmur ve sıcaklık haberleri geliyor."
+       ]
       },
       {
        "t": "secme",
@@ -1884,7 +1909,12 @@
        ],
        "d": 1,
        "p": 5,
-       "a": "« j'ai oublié mon manteau à la maison »: paltosu evde kalmış."
+       "a": "« j'ai oublié mon manteau à la maison »: paltosu evde kalmış.",
+       "n": [
+        "Şemsiye Toronto’daki dinleyicilere öneriliyor. Kırılan bir şemsiye yok.",
+        "« J'ai oublié mon manteau » derken paltosunu evde unuttuğunu söylüyor.",
+        "Trenden hiç söz etmiyor."
+       ]
       },
       {
        "t": "secme",
@@ -1899,7 +1929,12 @@
         3,
         4
        ],
-       "a": "Kar haberi Ottawa bölümünde geçiyor; Toronto'da sabah yağmur, sonra güneş var."
+       "a": "Kar haberi Ottawa bölümünde geçiyor; Toronto'da sabah yağmur, sonra güneş var.",
+       "n": [
+        "« À Ottawa » diye başlayan bölümde akşam kar yağacağını söylüyor.",
+        "Toronto için sabah yağmur, öğleden sonra güneş bekleniyor.",
+        "İki şehir var ama kar tahmini yalnız Ottawa için."
+       ]
       }
      ]
     },
@@ -1918,8 +1953,8 @@
       },
       {
        "v": "jessica",
-       "fr": "Oui, mais midi, c'est trop tôt. Le matin, je travaille au café jusqu'à une heure.",
-       "tr": "Evet ama öğlen çok erken. Sabah saat bire kadar kafede çalışıyorum.",
+       "fr": "Oui, mais midi, c'est trop tôt. Je travaille au café jusqu'à treize heures.",
+       "tr": "Evet ama öğlen çok erken. Öğleden sonra saat bire kadar kafede çalışıyorum.",
        "d": "hopeful"
       },
       {
@@ -1958,7 +1993,12 @@
        ],
        "d": 0,
        "p": 0,
-       "a": "Parkta buluşup yemek getirecekler: bir piknik."
+       "a": "Parkta buluşup yemek getirecekler: bir piknik.",
+       "n": [
+        "Parka salata ve kek getirecekler. Birlikte yemek yiyeceklerini buradan çıkarabilirsin.",
+        "Müzeden söz etmiyorlar, Mont-Royal Parkı’na gidecekler.",
+        "Göl, buluşacakları yer. Koşudan söz edilmiyor."
+       ]
       },
       {
        "t": "secme",
@@ -1970,7 +2010,12 @@
        ],
        "d": 2,
        "p": 1,
-       "a": "« je travaille au café jusqu'à une heure »: saat bire kadar işte."
+       "a": "« Je travaille au café jusqu'à treize heures. » Nadia öğleden sonra saat bire kadar işte.",
+       "n": [
+        "Uyanma saatini söylemiyor.",
+        "Karim’in adı peynir yemediği için geçiyor. Nadia onu beklemiyor.",
+        "« Je travaille au café » diyor, saat 13.00’e kadar kafede çalışıyor."
+       ]
       },
       {
        "t": "secme",
@@ -1982,7 +2027,12 @@
        ],
        "d": 1,
        "p": 3,
-       "a": "Peynirden vazgeçiyorlar; Nadia « Fais plutôt ta salade de pâtes » diyor, keki de Nadia getiriyor."
+       "a": "Peynirden vazgeçiyorlar; Nadia « Fais plutôt ta salade de pâtes » diyor, keki de Nadia getiriyor.",
+       "n": [
+        "İlk plan ekmek ve peynir ama Karim peynir yemiyor.",
+        "Nadia makarna salatasını öneriyor. Arkadaşı da cumartesi akşamı hazırlamayı kabul ediyor.",
+        "Çikolatalı keki Nadia getirecek."
+       ]
       }
      ]
     }
@@ -2003,7 +2053,13 @@
       "Montréal treni 3. perondan kalkıyor",
       "Montréal treni saat 3'te kalkıyor"
      ],
-     "d": 1
+     "d": 1,
+     "a": "« Part » kalkıyor demek. « Du quai trois »: üç, perondan söz ediyor; saat ya da gecikme değil.",
+     "n": [
+      "Gecikmeden söz edilmiyor. Üç, peronun numarası.",
+      "« Du quai trois » trenin üçüncü perondan kalktığını anlatıyor.",
+      "Kalkış saati verilmiyor. Üçten önce « quai » yani peron duyuyorsun."
+     ]
     },
     {
      "t": "secme",
@@ -2020,7 +2076,13 @@
       "Paketi postaneye götürmeniz gerekiyor",
       "Paketiniz yarın postaneye gelecek"
      ],
-     "d": 0
+     "d": 0,
+     "a": "« Est déjà arrivé »: çoktan gelmiş. Gidip alacaksın, götürmeyeceksin.",
+     "n": [
+      "« Déjà arrivé » paketin çoktan postaneye ulaştığını gösteriyor.",
+      "Postane paketin vardığı yer. Senden bir şey götürmen istenmiyor.",
+      "Yarın söylenmiyor. « Déjà » paketin geldiğini vurguluyor."
+     ]
     },
     {
      "t": "secme",
@@ -2037,7 +2099,13 @@
       "Eczane cumartesi bütün gün kapalı",
       "Eczane cumartesi altıda açılıyor"
      ],
-     "d": 0
+     "d": 0,
+     "a": "« Ferme » kapanıyor, « ouvre » açılıyor demek. « À dix-huit heures » akşam altı.",
+     "n": [
+      "« Ferme » kapanıyor demek. Cumartesi için verilen saat akşam altı.",
+      "Cumartesi için bir kapanış saati veriliyor. Bütün gün kapalı denmiyor.",
+      "Altı doğru ama « ferme » kapanışı anlatıyor."
+     ]
     },
     {
      "t": "secme",
@@ -2054,7 +2122,13 @@
       "Anahtarları kız kardeşinde kalmış",
       "Kız kardeşi anahtarlarını onda unutmuş"
      ],
-     "d": 1
+     "d": 1,
+     "a": "« J'ai oublié »: unutan kendisi. « Chez ma sœur »: anahtarlar kız kardeşinin evinde.",
+     "n": [
+      "« Mes clés » kendi anahtarları. Kız kardeşinin evinde unutmuş.",
+      "« Chez ma sœur » anahtarların kaldığı yeri gösteriyor.",
+      "« J'ai oublié » derken anahtarları kendisinin unuttuğunu söylüyor."
+     ]
     },
     {
      "t": "secme",
@@ -2071,7 +2145,13 @@
       "Mağaza kapalı, kasa açık",
       "Mağaza açık, kasa kapalı"
      ],
-     "d": 2
+     "d": 2,
+     "a": "İki yarıyı ayrı tut: magasin → ouvert (açık), caisse → fermée (kapalı).",
+     "n": [
+      "« Fermée » yalnız kasa için söyleniyor. Mağaza açık.",
+      "İkisi ters eşleşmiş. « Ouvert » mağazayı, « fermée » kasayı anlatıyor.",
+      "« Mais » sonrasında kasanın kapalı olduğunu öğreniyorsun. Mağaza ise açık."
+     ]
     }
    ]
   },
@@ -2125,7 +2205,12 @@
        ],
        "d": 0,
        "p": 0,
-       "a": "« Le musée va fermer dans quinze minutes »: on beş dakika sonra kapanıyor."
+       "a": "« Le musée va fermer dans quinze minutes »: on beş dakika sonra kapanıyor.",
+       "n": [
+        "« Va fermer dans quinze minutes » müzenin on beş dakika sonra kapanacağını bildiriyor.",
+        "Yeni bir sergiden söz edilmiyor.",
+        "Çantalarınızı unutmayın diyorlar. Bulunmuş bir çanta yok."
+       ]
       },
       {
        "t": "secme",
@@ -2137,7 +2222,12 @@
        ],
        "d": 2,
        "p": 4,
-       "a": "« un petit garçon dormait sous une statue »: küçük bir oğlan uyuyordu."
+       "a": "« un petit garçon dormait sous une statue »: küçük bir oğlan uyuyordu.",
+       "n": [
+        "Yaşlı bir turistten söz edilmiyor.",
+        "Heykelin altında bir görevli olduğuna dair bilgi yok.",
+        "« Un petit garçon » küçük bir oğlan demek. Heykelin altında uyuyormuş."
+       ]
       },
       {
        "t": "secme",
@@ -2149,7 +2239,12 @@
        ],
        "d": 1,
        "p": 2,
-       "a": "« à droite, après la grande salle »: sağda, büyük salondan sonra."
+       "a": "« à droite, après la grande salle »: sağda, büyük salondan sonra.",
+       "n": [
+        "« À droite » sağda, « après » sonra demek. Burada ikisi de ters.",
+        "Büyük salonu geçince sağa bakman gerekiyor.",
+        "Kafenin kapandığını duyuyorsun. Çıkışı tarif ederken büyük salonu söylüyorlar."
+       ]
       }
      ]
     },
@@ -2202,7 +2297,12 @@
        ],
        "d": 1,
        "p": 1,
-       "a": "« Les bébés sont nés cette nuit… ils sont deux »: iki bebekleri olmuş."
+       "a": "« Les bébés sont nés cette nuit… ils sont deux »: iki bebekleri olmuş.",
+       "n": [
+        "Hugo hastaneden arıyor ama kırık bir bacaktan söz etmiyor.",
+        "« Ils sont deux » sözünden bu gece iki bebek doğduğunu anlıyorsun.",
+        "Hastane aradığı yer. Yeni bir işe başladığını söylemiyor."
+       ]
       },
       {
        "t": "secme",
@@ -2214,7 +2314,12 @@
        ],
        "d": 0,
        "p": 5,
-       "a": "« Emma les adore »: kruvasanları seven Emma."
+       "a": "« Emma les adore »: kruvasanları seven Emma.",
+       "n": [
+        "« Emma les adore » derken kruvasanlara bayılan kişinin Emma olduğunu söylüyor.",
+        "Kruvasanları getirmesini annesinden isteyen Hugo, seven ise Emma.",
+        "Doktordan söz edilmiyor."
+       ]
       },
       {
        "t": "secme",
@@ -2226,7 +2331,12 @@
        ],
        "d": 2,
        "p": 3,
-       "a": "Noé 2.20'de doğdu ve hep uyuyor; Alice 2.00'de doğdu ve çok ağlıyor."
+       "a": "Noé 2.20'de doğdu ve hep uyuyor; Alice 2.00'de doğdu ve çok ağlıyor.",
+       "n": [
+        "Alice çok ağlıyor ama saat 02.00’de doğmuş.",
+        "Alice saat ikide doğmuş. Sürekli uyuyan bebek Noé.",
+        "« Deux heures vingt » Noé’nin doğum saati. Ardından hep uyuduğunu duyuyorsun."
+       ]
       }
      ]
     },
@@ -2279,7 +2389,12 @@
        ],
        "d": 2,
        "p": 1,
-       "a": "« je cherche un cadeau pour ma sœur »: hediye arıyor."
+       "a": "« je cherche un cadeau pour ma sœur »: hediye arıyor.",
+       "n": [
+        "Yeşil çanta kız kardeşinin. Kaybolduğundan söz edilmiyor.",
+        "Tasma kız kardeşinin kedisinde zaten var. Adam tasma aramıyor.",
+        "« Un cadeau pour ma sœur » kız kardeşi için bir hediye demek."
+       ]
       },
       {
        "t": "secme",
@@ -2291,7 +2406,12 @@
        ],
        "d": 1,
        "p": 3,
-       "a": "Kız kardeşinin paltosu, çantası, hatta kedisinin tasması bile yeşil."
+       "a": "Kız kardeşinin paltosu, çantası, hatta kedisinin tasması bile yeşil.",
+       "n": [
+        "Yeşil kazak indirimde, 40 dolar. Mavi olan 60 dolar.",
+        "Palto, çanta, hatta kedinin tasması bile yeşil. Adam bunları sayarken duraksıyor.",
+        "Kız kardeşinin yeşili sevmediğini söylemiyor."
+       ]
       },
       {
        "t": "secme",
@@ -2303,7 +2423,12 @@
        ],
        "d": 0,
        "p": 5,
-       "a": "Kız kardeşi için maviyi alıyor; yeşil için « pour moi » diyor."
+       "a": "Kız kardeşi için maviyi alıyor; yeşil için « pour moi » diyor.",
+       "n": [
+        "Maviyi kız kardeşine alıyor. Yeşil için « pour moi » yani kendime diyor.",
+        "Önce kız kardeşi için yeşili düşünüyor ama sonunda kendine alıyor.",
+        "İki kazağı da alıyor ama yeşili kendine ayırıyor."
+       ]
       }
      ]
     }
@@ -2324,7 +2449,13 @@
       "Ders yine saat dokuzda",
       "Ders artık dokuzda değil"
      ],
-     "d": 1
+     "d": 1,
+     "a": "« Toujours » burada “yine, hâlâ” demek: saat değişmemiş. Dokuz, süre değil saat.",
+     "n": [
+      "« À neuf heures » dersin saatini veriyor. Ne kadar sürdüğü söylenmiyor.",
+      "« Toujours » burada dersin hâlâ dokuzda olduğunu anlatıyor.",
+      "Saatin değiştiğini söylemiyor. « Toujours » aynı saatin sürdüğünü gösteriyor."
+     ]
     },
     {
      "t": "secme",
@@ -2341,7 +2472,13 @@
       "Otobüs bu sabah gecikmeli",
       "Bu sabah otobüs yok"
      ],
-     "d": 0
+     "d": 0,
+     "a": "« N'est pas en retard »: gecikmeli değil, yani zamanında. « Pas » anlamı tersine çeviriyor.",
+     "n": [
+      "« N'est pas en retard » sözünden otobüsün gecikmediğini anlıyorsun.",
+      "« En retard » gecikmeyi anlatır ama önündeki « pas » anlamı tersine çeviriyor.",
+      "Otobüsün gelmeyeceği söylenmiyor, sadece gecikme yok."
+     ]
     },
     {
      "t": "secme",
@@ -2358,7 +2495,13 @@
       "Bu akşam için bir yer kalmış",
       "Bu akşam için yer kalmamış"
      ],
-     "d": 2
+     "d": 2,
+     "a": "« Il ne reste plus de place »: ne… plus artık kalmadı demek.",
+     "n": [
+      "Senin için yer ayrıldığından söz edilmiyor.",
+      "« Place » tekil olsa da « ne… plus » hiç yer kalmadığını gösteriyor.",
+      "« Ce soir » bu akşam demek. Bu akşam için artık yer yok."
+     ]
     },
     {
      "t": "secme",
@@ -2375,7 +2518,13 @@
       "Artık pazartesi çalışmıyor",
       "Yalnız pazartesi çalışıyor"
      ],
-     "d": 1
+     "d": 1,
+     "a": "« Ne travaille plus »: ne… plus artık çalışmıyor demek; “daha çok” değil.",
+     "n": [
+      "« Plus » burada « ne » ile kullanıldığı için daha çok anlamına gelmiyor.",
+      "« Ne travaille plus » önceden çalıştığını, artık çalışmadığını anlatıyor.",
+      "Yalnızca pazartesi çalıştığını söylemiyor. O gün artık çalışmıyor."
+     ]
     },
     {
      "t": "secme",
@@ -2392,7 +2541,13 @@
       "Siparişi az önce gelmiş",
       "Daha sipariş vermemiş"
      ],
-     "d": 0
+     "d": 0,
+     "a": "« N'a pas encore reçu »: henüz almadı. Sipariş verilmiş, yalnız gelmemiş.",
+     "n": [
+      "« Pas encore reçu » siparişin henüz eline geçmediğini gösteriyor.",
+      "« Reçu » duyuluyor ama « pas encore » henüz almadığını anlatıyor.",
+      "Siparişi vermiş. Beklediği şey teslimat."
+     ]
     }
    ]
   },
@@ -2446,7 +2601,12 @@
        ],
        "d": 2,
        "p": 1,
-       "a": "« on prépare un menemen »: menemen tarifi veriyor."
+       "a": "« on prépare un menemen »: menemen tarifi veriyor.",
+       "n": [
+        "Elif evinde yemek yapıyor. Restoran tanıtmıyor.",
+        "Malzemeleri sayıyor ama alışverişten söz etmiyor, nasıl pişireceğini anlatıyor.",
+        "« On prépare un menemen » dedikten sonra tarifi adım adım veriyor."
+       ]
       },
       {
        "t": "secme",
@@ -2458,7 +2618,12 @@
        ],
        "d": 0,
        "p": 4,
-       "a": "Elif soğan istemiyor ama babası seviyor: « Mon père adore ça »."
+       "a": "Elif soğan istemiyor ama babası seviyor: « Mon père adore ça ».",
+       "n": [
+        "Elif « Ne mettez pas d'oignon » diyor, babasıysa soğana bayılıyor.",
+        "Üç yumurta kullanıyor. Sayı konusunda bir tartışma geçmiyor.",
+        "Yeşil biber tarifte var ama tartışma soğanla ilgili."
+       ]
       },
       {
        "t": "secme",
@@ -2470,7 +2635,12 @@
        ],
        "d": 1,
        "p": 3,
-       "a": "Önce « dix minutes » pişiyor, sonra « ajoutez trois œufs »; üç, yumurta sayısı."
+       "a": "Önce « dix minutes » pişiyor, sonra « ajoutez trois œufs »; üç, yumurta sayısı.",
+       "n": [
+        "Üç, ekleyeceğin yumurta sayısı. Pişirme süresi on dakika.",
+        "Sebzeleri on dakika pişiriyorsun. « Après » yumurtaların bundan sonra eklendiğini gösteriyor.",
+        "« Après » önce sebzelerin piştiğini, yumurtaların sonra geldiğini anlatıyor."
+       ]
       }
      ]
     },
@@ -2523,7 +2693,12 @@
        ],
        "d": 0,
        "p": 0,
-       "a": "Garda, tren yolcularına iki bilgi veriliyor."
+       "a": "Garda, tren yolcularına iki bilgi veriliyor.",
+       "n": [
+        "Gar anonsunda yolculara iki trenin kalkış bilgileri veriliyor.",
+        "Uçak ya da havaalanından söz edilmiyor.",
+        "Kafe, yolcuların beklemesi için öneriliyor. Anons çalışanlara yapılmıyor."
+       ]
       },
       {
        "t": "secme",
@@ -2535,7 +2710,12 @@
        ],
        "d": 1,
        "p": 2,
-       "a": "« à cause de la neige »: kar yüzünden."
+       "a": "« à cause de la neige »: kar yüzünden.",
+       "n": [
+        "Trende arıza olduğundan söz edilmiyor.",
+        "« À cause de la neige » Marsilya treninin kar yüzünden geciktiğini anlatıyor.",
+        "İki trenin adı geçiyor ama birinin diğerini beklediği söylenmiyor."
+       ]
       },
       {
        "t": "secme",
@@ -2547,7 +2727,12 @@
        ],
        "d": 2,
        "p": 1,
-       "a": "Paris: 10.10 ve peron 3. 10.40 ile peron 7 Marsilya treninin."
+       "a": "Paris: 10.10 ve peron 3. 10.40 ile peron 7 Marsilya treninin.",
+       "n": [
+        "3 doğru peron ama 10.40 Marsilya treninin kalkış saati.",
+        "10.10 Paris treninin saati. 7 numaralı peron Marsilya trenine ait.",
+        "Paris için « dix heures dix » ve « voie trois » duyuyorsun."
+       ]
       }
      ]
     },
@@ -2612,7 +2797,12 @@
        ],
        "d": 1,
        "p": 0,
-       "a": "Toplantının artık dokuzda olmadığını haber veriyor."
+       "a": "Toplantının artık dokuzda olmadığını haber veriyor.",
+       "n": [
+        "Kahve hazırlamaktan bahsediyor ama Daniel’i yemeğe çağırmıyor.",
+        "« N'est plus à neuf heures » yarınki toplantı saatinin değiştiğini gösteriyor.",
+        "Uçak müşterilerin geliş saatini açıklamak için geçiyor. Claire bilet istemiyor."
+       ]
       },
       {
        "t": "secme",
@@ -2624,7 +2814,12 @@
        ],
        "d": 2,
        "p": 2,
-       "a": "« leur avion arrive à dix heures »: uçak onda iniyor."
+       "a": "« leur avion arrive à dix heures »: uçak onda iniyor.",
+       "n": [
+        "Büyük salonun dolu olduğu söylenmiyor. Küçük salon on iki kişiye yetmiyor.",
+        "Daniel’in geç gelmesine izin verilmiyor, dokuzda kahve hazırlayacak.",
+        "Müşterilerin uçağı 10.00’da iniyor, bu yüzden toplantı 11.00’de başlıyor."
+       ]
       },
       {
        "t": "secme",
@@ -2639,7 +2834,12 @@
         2,
         6
        ],
-       "a": "Toplantı 11'de ama Daniel kahve için 9'da geliyor; 10, uçağın saati."
+       "a": "Toplantı 11'de ama Daniel kahve için 9'da geliyor; 10, uçağın saati.",
+       "n": [
+        "Daniel kahveyi hazırlamak için dokuzda geliyor, toplantı on birde başlıyor.",
+        "11.00 toplantı saati. Claire, Daniel’in dokuzda gelmesini istiyor.",
+        "Daniel’in saati doğru ama 10.00 uçağın iniş saati."
+       ]
       }
      ]
     }
@@ -2660,7 +2860,13 @@
       "30 dolar",
       "15 dolar"
      ],
-     "d": 0
+     "d": 0,
+     "a": "Pantalon → cinquante (50). Trente (30) eteğin fiyatı.",
+     "n": [
+      "Pantolon için « cinquante dollars » deniyor, yani 50 dolar.",
+      "30 dolar ilk cümledeki eteğin fiyatı.",
+      "15 anlamındaki « quinze » geçmiyor. « Cinquante » elli demek."
+     ]
     },
     {
      "t": "secme",
@@ -2677,7 +2883,13 @@
       "10.00",
       "11.00"
      ],
-     "d": 2
+     "d": 2,
+     "a": "Visite → onze heures (11). Dix heures (10) müzenin açılışı.",
+     "n": [
+      "12.00 kayıtta geçmiyor.",
+      "Saat onda müze açılıyor. Tur bir saat sonra başlıyor.",
+      "« La visite commence » ifadesinin ardından « onze heures » duyuyorsun."
+     ]
     },
     {
      "t": "secme",
@@ -2694,7 +2906,13 @@
       "Paul'ün kız kardeşi",
       "İkisi birlikte"
      ],
-     "d": 1
+     "d": 1,
+     "a": "Jeudi → sa sœur. Paul salı günü (mardi) geliyor.",
+     "n": [
+      "Paul için « mardi » deniyor, yani salı geliyor.",
+      "« Sa sœur arrive jeudi » Paul’ün kız kardeşinin perşembe geldiğini söylüyor.",
+      "İki ayrı gün duyuyorsun. Paul salı, kız kardeşi perşembe geliyor."
+     ]
     },
     {
      "t": "secme",
@@ -2711,7 +2929,13 @@
       "Birinci katta",
       "Giriş katında"
      ],
-     "d": 0
+     "d": 0,
+     "a": "Manteaux → sous-sol (bodrum). Premier étage ayakkabıların yeri.",
+     "n": [
+      "« Les manteaux » paltolar demek. Yerleri « au sous-sol » yani bodrum katta.",
+      "Birinci katta ayakkabılar var.",
+      "Giriş katından söz edilmiyor."
+     ]
     },
     {
      "t": "secme",
@@ -2728,7 +2952,13 @@
       "2 numaralı bankoya",
       "4 numaralı bankoya"
      ],
-     "d": 1
+     "d": 1,
+     "a": "Échanger → comptoir deux. Dört numara ödeme (payer) için.",
+     "n": [
+      "İki banko farklı işlemler için. Sırayla ikisine gitmen istenmiyor.",
+      "« Pour échanger » ile başlayan cümle seni 2 numaralı bankoya yönlendiriyor.",
+      "4 numaralı banko ödeme yapacaklar için."
+     ]
     }
    ]
   },
@@ -2782,7 +3012,12 @@
        ],
        "d": 1,
        "p": 1,
-       "a": "Küçükken her sabah gördüğü gri kediyi anlatıyor."
+       "a": "Küçükken her sabah gördüğü gri kediyi anlatıyor.",
+       "n": [
+        "Fırın, kediyi gördüğü yer. Orada çalıştığını söylemiyor.",
+        "« Quand j'étais petit » diye başlayıp her sabah gördüğü gri kediyi anlatıyor.",
+        "İstanbul’da büyükannesiyle yaşıyormuş. Tatilden söz edilmiyor."
+       ]
       },
       {
        "t": "secme",
@@ -2794,7 +3029,12 @@
        ],
        "d": 2,
        "p": 2,
-       "a": "« Je pensais : il est pauvre, il a faim »: kedinin aç olduğunu düşünüyordu."
+       "a": "« Je pensais : il est pauvre, il a faim »: kedinin aç olduğunu düşünüyordu.",
+       "n": [
+        "Simidi sevmediğini söylemiyor, sadece bir parçasını kediye veriyor.",
+        "Büyükannesi sonradan gülüyor. Simidini paylaşmasını istediğini duymuyorsun.",
+        "« Il a faim » karnı aç demek. Çocuk kedinin aç olduğunu sanıyor."
+       ]
       },
       {
        "t": "secme",
@@ -2806,7 +3046,12 @@
        ],
        "d": 0,
        "p": 4,
-       "a": "« C'était le chat du boulanger »: fırıncının kedisiydi."
+       "a": "« C'était le chat du boulanger »: fırıncının kedisiydi.",
+       "n": [
+        "« Le chat du boulanger » fırıncının kedisi demek.",
+        "Büyükannesi anıda geçiyor ama kedinin sahibi fırıncı.",
+        "Çocuk kediyi aç sanmış ama sonunda bir sahibi olduğunu öğreniyorsun."
+       ]
       }
      ]
     },
@@ -2854,7 +3099,12 @@
        ],
        "d": 2,
        "p": 0,
-       "a": "Kurye gelmiş; Leïla için iki paket var."
+       "a": "Kurye gelmiş; Leïla için iki paket var.",
+       "n": [
+        "Yüksek sesli müzikten söz edilmiyor.",
+        "Marc’ın kızı kaybolmamış, çikolata yazan paketi arıyor.",
+        "« Deux colis pour toi » sözünden Leïla’ya iki paket geldiğini anlıyorsun."
+       ]
       },
       {
        "t": "secme",
@@ -2866,7 +3116,12 @@
        ],
        "d": 0,
        "p": 4,
-       "a": "İçinde çikolata var ve « ma fille le cherche déjà »: kızı onu arıyor."
+       "a": "İçinde çikolata var ve « ma fille le cherche déjà »: kızı onu arıyor.",
+       "n": [
+        "Etikette çikolata yazıyor. Marc’ın kızı paketi aramaya başlamış bile.",
+        "Hava durumundan ya da yağmurdan söz etmiyor.",
+        "Kurye sabah gelmiş. Geri geleceğini söylemiyor."
+       ]
       },
       {
        "t": "secme",
@@ -2878,7 +3133,12 @@
        ],
        "d": 1,
        "p": 2,
-       "a": "Büyük paket Marc'ın evinde, 18.00'den sonra; küçük olan posta kutusunda."
+       "a": "Büyük paket Marc'ın evinde, 18.00'den sonra; küçük olan posta kutusunda.",
+       "n": [
+        "Küçük paket zaten Leïla’nın posta kutusunda.",
+        "Marc büyük paketi evinde tutuyor ve altıdan sonra gelmesini söylüyor.",
+        "Posta kutusundaki paket küçük olan. Büyük paket Marc’ta."
+       ]
       }
      ]
     },
@@ -2936,7 +3196,12 @@
        ],
        "d": 0,
        "p": 1,
-       "a": "« Je voudrais le changer »: randevusunu değiştirmek istiyor."
+       "a": "« Je voudrais le changer »: randevusunu değiştirmek istiyor.",
+       "n": [
+        "« Je voudrais le changer » derken salı günkü randevusunu değiştirmek istiyor.",
+        "Dizinden söz ediyor ama ilaç sormuyor.",
+        "Test ya da sonuçla ilgili bir soru yok."
+       ]
       },
       {
        "t": "secme",
@@ -2948,7 +3213,12 @@
        ],
        "d": 1,
        "p": 3,
-       "a": "« mercredi, je garde mon petit-fils »: o gün torunuyla."
+       "a": "« mercredi, je garde mon petit-fils »: o gün torunuyla.",
+       "n": [
+        "Dün dans etmiş. Çarşamba günü dans kursu olduğunu söylemiyor.",
+        "« Je garde mon petit-fils » torununa baktığını anlatıyor. Bu yüzden çarşambadan vazgeçiyor.",
+        "Doktor Martin’in klinikte olmadığı gün perşembe."
+       ]
       },
       {
        "t": "secme",
@@ -2963,7 +3233,12 @@
         3,
         4
        ],
-       "a": "Perşembe Doktor Martin yok; onun yerine Doktor Diallo var."
+       "a": "Perşembe Doktor Martin yok; onun yerine Doktor Diallo var.",
+       "n": [
+        "Perşembe doğru ama o gün Doktor Martin klinikte olmayacak.",
+        "Doktor Diallo doğru ama hasta çarşambadan vazgeçiyor.",
+        "Hasta perşembeyi seçiyor. Görevli o gün Doktor Diallo’ya görüneceğini söylüyor."
+       ]
       }
      ]
     }
@@ -2984,7 +3259,13 @@
       "Metroyla",
       "Yürüyerek"
      ],
-     "d": 0
+     "d": 0,
+     "a": "« Mais il était en panne »: metro bozukmuş. Gerçekte olan « j'ai pris un taxi ».",
+     "n": [
+      "« J'ai pris un taxi » gerçekten taksiye bindiğini anlatıyor.",
+      "Metroya binmek istemiş ama metro arızalıymış.",
+      "Yürümekten söz etmiyor."
+     ]
     },
     {
      "t": "secme",
@@ -3001,24 +3282,36 @@
       "Çok büyük",
       "Güzel değil"
      ],
-     "d": 1
+     "d": 1,
+     "a": "« Mais » sözünden sonrası sorun: trop grande, fazla büyük. Jolie güzel demek, fiyattan söz yok.",
+     "n": [
+      "Elbisenin fiyatını söylemiyor.",
+      "« Mais » sonrasında « trop grande » duyuyorsun, elbise fazla büyük.",
+      "« Jolie » güzel demek. Sorun elbisenin bedeni."
+     ]
     },
     {
      "t": "secme",
-     "s": "Bu hafta alışverişe hangi gün gidiyor?",
+     "s": "Bu hafta alışverişi hangi gün yapıyor?",
      "l": [
       {
        "v": "jessica",
-       "fr": "D'habitude, je fais les courses le samedi, mais cette semaine, j'y vais dimanche.",
-       "tr": "Genelde alışverişi cumartesi yaparım ama bu hafta pazar günü gidiyorum."
+       "fr": "D'habitude, je fais les courses le samedi, mais cette semaine, je les fais dimanche.",
+       "tr": "Genelde alışverişi cumartesi yaparım ama bu hafta pazar günü yapıyorum."
       }
      ],
      "o": [
-      "Bu hafta gitmiyor",
+      "Bu hafta alışveriş yapmıyor",
       "Cumartesi",
       "Pazar"
      ],
-     "d": 2
+     "d": 2,
+     "a": "« D'habitude » genelde, « cette semaine » bu hafta. Bu hafta → dimanche.",
+     "n": [
+      "Alışverişi iptal etmiyor, gününü değiştiriyor.",
+      "Cumartesi her zamanki alışveriş günü. Bu hafta planı farklı.",
+      "« Cette semaine » bu haftayı gösteriyor. Hemen ardından pazar gününü duyuyorsun."
+     ]
     },
     {
      "t": "secme",
@@ -3035,7 +3328,13 @@
       "Parkta",
       "Evde"
      ],
-     "d": 1
+     "d": 1,
+     "a": "Restoran « plein », doluymuş. Yedikleri yer « au parc ».",
+     "n": [
+      "Restoran doluymuş, yemeği başka yerde yemişler.",
+      "« Nous avons mangé au parc » parkta yemek yedik demek.",
+      "Evden söz edilmiyor."
+     ]
     },
     {
      "t": "secme",
@@ -3052,7 +3351,13 @@
       "Sesi",
       "Telefon hiç çalışmıyor"
      ],
-     "d": 0
+     "d": 0,
+     "a": "« Marche bien »: telefon çalışıyor. « Mais l'écran est cassé »: kırık olan ekran.",
+     "n": [
+      "« L'écran est cassé » derken ekranın kırık olduğunu söylüyor.",
+      "Sesle ilgili bir sorun belirtilmiyor.",
+      "« Marche bien » telefonun iyi çalıştığını gösteriyor."
+     ]
     }
    ]
   },
@@ -3106,7 +3411,12 @@
        ],
        "d": 2,
        "p": 0,
-       "a": "« nous cherchons les parents de Lucas »: çocuk yanlarında, anne babası aranıyor."
+       "a": "« nous cherchons les parents de Lucas »: çocuk yanlarında, anne babası aranıyor.",
+       "n": [
+        "Lucas zaten danışmada bekliyor. Arananlar anne babası.",
+        "Lucas balon satıyor ama mağaza yeni bir satıcı aramıyor.",
+        "« Les parents de Lucas » Lucas’ın anne babası demek. Anons onlara sesleniyor."
+       ]
       },
       {
        "t": "secme",
@@ -3118,7 +3428,12 @@
        ],
        "d": 1,
        "p": 4,
-       "a": "« il vend nos ballons aux autres enfants »: balon satıyor."
+       "a": "« il vend nos ballons aux autres enfants »: balon satıyor.",
+       "n": [
+        "« Il ne pleure pas » içindeki olumsuzluk ağlamadığını gösteriyor.",
+        "« Il vend nos ballons » diyor, diğer çocuklara balon satıyor.",
+        "Uyuduğu söylenmiyor. Bisküvi yiyor ve balon satıyor."
+       ]
       },
       {
        "t": "secme",
@@ -3130,7 +3445,12 @@
        ],
        "d": 0,
        "p": 2,
-       "a": "« au premier étage, à côté des jouets »; dört, Lucas'ın yaşı."
+       "a": "« au premier étage, à côté des jouets »; dört, Lucas'ın yaşı.",
+       "n": [
+        "Danışma birinci katta. « À côté des jouets » oyuncakların yanında demek.",
+        "Birinci kat doğru ama kasalardan söz edilmiyor.",
+        "Dört, Lucas’ın yaşı. Danışma birinci katta."
+       ]
       }
      ]
     },
@@ -3183,7 +3503,12 @@
        ],
        "d": 1,
        "p": 0,
-       "a": "« dans la boulangerie des frères Morel »: kardeşlerin fırınında."
+       "a": "« dans la boulangerie des frères Morel »: kardeşlerin fırınında.",
+       "n": [
+        "Müzik Antoine’ın eski mesleğiyle ilgili. Müzik okulundan söz edilmiyor.",
+        "« Dans la boulangerie » sözünden Morel kardeşlerin fırınında olduklarını anlıyorsun.",
+        "Paul eskiden otobüs şoförüymüş. Röportaj fırında yapılıyor."
+       ]
       },
       {
        "t": "secme",
@@ -3195,7 +3520,12 @@
        ],
        "d": 0,
        "p": 4,
-       "a": "« Antoine, lui, était professeur de musique »: eski mesleğinden geliyor."
+       "a": "« Antoine, lui, était professeur de musique »: eski mesleğinden geliyor.",
+       "n": [
+        "Paul, Antoine’ın eskiden müzik öğretmeni olduğunu anlatıp şarkı söylemesini buna bağlıyor.",
+        "Şarkı söylediğini duyuyorsun ama konserden söz edilmiyor.",
+        "Paul şarkıları müşteriler kadar sevmiyor. Şarkı söylemesini istediğini belirtmiyor."
+       ]
       },
       {
        "t": "secme",
@@ -3207,7 +3537,12 @@
        ],
        "d": 2,
        "p": 2,
-       "a": "Altıda başlayan Antoine pasta yapıyor; Paul üçte kalkıp ekmek yapıyor."
+       "a": "Altıda başlayan Antoine pasta yapıyor; Paul üçte kalkıp ekmek yapıyor.",
+       "n": [
+        "Ekmeği Paul yapıyor ama altıda işe başlayan Antoine.",
+        "Antoine altıda başlıyor ama ekmeği kardeşi Paul yapıyor.",
+        "Antoine için önce « les gâteaux » sonra « à six heures » duyuyorsun."
+       ]
       }
      ]
     },
@@ -3272,7 +3607,12 @@
        ],
        "d": 0,
        "p": 0,
-       "a": "« deux places pour le cinéma ce soir »: sinemaya gidiyorlar."
+       "a": "« deux places pour le cinéma ce soir »: sinemaya gidiyorlar.",
+       "n": [
+        "« Deux places pour le cinéma » bu akşam için iki sinema bileti demek.",
+        "Biletler sinema için, tiyatrodan söz edilmiyor.",
+        "Evde yemekten söz etmiyorlar. Sinemanın önünde buluşacaklar."
+       ]
       },
       {
        "t": "secme",
@@ -3284,7 +3624,12 @@
        ],
        "d": 2,
        "p": 4,
-       "a": "Biletlere bakınca 22.00 seansına aldığını görüyor."
+       "a": "Biletlere bakınca 22.00 seansına aldığını görüyor.",
+       "n": [
+        "Geç bulduğu saat korku filminin seansı. Sarah’nın işinden söz edilmiyor.",
+        "Sarah korku filmine seviniyor ama komediyi sevmediğini söylemiyor.",
+        "Biletleri kontrol edince 20.00 yerine 22.00 seansına bilet aldığını fark ediyor."
+       ]
       },
       {
        "t": "secme",
@@ -3300,7 +3645,12 @@
         5,
         6
        ],
-       "a": "Biletler 22.00'deki korku filmine; bu yüzden yeni buluşma saati 21.30."
+       "a": "Biletler 22.00'deki korku filmine; bu yüzden yeni buluşma saati 21.30.",
+       "n": [
+        "Bu ilk plan. Biletlere bakınca hem film hem buluşma saati değişiyor.",
+        "22.00’deki korku filmi için yarım saat önce, 21.30’da buluşuyorlar.",
+        "21.30 son buluşma saati ama komedi 20.00’de başlıyor."
+       ]
       }
      ]
     }
@@ -3321,7 +3671,13 @@
       "Merkezde ama göle taşınmak istiyor",
       "Şehir merkezinde"
      ],
-     "d": 0
+     "d": 0,
+     "a": "Avant → centre-ville (eskiden). Maintenant → près du lac (şimdi).",
+     "n": [
+      "« Maintenant » şimdiyi gösteriyor. Ardından gölün yakınında oturduğunu söylüyor.",
+      "Taşınma isteğinden söz etmiyor. Zaten gölün yakınında oturuyor.",
+      "« Avant » eskiden demek. Merkezdeki evi geçmişte kalmış."
+     ]
     },
     {
      "t": "secme",
@@ -3338,7 +3694,13 @@
       "Eskiden severdi, şimdi sevmiyor",
       "Artık çok seviyor"
      ],
-     "d": 2
+     "d": 2,
+     "a": "Au début → je n'aimais pas (başta). Aujourd'hui → je l'adore (bugün bayılıyor).",
+     "n": [
+      "Başta sevmiyormuş ama şimdi fikri değişmiş.",
+      "Sıra tam tersi. Önce sevmiyormuş, şimdi bayılıyor.",
+      "« Aujourd'hui, je l'adore » artık mahalleyi çok sevdiğini gösteriyor."
+     ]
     },
     {
      "t": "secme",
@@ -3355,7 +3717,13 @@
       "Kırmızıyı",
       "Siyahı"
      ],
-     "d": 1
+     "d": 1,
+     "a": "« Je voulais » yalnız istek. « Finalement, j'ai choisi le rouge » sonunda aldığı.",
+     "n": [
+      "İki renk geçiyor ama sonunda yalnız kırmızıyı seçiyor.",
+      "« Finalement » son kararı gösteriyor. Seçtiği çanta kırmızı.",
+      "Siyahı almak istiyordu. « Je voulais » ilk isteğini anlatıyor."
+     ]
     },
     {
      "t": "secme",
@@ -3372,7 +3740,13 @@
       "21.00'de",
       "20.00'de"
      ],
-     "d": 1
+     "d": 1,
+     "a": "« Était prévu à vingt heures » eski plan. « Il commence à vingt et une heures » yeni saat.",
+     "n": [
+      "20.20 geçmiyor. « Vingt heures » tam 20.00 demek.",
+      "« Il commence » sonrasında yeni başlangıç saatini duyuyorsun, saat 21.00.",
+      "« Était prévu » önceden planlanan saati gösteriyor. Konser daha geç başlıyor."
+     ]
     },
     {
      "t": "secme",
@@ -3389,7 +3763,13 @@
       "Kimse cevap vermemiş",
       "Randevusu iptal olmuş"
      ],
-     "d": 0
+     "d": 0,
+     "a": "İlk iki aramada cevap yok. « La troisième fois » randevuyu vermişler.",
+     "n": [
+      "« La troisième fois » üçüncü aramayı anlatıyor. Bu kez randevu veriyorlar.",
+      "Yalnız ilk iki araması cevapsız kalmış.",
+      "İptalden söz edilmiyor. Üçüncü aramada randevu alıyor."
+     ]
     }
    ]
   },
@@ -3443,7 +3823,12 @@
        ],
        "d": 0,
        "p": 1,
-       "a": "« la classe va visiter une ferme »: yarın çiftlik gezisi var."
+       "a": "« la classe va visiter une ferme »: yarın çiftlik gezisi var.",
+       "n": [
+        "« Demain » yarın demek. Öğretmen sınıfın çiftliğe gideceğini haber veriyor.",
+        "Öğretmen Zoé’nin notlarından söz etmiyor.",
+        "Hastalıktan söz edilmiyor. Zoé için gezi hazırlığı isteniyor."
+       ]
       },
       {
        "t": "secme",
@@ -3455,7 +3840,12 @@
        ],
        "d": 1,
        "p": 4,
-       "a": "« Zoé a rapporté une petite poule »: çantasıyla bir tavuk gelmiş."
+       "a": "« Zoé a rapporté une petite poule »: çantasıyla bir tavuk gelmiş.",
+       "n": [
+        "Yemek yarın için hazırlanacak. Geçen sefer unutulduğu söylenmiyor.",
+        "Zoé geçen geziden küçük bir tavuk getirmiş. Öğretmen bu yüzden çantaya bakılmasını istiyor.",
+        "Çantada bir mektup olduğundan söz edilmiyor."
+       ]
       },
       {
        "t": "secme",
@@ -3467,7 +3857,12 @@
        ],
        "d": 2,
        "p": 1,
-       "a": "« huit heures et demie »: sekiz buçuk."
+       "a": "« huit heures et demie »: sekiz buçuk.",
+       "n": [
+        "Sekizden sonra « et demie » duyuyorsun, yani yarım saat daha eklemelisin.",
+        "Buçuk doğru ama saat için « huit » yani sekiz duyuyorsun.",
+        "« Huit heures et demie » sekiz buçuk demek."
+       ]
       }
      ]
     },
@@ -3525,7 +3920,12 @@
        ],
        "d": 2,
        "p": 0,
-       "a": "« J'hésite entre deux manteaux »: iki manto arasında kalmış."
+       "a": "« J'hésite entre deux manteaux »: iki manto arasında kalmış.",
+       "n": [
+        "Montréal’in adı kış soğuğu nedeniyle geçiyor. Tatil planı yok.",
+        "Henüz manto seçiyorlar, iade konuşulmuyor.",
+        "« J'hésite entre deux manteaux » iki manto arasında kararsız kaldığını anlatıyor."
+       ]
       },
       {
        "t": "secme",
@@ -3537,7 +3937,12 @@
        ],
        "d": 0,
        "p": 5,
-       "a": "« À Montréal, en janvier ? » diyor: soğukta sıcak tutan manto lazım."
+       "a": "« À Montréal, en janvier ? » diyor: soğukta sıcak tutan manto lazım.",
+       "n": [
+        "Léa, Montréal’de ocak ayını hatırlatıyor. Siyah manto daha sıcak tutuyor.",
+        "Siyah 200 dolar, kırmızı 120 dolar. Ucuz olan kırmızı.",
+        "Siyahın teslimatı on gün sürüyor. Daha erken gelen kırmızı."
+       ]
       },
       {
        "t": "secme",
@@ -3549,7 +3954,12 @@
        ],
        "d": 1,
        "p": 4,
-       "a": "Kırmızı 120 dolar ve « après-demain » geliyor; siyah 200 dolar ve on gün sürüyor."
+       "a": "Kırmızı 120 dolar ve « après-demain » geliyor; siyah 200 dolar ve on gün sürüyor.",
+       "n": [
+        "Siyahın fiyatı 200 dolar ama teslimat on gün sürüyor.",
+        "Kırmızı için 120 dolar ve « après-demain » yani öbür gün deniyor.",
+        "Renk doğru ama 200 dolar siyah mantonun fiyatı."
+       ]
       }
      ]
     },
@@ -3614,7 +4024,12 @@
        ],
        "d": 1,
        "p": 0,
-       "a": "« l'anniversaire de papa… la fête surprise »: babalarına sürpriz parti."
+       "a": "« l'anniversaire de papa… la fête surprise »: babalarına sürpriz parti.",
+       "n": [
+        "Anneleri babalarıyla yürüyüşe çıkacak. Hazırlık anneleri için yapılmıyor.",
+        "« L'anniversaire de papa » babalarının doğum günü. İki kardeş sürpriz parti hazırlıyor.",
+        "Komşular partiye davet edilecek. Onlara özel bir yemekten söz edilmiyor."
+       ]
       },
       {
        "t": "secme",
@@ -3626,7 +4041,12 @@
        ],
        "d": 2,
        "p": 3,
-       "a": "« tu as oublié le gâteau dans le bateau »: geçen yıl vapurda kalmış."
+       "a": "« tu as oublié le gâteau dans le bateau »: geçen yıl vapurda kalmış.",
+       "n": [
+        "Parti Selin’in evinde ama pastanenin yeri söylenmiyor.",
+        "Kardeşinin yarın çalışacağına dair bilgi yok.",
+        "Selin geçen yıl kardeşinin pastayı vapurda unuttuğunu hatırlatıyor."
+       ]
       },
       {
        "t": "secme",
@@ -3641,7 +4061,12 @@
         1,
         5
        ],
-       "a": "Parti Selin'de 19.00'da başlıyor; anneyle baba 20.00'de geliyor."
+       "a": "Parti Selin'de 19.00'da başlıyor; anneyle baba 20.00'de geliyor.",
+       "n": [
+        "Parti Selin’in evinde. Anneyle baba saat sekizde oraya gelecek.",
+        "19.00 partinin başlangıcı. Babaları bir saat sonra gelecek.",
+        "Saat doğru ama restoran pazartesileri kapalı, parti Selin’in evinde."
+       ]
       }
      ]
     }
@@ -3667,7 +4092,13 @@
       "6'da",
       "Bugün buluşmuyorlar"
      ],
-     "d": 0
+     "d": 0,
+     "a": "Altı yalnız öneri. « Plutôt à sept heures »: onun yerine yedide.",
+     "n": [
+      "« Plutôt à sept heures » diyerek geç çıkacağı için yediyi öneriyor.",
+      "Altı ilk öneri. Arkadaşı geç çıkacağı için daha geç bir saat istiyor.",
+      "Buluşmayı iptal etmiyorlar, sadece başka bir saat öneriliyor."
+     ]
     },
     {
      "t": "secme",
@@ -3689,7 +4120,13 @@
       "Çikolatalı pasta",
       "Hiçbir şey"
      ],
-     "d": 0
+     "d": 0,
+     "a": "« Non » pastayı geri çeviriyor. « Je préfère la tarte aux pommes » kadının seçimi.",
+     "n": [
+      "« Je préfère la tarte aux pommes » kadının elmalı turtayı seçtiğini gösteriyor.",
+      "Adam çikolatalı pastayı soruyor. Kadın « Non » diyerek bu seçeneği geri çeviriyor.",
+      "« Non » yalnız çikolatalı pasta için. Kadın turta istiyor."
+     ]
     },
     {
      "t": "secme",
@@ -3711,7 +4148,13 @@
       "Adamın kızı",
       "Adam"
      ],
-     "d": 1
+     "d": 1,
+     "a": "« Moi, ça va »: adam iyi. « C'est ma fille qui est malade »: hasta olan kızı.",
+     "n": [
+      "Kadın soruyu soruyor. Kendisinin hasta olduğunu söylemiyor.",
+      "Adam « ma fille » diyerek hasta olanın kızı olduğunu açıklıyor.",
+      "İlk soru adama yöneltiliyor ama « moi, ça va » diyerek iyi olduğunu söylüyor."
+     ]
     },
     {
      "t": "secme",
@@ -3733,7 +4176,13 @@
       "Hastanede",
       "Artık çalışmıyor"
      ],
-     "d": 1
+     "d": 1,
+     "a": "« Non » bankayı siliyor. « À l'hôpital maintenant »: şimdi hastanede.",
+     "n": [
+      "Banka ilk soruda geçiyor. Kadın artık orada çalışmadığını söylüyor.",
+      "« À l'hôpital maintenant » sözünden kız kardeşinin şimdi hastanede çalıştığını anlıyorsun.",
+      "« Non » banka için söyleniyor. Kız kardeşi hâlâ çalışıyor."
+     ]
     },
     {
      "t": "secme",
@@ -3755,8 +4204,636 @@
       "Evde kalacaklar",
       "Sinemaya gidecekler"
      ],
-     "d": 2
+     "d": 2,
+     "a": "« Non » evde kalmayı siliyor. « On va au cinéma, comme prévu »: plan değişmemiş.",
+     "n": [
+      "Yağmur yağıyor ama yürüyüşten söz edilmiyor.",
+      "Evde kalmak ilk öneri. Arkadaşı « Non » diyerek kabul etmiyor.",
+      "« Comme prévu » planın değişmediğini gösteriyor. Yine sinemaya gidiyorlar."
+     ]
     }
+   ]
+  },
+  {
+   "id": "u13-t1",
+   "u": 13,
+   "tur": "taktik",
+   "ad": "Kelimeyi duyunca cümleyi tamamla",
+   "dk": 4,
+   "beceri": "co",
+   "tuzak": {
+    "m": "Kayıtta « cinéma » duydun. Soru bu akşam nereye gideceklerini soruyor, şıklardan birinde de « au cinéma » var.",
+    "s": "Sen neye bakarsın?",
+    "o": [
+     "Aynı kelimeyi hangi şıkta gördüğüme.",
+     "Sinema için ne söylediklerine.",
+     "Hangi yerin adını önce duyduğuma."
+    ],
+    "d": 1,
+    "a": "Biri « On ne va pas au cinéma » dediğinde de sinemanın adı geçer, ama plan başka bir yerdir."
+   },
+   "taktik": "Tanıdık kelimeyi duyunca yanına fiilini koy ve cümleye uyan şıkkı seç.",
+   "adimlar": [
+    "Yeri ya da nesneyi aklında tut.",
+    "Ne yapıyorlar, ne yapmıyorlar?",
+    "Şıkkı bütün cümleyle karşılaştır."
+   ],
+   "neden": "Bir şık kulağına çok tanıdık gelebilir. Küçük bir « pas » bile kimin nereye gittiğini değiştirir.",
+   "gor": {
+    "m": "İki yer duyuyorsun, her birinin yanında ne söylendiğini bul. Şimdi soru geliyor → Où vont-ils ce soir ? Bu akşam nereye gidiyorlar? Cevap → Au parc.",
+    "parca": [
+     {
+      "v": "jessica",
+      "fr": "On va au cinéma ce soir ? Il reste des places pour le film de huit heures.",
+      "tr": "Bu akşam sinemaya gidiyor muyuz? Sekizdeki filme hâlâ yer var."
+     },
+     {
+      "v": "tom",
+      "fr": "Non, je ne veux pas rester dans une salle avec ce beau temps.",
+      "tr": "Hayır, bu güzel havada kapalı bir salonda kalmak istemiyorum."
+     },
+     {
+      "v": "jessica",
+      "fr": "Alors, on va au parc ? Le concert est gratuit ce soir.",
+      "tr": "O zaman parka gidelim mi? Bu akşam konser ücretsiz."
+     },
+     {
+      "v": "tom",
+      "fr": "Bonne idée, on va au parc !",
+      "tr": "İyi fikir, parka gidiyoruz!"
+     }
+    ],
+    "not": [
+     [
+      "cinéma",
+      "öneri → non"
+     ],
+     [
+      "parc",
+      "karar → on va"
+     ]
+    ]
+   },
+   "dene": {
+    "tip": "dinle",
+    "m": "İstanbul'daki iki arkadaşı dinle. Her yerin ve eşyanın yanına bir fiil koy, sonra soruları cevapla.",
+    "parca": [
+     {
+      "v": "pierre",
+      "fr": "Pour la sortie de demain, on se retrouve devant le musée ?",
+      "tr": "Yarınki gezi için müzenin önünde mi buluşuyoruz?"
+     },
+     {
+      "v": "siwis",
+      "fr": "Non, le groupe nous attend au port. On va prendre le bateau ensemble.",
+      "tr": "Hayır, grup bizi limanda bekliyor. Birlikte vapura bineceğiz."
+     },
+     {
+      "v": "pierre",
+      "fr": "D'accord. Je prends mon appareil photo et les billets ?",
+      "tr": "Tamam. Fotoğraf makinemi ve biletleri alayım mı?"
+     },
+     {
+      "v": "siwis",
+      "fr": "Laisse les billets à la maison, je les ai sur mon téléphone. Prends juste ton appareil photo.",
+      "tr": "Biletleri evde bırak, onlar telefonumda var. Sadece fotoğraf makineni al."
+     }
+    ],
+    "sorular": [
+     {
+      "t": "secme",
+      "s": "Où est le rendez-vous avec le groupe ?",
+      "str": "Grupla nerede buluşacaklar?",
+      "o": [
+       "Devant le musée.",
+       "Sur le bateau.",
+       "Au port.",
+       "À la maison."
+      ],
+      "d": 2,
+      "a": "Grup limanda bekliyor. Müzenin önü ilk öneri, arkadaşının cevabı « non ».",
+      "n": [
+       "Müzenin önü ilk öneri. Arkadaşı « Non » diyerek buluşma yerini düzeltiyor.",
+       "Vapura grupla buluştuktan sonra birlikte binecekler.",
+       "« Le groupe nous attend au port » grubun limanda beklediğini söylüyor.",
+       "Ev, biletlerin bırakılacağı yer. Grup orada beklemiyor."
+      ]
+     },
+     {
+      "t": "secme",
+      "s": "Qu'est-ce que l'homme doit apporter ?",
+      "str": "Adam ne getirmeli?",
+      "o": [
+       "Son appareil photo.",
+       "Les billets de bateau.",
+       "Le téléphone de son amie.",
+       "Les billets et son appareil photo."
+      ],
+      "d": 0,
+      "a": "« Prends juste » yalnızca fotoğraf makinesini getir demek. Adam önce ikisini de soruyor ama arkadaşı biletleri evde bırakmasını söylüyor.",
+      "n": [
+       "« Prends juste ton appareil photo » yalnız fotoğraf makinesini getir demek.",
+       "Arkadaşı biletlerin telefonunda olduğunu söylüyor, basılı biletleri evde bırakmasını istiyor.",
+       "Biletler arkadaşının telefonunda. Telefonu getirmesi istenmiyor.",
+       "Adam önce ikisini de soruyor ama arkadaşı biletleri evde bırakmasını söylüyor."
+      ]
+     }
+    ],
+    "uret": null
+   },
+   "defter": "Tanıdık kelimeyi duyunca sor → Onun için ne dediler?",
+   "kaynak": [
+    "https://www.france-education-international.fr/test/tcf-canada"
+   ]
+  },
+  {
+   "id": "u13-t2",
+   "u": 13,
+   "tur": "taktik",
+   "ad": "Önce ne aradığını bul",
+   "dk": 4,
+   "beceri": "ce",
+   "tuzak": {
+    "m": "Önünde uzun bir kurs duyurusu var. İlk paragrafta bilmediğin üç kelime çıktı.",
+    "s": "İlk işin ne olur?",
+    "o": [
+     "Soruyu ve şıkları okuyup ne aradığımı bulurum.",
+     "Duyuruyu baştan sona çeviririm.",
+     "Üç kelimenin anlamını tahmin ederim."
+    ],
+    "d": 0,
+    "a": "Şıklar dört ayrı günse aradığın şey belli. Kursun tarihçesini çevirmeden günlerin geçtiği satıra gidebilirsin."
+   },
+   "taktik": "Önce soruyu ve şıkları oku, sonra metinde aradığın bilgiyi bul.",
+   "adimlar": [
+    "Şıklara bak → gün mü, yer mi?",
+    "Sorudan bir ipucu seç.",
+    "İpucunun geçtiği cümleyi oku."
+   ],
+   "neden": "Aynı ilanda kayıt günü de ilk dersin günü de geçebilir. Sorudaki tek bir kelime hangi güne bakacağını söyler.",
+   "gor": {
+    "m": "Önce soruyu oku → Quand commencent les cours ? Dersler ne zaman başlıyor? Şıklar pazartesi, çarşamba, cuma ve cumartesi. « Cours » kelimesini ara, yanındaki günü oku.",
+    "parca": [
+     {
+      "v": "siwis",
+      "fr": "Atelier de dessin à Lille. Les inscriptions commencent le lundi au centre de quartier.",
+      "tr": "Lille'de çizim atölyesi. Kayıtlar pazartesi günü mahalle merkezinde başlıyor."
+     },
+     {
+      "v": "siwis",
+      "fr": "Les cours commencent le mercredi dans la grande salle du premier étage.",
+      "tr": "Dersler çarşamba günü birinci kattaki büyük salonda başlıyor."
+     },
+     {
+      "v": "siwis",
+      "fr": "Le vendredi, la salle est ouverte à tous. Le samedi, le centre est fermé.",
+      "tr": "Cuma günü salon herkese açık. Cumartesi günü merkez kapalı."
+     }
+    ],
+    "not": [
+     [
+      "inscriptions",
+      "pazartesi → kayıt"
+     ],
+     [
+      "cours",
+      "çarşamba → ilk ders"
+     ]
+    ]
+   },
+   "dene": {
+    "tip": "oku",
+    "m": "Önce iki soruyu ve şıkları oku. Her soru için duyuruda tek bir satır bul.",
+    "parca": [
+     {
+      "v": "jessica",
+      "fr": "Jardin de quartier à Montréal. Le samedi, on prépare la terre.",
+      "tr": "Montréal'de mahalle bahçesi. Cumartesi günleri toprağı hazırlıyoruz."
+     },
+     {
+      "v": "jessica",
+      "fr": "Pour les nouveaux bénévoles, la visite du jardin a lieu le jeudi. Les inscriptions se font le mardi à la bibliothèque.",
+      "tr": "Yeni gönüllüler için bahçe gezisi perşembe günleri yapılıyor. Kayıtlar salı günleri kütüphanede yapılıyor."
+     },
+     {
+      "v": "jessica",
+      "fr": "Les outils sont dans le garage. Après le travail, mettez les gants dans la boîte à la bibliothèque. Le dimanche, on prend le repas de midi sous les arbres.",
+      "tr": "Aletler garajda. İşten sonra eldivenleri kütüphanedeki kutuya koyun. Pazar günleri ağaçların altında öğle yemeği yiyoruz."
+     }
+    ],
+    "sorular": [
+     {
+      "t": "secme",
+      "s": "Quel jour peut-on s'inscrire ?",
+      "str": "Hangi gün kayıt yaptırabilirsin?",
+      "o": [
+       "Le jeudi.",
+       "Le samedi.",
+       "Le dimanche.",
+       "Le mardi."
+      ],
+      "d": 3,
+      "a": "« S'inscrire » için « inscriptions » satırına bak → salı. Perşembe yeni gönüllülerin gezi günü."
+     },
+     {
+      "t": "secme",
+      "s": "Où faut-il mettre les gants après le travail ?",
+      "str": "İşten sonra eldivenleri nereye koymak gerekiyor?",
+      "o": [
+       "Sous les arbres.",
+       "Dans la boîte.",
+       "Dans un sac.",
+       "Dans le garage avec les outils."
+      ],
+      "d": 1,
+      "a": "« Les gants » seni kütüphanedeki kutuya götürüyor. Garaj bir önceki cümledeki aletlerin yeri."
+     }
+    ],
+    "uret": null
+   },
+   "defter": "Soru → şıklar → ipucu → o satır.",
+   "kaynak": [
+    "https://www.france-education-international.fr/test/tcf-canada"
+   ]
+  },
+  {
+   "id": "u13-t3",
+   "u": 13,
+   "tur": "taktik",
+   "ad": "Beş soruyla konuşmayı sürdür",
+   "dk": 4,
+   "beceri": "eo",
+   "tuzak": {
+    "m": "Konuşma görevi 2'de bir dans kursunu soruyorsun. Görevli tek cümlede hem saati hem fiyatı söyledi.",
+    "s": "Yeni bir bilgi almak için nasıl devam edersin?",
+    "o": [
+     "Dansı neden sevdiğimi uzun uzun anlatırım.",
+     "Hazırladığım fiyat sorusunu yine de sorarım.",
+     "Nasıl kayıt yaptıracağımı sorarım."
+    ],
+    "d": 2,
+    "a": "Burada bilgiyi sen topluyorsun. Saati ve fiyatı öğrendin, kayıt hâlâ açıkta."
+   },
+   "taktik": "Hazırlıkta beş başlık yaz ve her cevaptan sonra boş kalan birine geç.",
+   "adimlar": [
+    "Ne, ne zaman, ne kadar, nasıl, ya olmazsa?",
+    "Cevabını aldığın başlığı çiz.",
+    "Kalanlardan birini sor."
+   ],
+   "neden": "İki dakikalık hazırlıkta beş kısa başlık yeter. Görevli iki bilgiyi birden verirse sıradaki soruyu yine bulursun.",
+   "gor": {
+    "m": "Québec'te bir kayak okulunu arıyorsun. Görevli günle birlikte fiyatı da söylüyor. İki başlığı çiz ve kaydı sor. Sonra bir aksilik düşün → Ya kar yağmazsa?",
+    "parca": [
+     {
+      "v": "tom",
+      "fr": "Bonjour, quels cours proposez-vous pour les débutants ?",
+      "tr": "Merhaba, yeni başlayanlar için hangi dersleri veriyorsunuz?"
+     },
+     {
+      "v": "siwis",
+      "fr": "On propose un cours collectif de ski de fond.",
+      "tr": "Grup hâlinde kayaklı koşu dersi veriyoruz."
+     },
+     {
+      "v": "tom",
+      "fr": "Et le cours, c'est quel jour ?",
+      "tr": "Peki ders hangi gün?"
+     },
+     {
+      "v": "siwis",
+      "fr": "Le samedi matin, et ça coûte trente dollars par personne.",
+      "tr": "Cumartesi sabahı, ücreti de kişi başı otuz dolar."
+     },
+     {
+      "v": "tom",
+      "fr": "Comment est-ce que je peux m'inscrire ?",
+      "tr": "Nasıl kayıt yaptırabilirim?"
+     }
+    ],
+    "not": [
+     [
+      "Ne?",
+      "kayaklı koşu ✓"
+     ],
+     [
+      "Ne zaman? Ne kadar?",
+      "cumartesi sabahı ✓, 30 dolar ✓"
+     ],
+     [
+      "Nasıl?",
+      "Comment est-ce que je peux m'inscrire ? → Nasıl kayıt yaptırabilirim?"
+     ],
+     [
+      "Ya olmazsa?",
+      "Et sans neige, on fait quoi ? → Peki kar yoksa ne yapıyoruz?"
+     ]
+    ]
+   },
+   "dene": {
+    "tip": "soyle",
+    "m": "Ottawa'da bir bisiklet turuna katılmak istiyorsun. Görevliyi sen arıyorsun.",
+    "parca": [],
+    "sorular": [],
+    "uret": {
+     "istek": "Beş başlığı yaz, sonra her biri için Fransızca bir soru sor. Her sorudan sonra dur, görevlinin cevabını hayal et.",
+     "kontrol": [
+      "Turun içeriğini ve zamanını ayrı ayrı sordun mu?",
+      "Ücreti ve kayıt yolunu öğrendin mi?",
+      "Bir aksilik seçip onu da sordun mu?"
+     ],
+     "ornek": {
+      "fr": "Bonjour, je voudrais faire le tour à vélo. Qu'est-ce qu'on va visiter ? À quelle heure est-ce qu'on part ? C'est combien par personne ? Comment est-ce que je peux réserver une place ? Et s'il pleut, on fait quoi ?",
+      "tr": "Merhaba, bisiklet turuna katılmak istiyorum. Nereleri gezeceğiz? Saat kaçta yola çıkıyoruz? Kişi başı ne kadar? Nasıl yer ayırtabilirim? Peki yağmur yağarsa ne yapıyoruz?"
+     }
+    }
+   },
+   "defter": "Ne, ne zaman, ne kadar, nasıl, ya olmazsa?",
+   "kaynak": [
+    "https://www.france-education-international.fr/test/tcf-canada"
+   ]
+  },
+  {
+   "id": "u13-t4",
+   "u": 13,
+   "tur": "taktik",
+   "ad": "Her maddeye bir cümle",
+   "dk": 4,
+   "beceri": "ee",
+   "tuzak": {
+    "m": "Yazma görevi 1'de arkadaşına evin yerini, nasıl bir ev olduğunu ve ne zaman gelebileceğini yazacaksın. Sadece odaları anlatırken 95 kelimeye geldin.",
+    "s": "En başta nasıl bir plan kurarsın?",
+    "o": [
+     "Önce evi ayrıntılı anlatır, sonra kelimeleri sayarım.",
+     "Üç istek için üç cümle kurar, arada sayarım.",
+     "Önce 60 kelimeye ulaşır, sonra isteklere bakarım."
+    ],
+    "d": 1,
+    "a": "95 kelime sınırlar içinde ama evin yeriyle ziyaret günü eksik kalabilir. Üç kısa cümleyle üçüne de yer açarsın."
+   },
+   "taktik": "İstekleri say, her birine bir cümle yaz; ayrıntıyı kelimeleri saydıktan sonra ekle.",
+   "adimlar": [
+    "Her isteğe bir numara ver.",
+    "Her numaraya bir cümle yaz.",
+    "Şimdi say, ayrıntı ekleyip 60–120 kelime arasına gel."
+   ],
+   "neden": "İlk sayımda eksik maddeyi, ikinci sayımda kalan yeri görürsün. Böylece son satıra üç işi birden sıkıştırmazsın.",
+   "gor": {
+    "m": "Üç istek var → yer, ev, ziyaret. İlk üç cümlede her birine yer verdim, saydım → 21 kelime. 60'a ulaşmak için en az 39 kelime daha gerek. Yol tarifini, manzarayı ve pazar planını ekleyince 61 kelime oldu.",
+    "parca": [
+     {
+      "v": "jessica",
+      "fr": "Mon nouvel appartement est près du marché. Il a deux chambres et un balcon. Tu peux venir dimanche après le déjeuner.",
+      "tr": "Yeni dairem pazarın yakınında. İki yatak odası ve bir balkonu var. Pazar günü öğle yemeğinden sonra gelebilirsin."
+     },
+     {
+      "v": "jessica",
+      "fr": "Pour venir chez moi, prends le bus juste devant la gare et descends au marché.",
+      "tr": "Bana gelmek için garın hemen önünden otobüse bin ve pazarda in."
+     },
+     {
+      "v": "jessica",
+      "fr": "Depuis le balcon, on voit la mer et les bateaux. Dimanche, on peut prendre un café sur le balcon et regarder le coucher du soleil.",
+      "tr": "Balkondan denizi ve tekneleri görüyoruz. Pazar günü balkonda kahve içip gün batımını izleyebiliriz."
+     }
+    ],
+    "not": [
+     [
+      "1. Yer ✓",
+      "près du marché → hangi otobüs?"
+     ],
+     [
+      "2. Ev ✓",
+      "un balcon → manzara nasıl?"
+     ],
+     [
+      "3. Ziyaret ✓",
+      "dimanche → birlikte ne yapacaksınız?"
+     ]
+    ]
+   },
+   "dene": {
+    "tip": "yaz",
+    "m": "Yeni iş arkadaşına ilk gün için bir mesaj yazacaksın. Bugün sadece ilk üç cümleyi yazıp say, sonra örnekte nasıl uzattığıma bak.",
+    "parca": [],
+    "sorular": [],
+    "uret": {
+     "istek": "Fransızca yaz → Nerede buluşuyorsunuz, saat kaçta, yanında ne getirsin? Üç cümleden sonra 60'a kaç kelime kaldığını hesapla.",
+     "kontrol": [
+      "Üç isteğin yanına da ✓ koyabildin mi?",
+      "İlk üç cümleyi yazınca durup saydın mı?",
+      "Tam mesajda 60–120 kelime arasında kalmak için ne ekleyebilirsin?"
+     ],
+     "ornek": {
+      "fr": "Salut ! On se retrouve devant la porte principale du bureau. Je vais t'attendre à huit heures et demie. Apporte une pièce d'identité avec une photo. Le gardien va la regarder à l'entrée. Après, on va prendre un café avec toute l'équipe. Je vais te montrer ton bureau et la salle de réunion. Pour le repas de midi, on peut manger ensemble au parc. À demain !",
+      "tr": "Selam! Ofisin ana kapısının önünde buluşuyoruz. Seni sekiz buçukta bekleyeceğim. Yanında fotoğraflı bir kimlik getir. Güvenlik görevlisi girişte ona bakacak. Sonra bütün ekiple kahve içeceğiz. Sana masanı ve toplantı odasını göstereceğim. Öğle yemeğini parkta birlikte yiyebiliriz. Yarın görüşürüz!"
+     }
+    }
+   },
+   "defter": "İstekleri say → birer cümle yaz → kelimeleri say → ayrıntı ekle.",
+   "kaynak": [
+    "https://www.france-education-international.fr/test/tcf-canada"
+   ]
+  },
+  {
+   "id": "u13-t5",
+   "u": 13,
+   "tur": "taktik",
+   "ad": "Başladığın tarafta bitir",
+   "dk": 4,
+   "beceri": "eo",
+   "tuzak": {
+    "m": "Konuşma görevi 3'te evden çalışmayı seçtin. İlk nedenini söyledin ama ikinci neden bir an aklına gelmedi.",
+    "s": "Sözü nasıl sürdürürsün?",
+    "o": [
+     "Ofisin daha iyi olduğunu söyleyip orada bitiririm.",
+     "İlk nedenimi aynı kelimelerle tekrarlarım.",
+     "« Alors, voyons… » deyip başka bir neden düşünürüm."
+    ],
+    "d": 2,
+    "a": "« Alors, voyons… » sana kısa bir düşünme payı verir. İlk nedenin zamansa ikincisi için masrafı düşün."
+   },
+   "taktik": "Tarafını seç, iki neden ve bir örnek verip aynı tarafta bitir.",
+   "adimlar": [
+    "Seçimini söyle.",
+    "İki neden bul, takılırsan « Alors, voyons… » de.",
+    "Bir olay anlat, seçimine dön."
+   ],
+   "neden": "Üçüncü görevde hazırlık süren yok. Sırayı bilince takıldığın yerde bütün konuşmayı baştan kurman gerekmez.",
+   "gor": {
+    "m": "Seçimim evden çalışmak, ilk nedenim yol süresi. Sonra duraklıyorum → « Alors, voyons… » derken aklıma yemek masrafı geliyor. Dünkü öğle yemeğini anlatıp evden çalışmaya dönüyorum.",
+    "parca": [
+     {
+      "v": "pierre",
+      "fr": "Je préfère travailler à la maison. D'abord, je gagne du temps parce que je ne prends pas le bus.",
+      "tr": "Evden çalışmayı tercih ediyorum. Öncelikle otobüse binmediğim için zaman kazanıyorum."
+     },
+     {
+      "v": "pierre",
+      "fr": "Alors, voyons… Ensuite, je dépense moins pour le repas de midi.",
+      "tr": "Bir düşüneyim… Bir de öğle yemeğine daha az para harcıyorum."
+     },
+     {
+      "v": "pierre",
+      "fr": "Par exemple, hier, j'ai préparé une soupe pour deux dollars. Voilà pourquoi je préfère travailler chez moi.",
+      "tr": "Örneğin dün iki dolara çorba yaptım. İşte bu yüzden evden çalışmayı tercih ediyorum."
+     }
+    ],
+    "not": [
+     [
+      "Başlangıç → son",
+      "ev → ev ✓"
+     ],
+     [
+      "Alors, voyons…",
+      "Bir düşüneyim…"
+     ],
+     [
+      "İki neden",
+      "zaman + masraf"
+     ],
+     [
+      "Bir olay",
+      "dün → iki dolara çorba"
+     ]
+    ]
+   },
+   "dene": {
+    "tip": "soyle",
+    "m": "Tu préfères faire du sport avec quelqu'un ou seul ? Biriyle mi, tek başına mı spor yapmayı tercih edersin?",
+    "parca": [],
+    "sorular": [],
+    "uret": {
+     "istek": "Hazırlık yapmadan seçimini söyle ve bir dakika konuş. İki ayrı neden ver, birini kısa bir olayla göster ve seçimine dön. İkinci nedenden önce « Alors, voyons… » kalıbını bir kez dene.",
+     "kontrol": [
+      "İlk ve son cümlende aynı tarafı mı seçtin?",
+      "İki nedenin birbirinden farklı mı?",
+      "Kısa bir duraklamadan sonra devam edip bir örnek verdin mi?"
+     ],
+     "ornek": {
+      "fr": "Je préfère faire du sport avec une amie. D'abord, on peut parler pendant la marche. Alors, voyons… Ensuite, avec une amie, je sors même quand il fait froid. Par exemple, samedi dernier, je voulais rester à la maison. Mon amie a sonné à ma porte et on a marché une heure dans la neige. Voilà pourquoi je préfère faire du sport avec une amie.",
+      "tr": "Bir arkadaşımla spor yapmayı tercih ediyorum. Öncelikle yürürken konuşabiliyoruz. Bir düşüneyim… Bir de bir arkadaşımla hava soğukken bile dışarı çıkıyorum. Örneğin geçen cumartesi evde kalmak istiyordum. Arkadaşım kapımı çaldı ve karda bir saat yürüdük. İşte bu yüzden bir arkadaşımla spor yapmayı tercih ediyorum."
+     }
+    }
+   },
+   "defter": "Taraf → iki neden → bir örnek → aynı taraf.",
+   "kaynak": [
+    "https://www.france-education-international.fr/test/tcf-canada"
+   ]
+  },
+  {
+   "id": "u13-t6",
+   "u": 13,
+   "tur": "taktik",
+   "ad": "Ne zaman geçeceğini belirle",
+   "dk": 4,
+   "beceri": "sinav",
+   "tuzak": {
+    "m": "Okumada bir soruya ayırdığın süre bitti. Dört şıktan ikisini eledin ama kalan ikisi arasında kararsızsın.",
+    "s": "Sen ne yaparsın?",
+    "o": [
+     "Kalanlardan birini seçer, devam ederim.",
+     "Yanlış puan götürmesin diye boş bırakırım.",
+     "Emin olana kadar aynı satırı okurum."
+    ],
+    "d": 0,
+    "a": "TCF'de çoktan seçmeli sorularda yanlış da boş da sıfır puan. Birini seçince sonraki soruya zaman kalır."
+   },
+   "taktik": "Başlamadan süreyi böl ve süren dolunca en iyi tahminini işaretleyip geç.",
+   "adimlar": [
+    "Okuma için ara hedefler koy.",
+    "Bilmediğinde ele, seç ve geç.",
+    "A2'de ikinci dinlemede tek bir eksiği tamamla."
+   ],
+   "neden": "Bir soruyu düşünürken sonraki kaydın başını kaçırabilirsin. Gerçek TCF'de kayıt bir kez çalar, soru ardından gelir.",
+   "gor": {
+    "m": "Okuma için örnek plan → 60 dakikanın ilk 20'sinde 15 soru, sonraki 20'sinde 14 soru, son 20'sinde 10 soru. Bir soruda takıldın → iki şıkkı ele, birini seç ve geç. Bizim A2 sınavında ilk dinlemede olayı yakala, örneğin bir prova ertelendi. İkincide yalnızca yeni saati ara.",
+    "parca": [],
+    "not": [
+     [
+      "Okuma denemesi",
+      "20. dakika → 15, 40. dakika → 29, 60. dakika → 39"
+     ],
+     [
+      "A2 → iki dinleme hakkın var",
+      "1. Olayı bul → 2. Eksiği tamamla"
+     ],
+     [
+      "TCF Canada → tek dinleme",
+      "Bir şık seç, sonraki kayda kulak ver."
+     ]
+    ]
+   },
+   "dene": {
+    "tip": "dinle",
+    "m": "A2 denemesi yap → ilk dinlemede iki soruya da bir cevap seç. Emin olmadığın tek ayrıntıyı ikinci dinlemede kontrol et, sonra geç.",
+    "parca": [
+     {
+      "v": "tom",
+      "fr": "Bonjour à tous, un petit message pour la répétition de ce soir à Québec.",
+      "tr": "Herkese merhaba, Québec'te bu akşam yapacağımız provayla ilgili kısa bir mesajım var."
+     },
+     {
+      "v": "tom",
+      "fr": "La salle de musique est libre à six heures, mais notre professeur termine son cours à six heures et demie.",
+      "tr": "Müzik odası altıda boş ama öğretmenimiz dersini altı buçukta bitiriyor."
+     },
+     {
+      "v": "tom",
+      "fr": "On va donc commencer à sept heures. Attendez le professeur dans le hall.",
+      "tr": "Bu yüzden yedide başlayacağız. Öğretmeni giriş holünde bekleyin."
+     },
+     {
+      "v": "tom",
+      "fr": "La porte de la salle est fermée à clé.",
+      "tr": "Salonun kapısı kilitli."
+     }
+    ],
+    "sorular": [
+     {
+      "t": "secme",
+      "s": "À quelle heure commence la répétition ?",
+      "str": "Prova saat kaçta başlıyor?",
+      "o": [
+       "À six heures et demie.",
+       "À sept heures.",
+       "À six heures.",
+       "À sept heures et demie."
+      ],
+      "d": 1,
+      "a": "« Commencer à sept heures » provanın yedide başladığını söylüyor. Altı buçuk öğretmenin önceki dersinin bitişi.",
+      "n": [
+       "Altı buçukta öğretmenin önceki dersi bitiyor.",
+       "« Commencer à sept heures » provanın yedide başlayacağını gösteriyor.",
+       "Müzik odası altıda boş ama öğretmenin dersi sürüyor.",
+       "Yedi buçuk geçmiyor. « Et demie » öğretmenin dersinin bittiği saatle ilgili."
+      ]
+     },
+     {
+      "t": "secme",
+      "s": "Où faut-il attendre le professeur ?",
+      "str": "Öğretmeni nerede beklemek gerekiyor?",
+      "o": [
+       "Dans la salle de musique.",
+       "Devant le bâtiment.",
+       "Dans la cour.",
+       "Dans le hall."
+      ],
+      "d": 3,
+      "a": "« Attendez » sözünden hemen sonra giriş holünü duyuyorsun. Müzik odası boş ama kapısı kilitli.",
+      "n": [
+       "Müzik odası boş ama kapısı kilitli. Bekleme yeri giriş holü.",
+       "Binanın önünde beklemekten söz edilmiyor.",
+       "Avludan söz edilmiyor.",
+       "« Attendez le professeur dans le hall » öğretmeni giriş holünde beklemeni söylüyor."
+      ]
+     }
+    ],
+    "uret": null
+   },
+   "defter": "Süreyi böl, ele, seç, geç. A2'de iki dinleme, TCF'de bir.",
+   "kaynak": [
+    "https://www.france-education-international.fr/test/tcf-canada",
+    "https://france-education-international.fr/document/manuelcandidattoutes20dc3a9clinaisonsi#page=21"
    ]
   }
  ],
