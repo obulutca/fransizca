@@ -625,6 +625,13 @@ body.genis .screen:has(>.ak-ders-adimli){--kol:1380px;--ust:0px;padding-block-en
 .ak-video-kapak img{width:100%;height:100%;object-fit:cover;opacity:.88;display:block}
 .ak-video-oynat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:14px;background:#e62117;color:#fff;font-size:22px;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .ak-video-kapak:hover .ak-video-oynat{background:#ff0000}
+.ak-video-kapak{z-index:1}
+.ak-video-kapak.aciliyor img{opacity:.5}
+.ak-video-kapak.aciliyor .ak-video-oynat{font-size:0}
+.ak-video-kapak.aciliyor .ak-video-oynat:before{content:'';width:22px;height:22px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:ak-don .8s linear infinite}
+.ak-video-kapak.aciliyor .ak-video-oynat:after{content:'Açılıyor…';position:absolute;top:56px;left:50%;transform:translateX(-50%);color:#fff;font:600 15px system-ui,sans-serif;white-space:nowrap;text-shadow:0 1px 4px #000}
+@keyframes ak-don{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.ak-video-kapak.aciliyor .ak-video-oynat:before{animation-duration:3s}}
 .ak-video-izlendi{position:absolute;top:10px;right:10px;padding:5px 10px;border:1px solid var(--ink);border-radius:99px;background:var(--surface);color:var(--ink);box-shadow:2px 2px var(--accent);font:700 12px var(--mono)}
 .ak-formul{font-weight:700;text-align:center;background:var(--soft);border-radius:10px;padding:10px;margin:.4em 0 .8em!important}
 .ak-formul code{font-family:var(--ui);font-size:1rem;background:none}
@@ -2249,14 +2256,20 @@ function audioEl(){if(!el){el=new Audio();el.preload='auto';el.setAttribute('pla
 function unlock(){const c=ctx();if(c&&c.state!=='closed'){try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}}
   if(USE_EL&&!unlocked){const a=audioEl();a.src=SILENT;try{const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}unlocked=true}
 ['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
-function pack(name){if(!packs[name]){const t0=performance.now();packs[name]=fetch(name).then(async r=>{const ct=r.headers.get('content-type')||'';packInfo[name]={st:r.status,ct};
+function pack(name,sonra){if(!packs[name]){const t0=performance.now();packs[name]=fetch(name,sonra?{priority:'low'}:undefined).then(async r=>{const ct=r.headers.get('content-type')||'';packInfo[name]={st:r.status,ct};
     if(!r.ok)throw new Error('HTTP '+r.status);if(/html|json/.test(ct))throw new Error('ses yerine '+ct.split(';')[0]+' geldi');
     const b=await r.arrayBuffer();packInfo[name].kb=Math.round(b.byteLength/1024);packInfo[name].ms=Math.round(performance.now()-t0);return b})
   .catch(e=>{delete packs[name];lastErr=name+' indirilemedi ('+(e.message||e)+')';return null})}return packs[name]}
-async function decode(file,off,len){const k=file+':'+off;if(decoded.has(k))return decoded.get(k);const p=await pack(file);if(!p)return null;const c=ctx();if(!c){lastErr='tarayıcıda Web Audio yok';return null}
-  const b=await new Promise(res=>{try{const r=c.decodeAudioData(p.slice(off,off+len),res,()=>res(null));if(r&&r.catch)r.catch(()=>res(null))}catch(_){res(null)}});
+// Tek kayıt: paket inmişse içinden, inmemişse yalnız o parça (~20 KB) iner; dokununca ses paketin tamamını beklemez (26 Aralık 2026)
+async function parca(file,off,len){const i=packInfo[file];
+  if(!i||!i.kb)try{const r=await fetch(file,{headers:{Range:`bytes=${off}-${off+len-1}`}}),ct=r.headers.get('content-type')||'';
+    if(r.status===206){const b=await r.arrayBuffer();if(b.byteLength===len)return b}
+    else if(r.ok&&!/html|json/.test(ct)){const b=await r.arrayBuffer();if(!packInfo[file]?.kb){packs[file]=Promise.resolve(b);packInfo[file]={st:r.status,ct,kb:Math.round(b.byteLength/1024),ms:0}}return b.slice(off,off+len)}}catch(e){}
+  const p=await pack(file);return p&&p.slice(off,off+len)}
+async function decode(file,off,len){const k=file+':'+off;if(decoded.has(k))return decoded.get(k);const p=await parca(file,off,len);if(!p)return null;const c=ctx();if(!c){lastErr='tarayıcıda Web Audio yok';return null}
+  const b=await new Promise(res=>{try{const r=c.decodeAudioData(p,res,()=>res(null));if(r&&r.catch)r.catch(()=>res(null))}catch(_){res(null)}});
   if(b)decoded.set(k,b);else lastErr=file+' çözülemedi';return b}
-async function blobUrl(file,off,len){const k=file+':'+off;if(urls.has(k))return urls.get(k);const p=await pack(file);if(!p)return null;const u=URL.createObjectURL(new Blob([p.slice(off,off+len)],{type:'audio/mpeg'}));urls.set(k,u);return u}
+async function blobUrl(file,off,len){const k=file+':'+off;if(urls.has(k))return urls.get(k);const p=await parca(file,off,len);if(!p)return null;const u=URL.createObjectURL(new Blob([p],{type:'audio/mpeg'}));urls.set(k,u);return u}
 let toastT=null;
 function toast(msg,err){const t=$('toast');t.textContent=msg;t.classList.toggle('err',!!err);t.hidden=false;try{t.hidePopover();t.showPopover()}catch(e){t.removeAttribute('popover')}   // en üst katman: açık pencerenin arkasında kalmasın
   clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},err?6000:3200)}
@@ -5808,7 +5821,7 @@ if(OSMAN)window.FA7SAHNE=Object.freeze({1:{fr:'Bonjour Osman ! Ça va ?',tr:'
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='400cb1f4c7';
+const AKV='5799376204';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKBEL={};   // cihazda yer dolunca yazılamayan kayıtlar: uygulama açık kaldıkça bellekte durur, ekran yenilenince kaybolmaz
@@ -6048,7 +6061,7 @@ async function A_dersAc(){const cizim=ekranCizim,un=DIDX.uniteler.find(u=>u.ders
      if(cizim===ekranCizim)dersYerKaydet(un.ders,hs[b],b,+r.toFixed(3),.01)};
    let yz=null;const eski=sc.onscroll;eski?.();sc.onscroll=()=>{if(eski)eski();if(tab==='ders'&&AD.view==='ders'){AD.sc=sc.scrollTop;konumGecikmeli();clearTimeout(yz);yz=setTimeout(kaydet,700)}}}
   dersTakip(un.ders,body,hs,isaret);
-  if(sesDosya){ix=await ses;if(cizim===ekranCizim&&body.isConnected){pack(sesDosya);bindSay(body,sesDosya,ix)}}
+  if(sesDosya){ix=await ses;if(cizim===ekranCizim&&body.isConnected){packSonra(sesDosya);bindSay(body,sesDosya,ix)}}
 }
 
 function dersYerKaydet(dosya,h,b,r,esik=0){
@@ -6121,7 +6134,7 @@ function dersAdimli({sc,un,md,hs,n,adimlar,yer,sesDosya,ses,cizim,gorunumAc}){
   const baslangicAdim=AD.adimlar?.[n]??ayni?.id;
   AD.git=null;AD.sc=0;AD.tamKonudan=false;
   let ix={},adim=baslangicAdim;
-  if(sesDosya)ses.then(dizin=>{if(kap.isConnected&&cizim===ekranCizim){ix=dizin;pack(sesDosya)}});
+  if(sesDosya)ses.then(dizin=>{if(kap.isConnected&&cizim===ekranCizim){ix=dizin;packSonra(sesDosya)}});
   const sonGoruldu=()=>{
     const kagit=kap.querySelector('.fa6-kagit'),sinir=sc.getBoundingClientRect(),alt=kagit.getBoundingClientRect().bottom;
     const cubuk=kap.querySelector('.fa6-alt').getBoundingClientRect();
@@ -6285,19 +6298,35 @@ function videoIframe(id){
   f.title='YouTube video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
   return f;
 }
+// Paketin tamamı çevrimdışı çalışma için sonra iner: video ve ilk dokunuşlarla yarışmasın
+function packSonra(dosya){setTimeout(()=>{if(!document.querySelector('iframe[data-oynuyor]'))pack(dosya,true)},12000)}
+/* Video hızlı açılsın (26 Aralık 2026): kapak ekrana gelince oynatıcı arkasında hazırlanır, dokununca oynar. iPhone sayfanın komutuyla
+   ses açtırmaz: orada oynatıcı hazır olunca kapak kalkar, dokunuş doğrudan YouTube'un düğmesine gider. Veri tasarrufu açıksa beklemede yüklenmez. */
+function videoBaglan(){if(document.getElementById('ytBag'))return;['https://www.youtube-nocookie.com','https://i.ytimg.com'].forEach((h,i)=>{const l=document.createElement('link');l.rel='preconnect';l.href=h;if(!i)l.id='ytBag';document.head.append(l)})}
+function videoKapak(kapak,adres,basladi){
+  videoBaglan();let f=null,hazir=false,istek=false,bitti=false,nabiz=0;
+  const komut=(func,args=[])=>f.contentWindow?.postMessage(JSON.stringify({event:'command',func,args}),'*');
+  const son=()=>{if(bitti)return;bitti=true;clearInterval(nabiz);kapak.remove();f.removeAttribute('aria-hidden');f.tabIndex=0;if(istek)f.focus({preventScroll:true})};
+  const dinle=e=>{if(!f?.isConnected){if(f)removeEventListener('message',dinle);return}if(e.source!==f.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
+    if(!hazir&&(d.event==='onReady'||d.event==='initialDelivery')){hazir=true;if(IOS)son();else if(istek)komut('playVideo')}
+    const s=d.info?.playerState;if(s===1){if(!f.dataset.oynuyor)basladi?.();f.dataset.oynuyor=1;son()}else if(s===0||s===2)delete f.dataset.oynuyor};
+  const kur=()=>{if(f)return;f=document.createElement('iframe');f.src=adres+'&enablejsapi=1&origin='+encodeURIComponent(location.origin);f.title='YouTube video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.setAttribute('aria-hidden','true');f.tabIndex=-1;
+    addEventListener('message',dinle);f.onload=()=>{clearInterval(nabiz);let n=0;nabiz=setInterval(()=>{if(bitti||hazir&&!istek||++n>100||!f.isConnected)return clearInterval(nabiz);f.contentWindow?.postMessage(JSON.stringify({event:'listening',id:1}),'*')},100)};kapak.before(f)};
+  if(!navigator.connection?.saveData&&'IntersectionObserver' in window){const o=new IntersectionObserver(L=>{if(!kapak.isConnected&&f)return o.disconnect();if(L.some(x=>x.isIntersecting)){o.disconnect();setTimeout(()=>{if(kapak.isConnected)kur()},250)}},{threshold:.3});o.observe(kapak)}
+  return ()=>{if(istek)return;istek=true;kapak.classList.add('aciliyor');kapak.setAttribute('aria-busy','true');kur();if(hazir)komut('playVideo');setTimeout(son,hazir?2500:8000)}}   // başlamazsa kapak yine kalkar: YouTube'un kendi düğmesi görünür
 function dersVideolar(body){
   const izlenen=videoIzlenmeler();
   body.querySelectorAll('.ak-blok.video a[href*="youtu"]').forEach(a=>{const id=ytId(a.href),p=a.closest('p');if(!id||!p||p.previousElementSibling?.classList.contains('ak-video'))return;
     const izlendi=!!izlenen[id],v=document.createElement('div');v.className='ak-video';
-    v.innerHTML=`<button class="ak-video-kapak" data-yt="${id}" aria-label="Videoyu oynat: ${esc(a.textContent)}${izlendi?' · İzlendi':''}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="ak-video-oynat">▶</span><span class="ak-video-izlendi"${izlendi?'':' hidden'}>İzlendi ✓</span></button>`;p.before(v)});
-  body.addEventListener('click',e=>{
-    const b=e.target.closest('.ak-video-kapak');if(!b)return;
-    const id=b.dataset.yt;b.replaceWith(videoIframe(id));
+    v.innerHTML=`<button class="ak-video-kapak" data-yt="${id}" aria-label="Videoyu oynat: ${esc(a.textContent)}${izlendi?' · İzlendi':''}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="ak-video-oynat">▶</span><span class="ak-video-izlendi"${izlendi?'':' hidden'}>İzlendi ✓</span></button>`;p.before(v);
+    const k=v.firstChild,izlenince=()=>izlendiYaz(id);k.oynat=videoKapak(k,`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&cc_load_policy=1`,izlenince)});
+  const izlendiYaz=id=>{
     if(videoIzlendi(id))body.querySelectorAll(`.ak-video-kapak[data-yt="${id}"]`).forEach(k=>{
       const etiket=k.querySelector('.ak-video-izlendi');
       if(etiket.hidden){etiket.hidden=false;k.setAttribute('aria-label',k.getAttribute('aria-label')+' · İzlendi')}
     });
-  });
+  };
+  body.addEventListener('click',e=>{const b=e.target.closest('.ak-video-kapak');if(!b||!b.oynat)return;b.oynat();izlendiYaz(b.dataset.yt)});
   body.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'})}
 
 function videoSure(a,p,sonraki){
@@ -8533,9 +8562,10 @@ function izleCiz(){const d=izleDlg(),v=IZ.v,C=IZ.c,Q=v.sorular||[],n=Q.length,bi
    </div>`;
   const oyna=()=>{const f=videoIframe(v.yt);f.src=`https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0&playsinline=1${bir?'':'&cc_load_policy=1&cc_lang_pref=fr'}&hl=fr${v.bas?'&start='+v.bas:''}${v.son?'&end='+v.son:''}`;
     const k=$('izV');k.innerHTML='';k.appendChild(f);videoIzlendi(v.yt)};
-  $('izOyna').onclick=oyna;$('izBas').onclick=oyna;$('izX').onclick=izleKapat;
+  const izKapak=$('izOyna'),izOynat=videoKapak(izKapak,`https://www.youtube-nocookie.com/embed/${v.yt}?rel=0&playsinline=1${bir?'':'&cc_load_policy=1&cc_lang_pref=fr'}&hl=fr${v.bas?'&start='+v.bas:''}${v.son?'&end='+v.son:''}`,()=>videoIzlendi(v.yt));
+  izKapak.onclick=izOynat;$('izBas').onclick=()=>izKapak.isConnected?izOynat():oyna();$('izX').onclick=izleKapat;
   // yeni aşama: video kapağa döner (altyazı ayarı değişir) ve başa kayılır. Aynı aşamada oynayan video korunur.
-  const yen=yeni=>{const a=d.querySelector('.izle-govde'),y=a&&!yeni?a.scrollTop:0,f=yeni?null:d.querySelector('#izV iframe');izleKaydet();
+  const yen=yeni=>{const a=d.querySelector('.izle-govde'),y=a&&!yeni?a.scrollTop:0,f=yeni||d.querySelector('#izV .ak-video-kapak')?null:d.querySelector('#izV iframe');izleKaydet();
     if(f){f.remove();izleCiz();$('izV').innerHTML='';$('izV').appendChild(f)}else izleCiz();const b=d.querySelector('.izle-govde');if(b)b.scrollTop=y};
   // 1. dinlemede ekran yeniden çizilmez: iframe taşınırsa video başa döner, kayıt kesilir
   const yerinde=()=>{izleKaydet();$('izSay').textContent=`${Object.keys(C).length} / ${n}`};
@@ -9317,5 +9347,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=400cb1f4c7').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=5799376204').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
