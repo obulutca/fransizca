@@ -75,7 +75,7 @@ Okunuş Türk harfleriyle: ö = kısa, zayıf bir "ö"; ⁿ = sesliyi burundan v
 
 > **Kural**
 >
-> Bugün altı ses yeter. Örnekler hikâyeden ve selamlaşmadan:
+> Bugün altı ses yeter. Örnekler selamlaşmadan ve birazdan okuyacağın hikâyeden:
 >
 > | Yazılış | Ses | Örnek | Okunuş | Anlam |
 > | --- | --- | --- | --- | --- |

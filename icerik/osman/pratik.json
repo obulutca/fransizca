@@ -622,7 +622,7 @@
    "id": "o1-k1",
    "tur": "kelime",
    "ad": "Mesaj geldi",
-   "tr": "Hikâyeden 6 kelime",
+   "tr": "Hikâyede geçecek 6 kelime",
    "kelimeler": [
     {
      "w": "le message",
@@ -718,7 +718,7 @@
    "id": "o1-k2",
    "tur": "kelime",
    "ad": "Fotoğraftakiler",
-   "tr": "Hikâyeden 6 kelime",
+   "tr": "Hikâyede geçecek 6 kelime",
    "kelimeler": [
     {
      "w": "avec",
@@ -813,7 +813,7 @@
    "id": "o1-k3",
    "tur": "kelime",
    "ad": "İlk cevap",
-   "tr": "Hikâyeden 6 kelime",
+   "tr": "Hikâyede geçecek 6 kelime",
    "kelimeler": [
     {
      "w": "facile",
@@ -909,7 +909,7 @@
    "id": "o1-k4",
    "tur": "kelime",
    "ad": "Bir yanlışlık var",
-   "tr": "Hikâyeden 6 kelime",
+   "tr": "Hikâyede geçecek 6 kelime",
    "kelimeler": [
     {
      "w": "une erreur",
@@ -1005,7 +1005,7 @@
    "id": "o1-k5",
    "tur": "kelime",
    "ad": "Öbür Osman'a sorular",
-   "tr": "Hikâyeden 6 kelime",
+   "tr": "Hikâyede geçecek 6 kelime",
    "kelimeler": [
     {
      "w": "le numéro",
@@ -1101,7 +1101,7 @@
    "id": "o1-k6",
    "tur": "kelime",
    "ad": "Kafede",
-   "tr": "Hikâyeden 6 kelime",
+   "tr": "Hikâyede geçecek 6 kelime",
    "kelimeler": [
     {
      "w": "le café",

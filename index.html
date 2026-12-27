@@ -849,9 +849,12 @@ article.ak-md *,nav.ak-toc *{box-sizing:border-box}
 .ak-md li{margin-block:9px}
 .ak-md li::marker{font:bold 14px var(--mono);color:var(--accent)}
 .ak-md hr{border:0;border-top:2px dashed var(--line);margin:42px 0}
-.ak-md em{font-style:normal;font-weight:680;text-decoration:underline dotted var(--accent);text-underline-offset:5px;cursor:pointer}
+/* Nokta = dokun, sesini duy. Yalnız sesi olan kelimede (.tts); tek harf, hece ve İngilizce örnekler noktasız (26 Aralık 2026) */
+.ak-md em{font-style:normal;font-weight:680}
+.ak-md em.tts{text-decoration:underline dotted var(--accent);text-underline-offset:5px;cursor:pointer}
 .ak-md em[role=button]{padding-block:.32em}
-.ak-md em:hover{background:var(--soft)}
+.ak-md em.tts:hover{background:var(--soft)}
+.ses-not{margin:0 0 14px;color:var(--muted);font-size:.92rem}
 .ak-md strong{font-weight:780}
 .ak-md code{font:600 .9em/1.65 var(--mono);background:var(--soft);padding:4px 7px;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:6px;white-space:pre-wrap}
 .ak-md table{border-collapse:separate;border-spacing:0;display:block;overflow-x:auto;width:100%;max-width:100%;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:16px;line-height:1.45;margin:20px auto;overscroll-behavior-x:contain}
@@ -1597,7 +1600,7 @@ body .screen.fa5-session-screen {--kol:1080px}
   }
   .fa6-bolum table.fa6-tablo td { border: 0; padding: .22rem 0; background: transparent; }
   .fa6-bolum .fa6-tablo td::before {
-    display: block; content: attr(data-sutun); font-size: .78rem; font-weight: 600; opacity: .8;
+    display: inline-block; width: 100%; content: attr(data-sutun); font-size: .78rem; font-weight: 600; opacity: .8;
   }
   .fa6-bolum .fa6-kelimeler td:first-child::before { display: none; }
   .fa6-bolum table.fa6-kelimeler td:first-child {
@@ -1680,7 +1683,7 @@ dialog.pratik .pr-govde {gap:14px;padding:20px 20px 28px;font-size:1.0625rem;lin
 .pr-par p[lang] {font-family:var(--fr);font-size:1.2rem;line-height:1.55}
 .pr-par .pr-tr {margin-top:4px}
 .pr-par .say {min-width:44px;min-height:44px}
-.pr-kelime {display:inline;border:0;padding:0;background:none;color:inherit;font:inherit;border-bottom:2px dotted var(--accent);cursor:pointer}
+.pr-kelime {display:inline;border:0;padding:0;background:none;color:inherit;font:inherit;border-bottom:2px solid var(--accent);cursor:pointer}
 .pr-kelime i {font:400 .9rem/1.2 var(--ui,inherit);color:var(--accent)}
 .pr-cal {display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .pr-cal svg {width:20px;height:20px;flex:none}
@@ -5008,7 +5011,7 @@ function prHikaye(v){const Q=v.sorular,n=Q.length+3,z=prKayit()[v.id]||{},C=Obje
       <div class="izle-asama"><b>${v.no>1?'Dün ne olmuştu?':'Hikâye başlıyor'}</b><p>${esc(v.once)}</p></div><p class="pr-soru">${esc(v.tahmin.s)}</p>
       <div class="hs-ops">${v.tahmin.o.map((o,i)=>`<button class="hs-op${tahmin===i?' sec':''}" data-pt="${i}" aria-pressed="${tahmin===i}"><span>${esc(o)}</span></button>`).join('')}</div>`,
       dug:`<button class="big-btn" id="prN" ${tahmin==null?'disabled':''}>Oku</button>`}).querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{tahmin=+b.dataset.pt;kaydet(0);giris()});prGit('prN',metin)};
-  const metin=()=>{kaydet(1);const d=prAdim({i:1,n,govde:`<p class="muted small">Önce dinle, sonra oku. Altı noktalı kelimeye dokununca Türkçesi açılır.</p>
+  const metin=()=>{kaydet(1);const d=prAdim({i:1,n,govde:`<p class="muted small">Önce dinle, sonra oku. Altı çizili kelimeye dokununca Türkçesi açılır.</p>
       ${v.metin.map((p,j)=>`<div class="pr-par"><button class="say sm pr-cal" data-prs="${v.id}:${j}" aria-label="${j+1}. parçayı dinle">${I.say}</button><div><p lang="fr">${prFr(p.fr)}</p><p class="pr-tr" hidden>${esc(p.tr)}</p></div></div>`).join('')}
       <button class="link" id="prTr">Türkçesini göster</button>`,dug:'<button class="big-btn" id="prN">Sorulara geç</button>'});
     prGit('prTr',()=>{const t=[...d.querySelectorAll('.pr-par .pr-tr')],ac=t[0].hidden;t.forEach(x=>x.hidden=!ac);$('prTr').textContent=ac?'Türkçesini gizle':'Türkçesini göster'});prGit('prN',()=>{const j=Q.findIndex((_,j)=>!C[j]);j<0?sen():soru(j)})};
@@ -5805,7 +5808,7 @@ if(OSMAN)window.FA7SAHNE=Object.freeze({1:{fr:'Bonjour Osman ! Ça va ?',tr:'
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='7476f12472';
+const AKV='400cb1f4c7';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKBEL={};   // cihazda yer dolunca yazılamayan kayıtlar: uygulama açık kaldıkça bellekte durur, ekran yenilenince kaybolmaz
@@ -5899,7 +5902,7 @@ async function akIndex(name){if(!AKIX[name])AKIX[name]=jget('icerik/ses/'+name+'
 const akSesAnahtari=s=>s.replace(/\s+/g,' ').trim();
 function bindSay(el,file,ix){
   el.querySelectorAll('em, td:first-child').forEach(n=>{const k=akSesAnahtari(n.textContent);if(ix[k]){n.classList.add('tts');n.tabIndex=0;n.dataset.k=k;n.setAttribute('role','button')}});
-  const play=n=>{const e=ix[n.dataset.k];if(!e)return;ctx();el.querySelectorAll('.tts.on').forEach(x=>x.classList.remove('on'));n.classList.add('on');playClip(file,e[0],e[1],()=>n.classList.remove('on'))};
+  const play=n=>{const e=ix[n.dataset.k];if(!e)return;ctx();AKLS.set('ak-sesnot',AKLS.get('ak-sesnot',0)+1);el.querySelectorAll('.tts.on').forEach(x=>x.classList.remove('on'));n.classList.add('on');playClip(file,e[0],e[1],()=>n.classList.remove('on'))};
   el.addEventListener('click',e=>{const n=e.target.closest('.tts');if(n&&el.contains(n)){e.preventDefault();play(n)}});
   el.addEventListener('keydown',e=>{const n=e.target.closest&&e.target.closest('.tts');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();play(n)}})}
 function akTop(title,back){return `<div class="top">${back?`<button class="icon" id="akbk" aria-label="Geri">${I.back}</button>`:''}<h1 class="grow">${esc(title)}</h1></div>`}
@@ -6142,7 +6145,8 @@ function dersAdimli({sc,un,md,hs,n,adimlar,yer,sesDosya,ses,cizim,gorunumAc}){
       stopAudio();
       dersBloklar(article,baglam);dersDeneBagla(article,dosya);
       const dizin=await ses;
-      if(sesDosya&&article.isConnected&&cizim===ekranCizim)bindSay(article,sesDosya,dizin);
+      if(sesDosya&&article.isConnected&&cizim===ekranCizim){bindSay(article,sesDosya,dizin);
+        if(AKLS.get('ak-sesnot',0)<3&&article.querySelector('.tts')&&!article.querySelector('.ses-not'))article.insertAdjacentHTML('afterbegin','<p class="ses-not">Altı noktalı kelimeye dokun, sesini duy. Hepsini dinlemen gerekmiyor.</p>')}
     },
     cal(fr){
       const klip=ix[akSesAnahtari(fr)];
@@ -9313,5 +9317,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=7476f12472').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=400cb1f4c7').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>

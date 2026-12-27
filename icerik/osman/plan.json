@@ -24,12 +24,12 @@
    ],
    "isler": [
     {
-     "id": "o1-b1-1",
+     "id": "o1-b1-3",
      "oturum": 1,
-     "tur": "hikaye",
-     "ad": "Hikâye 1: Un message",
-     "ac": "bolum:o1-h1",
-     "dk": 6
+     "tur": "ders",
+     "ad": "Selamlaşma, parça parça",
+     "ac": "ders:o01-temeller.md#b0",
+     "dk": 7
     },
     {
      "id": "o1-b1-2",
@@ -37,14 +37,6 @@
      "tur": "kelime",
      "ad": "Kelime çalışması: mesaj geldi",
      "ac": "kelime:o1-k1",
-     "dk": 7
-    },
-    {
-     "id": "o1-b1-3",
-     "oturum": 2,
-     "tur": "ders",
-     "ad": "Selamlaşma, parça parça",
-     "ac": "ders:o01-temeller.md#b0",
      "dk": 7
     },
     {
@@ -61,6 +53,14 @@
      "tur": "ders",
      "ad": "Sesler: ou, oi, au",
      "ac": "ders:o01-temeller.md#b1",
+     "dk": 6
+    },
+    {
+     "id": "o1-b1-1",
+     "oturum": 2,
+     "tur": "hikaye",
+     "ad": "Hikâye 1: Un message",
+     "ac": "bolum:o1-h1",
      "dk": 6
     },
     {
@@ -129,14 +129,6 @@
      "dk": 5
     },
     {
-     "id": "o1-b2-2",
-     "oturum": 1,
-     "tur": "hikaye",
-     "ad": "Hikâye 2: Le chef, c'est toi !",
-     "ac": "bolum:o1-h2",
-     "dk": 6
-    },
-    {
      "id": "o1-b2-3",
      "oturum": 1,
      "tur": "kelime",
@@ -146,7 +138,7 @@
     },
     {
      "id": "o1-b2-4",
-     "oturum": 2,
+     "oturum": 1,
      "tur": "ders",
      "ad": "Sesler: kelimenin sonu susar",
      "ac": "ders:o01-temeller.md#b2",
@@ -175,6 +167,14 @@
      "ad": "Alıştırma: zamirler, tu / vous",
      "ac": "calisma:o01-calisma#b1,b2",
      "dk": 5
+    },
+    {
+     "id": "o1-b2-2",
+     "oturum": 2,
+     "tur": "hikaye",
+     "ad": "Hikâye 2: Le chef, c'est toi !",
+     "ac": "bolum:o1-h2",
+     "dk": 6
     },
     {
      "id": "o1-b2-g",
@@ -235,14 +235,6 @@
      "dk": 5
     },
     {
-     "id": "o1-b3-2",
-     "oturum": 1,
-     "tur": "hikaye",
-     "ad": "Hikâye 3: Je suis à Toronto",
-     "ac": "bolum:o1-h3",
-     "dk": 6
-    },
-    {
      "id": "o1-b3-3",
      "oturum": 1,
      "tur": "kelime",
@@ -256,7 +248,7 @@
      "ad": "Sesler: burundan üç ses",
      "ac": "ders:o01-temeller.md#b4",
      "dk": 5,
-     "oturum": 2
+     "oturum": 1
     },
     {
      "id": "o1-b2-5",
@@ -289,6 +281,14 @@
      "ad": "Alıştırma: être",
      "ac": "calisma:o01-calisma#c",
      "dk": 5
+    },
+    {
+     "id": "o1-b3-2",
+     "oturum": 2,
+     "tur": "hikaye",
+     "ad": "Hikâye 3: Je suis à Toronto",
+     "ac": "bolum:o1-h3",
+     "dk": 6
     },
     {
      "id": "o1-b3-t",
@@ -341,14 +341,6 @@
      "dk": 5
     },
     {
-     "id": "o1-b4-2",
-     "oturum": 1,
-     "tur": "hikaye",
-     "ad": "Hikâye 4: Ce n'est pas moi !",
-     "ac": "bolum:o1-h4",
-     "dk": 6
-    },
-    {
      "id": "o1-b4-3",
      "oturum": 1,
      "tur": "kelime",
@@ -362,7 +354,7 @@
      "ad": "Sesler: c, g ve s’nin iki sesi",
      "ac": "ders:o01-temeller.md#b6",
      "dk": 5,
-     "oturum": 2
+     "oturum": 1
     },
     {
      "id": "o1-b4-4",
@@ -395,6 +387,14 @@
      "ad": "Kulak: öyle mi, değil mi?",
      "ac": "kulak:o1-ses2",
      "dk": 5
+    },
+    {
+     "id": "o1-b4-2",
+     "oturum": 2,
+     "tur": "hikaye",
+     "ad": "Hikâye 4: Ce n'est pas moi !",
+     "ac": "bolum:o1-h4",
+     "dk": 6
     },
     {
      "id": "o1-b4-t",
@@ -447,14 +447,6 @@
      "dk": 5
     },
     {
-     "id": "o1-b5-2",
-     "oturum": 1,
-     "tur": "hikaye",
-     "ad": "Hikâye 5: Est-ce que tu es à Montréal ?",
-     "ac": "bolum:o1-h5",
-     "dk": 6
-    },
-    {
      "id": "o1-b5-3",
      "oturum": 1,
      "tur": "kelime",
@@ -468,7 +460,7 @@
      "ad": "Sesler: e’nin halleri, aksanlar",
      "ac": "ders:o01-temeller.md#b9",
      "dk": 6,
-     "oturum": 2
+     "oturum": 1
     },
     {
      "id": "o1-b5-4",
@@ -484,6 +476,14 @@
      "tur": "alistirma",
      "ad": "Alıştırma: soru, oui / non / si",
      "ac": "calisma:o01-calisma#e1,e3,e4",
+     "dk": 6
+    },
+    {
+     "id": "o1-b5-2",
+     "oturum": 2,
+     "tur": "hikaye",
+     "ad": "Hikâye 5: Est-ce que tu es à Montréal ?",
+     "ac": "bolum:o1-h5",
      "dk": 6
     },
     {
@@ -545,14 +545,6 @@
      "dk": 5
     },
     {
-     "id": "o1-b6-2",
-     "oturum": 1,
-     "tur": "hikaye",
-     "ad": "Hikâye 6: Deux cafés pour Osman",
-     "ac": "bolum:o1-h6",
-     "dk": 6
-    },
-    {
      "id": "o1-b6-3",
      "oturum": 1,
      "tur": "kelime",
@@ -566,7 +558,7 @@
      "ad": "Sesler: sondaki -e harfi konuşturur",
      "ac": "ders:o01-temeller.md#b11",
      "dk": 5,
-     "oturum": 2
+     "oturum": 1
     },
     {
      "id": "o1-b6-4",
@@ -583,6 +575,14 @@
      "ad": "Alıştırma: uyum",
      "ac": "calisma:o01-calisma#f1,f2",
      "dk": 7
+    },
+    {
+     "id": "o1-b6-2",
+     "oturum": 2,
+     "tur": "hikaye",
+     "ad": "Hikâye 6: Deux cafés pour Osman",
+     "ac": "bolum:o1-h6",
+     "dk": 6
     },
     {
      "id": "o1-b6-g",
