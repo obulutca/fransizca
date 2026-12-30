@@ -5821,7 +5821,7 @@ if(OSMAN)window.FA7SAHNE=Object.freeze({1:{fr:'Bonjour Osman ! Ça va ?',tr:'
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='de5e1bcf5b';
+const AKV='b4264d8aa9';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKBEL={};   // cihazda yer dolunca yazılamayan kayıtlar: uygulama açık kaldıkça bellekte durur, ekran yenilenince kaybolmaz
@@ -7782,10 +7782,30 @@ async function kGptYukle(){if(KGPTD)return KGPTD;try{if(GH.ok()){const x=await G
 /* İlk mesaj (6 Aralık, Osman: "yapıştırıyorum, Hazırım diyor, sesli başlayınca başka konu çıkıyor"):
    GÖREV başta ve sonda; cevap "Hazırım. Konu: …" + Fransızca açılış sorusu olmalı: İlknur sesi açmadan konunun doğru anlaşıldığını görür,
    sesli mod da konuşmayı bu açılıştan sürdürür. Konu yasaklayan durum satırı yok (çelişki yaratıyordu). */
+/* Dinleme kontrolü (29 Aralık): kural yalnız talimattayken 6 kontrolden 1'i yapıldı. Cümle, soru ve cevap artık uygulamadan hazır gider.
+   [A cümlesi, A sorusu, A cevabı, B cümlesi, B sorusu, B cevabı]; basamak 1: bilgiler birbirinden uzak. Çiftlerde sorulan bilginin yeri değişir. SINAV'da yok. */
+const KDINLE=[
+ ["Le café coûte trois dollars, mais le gâteau coûte huit dollars.","Le café coûte combien ?","trois dollars","Le cours était lundi, mais finalement c'est vendredi.","Le cours est quel jour ?","vendredi"],
+ ["Ma sœur habite à Lyon, mais mon frère habite à Nice.","Qui habite à Nice ?","mon frère","Le train part à huit heures, pas à six heures.","Le train part à quelle heure ?","à huit heures"],
+ ["Le pantalon coûte vingt dollars, mais la veste coûte soixante dollars.","La veste coûte combien ?","soixante dollars","Avant, je travaillais le matin, mais maintenant je travaille le soir.","Avant, je travaillais quand ?","le matin"],
+ ["Paul prend le bus, mais Marie prend le métro.","Qui prend le bus ?","Paul","On voulait manger au restaurant, mais finalement on mange à la maison.","On mange où ?","à la maison"],
+ ["La pharmacie ferme à cinq heures, mais le supermarché ferme à dix heures.","Le supermarché ferme à quelle heure ?","à dix heures","Mon rendez-vous est mardi, pas samedi.","Mon rendez-vous est quel jour ?","mardi"],
+ ["Mon père aime le thé, mais ma mère aime le café.","Qui aime le café ?","ma mère","Avant, j'habitais à Montréal, mais maintenant j'habite à Toronto.","J'habite où maintenant ?","à Toronto"],
+ ["La robe rouge est petite, mais la robe noire est grande.","Quelle robe est petite ?","la robe rouge","La fête était samedi, mais finalement c'est dimanche.","Avant, la fête était quel jour ?","samedi"],
+ ["Julie a deux enfants, mais Sophie a cinq enfants.","Sophie a combien d'enfants ?","cinq","Je prends la voiture aujourd'hui, pas le bus.","Je prends quoi aujourd'hui ?","la voiture"],
+ ["Le livre est sur la table, mais le téléphone est dans le sac.","Où est le livre ?","sur la table","Je voulais acheter des chaussures, mais finalement j'achète un manteau.","J'achète quoi ?","un manteau"],
+ ["Le musée est près de la gare, mais la banque est près du parc.","Qu'est-ce qui est près du parc ?","la banque","Mes vacances commencent en juillet, pas en mars.","Mes vacances commencent quand ?","en juillet"]];
+function kDinle(o){if(o.sinavModu)return '';
+  if(o.dinleNo==null){o.dinleNo=(AKLS.get('ak-dinle-n',-1)+1)%KDINLE.length;AKLS.set('ak-dinle-n',o.dinleNo)}
+  const x=KDINLE[o.dinleNo]||KDINLE[0];
+  return `\n\nDİNLEME KONTROLÜ (zorunlu, tam iki kez; bu yazıyı İlknur'a anlatma, şimdi sorma)\nCümleler hazır: kelimesini bile değiştirme, başka cümle uydurma. Görevle ilgisizse yalnız başına "Au fait," ekle.`
+   +`\nA) İlknur'un yaklaşık 5. cevabından sonra: « ${x[0]} ${x[1]} » (doğru cevap: ${x[2]})\nB) Yaklaşık 12. cevabından sonra: « ${x[3]} ${x[4]} » (doğru cevap: ${x[5]})`
+   +`\nCümleyi ve soruyu söyle, bekle. Tek kelimelik doğru cevap yeter. Olmazsa "Je répète." de ve aynısını biraz yavaş bir kez daha söyle; yine olmazsa doğruyu söyle ve göreve dön. İlknur erken bitirmek isterse yapılmayanı bitirmeden önce sor. Sonuçları rapordaki "dinleme" alanına yaz.`}
 function kIlkMesaj(o,ai){const konu=o.konu||'Konuşma',gpt=ai==='gpt';
   return `GÖREV: ${konu}\n\n${o.mesaj}\n\nBU KONUŞMANIN KURALLARI\n1. Bu konuşmanın tek konusu yukarıdaki GÖREV. Başka konu açma, kendin senaryo seçme. İlknur konudan çıkarsa nazikçe göreve dön.\n2. Şimdi YAZIYLA kısa cevap ver, tam bu biçimde:\n   Hazırım. Konu: ${konu}\n   <görevi başlatan Fransızca açılış cümlesi ve ilk soru>\n3. İlknur sesli modu açınca önce bu açılış cümlesini söyle, sonra aynı görevle devam et. Bitene kadar konu değişmez.`
    +(o.durum?`\n\n${o.durum}${gpt?'':o.kalip||''}`:'')
    +(gpt&&KGPTD?`\n\n---\n\n${KGPTD}\n\n---`:'')
+   +(gpt?'':kDinle(o))
    +`\n\nGÖREV (tekrar): ${konu}. Konuyu değiştirme. Şimdi yalnız "Hazırım. Konu: ${konu}" satırını ve Fransızca açılış sorusunu yaz.`}
 // Serbest konuşma: konu yapay zekâya bırakılmaz; uygulama seçer (açık bölümün konuşma işi, yoksa senaryolar sırayla)
 function kSerbest(){try{if(PLANJ&&PLANJ.durum==='aktif'){const D=bgDurum(),s=D.sira<0?0:D.sira;
@@ -9347,5 +9367,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=de5e1bcf5b').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=b4264d8aa9').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>
