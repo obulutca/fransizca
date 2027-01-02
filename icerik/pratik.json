@@ -958,7 +958,7 @@
    "ipuclari": [
     {
      "ad": "İkinci turda bunu düzelt: zaman",
-     "m": "Olmuş bitmiş işler passé composé ile. Git- ve gel- fiillerinde *je suis allée, je suis revenue*.",
+     "m": "Olmuş bitmiş işler passé composé ile. Git- ve gel- fiillerinde *je suis allée* (gittim), *je suis venue* (geldim), *je suis revenue* (geri geldim).",
      "ornek": [
       {
        "fr": "Samedi, je suis allée au magasin.",
@@ -2263,7 +2263,7 @@
       {
        "v": "tom",
        "fr": "Tout va bien ! Les bébés sont nés cette nuit. Oui, ils sont deux !",
-       "tr": "Her şey yolunda! Bebekler bu gece doğdu. Evet, iki taneler!"
+       "tr": "Her şey yolunda! Bebekler bu gece doğdu. Evet, iki bebek!"
       },
       {
        "v": "tom",
@@ -3580,7 +3580,7 @@
       {
        "v": "tom",
        "fr": "Oui. Euh non, attends… Je regarde les billets. J'ai acheté des places pour vingt-deux heures !",
-       "tr": "Evet. Şey, hayır, dur… Biletlere bakıyorum. Gece onun biletlerini almışım!",
+       "tr": "Evet. Şey, hayır, dur… Biletlere bakıyorum. Gece saat 10 seansına bilet almışım!",
        "d": "embarrassed"
       },
       {
@@ -3704,7 +3704,7 @@
     },
     {
      "t": "secme",
-     "s": "Hangi çantayı aldı?",
+     "s": "Hangi çantayı seçti?",
      "l": [
       {
        "v": "siwis",
@@ -3840,7 +3840,7 @@
        ],
        "d": 1,
        "p": 4,
-       "a": "« Zoé a rapporté une petite poule »: çantasıyla bir tavuk gelmiş.",
+       "a": "« Zoé a rapporté une petite poule »: Zoé küçük bir tavuk getirmiş. Tavuk şapkasının altındaymış.",
        "n": [
         "Yemek yarın için hazırlanacak. Geçen sefer unutulduğu söylenmiyor.",
         "Zoé geçen geziden küçük bir tavuk getirmiş. Öğretmen bu yüzden çantaya bakılmasını istiyor.",
@@ -4074,7 +4074,7 @@
    "isin": [
     {
      "t": "secme",
-     "s": "Saat kaçta buluşuyorlar?",
+     "s": "İkinci kişi saat kaçı öneriyor?",
      "l": [
       {
        "v": "siwis",
@@ -4102,7 +4102,7 @@
     },
     {
      "t": "secme",
-     "s": "Kadın ne alıyor?",
+     "s": "Kadın hangisini tercih ediyor?",
      "l": [
       {
        "v": "pierre",

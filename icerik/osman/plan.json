@@ -213,7 +213,7 @@
   {
    "id": "o1b3",
    "ad": "être: neredeyim, neyim?",
-   "ozet": "Fransızcanın en sık fiili; burun sesleri",
+   "ozet": "Meslek, milliyet, durum kelimeleri; être; burun sesleri",
    "sahne": {
     "fr": "Je suis à Toronto.",
     "tr": "Luc cevap bekliyor.",
@@ -265,6 +265,14 @@
      "ac": "calisma:o01-calisma#a3,a5",
      "dk": 3,
      "oturum": 2
+    },
+    {
+     "id": "o1-b4-6",
+     "oturum": 2,
+     "tur": "kelime",
+     "ad": "Kelimeler: milliyet, meslek, nasılsın",
+     "ac": "ders:o01-temeller.md#b8",
+     "dk": 6
     },
     {
      "id": "o1-b3-4",
@@ -319,7 +327,7 @@
   {
    "id": "o1b4",
    "ad": "O ben değilim: ne … pas",
-   "ozet": "Olumsuz cümle; milliyet ve durum kelimeleri",
+   "ozet": "Olumsuz cümle; c, g, s okunuşu",
    "sahne": {
     "fr": "Je ne suis pas le chef.",
     "tr": "Luc hâlâ bir yanlışlık olduğunu anlamadı.",
@@ -373,14 +381,6 @@
      "dk": 5
     },
     {
-     "id": "o1-b4-6",
-     "oturum": 2,
-     "tur": "kelime",
-     "ad": "Kelimeler: milliyet, meslek, nasılsın",
-     "ac": "ders:o01-temeller.md#b8",
-     "dk": 6
-    },
-    {
      "id": "o1-b4-7",
      "oturum": 2,
      "tur": "kulak",
@@ -425,7 +425,7 @@
   {
    "id": "o1b5",
    "ad": "Soru sormak",
-   "ozet": "Est-ce que, où, qui; meslekler",
+   "ozet": "Est-ce que, où, qui; soruya cevap",
    "sahne": {
     "fr": "Est-ce que tu es à Montréal ?",
     "tr": "Sonunda öbür Osman'a yazıyorsun.",

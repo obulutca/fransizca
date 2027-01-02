@@ -643,6 +643,7 @@ body.genis .screen:has(>.ak-ders-adimli){--kol:1380px;--ust:0px;padding-block-en
 .dene-q.ok .dene-in{border-color:var(--good);background:var(--good-bg)} .dene-q.no .dene-in{border-color:var(--bad);background:var(--bad-bg)}
 .dene-geri{font-size:.875rem}
 .dene-q.ok .dene-geri{color:var(--good);font-weight:600} .dene-q.no .dene-geri{color:var(--bad)} .dene-geri b{color:var(--ink)}
+.dene-tamam{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:14px 0;padding:12px 14px;border-left:4px solid var(--ok,#2e7d32);background:var(--card,transparent);border-radius:10px}
 .dene-alt{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .ak-ders-md details{margin:.6em 0} .ak-ders-md summary{cursor:pointer;color:var(--accent);font-weight:600}
 
@@ -4791,10 +4792,15 @@ const yeniDuzen=()=>!!(PLANJ&&PLANJ.durum==='aktif'&&PLANJ.hafta&&(PLANJ.unite>=
 let PRJ=null,PR=null,PRREC=null,PRONAR=null,PRBEK=false;   // PRBEK: dinlenip onaylanmayı bekleyen kayıt
 async function prVeri(){if(!PRJ){try{PRJ=await jget('icerik/pratik.json')}catch(e){return {isler:[],yapabilir:[]}}}return PRJ}
 const prKayit=()=>AKLS.get('ak-pratik',{});
-function prYaz(id,fn){const K=prKayit(),o=Object.assign({},K[id]);fn(o);o.t=Date.now();K[id]=o;AKLS.set('ak-pratik',K);senkPlanla(4000);return o}
+function prYaz(id,fn){const K=prKayit(),o=Object.assign({},K[id]);const ck=JSON.stringify([o.c||{},o.yazi||{}]);fn(o);o.t=Date.now();
+  // Hangi cevabın ne zaman değiştiği: iki cihazın cevapları tek tek birleşsin
+  {const E=JSON.parse(ck);['c','yazi'].forEach((f,i)=>Object.keys(o[f]||{}).forEach(k=>{if(JSON.stringify(o[f][k])!==JSON.stringify(E[i][k]))o.kt=Object.assign({},o.kt,{[f+':'+k]:o.t})}))}K[id]=o;AKLS.set('ak-pratik',K);senkPlanla(4000);return o}
 // İki cihazın kaydı: yeni olan kalır; biten iş bitmiş, geçilen sınama geçilmiş, yüklenen ses yüklenmiş kalır
 function pratikBirles(a,b){if(!a||!b)return a||b;const y=(b.t||0)>(a.t||0)?b:a,e=y===a?b:a,r=Object.assign({},e,y);
   if(a.bitti||b.bitti)r.bitti=Math.min(a.bitti||Infinity,b.bitti||Infinity);
+  // İkisi de sürüyorsa cevaplar birleşir: bir cihazda verilen cevap öbürünün eski ekranıyla silinmez
+  if(!r.bitti)for(const f of ['c','yazi'])if(a[f]&&b[f]){r[f]=Object.assign({},e[f],y[f]);Object.keys(e[f]).forEach(k=>{const z=f+':'+k;if((e.kt?.[z]||0)>(y.kt?.[z]||0))r[f][k]=e[f][k]})}
+  if(a.kt||b.kt){r.kt=Object.assign({},e.kt);Object.entries(y.kt||{}).forEach(([k,v])=>{r.kt[k]=Math.max(r.kt[k]||0,v)})}
   if(a.k||b.k)r.k=(a.k||[]).length>=(b.k||[]).length?a.k||[]:b.k;
   if(a.g||b.g)r.g=Object.assign({},a.g,b.g);
   if(a.hepsi||b.hepsi){r.hepsi=Object.assign({},e.hepsi,y.hepsi);if(r.yari&&(r.hepsi[r.yari.sec]||{}).t>=(r.yari.t||0))delete r.yari}   // öteki cihazda biten dinleme yarım görünmesin
@@ -4803,7 +4809,7 @@ function pratikBirles(a,b){if(!a||!b)return a||b;const y=(b.t||0)>(a.t||0)?b:a,e
     new Set([...Object.keys(A),...Object.keys(B)]).forEach(k=>{const x=A[k],z=B[k];
       r.kayitlar[k]=!x?z:!z?x:x.t===z.t?Object.assign({},x,z,{yol:x.yol||z.yol||''}):x.t>z.t?x:z})}
   return r}
-const prYarim=ac=>{const m=/^(bolum|kelime|kulak|kur|gunluk|anlat|ogret|taktik|yokla|yaz):(.+)$/.exec(ac||'');const z=m&&prKayit()[m[2]];return z&&z.adim&&!z.bitti?'yarım kaldı':''};
+const prYarim=ac=>{const m=/^(bolum|kelime|kulak|kur|gunluk|anlat|ogret|taktik|yokla|yaz):(.+)$/.exec(ac||'');const z=m&&prKayit()[m[2]];return z&&!z.bitti&&(z.adim!=null||z.yari||z.isA||z.not)?'yarım kaldı':''};
 
 /* --- pencere --- */
 function prDlg(){let d=$('pratik');if(!d){d=document.createElement('dialog');d.id='pratik';d.className='kapi izle pratik';document.body.appendChild(d);
@@ -5015,7 +5021,10 @@ function prSoruHtml(q,c){const sec=(x,d)=>!c?'':d?' ok':c.v===x?' no':'';
     :`<form class="hs-yaz" id="prF"><input class="answer" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cevabını yaz" aria-label="Cevabın" value="${c?esc(c.v):''}" ${c?'disabled':''}><button class="btn" ${c?'disabled':''}>Kontrol et</button></form>`;
   return `<p class="pr-soru">${mdi(q.s)}</p>${g}${c?`<div class="hs-fb ${c.ok?'ok':'no'}" role="status"><b>${c.ok?'Doğru':'Olmadı'}</b>${c.ok&&!c.yakin||q.t==='dy'?'':` · Doğrusu: <span lang="fr">${esc(izleDogru(q))}</span>`}${q.a?`<div class="hs-ac">${mdi(q.a)}</div>`:''}</div>`:''}`}
 function prSoruBagla(d,q,cevap){d.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>cevap(izlePuanla(q,q.t==='dy'?b.dataset.pq==='true':+b.dataset.pq)));
-  const f=$('prF');if(f)f.onsubmit=e=>{e.preventDefault();const x=f.querySelector('input').value.trim();x?cevap(izlePuanla(q,x)):toast('Önce cevabını yaz.')}}
+  // Yazıp göndermeden çıkılırsa yazı durur
+  const f=$('prF');if(f){const g=f.querySelector('input'),k=(PR?.id||'')+'|'+String(q.s).slice(0,60),T=()=>AKLS.get('ak-pr-taslak',{});if(!g.value&&T()[k])g.value=T()[k];
+    g.addEventListener('input',()=>{const t=T();t[k]=g.value;AKLS.set('ak-pr-taslak',t)});
+    f.onsubmit=e=>{e.preventDefault();const x=g.value.trim();if(!x)return toast('Önce cevabını yaz.');const t=T();delete t[k];AKLS.set('ak-pr-taslak',t);cevap(izlePuanla(q,x))}}}
 
 /* --- 1. Haftanın hikâyesi --- */
 function prHikaye(v){const Q=v.sorular,n=Q.length+3,z=prKayit()[v.id]||{},C=Object.assign({},z.bitti?{}:z.c);let tahmin=z.bitti?null:z.tahmin;
@@ -5030,12 +5039,12 @@ function prHikaye(v){const Q=v.sorular,n=Q.length+3,z=prKayit()[v.id]||{},C=Obje
     prGit('prTr',()=>{const t=[...d.querySelectorAll('.pr-par .pr-tr')],ac=t[0].hidden;t.forEach(x=>x.hidden=!ac);$('prTr').textContent=ac?'Türkçesini gizle':'Türkçesini göster'});prGit('prN',()=>{const j=Q.findIndex((_,j)=>!C[j]);j<0?sen():soru(j)})};
   const soru=j=>{const q=Q[j],c=C[j];const d=prAdim({i:2+j,n,govde:prSoruHtml(q,c),dug:`<button class="btn" id="prM">Metne dön</button>${c?`<button class="big-btn" id="prN">${j<Q.length-1?'Sıradaki soru':'Devam'}</button>`:''}`});
     prGit('prM',metin);if(c)prGit('prN',()=>j<Q.length-1?soru(j+1):sen());else prSoruBagla(d,q,x=>{C[j]=x;kaydet(2+j);soru(j)})};
-  const sen=()=>{prAdim({i:n-1,n,govde:`<p class="pr-k">Sen olsan</p><p class="pr-soru">${esc(v.sen.s)}</p><textarea class="answer pr-yazi" id="prY" lang="fr" rows="3" autocapitalize="off" spellcheck="false" placeholder="Fransızca yaz">${esc((prKayit()[v.id]||{}).metin||'')}</textarea>
+  const sen=()=>{kaydet(n-1);prAdim({i:n-1,n,govde:`<p class="pr-k">Sen olsan</p><p class="pr-soru">${esc(v.sen.s)}</p><textarea class="answer pr-yazi" id="prY" lang="fr" rows="3" autocapitalize="off" spellcheck="false" placeholder="Fransızca yaz">${esc((prKayit()[v.id]||{}).metin||'')}</textarea>
       <details class="izle-nasil"><summary>Bir örnek göster</summary><p lang="fr">${esc(v.sen.ornek)}</p></details>`,dug:'<button class="big-btn" id="prN">Bitir</button>'});
     $('prY').addEventListener('input',e=>prYaz(v.id,o=>{o.metin=e.target.value}));
     prGit('prN',()=>{const m=$('prY').value.trim();if(!m)return toast('Bir cümle yaz; kısa olabilir.');prYaz(v.id,o=>{o.metin=m;o.dog=Object.values(C).filter(x=>x.ok).length;o.n=Q.length;o.c=C});prBitir();
       prSon(`<h2>${v.no<v.toplam?'Bugünlük bu kadar':'Hikâye bitti'}</h2><p>Tahminin: <b>${esc(v.tahmin.o[tahmin]??'')}</b></p><p>${Object.values(C).filter(x=>x.ok).length} / ${Q.length} soru doğru.</p>${v.yarin?`<div class="izle-asama"><b>Sonraki bölümde</b><p>${esc(v.yarin)}</p></div>`:'<p>Altı bölümlük bir Fransızca hikâyeyi başından sonuna okudun.</p>'}`,n)})};
-  const a=z.bitti?0:z.adim||0;a<1?giris():a===1?metin():soru(Math.min(a-2,Q.length-1))}
+  const a=z.bitti?0:z.adim||0;a<1?giris():a===1?metin():a-2>=Q.length?sen():soru(a-2)}
 
 /* --- 1b. Kelime çalışması: kartlardan ayrı, ünitenin içeriğine ek. Hikâyedeki cümlede gör ve tahmin et → duy → başka
    bir cümlede kendin yaz → kendi cümleni kur. Kartlar aynı kelimeleri sonraki günlerde hatırlatır. --- */
@@ -5049,24 +5058,25 @@ function prKelime(v){const W=v.kelimeler,n=W.length*2+v.sen.length,z=prKayit()[v
     d.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.pw===j;d.querySelectorAll('[data-pw]').forEach(q=>{q.disabled=true;if(+q.dataset.pw===j)q.classList.add('ok');else if(q===b)q.classList.add('no')});
       $('prFb').innerHTML=`<div class="pr-yeni" role="status"><div><b lang="fr">${esc(x.w)}</b><small>${esc(x.o)}</small></div>${prSesDug(v.id+':w'+j)}<p><b>${esc(x.tr)}</b><br><span class="muted">${esc(x.ctr)}</span></p></div><p class="muted small">${ok?'İyi tahmin. ':''}Dinle ve iki kez yüksek sesle söyle.</p>`;
       const s=$('prFb').querySelector('[data-prs]');s.onclick=()=>prCal(s.dataset.prs,s);prCal(s.dataset.prs,s);$('prN').disabled=false;$('prN').focus({preventScroll:true})})};
-  const hatirla=()=>{dog=0;zor.clear();const q=prKaris(W.map((_,j)=>({j,ilk:true})));let i=0,gecen=0;
-    const ciz=()=>{const x=q[i];if(!x){kaydet(2);return yaz(0)}const w=W[x.j],[a,b]=w.y.split(/\[\[.+?\]\]/);let dn=0;
+  const hatirla=()=>{const h=!z.bitti&&z.hat?.q?z.hat:null;if(!h){dog=0;zor.clear()}const q=h?h.q:prKaris(W.map((_,j)=>({j,ilk:true})));let i=h?h.i:0,gecen=h?h.gecen:0;
+    const sakla=()=>{kaydet(1);prYaz(v.id,o=>{o.hat={q,i:i+1,gecen}})};
+    const ciz=()=>{const x=q[i];if(!x){prYaz(v.id,o=>{delete o.hat});kaydet(2);return yaz(0)}const w=W[x.j],[a,b]=w.y.split(/\[\[.+?\]\]/);let dn=0;
       const d=prAdim({i:W.length+gecen,n,govde:`<p class="pr-k">${x.ilk?'Şimdi kendin yaz':'Bir kez daha'}</p><p class="pr-cumle" lang="fr">${esc(a)}<span class="pr-bosluk"></span>${esc(b)}</p><p class="pr-tr">${esc(w.ytr)}</p>
         <form id="prF" class="pr-form"><input class="answer" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Eksik kelime" aria-label="Eksik kelime"></form><button class="link small" id="prI">İpucu: kelimeyi duy</button><div id="prFb"></div>`,dug:'<button class="big-btn" id="prN">Kontrol et</button>'});
       const g=d.querySelector('input');if(!matchMedia('(pointer:coarse)').matches)g.focus();prGit('prI',()=>{dn=dn||1;prCal(v.id+':w'+x.j)});
       const bak=e=>{e&&e.preventDefault();const y=g.value.trim();if(!y)return g.focus();const ok=onarDogru(y,w.k);g.disabled=true;$('prI').hidden=true;
         if(x.ilk){gecen++;if(ok&&!dn)dog++;else zor.add(x.j)}
-        if(!ok&&(x.t||0)<2)q.splice(Math.min(q.length,i+3),0,{j:x.j,t:(x.t||0)+1});
+        if(!ok&&(x.t||0)<2)q.splice(Math.min(q.length,i+3),0,{j:x.j,t:(x.t||0)+1});sakla();
         $('prFb').innerHTML=`<div class="hs-fb ${ok?'ok':'no'}" role="status"><b>${ok?'Doğru':'Birazdan yeniden gelecek'}</b><div class="pr-dogru" lang="fr">${isaret(w.y)}</div><div class="hs-ac"><span lang="fr">${esc(w.w)}</span> = ${esc(w.tr)}</div></div>`;prCal(v.id+':y'+x.j);
         $('prN').textContent='Devam';$('prN').onclick=()=>{i++;ciz()};$('prN').focus({preventScroll:true})};
       $('prF').onsubmit=bak;prGit('prN',bak)};ciz()};
-  const yaz=j=>{const s=v.sen[j];if(!s){prYaz(v.id,o=>{o.n=W.length;o.dog=dog;o.zor=[...zor];o.yazi=yazi});prBitir();
+  const yaz=j=>{const s=v.sen[j];if(s)prYaz(v.id,o=>{o.cum=j});if(!s){prYaz(v.id,o=>{o.n=W.length;o.dog=dog;o.zor=[...zor];o.yazi=yazi});prBitir();
       return prSon(`<h2>${dog} / ${W.length} kelimeyi ilk seferde kendin yazdın</h2>${zor.size?`<p>Bunları bir kez daha söyle:</p><ul class="pr-hedefler">${[...zor].map(i=>`<li><span class="grow"><b lang="fr">${esc(W[i].w)}</b> · ${esc(W[i].tr)}</span>${prSesDug(v.id+':w'+i)}</li>`).join('')}</ul>`:'<p>Hepsini başka bir cümlede kendin yazdın.</p>'}`,n)}
     prAdim({i:W.length*2+j,n,govde:`<p class="pr-k">Kendi cümlen</p><p class="pr-soru">${esc(s.s)}</p><p class="pr-kelimeler" lang="fr">${W.map(w=>`<span>${esc(w.w)}</span>`).join('')}</p><textarea class="answer pr-yazi" id="prY" lang="fr" rows="3" autocapitalize="off" spellcheck="false" placeholder="Fransızca yaz">${esc(yazi[j]||'')}</textarea>
-      <details class="izle-nasil"><summary>Bir örnek göster</summary><p lang="fr">${esc(s.ornek)}</p></details>`,dug:'<button class="big-btn" id="prN">Devam</button>'});
+      <details class="izle-nasil"><summary>Bir örnek göster</summary><p lang="fr">${esc(s.ornek)}</p></details>`,dug:`<button class="big-btn" id="prN">${j<v.sen.length-1?'Devam':'Bitir'}</button>`});
     $('prY').addEventListener('input',e=>{yazi[j]=e.target.value;kaydet(2)});
     prGit('prN',()=>{const m=$('prY').value.trim();if(m.split(/\s+/).length<3)return toast('Bir cümle yaz; kısa olabilir.');if(!s.kok.some(k=>loose(m).includes(loose(k))))return toast('Bugünün kelimelerinden birini de kullan.');yazi[j]=m;kaydet(2);yaz(j+1)})};
-  const a=z.bitti?0:z.adim||0;a>1?yaz(0):a?hatirla():tanis(z.bitti?0:z.yer||0)}
+  const a=z.bitti?0:z.adim||0;a>1?yaz(Math.min(z.cum||0,v.sen.length-1)):a?hatirla():tanis(z.bitti?0:z.yer||0)}
 
 /* --- 2. Kulak çalışması: iki seçenek, dört ses; kaçan çift yeniden gelir --- */
 const PRSES=4,prKaris=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -5074,15 +5084,16 @@ function prKulak(v){const kur=()=>[...prKaris(v.ciftler.map((_,i)=>i)),...prKari
   const z=prKayit()[v.id]||{},y=!z.bitti&&z.yari,q=y?y.q:kur(),zayif=new Set(y?y.z:[]);let i=y?y.i:0,dog=y?y.dog:0;const ilkN=q.filter(x=>x.ilk).length,anahtar=(x,y=x.y)=>`${v.id}:${x.c}${y}${x.s}`;
   prAdim({n:1,govde:`<h2 class="pr-h">${esc(v.tr)}</h2><p>${mdi(v.ipucu)}</p><p>Bir cümle duyacaksın, iki seçenek göreceksin. Hangisini duyduğunu seç. Dört farklı ses konuşur.</p>`,dug:`<button class="big-btn" id="prN">${y?'Kaldığın yerden sür':'Başla'}</button>`});
   prGit('prN',()=>soru());
-  const soru=()=>{const x=q[i];if(i)prYaz(v.id,o=>{o.adim=1;o.yari={q,i,dog,z:[...zayif]}});if(!x)return soyle(0);const p=v.ciftler[x.c];const d=prAdim({i,n:q.length+v.soyle.length,govde:`<div class="pr-kulak"><button class="say ak-big pr-cal" id="prD" aria-label="Yeniden dinle">${I.say}</button><p class="muted small">Hangisini duydun?</p></div>
+  const soru=()=>{const x=q[i];if(i)prYaz(v.id,o=>{o.adim=1;o.yari={q,i,dog,z:[...zayif]}});if(!x)return soyle(y&&Math.min(z.soy||0,v.soyle.length-1)||0);const p=v.ciftler[x.c];const d=prAdim({i,n:q.length+v.soyle.length,govde:`<div class="pr-kulak"><button class="say ak-big pr-cal" id="prD" aria-label="Yeniden dinle">${I.say}</button><p class="muted small">Hangisini duydun?</p></div>
       <div class="hs-ops">${['a','b'].map(y=>`<button class="hs-op" data-py="${y}"><span lang="fr">${esc(p[y])}</span></button>`).join('')}</div><div id="prFb"></div>`,dug:'<button class="big-btn" id="prN" disabled>Sıradaki</button>'});
     const cal=()=>prCal(anahtar(x),$('prD'),ok=>{if(!ok&&$('prN')?.disabled)isik($('prD'))});prGit('prD',cal);cal();prGit('prN',()=>{i++;soru()});
     d.querySelectorAll('[data-py]').forEach(b=>b.onclick=()=>{const ok=b.dataset.py===x.y;d.querySelectorAll('[data-py]').forEach(o=>{o.disabled=true;if(o.dataset.py===x.y)o.classList.add('ok');else if(o===b)o.classList.add('no')});
       if(ok&&x.ilk)dog++;if(!ok){zayif.add(x.c);if(!x.tekrar||x.tekrar<2)q.splice(Math.min(q.length,i+3),0,{c:x.c,y:Math.random()<.5?'a':'b',s:(x.s+1)%PRSES,tekrar:(x.tekrar||0)+1})}
+      prYaz(v.id,o=>{o.adim=1;o.yari={q,i:i+1,dog,z:[...zayif]}});
       $('prN').disabled=false;isik($('prN'));$('prFb').innerHTML=`<div class="hs-fb ${ok?'ok':'no'}" role="status"><b>${ok?'Doğru':'Öbürüydü'}</b><div class="hs-ac">${['a','b'].map(y=>`<div class="pr-karsi">${prSesDug(anahtar(x,y),esc(p[y]))}<span>${esc(p[y+'tr'])}</span></div>`).join('')}</div></div>`;
       $('prFb').querySelectorAll('[data-prs]').forEach(o=>o.onclick=()=>prCal(o.dataset.prs,o));
       if(ok){const t=PR,no=i;setTimeout(()=>{if(PR===t&&i===no&&$('prD')&&!document.querySelector('.pr-karsi .on')){i++;soru()}},1300)}})};
-  const soyle=j=>{const s=v.soyle[j];if(!s){prYaz(v.id,o=>{o.dog=dog;o.n=ilkN;o.zayif=[...zayif];delete o.yari});prBitir();
+  const soyle=j=>{const s=v.soyle[j];if(s)prYaz(v.id,o=>{o.soy=j});if(!s){prYaz(v.id,o=>{delete o.soy;o.dog=dog;o.n=ilkN;o.zayif=[...zayif];delete o.yari});prBitir();
       return prSon(`<h2>${dog} / ${ilkN} ilk duyuşta doğru</h2>${zayif.size?`<p>Bunlara yarın bir kez daha kulak ver:</p><ul>${[...zayif].slice(0,3).map(c=>`<li lang="fr">${esc(v.ciftler[c].a)} · ${esc(v.ciftler[c].b)}</li>`).join('')}</ul>`:'<p>Hepsini ayırt ettin.</p>'}`,q.length+v.soyle.length)}
     prAdim({i:q.length+j,n:q.length+v.soyle.length,govde:`<p class="pr-k">Şimdi sen söyle</p><h2 class="pr-h" lang="fr">${esc(s.fr)}</h2><p class="pr-tr">${esc(s.tr)}</p><div class="row">${prSesDug(`${v.id}:s${j}`)}${prSesDug(`${v.id}:s${j}~y`,'Yavaş')}</div><p>Dinle, sonra yüksek sesle iki kez söyle.</p>`,dug:'<button class="big-btn" id="prN">Söyledim</button>'});const dinle=$('pratik').querySelector('[data-prs]');isik(dinle);$('pratik').querySelectorAll('[data-prs]').forEach(b=>b.addEventListener('click',()=>isik($('prN'))));prGit('prN',()=>soyle(j+1))}}
 
@@ -5101,15 +5112,15 @@ function prGunluk(v){const n=5,Z=()=>prKayit()[v.id]||{};let o=Z().yari||null;if
   const dinle=()=>{const k=K();prAdim({i:1,n,govde:`<h2 class="pr-h">${esc(k.konu)}</h2><div class="izle-asama"><b>Dinlerken</b><p>${mdi(k.not)}</p></div>
       <div class="pr-kulak"><button class="say ak-big pr-cal" id="prD" aria-label="Kaydı dinle">${I.say}</button><p class="muted small" id="prH" role="status">Bir kez çalınır. Hazır olunca dokun.</p></div>
       <label class="gn-not"><span class="muted small">Not almak istersen (isteğe bağlı)</span><textarea class="answer pr-yazi" id="prY" rows="3" autocapitalize="off" spellcheck="false">${esc(o.not)}</textarea></label>`,dug:'<button class="btn" id="prB">Başka kayıt seç</button>'});
-    $('prY').oninput=()=>{o.not=$('prY').value;yaz(1)};prGit('prB',()=>{prYaz(v.id,x=>{delete x.yari;delete x.adim});sec()});
+    $('prY').oninput=()=>{o.not=$('prY').value;yaz(1)};prGit('prB',()=>{if(o.not.trim()&&!confirm('Bu kaydın notları silinecek. Başka kayıt seçilsin mi?'))return;prYaz(v.id,x=>{x.yari=null;x.adim=null});sec()});
     prGit('prD',()=>{const d=$('prD');if(d.dataset.on)return;d.dataset.on='1';$('prB').hidden=true;
       cal(k.parca.map((_,i)=>i),d,ok=>{if(!ok){if($('prD')===d){delete d.dataset.on;isik(d);$('prB').hidden=false;$('prH').textContent='Ses çalınamadı. Yeniden dokun.'}return}yaz(2);soru(0)},i=>{$('prH').textContent=`Dinleniyor… ${i+1} / ${k.parca.length}`})})};
   // c[j]: ilk (ilk cevap doğru mu), son (ikinci cevap; ilk doğruysa yok). q.p: bilginin geçtiği parça ya da parçalar
-  const soru=j=>{const q=K().sorular[j];if(!q)return bit();const c=o.c[j]||{},P=[].concat(q.p),i=j+2;
+  const soru=j=>{const q=K().sorular[j];if(!q)return bit();if(o.acik!=null&&o.acik!==j){delete o.acik;yaz(2)}const c=o.c[j]||{},P=[].concat(q.p),i=j+2;
     // Şık nedenleri varsa tek cevap: çözüm doğruyu zaten gösterir, ikinci kez sormak anlamsız olur
     if(q.n){if(c.ilk!=null){const d=prAdim({i,n,govde:cozPratik(q,{v:c.v,ok:c.ilk||c.son},K().parca,j),dug:`<button class="big-btn" id="prN">${j<K().sorular.length-1?'Sıradaki soru':'Bitir'}</button>`});
         cozBagla(d,$('prN'),(_,b)=>cal(K().parca.map((_,i)=>i),b));return prGit('prN',()=>soru(j+1))}
-      const d=prAdim({i,n,govde:notlar()+prSoruHtml(q,null)});return prSoruBagla(d,q,x=>{o.c[j]={ilk:x.ok,v:x.v};yaz(2);soru(j)})}
+      const d=prAdim({i,n,govde:notlar()+prSoruHtml(q,null)});return prSoruBagla(d,q,x=>{o.c[j]={ilk:x.ok,v:x.v};o.acik=j;yaz(2);soru(j)})}
     if(c.ilk||c.son!=null){const ok=c.ilk||c.son;prAdim({i,n,govde:prSoruHtml(q,{v:q.d,ok}).replace('hs-fb no','hs-fb izle-kacti').replace('<b>Olmadı</b>','<b>Bu bilgi kaçtı</b>')+(c.ilk?'':P.map(parca).join('')),dug:`<button class="big-btn" id="prN">${j<K().sorular.length-1?'Sıradaki soru':'Bitir'}</button>`});isik($('prN'));return prGit('prN',()=>soru(j+1))}
     const ikinci=c.ilk===false,d=prAdim({i,n,govde:(ikinci?`<p class="pr-k">Şurada geçiyordu</p><div class="gn-parca">${P.map(parca).join('')}</div><p class="muted small">Şimdi bir kez daha cevapla.</p>`:notlar())+prSoruHtml(q,null)});
     if(ikinci)cal(P,d.querySelector('[data-prs]'));
@@ -5131,7 +5142,7 @@ function prGunluk(v){const n=5,Z=()=>prKayit()[v.id]||{};let o=Z().yari||null;if
     prSoruBagla(d,q,x=>{if(!duydu)return toast('Önce kaydı dinle.');prYaz(v.id,z=>{z.isA=[...A,!!x.ok]});
       const yanit=q.n?cozPratik(q,x,q.l,k):`${prSoruHtml(q,x).replace('hs-fb no','hs-fb izle-kacti').replace('<b>Olmadı</b>','<b>Bir daha dinle</b>')}<div class="gn-parca">${q.l.map(y=>`<div><p lang="fr">${esc(y.fr)}</p><p class="pr-tr">${esc(y.tr)}</p></div>`).join('')}<div class="row">${prSesDug(k)}${prSesDug(k+'~y','Yavaş')}</div></div>`;
       prAdim({i:j,n:L.length+1,govde:`<p class="pr-k">Cümleyi yakala</p>${yanit}`,dug:`<button class="big-btn" id="prN">${j<L.length-1?'Sıradaki':'Günün kaydına geç'}</button>`});cozBagla(d,$('prN'),(_,b)=>prCal(k,b));prGit('prN',isin)})};
-  if(!o)v.isin&&!Z().isin&&!Z().bitti?isin():sec();else if(o.adim>1){const j=K().sorular.findIndex((q,j)=>{const c=o.c[j]||{};return q.n?c.ilk==null:!c.ilk&&c.son==null});soru(j<0?K().sorular.length:j)}else dinle()}
+  if(!o)v.isin&&!Z().isin&&!Z().bitti?isin():sec();else if(o.adim>1&&o.acik===K().sorular.length-1)soru(o.acik);else if(o.adim>1){const j=K().sorular.findIndex((q,j)=>{const c=o.c[j]||{};return q.n?c.ilk==null:!c.ilk&&c.son==null});soru(j<0?K().sorular.length:j)}else dinle()}
 
 /* --- 3. Duyduğunu yeniden kur: iki dinleme, kısa not, kendi cümlelerin, karşılaştırma --- */
 const prVar=(metin,k)=>{const M=' '+loose(metin)+' ';return k.some(x=>M.includes(' '+loose(x)))};
@@ -5139,7 +5150,7 @@ function prDuy(v){const z=prKayit()[v.id]||{},o={hak:2,not:'',metin:'',...(z.bit
   const dinle=()=>{prAdim({i:0,n:3,govde:`<p>${esc(v.sahne)}</p><div class="pr-kulak"><button class="say ak-big pr-cal" id="prD" ${o.hak?'':'disabled'} aria-label="Mesajı dinle">${I.say}</button><p class="muted small" id="prH"></p></div>
       <p class="pr-soru">Kısa not al</p><p class="muted small">Tam cümle yazma. Yalnız gün, saat, fiyat, isim. Saat iki kez geçerse sonuncusunu al.</p><textarea class="answer pr-yazi" id="prY" rows="3" autocapitalize="off" spellcheck="false" aria-label="Notların">${esc(o.not)}</textarea>`,dug:'<button class="big-btn" id="prN">Yazmaya geç</button>'});
     const say=()=>{$('prH').textContent=o.hak?`${o.hak} dinleme hakkın var`:'Dinleme hakkın bitti';$('prD').disabled=!o.hak;$('prN').disabled=o.hak===2};say();
-    prGit('prD',()=>{const dg=$('prD');if(!o.hak||dg.classList.contains('on'))return;o.hak--;kaydet(0);dg.disabled=true;prCal(v.id+':m',dg,ok=>{if(!ok){o.hak++;kaydet(0)}if($('prH'))say()})});
+    prGit('prD',()=>{const dg=$('prD');if(!o.hak||dg.classList.contains('on'))return;dg.disabled=true;prCal(v.id+':m',dg,ok=>{if(ok){o.hak--;kaydet(0)}if($('prH'))say()})});
     $('prY').oninput=()=>{o.not=$('prY').value;kaydet(0)};prGit('prN',yaz)};
   const yaz=()=>{kaydet(1);prAdim({i:1,n:3,govde:`<p class="pr-soru">${esc(v.yaz)}</p>${o.not?`<div class="izle-asama"><b>Notların</b><p>${esc(o.not)}</p></div>`:''}<textarea class="answer pr-yazi" id="prY" lang="fr" rows="6" autocapitalize="off" spellcheck="false" placeholder="Fransızca yaz">${esc(o.metin)}</textarea><p class="muted small">Aynı kelimeler gerekmiyor; bilgiler doğru olsun.</p>`,dug:'<button class="big-btn" id="prN">Karşılaştır</button>'});
     $('prY').oninput=()=>{o.metin=$('prY').value;kaydet(1)};prGit('prN',()=>{if(o.metin.trim().split(/\s+/).length<5)return toast('Birkaç cümle yaz; eksik olması sorun değil.');o.ilk=o.ilk||{metin:o.metin,dog:v.bilgi.filter(b=>prVar(o.metin,b.k)).length};karsi()})};
@@ -5160,7 +5171,8 @@ function prAnlat(v){const n=v.sureler.length+1,z=prKayit()[v.id]||{},bas=z.bitti
       ${j<2?nokta+(not.trim()?`<div class="izle-asama"><b>Notların</b><p>${esc(not).replace(/\n/g,'<br>')}</p></div>`:''):'<p>Bu sefer not yok. Aynı olay, yarı süre.</p>'}${j?'':kelime}<div id="prKap"></div>`,dug:'<span id="prDugler" class="pr-dugler"></span>'});
     prKaydet($('prKap'),$('prDugler'),v.sureler[j],async k=>{const p=PR;if($('prKap'))$('prKap').innerHTML='<p class="muted">Kaydediliyor…</p>';$('prDugler').innerHTML='';
       try{L[j]=await prSakla(v.id,'tur'+(j+1),k)}catch(e){toast('Kayıt saklanamadı: '+e.message,true);return PR===p&&tur(j)}
-      if(PR!==p)return;prYaz(v.id,o=>{o.adim=j+1});j<v.sureler.length-1?tur(j+1):son()},'Kayda başla',true)};
+      const sonTur=j>=v.sureler.length-1;prYaz(v.id,o=>{o.adim=j+1;if(sonTur&&PR!==p){o.bitti=o.bitti||Date.now();delete o.adim}});
+      if(PR!==p){if(sonTur)bgIsaretle(it=>p.isId?it.id===p.isId:it.ac===p.ac,true);return}sonTur?son():tur(j+1)},'Kayda başla',true)};
   const son=()=>{prBitir();const a=L[0],b=L[L.length-1],dk=x=>Math.round(x.susma/Math.max(x.sure,1)*60),oran=x=>Math.round(x.konusma/Math.max(x.sure,1)*100);
     const iyi=a&&b?[dk(b)<dk(a)?`Dakikadaki duraklama: ilk turda ${dk(a)}, son turda ${dk(b)}.`:'',oran(b)>oran(a)?`Konuşarak geçen süre: ilk turda %${oran(a)}, son turda %${oran(b)}.`:''].filter(Boolean):[];
     prSon(`<h2>Aynı olayı yarı sürede anlattın</h2>${iyi.map(x=>`<p>${x}</p>`).join('')}${prOynatici(v.id,'tur1','1. tur')}${prOynatici(v.id,'tur'+v.sureler.length,v.sureler.length+'. tur')}`,n);prOynatBagla(prDlg())};
@@ -5215,16 +5227,20 @@ const onarNokta=k=>`<span class="pr-nokta" aria-label="${k} / 3 sınama geçildi
 let ONARAC=false;   // yavaş bağlantıda ikinci dokunuş onarımı baştan açıp cevapları silmesin
 async function onarAc(isId){if(ONARAC)return;ONARAC=true;try{await onarBasla(isId)}finally{ONARAC=false}}
 async function onarBasla(isId){toast('Hazırlanıyor…');const cizim=ekranCizim,V=await onarVeri();if(!V)return toast('Hataların gizli depoda. İnternete bağlan (İlerleme → Bağlantı), sonra yeniden dene.',true);
-  const u=PLANJ?.unite,{hazir}=onarSira(V,u);if(!hazir.length)toast('Son konuşmaların kontrol ediliyor…');const taze=await onarTaze();if(cizim!==ekranCizim&&!PR)return;
+  const u=PLANJ?.unite,{hazir}=onarSira(V,u);if(!hazir.length)toast('Son konuşmaların kontrol ediliyor…');const taze0=await onarTaze();let taze=taze0;if(cizim!==ekranCizim&&!PR)return;
   PR={id:'onar-gun',u,ac:'onar',isId,ad:'Kendi hatanı onar',alt:'Bu haftanın hataları'};
   const q=[];hazir.forEach(({a,s})=>{(s===0?a.kendi:s===1?a.yeni1:a.yeni2).forEach(m=>q.push({a,s,m}));if(!s)q.push({a,s,neden:a.neden})});
   taze.forEach(h=>q.push({taze:h,s:0,m:{y:h.yazdigin,tr:h.kart.tr,i:h.neden,k:[h.dogrusu,h.kart.fr].filter(Boolean)}}));
   const kaldi=new Set();let i=0;
+  // Yarım kalan tur aynı gün kaldığı sorudan sürer
+  const HZ=JSON.stringify(hazir.map(x=>[x.a.id,x.s])),yr=AKLS.get('ak-onar-yari',null),aile=id=>V.aileler.find(a=>a.id===id);
+  if(yr&&yr.gun===new Date().toDateString()&&yr.hz===HZ&&yr.q.every(x=>!x.aid||aile(x.aid))){q.length=0;yr.q.forEach(({aid,...x})=>q.push(aid?{...x,a:aile(aid)}:x));i=yr.i;taze=yr.taze;yr.kaldi.forEach(x=>kaldi.add(x??undefined))}
+  const sakla=(n=i+1)=>AKLS.set('ak-onar-yari',{gun:new Date().toDateString(),hz:HZ,taze,i:n,kaldi:[...kaldi],q:q.map(({a,...x})=>({...x,aid:a?.id}))});
   if(!q.length){prYaz('onar-gun',()=>{});if(isId)onarIsaret();return onarSonuc(V,u,[],kaldi,1)}
   const ileri=()=>{i++;i<q.length?ciz():bitir()};
   const ciz=()=>{const x=q[i];x.neden?neden(x):madde(x)};
   const neden=x=>{const c=x.c,s={t:'secme',...x.neden};const d=prAdim({i,n:q.length,govde:`<p class="pr-k">Nedenini seç</p>${prSoruHtml(s,c)}${c?`<div class="izle-asama"><b>${esc(x.a.ad)}</b><p>${mdi(x.a.kural)}</p></div>`:''}`,dug:c?'<button class="big-btn" id="prN">Devam</button>':''});
-    if(c)prGit('prN',ileri);else prSoruBagla(d,s,r=>{x.c=r;neden(x)})};
+    if(c)prGit('prN',ileri);else prSoruBagla(d,s,r=>{x.c=r;sakla();neden(x)})};
   const madde=x=>{const m=x.m,g=x.goster,dn=x.dn||0,ipucu=m.i||(x.a?x.a.kural:''),kendi=!!m.y;
     const ust=x.taze?'Son konuşmandan':x.s?`${x.s+1}. sınama · ipucu yok`:'Kendi cümlen';
     prAdim({i,n:q.length,govde:`<p class="pr-k">${ust}</p>${kendi?`<div class="pr-eski"><small>Böyle demiştin</small><p lang="fr">${esc(m.y)}</p></div><p>Demek istediğin: <b>${esc(m.tr)}</b></p>`:`<p class="pr-soru">${esc(m.tr)}</p>${m.v?`<p class="pr-kelimeler" lang="fr">${m.v.split(', ').map(k=>`<span>${esc(k)}</span>`).join('')}</p>`:''}`}
@@ -5234,15 +5250,15 @@ async function onarBasla(isId){toast('Hazırlanıyor…');const cizim=ekranCizim
       <form id="prF" class="pr-form"><input class="answer" lang="fr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${kendi?'Doğrusunu yaz':'Fransızcasını yaz'}" aria-label="Cevabın" value="${!g&&x.v?esc(x.v):''}"></form>
       ${dn&&!g&&x.a?'<button class="link small" id="prI">Benimki de doğru olabilir</button>':''}`,dug:'<button class="big-btn" id="prN">Kontrol et</button>'});
     const f=$('prF'),gir=f.querySelector('input');if(!matchMedia('(pointer:coarse)').matches||dn||g)gir.focus();
-    const iyi=()=>{prAdim({i,n:q.length,govde:`<div class="hs-fb ok" role="status"><b>${g?'Tamam':x.dn?'Kendin buldun':'Doğru'}</b><div class="pr-dogru" lang="fr">${esc(m.k[0])}</div></div>${x.a&&!x.s&&!g?`<p class="muted">${mdi(x.a.kural)}</p>`:''}`,dug:'<button class="big-btn" id="prN">Devam</button>'});prGit('prN',ileri);$('prN').focus()};
+    const iyi=()=>{sakla();prAdim({i,n:q.length,govde:`<div class="hs-fb ok" role="status"><b>${g?'Tamam':x.dn?'Kendin buldun':'Doğru'}</b><div class="pr-dogru" lang="fr">${esc(m.k[0])}</div></div>${x.a&&!x.s&&!g?`<p class="muted">${mdi(x.a.kural)}</p>`:''}`,dug:'<button class="big-btn" id="prN">Devam</button>'});prGit('prN',ileri);$('prN').focus()};
     const bak=e=>{e&&e.preventDefault();const y=gir.value.trim();if(!y)return gir.focus();x.v=y;
       if(onarDogru(y,m.k)){if(g){if(x.son||x.taze)kaldi.add(x.a?.id);else q.push({...x,goster:false,dn:0,v:'',son:true})}return iyi()}
-      if(g)return toast('Yukarıdakini aynen yaz.');x.dn=dn+1;if(x.dn>1){x.goster=true;x.v=''}madde(x)};
+      if(g)return toast('Yukarıdakini aynen yaz.');x.dn=dn+1;if(x.dn>1){x.goster=true;x.v=''}sakla(i);madde(x)};
     f.onsubmit=bak;prGit('prN',bak);
     if($('prI'))prGit('prI',()=>{prYaz('onar:'+x.a.id,o=>{o.itiraz=[...new Set([...(o.itiraz||[]),`${m.tr} → ${x.v}`])]});toast('Not alındı. Bir sonraki değerlendirmede bakılacak.');iyi()})};
-  const bitir=()=>{const simdi=Date.now();hazir.forEach(({a,s})=>prYaz('onar:'+a.id,o=>{o.dn=(o.dn||0)+1;if(!kaldi.has(a.id)&&(o.k||[]).length===s)o.k=[...(o.k||[]),simdi]}));
+  const bitir=()=>{AKLS.del('ak-onar-yari');const simdi=Date.now();hazir.forEach(({a,s})=>prYaz('onar:'+a.id,o=>{o.dn=(o.dn||0)+1;if(!kaldi.has(a.id)&&(o.k||[]).length===s)o.k=[...(o.k||[]),simdi]}));
     if(taze.length)prYaz('onar-taze',o=>{o.g=Object.assign({},o.g,Object.fromEntries(taze.map(h=>[onarId(h),simdi])))});onarIsaret();onarSonuc(V,u,hazir,kaldi,q.length)};
-  ciz()}
+  i<q.length?ciz():bitir()}
 function onarIsaret(){const p=PR;aktifIsaretle();bgIsaretle((it,bi,si,acik)=>p.isId?it.id===p.isId:acik&&it.ac==='onar',true)}
 function onarSonuc(V,u,hazir,kaldi,n){const {H}=onarSira(V,u),kap=hazir.filter(({a})=>onarK(a.id).length===3);
   prSon(`<h2>${kap.length?`Kapandı: ${esc(kap[0].a.ad)}`:hazir.length?'Bugünkü onarım bitti':'Bugün sırası gelen hata yok'}</h2>
@@ -5262,7 +5278,7 @@ function onarDetay(V,id){const a=V.aileler.find(x=>x.id===id),s=onarK(id).length
   prGit('prK',prKapat);prGit('prN',()=>onarAc())}
 // Konuşma ortağının ilk mesajına: bu hafta üzerinde çalışılan kalıplar (yalnız Claude; ChatGPT'ye gitmez)
 function onarKonusma(){const V=yeniDuzen()&&AKLS.get('ak-onar-veri',null);if(!V)return '';const L=onarSira(V,PLANJ.unite).H.filter(x=>x.s<3).slice(0,3);
-  return L.length?` Bu hafta oturtmaya çalıştığı kalıplar: ${L.map(x=>x.a.konusma).join('; ')}. Konuşmanın içinde bunları kullanacağı durumlar yarat, kural anlatma; yanlış söylerse önce doğrusunu kendisinin bulmasını iste. Raporun Özet bölümünde her kalıp için doğru mu kullandı yaz.`:''}
+  return L.length?` Bu hafta oturtmaya çalıştığı kalıplar: ${L.map(x=>x.a.konusma).join('; ')}. Bunları yalnız görevin içine doğal olarak sığarsa kullandır; bunun için konu ya da sahne değiştirme, kural anlatma; yanlış söylerse önce doğrusunu kendisinin bulmasını iste. Raporun Özet bölümünde her kalıp için doğru mu kullandı yaz; yeri gelmediyse "fırsat olmadı" de.`:''}
 
 /* --- Çalış: hikâye, üç oturum, sıradaki tek adım --- */
 const PROTURUM=[[1,'A yüzü · Keşfet','cards'],[2,'B yüzü · Kur','pen'],[3,'Sahne · Konuş','talk']];
@@ -5319,7 +5335,8 @@ function xTek(EX,st,b){const qs=b.sorular;st.qi=st.qi||{};st.chk=st.chk||{};cons
   if($('akpv'))$('akpv').onclick=()=>git(qi-1);if($('aknx')){$('aknx').onclick=()=>git(qi+1);if(!cozum&&!matchMedia('(pointer:coarse)').matches)$('aknx').focus()}if($('akgec'))$('akgec').onclick=()=>git(qi+1);
   if($('akyn'))$('akyn').onclick=()=>{delete st.chk[it.id];if(it.secenekler)delete st.ans[it.id];xSave(st);render()};
   // Tek soruya bakmak bölümü bitirmez (DERS_KONTROL); bölüm son ekranda biter
-  if($('akchk'))$('akchk').onclick=()=>{if(xSonraKapali(st,it))return toast('Önce kaydı dinle; soru ondan sonra gelir.');if(!dolu(it))return toast('Önce cevabını yaz ya da seç.');stopAudio();st.chk[it.id]=DERS_KONTROL;st.chkT=Date.now();xSave(st);aktifIsaretle();render()}}
+  if($('akchk'))$('akchk').onclick=()=>{if(xSonraKapali(st,it))return toast('Önce kaydı dinle; soru ondan sonra gelir.');if(!dolu(it))return toast('Önce cevabını yaz ya da seç.');stopAudio();st.chk[it.id]=DERS_KONTROL;st.chkT=Date.now();
+    if(qs.every(bakildi)){st.chkB=st.chkB||{};st.chkB[b.id]=st.chkT}xSave(st);if(st.chkB?.[b.id]===st.chkT)bgIsaretle(()=>false);aktifIsaretle();render()}}
 function xTekSon(EX,st,b,{git,bakildi,dogru,dolu}){const qs=b.sorular,bos=qs.filter(q=>!bakildi(q)),yanlis=qs.filter(q=>bakildi(q)&&!dogru(q)),olcu=qs.filter(q=>q.dogru!=null),d=olcu.filter(q=>bakildi(q)&&dogru(q)).length;
   const bitirildi=()=>{if(st.chkB&&st.chkB[b.id]>=(st.chkT||0))return;st.chkB=st.chkB||{};st.chkB[b.id]=st.chkT=Date.now();xSave(st);bgIsaretle(()=>false)};if(!bos.length)bitirildi();
   const plandan=AS.onceki?.tab==='tekrar',son=st.bi>=EX.bolumler.length-1;
@@ -5685,8 +5702,8 @@ function oBirlikte(v,kim=KISI){const g=v.gorev[kim],diger=kim==='osman'?'ilknur'
     prGit('prG',()=>{if(PRREC)return toast('Önce kaydı bitir.');if(PR.isId!=null)prBitir();prSon('<h2>Güzel</h2><p>İki kişi, baştan sona Fransızca. Rolleri değiştirip bir kez daha deneyebilirsiniz.</p>',1)});
     prKaydet($('prKap'),$('prDugler'),v.sure,dinle)};
   const dinle=k=>{prAdim({govde:'<p class="pr-soru">Kaydınız hazır</p><audio controls id="prA"></audio><p class="muted small">Gönderince gizli depoda durur.</p>',dug:'<button class="btn" id="prG">Yeniden</button><button class="big-btn" id="prN">Sakla ve gönder</button>'});
-    $('prA').src=URL.createObjectURL(k.blob);prGit('prG',ac);
-    prGit('prN',async()=>{const p=PR;$('prN').disabled=true;try{await prSakla(v.id,'konusma',k)}catch(e){$('prN').disabled=false;return toast('Kayıt saklanamadı: '+e.message,true)}
+    PRBEK=true;$('prA').src=URL.createObjectURL(k.blob);prGit('prG',ac);
+    prGit('prN',async()=>{const p=PR;$('prN').disabled=true;try{await prSakla(v.id,'konusma',k);if(PR===p)PRBEK=false}catch(e){$('prN').disabled=false;return toast('Kayıt saklanamadı: '+e.message,true)}
       if(PR!==p)return;if(p.isId!=null)prBitir();prSon(`<h2>Saklandı</h2><p>Sohbette Claude’a <b>“konuştuk, bak”</b> yazın; ikinize ayrı düzeltme gelir.</p>${prOynatici(v.id,'konusma','Konuşmanız')}`,1);prOynatBagla(prDlg())})};ac()}
 
 /* --- kısa yazma --- */
@@ -5821,7 +5838,7 @@ if(OSMAN)window.FA7SAHNE=Object.freeze({1:{fr:'Bonjour Osman ! Ça va ?',tr:'
 /* ================= AKADEMİ: Dersler · Sınavlar · İlerleme =================
    İçerik: icerik/dersler (md), icerik/sinavlar (json, anahtarsız), icerik/ses (paketler).
    Teslimler ve değerlendirmeler gizli GitHub deposunda (Ayarlar: İlerleme sekmesi → Bağlantı). */
-const AKV='b4264d8aa9';
+const AKV='eb4b4f2e05';
 let AD={view:'list'},AS={view:'list'},AI={view:'ana'},AKT=null,XASTRA=null;
 let YH_T=0;function yazmaHatasi(e){if(Date.now()-YH_T<60000)return;YH_T=Date.now();try{toast('Kaydedilemedi: bu cihazda yer kalmamış olabilir. Yazdığını kopyalayıp sakla.',true)}catch(x){}console.warn('localStorage',e)}
 const AKBEL={};   // cihazda yer dolunca yazılamayan kayıtlar: uygulama açık kaldıkça bellekte durur, ekran yenilenince kaybolmaz
@@ -6087,9 +6104,12 @@ function dersDeneBagla(article,dosya){
   }
   if(ins.length!==anah.length)return;
   ins.forEach((inp,i)=>{const v=dv[anah[i]];if(v){inp.value=v;deneKontrol(inp)}});
+  // Geri dönünce puan da görünsün (2 Ocak: "yaptım ama kaydetmemiş")
+  article.querySelectorAll('.ak-blok.dene').forEach(bl=>{const q=[...bl.querySelectorAll('.dene-in')],s=bl.querySelector('[data-dene-sonuc]');if(s&&q.length&&q.every(x=>x.value.trim()))s.textContent=`${q.filter(x=>x.closest('.ok')).length} / ${q.length} doğru · cevapların kayıtlı`});
   article.addEventListener('input',e=>{
     const i=ins.indexOf(e.target);if(i<0)return;
-    const v=AKLS.get(dk,{});v[anah[i]]=e.target.value;AKLS.set(dk,v);senkPlanla();
+    {const s=e.target.closest('.ak-blok.dene')?.querySelector('[data-dene-sonuc]');if(s&&/kayıtlı$/.test(s.textContent))s.textContent=''}
+    const v=AKLS.get(dk,{}),z=AKLS.get('ak-dene-t:'+dosya,{});v[anah[i]]=e.target.value;z[anah[i]]=Date.now();AKLS.set(dk,v);AKLS.set('ak-dene-t:'+dosya,z);senkPlanla();
   });
 }
 const DERS11_KITAP={b3:'c',b4:'d',b6:'f',b7:'g'};
@@ -6152,11 +6172,36 @@ function dersAdimli({sc,un,md,hs,n,adimlar,yer,sesDosya,ses,cizim,gorunumAc}){
     kagit.append(d);d.scrollIntoView({block:'nearest',behavior:kaydirma()});
     const ileri=kap.querySelector('[data-fa6="ileri"]');if(ileri)ileri.textContent='Okundu ✓';
   };
+  const bitir=async son=>{
+    if(dersOkundu(dosya,h,n,AKLS.get('ak-dersz',{}))){await bgIsaretle(it=>dBag(dosya,h,n).includes(it.ac));if(cizim===ekranCizim)bitisGoster();return}
+    const d=takip(son);
+    if(!d.e)return toast('Bu adımın sonuna kadar kaydır, sonra Okudum’a dokun.',true);
+    if(!d.ok)return toast(`Bölümü okuduğunu işaretlemek için ${DERSSN-dersSure(d)} saniye daha derste kal.`,true);
+    await bgIsaretle(it=>dBag(dosya,h,n).includes(it.ac));
+    if(cizim===ekranCizim){toast('Bölümü okudun.');bitisGoster()}
+  };
+  /* Bölümün bütün soruları yapılınca cevapların kaydedildiği söylenir ve bölüm oradan bitirilebilir (2 Ocak: sorular yapılıyor,
+     son adımdaki "Okudum" görülmediği için iş açık kalıyordu). */
+  const soruTamam=article=>{
+    const hepsi=adimlar.flatMap(x=>x.keys||[]);if(!hepsi.length||!article.querySelector('.dene-in'))return;
+    const bak=()=>{
+      const v=AKLS.get('ak-dene:'+dosya,{}),tam=hepsi.every(k=>String(v[k]??'').trim()),dz=AKLS.get('ak-dersz',{}),z=dBol(dosya,h,n),okundu=dersOkundu(dosya,h,n,dz);
+      if(!!dz[z]?.q!==tam&&(tam||dz[z])){dz[z]=Object.assign({s:0},dz[z],{q:tam?1:0});AKLS.set('ak-dersz',dz)}
+      let k=article.querySelector('.dene-tamam');
+      if(!tam||okundu){k?.remove();return}
+      if(k)return;
+      k=document.createElement('div');k.className='dene-tamam';k.setAttribute('role','status');
+      k.innerHTML='<b>✓ Cevapların kaydedildi.</b><span>Bölümün bütün soruları tamam. Kalan adımlara bakabilir ya da bölümü şimdi bitirebilirsin.</span><button type="button" class="btn sm">Bölümü bitir</button>';
+      k.querySelector('button').onclick=async()=>{const v=AKLS.get('ak-dene:'+dosya,{});if(hepsi.every(k=>String(v[k]??'').trim()))await bitir(true);bak()};
+      const bl=[...article.querySelectorAll('.ak-blok.dene')].pop();(bl||article.lastElementChild).after(k);
+    };
+    bak();article.addEventListener('input',()=>setTimeout(bak,0));
+  };
   window.FA6.cizKonu(kap,{md,n,unite,baslangicAdim,bolumler,araclar,sozluk},{
     md:metin=>mdr(dersOn(metin)),
     async bagla(article){
       stopAudio();
-      dersBloklar(article,baglam);dersDeneBagla(article,dosya);
+      dersBloklar(article,baglam);dersDeneBagla(article,dosya);soruTamam(article);
       const dizin=await ses;
       if(sesDosya&&article.isConnected&&cizim===ekranCizim){bindSay(article,sesDosya,dizin);
         if(AKLS.get('ak-sesnot',0)<3&&article.querySelector('.tts')&&!article.querySelector('.ses-not'))article.insertAdjacentHTML('afterbegin','<p class="ses-not">Altı noktalı kelimeye dokun, sesini duy. Hepsini dinlemen gerekmiyor.</p>')}
@@ -6171,17 +6216,7 @@ function dersAdimli({sc,un,md,hs,n,adimlar,yer,sesDosya,ses,cizim,gorunumAc}){
       dersYerKaydet(dosya,h,n,adimlar.findIndex(x=>x.id===i)/adimlar.length);
     },
     adimBitti(){stopAudio()},
-    async konuBitti(){
-      if(dersOkundu(dosya,h,n,AKLS.get('ak-dersz',{}))){await bgIsaretle(it=>dBag(dosya,h,n).includes(it.ac));if(cizim===ekranCizim)bitisGoster();return}
-      const d=takip(sonGoruldu());
-      if(!d.e)return toast('Bu adımın sonuna kadar kaydır, sonra Okudum’a dokun.',true);
-      if(!d.ok){
-        const kalan=DERSSN-dersSure(d);
-        return toast(`Bölümü okuduğunu işaretlemek için ${kalan} saniye daha derste kal.`,true);
-      }
-      await bgIsaretle(it=>dBag(dosya,h,n).includes(it.ac));
-      if(cizim===ekranCizim){toast('Bölümü okudun.');bitisGoster()}
-    },
+    konuBitti:()=>bitir(sonGoruldu()),
     git(id){
       if(id==='konus'){
         if(adim!==8)kap.querySelector(`.fa6-iz [data-fa6="atla:${konus}"]`)?.click();
@@ -6431,11 +6466,17 @@ const xYeni=(id,onceki)=>({id,basla:Date.now(),bi:0,qi:{},ans:{},dinle:{},faz:{}
 async function sinavIndex(){return SIDXA||(SIDXA=await jget('icerik/sinavlar/index.json'))}
 // Kitap bölümünde "sonraSoru": soru cümlesi ve şıklar kayıt ilk kez bitince açılır (TCF'deki gibi), dinleme sayısı serbest
 async function exLoad(id){if(!EXC[id])EXC[id]=jget('icerik/sinavlar/'+id+'.json').then(EX=>{if(EX.tur==='alistirma')(EX.bolumler||[]).forEach(b=>{if(b.sonraSoru)(b.sorular||[]).forEach(q=>{if(q.ses&&q.secenekler)q.sonra=true})});return EX}).catch(e=>{delete EXC[id];throw e});return EXC[id]}
-function xState(id){return AKLS.get(xKey(id),null)}
+const XILK=new WeakMap(),XALAN=['ans','chk','chkB','kayit'],xKopya=st=>{const o={};XALAN.forEach(f=>{o[f]=JSON.stringify(st[f]||{})});return o};   // ekranın açıldığı andaki hâl
+function xState(id){const s=AKLS.get(xKey(id),null);if(s)XILK.set(s,xKopya(s));return s}
 function xSave(st){const now=Date.now(),on=AKLS.get(xKey(st.id),null);st.ansT=st.ansT||{};
+  // Başka sekmede ya da cihazda değişen alan, bu ekranın eski hâliyle ezilmez: burada dokunulmayan alan son kayıttan alınır
+  const ilk=XILK.get(st);
+  if(ilk&&on){if((on.sifir||0)>(st.sifir||0)){toast('Bu çalışma başka bir yerde sıfırlandı. Kapatıp yeniden aç.',true);return false}
+    if(on.basla===st.basla)XALAN.forEach(f=>{const A=st[f]||{},B=on[f]||{},I=JSON.parse(ilk[f]);new Set([...Object.keys(A),...Object.keys(B)]).forEach(q=>{const J=JSON.stringify;
+      if(J(A[q])!==J(I[q])||J(A[q])===J(B[q]))return;st[f]=st[f]||{};if(q in B)st[f][q]=B[q];else delete st[f][q];const z=on.ansT?.[f+':'+q];if(z)st.ansT[f+':'+q]=z})})}
   ['ans','chk','chkB','kayit'].forEach(f=>{const A=st[f]||{},B=on?.[f]||{};   // ilk kayıtta da: zamanı olmayan cevap iki cihazda farklı sonuca varıyordu
     new Set([...Object.keys(A),...Object.keys(B)]).forEach(q=>{if(JSON.stringify(A[q])!==JSON.stringify(B[q]))st.ansT[f+':'+q]=now})});
-  st.t=now;const ok=AKLS.set(xKey(st.id),st);aktifIsaretle();senkPlanla();return ok}
+  st.t=now;const ok=AKLS.set(xKey(st.id),st);if(ok)XILK.set(st,xKopya(st));aktifIsaretle();senkPlanla();return ok}
 const TURAD={sinav:'Sınav',odev:'Ödev',alistirma:'Alıştırma'};
 // Öteki cihazdaki sınav ve ödevin durumu. Cevaplar ve kaldığı yer x ile taşınır (yerelTopla), ses kayıtları gizli depodaki taslak klasöründen gelir (xKayitAl).
 // Burada sıfırlandıysa sıfırlamadan önceki denemeler sayılmaz
@@ -6531,7 +6572,7 @@ async function xRun(){const cizim=ekranCizim,EX=await exLoad(AS.id).catch(()=>nu
   const R={co:xCO,ce:xCE,ee:xEE,eo:xEO,kc:xKC}[b.tip]||(xTekMi(EX)?xTek:xKisa);R(EX,st,b);
   if(b.sorular)cozKitapBagla($('screen'),EX,st,b.sorular,fn=>{fn(st);xSave(st)},render,koru);
   if($('akBolum'))$('akBolum').onchange=e=>{stopAudio();akRecStop();st.bi=+e.target.value;xSave(st);render()};
-  if(XDL)AKT=setInterval(()=>{const r=(XDL-Date.now())/1000,c=$('akclk');if(c){c.querySelector('b').textContent=fmtT(r);c.classList.toggle('az',r<60)}if(r<=0){akStop();xNextSection(EX,st,'Süre doldu: '+b.ad+' kapandı.',b)}},500);
+  if(XDL)AKT=setInterval(()=>{const r=(XDL-Date.now())/1000,c=$('akclk');if(c){c.querySelector('b').textContent=fmtT(r);c.classList.toggle('az',r<60)}if(r<=0){$('akta')?.yaz?.();akStop();xNextSection(EX,st,'Süre doldu: '+b.ad+' kapandı.',b)}},500);
   $('akq').onclick=()=>{stopAudio();akRecStop();if(EX.tur==='alistirma')return kitapGeri();AS.view='giris';render()};
   document.querySelectorAll('[data-sec]').forEach(x=>x.onclick=()=>{stopAudio();akRecStop();st.bi=+x.dataset.sec;xSave(st);render()})}
 const svSon=(EX,st)=>xTekMi(EX)?st.bi<EX.bolumler.length-1?'Sonraki bölüm':'Bitir':st.bi<EX.bolumler.length-1?'Section suivante →':'Terminer →';
@@ -6691,9 +6732,9 @@ function xKisaSorular(EX,st,sorular){
      ${cozum?(it.secenekler?'':cozum):EX.tur==='alistirma'&&st.ans[it.id]!=null&&st.ans[it.id]!==''&&st.chk?.[it.id]?fb(it,st.ans[it.id]):''}</div>`}).join('');
 }
 function xKisaBagla(kap,EX,sorular,guncelle){
-  kap.querySelectorAll('[data-in]').forEach(x=>x.oninput=()=>guncelle(st=>{st.ans[x.dataset.in]=x.value}));
+  kap.querySelectorAll('[data-in]').forEach(x=>x.oninput=()=>guncelle(st=>{st.ans[x.dataset.in]=x.value;if(EX.tur==='alistirma'&&st.chk?.[x.dataset.in]){delete st.chk[x.dataset.in];x.closest('.ak-q')?.querySelectorAll('.fb').forEach(f=>f.remove())}}));
   kap.querySelectorAll('[data-for]').forEach(x=>x.onclick=()=>{
-    guncelle(st=>{st.ans[x.dataset.for]=+x.dataset.opt});
+    guncelle(st=>{if(EX.tur==='alistirma'&&st.ans[x.dataset.for]!==+x.dataset.opt&&st.chk?.[x.dataset.for]){delete st.chk[x.dataset.for];x.closest('.ak-q')?.querySelectorAll('.fb').forEach(f=>f.remove())}st.ans[x.dataset.for]=+x.dataset.opt});
     x.closest('.ak-opts').querySelectorAll('[data-opt]').forEach(y=>y.setAttribute('aria-checked',y===x));
     if(EX.tur==='alistirma'&&sorular.length===1)isik(kap.querySelector('#akchk,[data-set-kontrol]'));
   });
@@ -6726,9 +6767,11 @@ function xKisa(EX,st,b){
       return `<div class="ak-note" style="border-left:4px solid var(${ok?'--ok,#2e7d32':'--warn,#c77700'})"><b>${d} / ${qs.length} doğru</b> · hedef ${b.hedef}. ${ok?'Hedefe ulaştın.':'Hedefin altında: yanlışların konusuna dönüp tekrar dene (cevaplarını değiştirip yeniden kontrol edebilirsin).'}</div>`})():'')+(EX.tur==='alistirma'?'<button class="btn" id="akchk">Cevapları kontrol et</button>':'')});
   xKisaBagla($('screen'),EX,b.sorular,degistir=>{if(degistir(st)!==false)xSave(st)});
   if($('akchk'))$('akchk').onclick=()=>{const dolu=b.sorular.filter(q=>String(st.ans[q.id]??'').trim()).length,n=b.sorular.length;if(!dolu)return toast('Önce cevaplarını yaz.');
-    const yeter=dolu*2>=n;st.chk=st.chk||{};b.sorular.forEach(q=>{if(yeter||String(st.ans[q.id]??'').trim())st.chk[q.id]=1;});st.chkT=Date.now();st.chkB=st.chkB||{};if(yeter)st.chkB[b.id]=st.chkT;xSave(st);render();
+    const yeter=dolu*2>=n;st.chk=st.chk||{};b.sorular.forEach(q=>{if(yeter||String(st.ans[q.id]??'').trim())st.chk[q.id]=yeter?1:DERS_KONTROL;});st.chkT=Date.now();st.chkB=st.chkB||{};if(yeter)st.chkB[b.id]=st.chkT;xSave(st);render();
     if(!yeter)toast(`${dolu} cevabın kontrol edildi. Soruların yarısını yapınca bölüm biter.`);bgIsaretle(()=>false)};bindNext(EX,st)}
 const DERS_KONTROL='ders';
+// Bölümün bütün soruları dolu ve kontrol edilmiş ama bölüm bitmemiş mi? (yarısı öteki cihazda yapılmış olabilir)
+const xTam=(st,b)=>!!b.sorular?.length&&!st.chkB?.[b.id]&&b.sorular.every(x=>st.chk?.[x.id]&&String(st.ans?.[x.id]??'').trim());
 async function dersAlistirma(kap,id,idler,cizim){
   stopAudio();
   const etkin=()=>kap.isConnected&&cizim===ekranCizim;
@@ -6738,7 +6781,7 @@ async function dersAlistirma(kap,id,idler,cizim){
   const sorular=EX&&new Map(EX.bolumler.flatMap(b=>(b.sorular||[]).map(it=>[it.id,it])));
   if(!sorular||idler.some(q=>!sorular.has(q))){kap.textContent='Bu çalışma kitabı seti yüklenemedi.';return}
   const secim=idler.map(q=>sorular.get(q));
-  const durum=()=>xState(id)||xYeni(id);
+  const durum=()=>{const s=xState(id);return s&&s.ans?s:xYeni(id,s||undefined)};
   const guncelle=degistir=>{
     if(!etkin())return;
     const st=durum();if(degistir(st)!==false)xSave(st);
@@ -6751,11 +6794,15 @@ async function dersAlistirma(kap,id,idler,cizim){
     kap.querySelector('[data-set-kontrol]').onclick=()=>{
       guncelle(st=>{
         st.chk=st.chk||{};
-        secim.forEach(it=>{if(st.ans[it.id]!=null&&st.ans[it.id]!==''&&!st.chk[it.id])st.chk[it.id]=DERS_KONTROL});
+        secim.forEach(it=>{if(String(st.ans[it.id]??'').trim()&&!st.chk[it.id])st.chk[it.id]=DERS_KONTROL});
+        // Bir bölümün bütün soruları derste kontrol edildiyse kitaptaki bölüm de biter
+        EX.bolumler.forEach(b=>{if((b.sorular||[]).some(x=>secim.includes(x))&&xTam(st,b)){st.chkB=st.chkB||{};st.chkB[b.id]=st.chkT=Date.now();toast('Çalışma kitabı '+String(b.ad||b.id).split('.')[0]+' bölümü de bitti ✓')}});
       });
+      bgIsaretle(()=>false);
       ciz();kap.querySelector('[data-set-kontrol]').focus({preventScroll:true});
     };
   };
+  {const st=durum(),L=EX.bolumler.filter(b=>xTam(st,b));if(L.length)guncelle(st=>{st.chkB=st.chkB||{};L.forEach(b=>{st.chkB[b.id]=Date.now()})}),bgIsaretle(()=>false)}
   ciz();
 }
 /* --- Yazma (EE): TCF kelime sayacı (iki boşluk arası = 1 kelime), sınır ölçeği, Fransızca harf düğmeleri --- */
@@ -6792,7 +6839,7 @@ function xEE(EX,st,b){const sinav=EX.tur==='sinav',ts=b.gorevler,ti=Math.min(st.
     else if(MIN||MAX){du.className='ak-chip ok';du.textContent='Sınır içinde ✓';m.className='sv-mesaj ok';m.textContent=MAX?`Sınır içinde. En çok ${MAX-n} kelime daha ekleyebilirsin.`:'Sınır içinde.'}
     if(!$('akgor').hidden)gorCiz()};
   const kaydet=()=>{clearTimeout(tm);if((st.ans[g.id]||'')===ta.value)return;st.ans[g.id]=ta.value;const ok=xSave(st),k=$('akkayit');if(!k)return;if(ok){k.style.color='';k.textContent='Kaydedildi · '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}else{k.style.color='var(--bad)';k.textContent='Kaydedilemedi! Metni kopyalayıp sakla, sonra tekrar dene.'}};
-  ta.oninput=()=>{guncelle();clearTimeout(tm);tm=setTimeout(kaydet,300)};ta.onblur=kaydet;guncelle();
+  ta.oninput=()=>{guncelle();clearTimeout(tm);tm=setTimeout(kaydet,300)};ta.onblur=ta.yaz=kaydet;guncelle();
   $('akgoster').onclick=()=>{const gr=$('akgor');if(gr.hidden){gorCiz();gr.hidden=false;ta.hidden=true;$('akgoster').textContent='Yazmaya dön'}else{gr.hidden=true;ta.hidden=false;$('akgoster').textContent='Kelimeleri tek tek göster';ta.focus()}};
   // Harf düğmeleri imlecin olduğu yere ekler (aksan kodu kendiliğinden çevrilmez: "avec," → "aveç" olurdu)
   document.querySelectorAll('[data-harf]').forEach(x=>{x.onmousedown=e=>e.preventDefault();x.onclick=()=>{if(ta.hidden)return;ta.focus();ta.setRangeText(x.dataset.harf,ta.selectionStart,ta.selectionEnd,'end');ta.oninput()}});
@@ -6833,7 +6880,7 @@ function xEO(EX,st,b){const cizim=ekranCizim,sinav=EX.tur==='sinav',ts=b.gorevle
   // Sınavda ses sorunu için bir kez; değerlendirmede "kesik" olarak görünür
   if($('akbozuk'))$('akbozuk').onclick=async()=>{if(sinav&&!confirm('Bu kayıt silinecek ve görevi bir kez daha kaydedeceksin. Sınavda bu hak yalnız ses sorunu içindir ve bir kezdir. Devam?'))return;
     if(sinav)(st.kesik=st.kesik||{})[g.id]=Date.now();delete st.kayit[g.id];st.faz[g.id]='hazir';xSave(st);AKLS.del('ak-mik-ok');await IDB.del(EX.id+'/'+g.id);render()};
-  if($('akredo'))$('akredo').onclick=async()=>{delete st.kayit[g.id];st.faz[g.id]='hazir';xSave(st);await IDB.del(EX.id+'/'+g.id);render()};
+  if($('akredo'))$('akredo').onclick=async()=>{if(!confirm('Önceki kaydın silinecek ve yeniden kaydedeceksin. Devam?'))return;delete st.kayit[g.id];st.faz[g.id]='hazir';xSave(st);await IDB.del(EX.id+'/'+g.id);render()};
   // Kayıt tek sefer başlar ve yalnız bu ekran açıkken: hazırlıkta çıkılırsa mikrofon sonradan kendiliğinden açılmaz
   let basladi=false;
   const O={kap:$('akrec'),dug:$('akeob'),burada,yol:`Sınavlar → ${EX.baslik}`,vazgec(){REC=null;render()}};
@@ -6864,9 +6911,10 @@ function xKC(EX,st,b){const ts=b.gorevler,ti=Math.min(st.qi[b.id]||0,ts.length-1
     bilgi:kcVar(rap)?'Rapor eklendi. Sonraki adıma geçebilirsin.':'Claude ile konuş ve raporu ekle. İstersen raporu sonra ekleyip geçebilirsin; rapor eklenmeden '+(alis?'bölüm bitmez.':'teslim edilemez.'),
     dug:kcVar(rap)?`${!g.sinav||!A?'<button class="btn" id="kcGit">Yeniden konuş</button>':''}<button class="big-btn" id="kcNx">${son?svSon(EX,st):'Tâche suivante →'}</button>`
       :`<button class="link small" id="kcYok">Yapamadım</button><button class="link small" id="kcSonra">Raporu sonra eklerim, geç →</button><button class="btn" id="kcEkle">📋 Raporu ekle</button><button class="big-btn" id="kcGit">🎙 Konuşmayı başlat</button>`});
-  const git=()=>konusGit({tur:'sinav',ex:EX.id,g:g.id,bolum:alis?b.id:null,sinavModu:!!g.sinav,baslik:EX.baslik+' · '+(g.ad||b.ad),konu:EX.baslik+' · '+(g.ad||b.ad),mesaj:g.senaryo||g.konu});
+  const git=()=>konusGit({tur:'sinav',ex:EX.id,basla:st.basla,g:g.id,bolum:alis?b.id:null,sinavModu:!!g.sinav,baslik:EX.baslik+' · '+(g.ad||b.ad),konu:EX.baslik+' · '+(g.ad||b.ad),mesaj:g.senaryo||g.konu});
   if($('kcGit'))$('kcGit').onclick=()=>{if(kcVar(rap)&&!confirm('Eklenmiş rapor yeni konuşmanın raporuyla değişecek. Devam?'))return;git()};
-  if($('kcEkle'))$('kcEkle').onclick=()=>{AKLS.set('ak-konus-bekle',{tur:'sinav',ex:EX.id,g:g.id,bolum:alis?b.id:null,baslik:EX.baslik+' · '+(g.ad||b.ad),mesaj:g.senaryo||'',t:Date.now()});konusBekle(false)};
+  const ayniBek=(ex,gid)=>{const b=kBekle();return b&&b.tur==='sinav'&&b.ex===ex&&b.g===gid&&b.basla===st.basla};
+  if($('kcEkle'))$('kcEkle').onclick=()=>{if(!ayniBek(EX.id,g.id))AKLS.set('ak-konus-bekle',{tur:'sinav',ex:EX.id,basla:st.basla,g:g.id,bolum:alis?b.id:null,baslik:EX.baslik+' · '+(g.ad||b.ad),mesaj:g.senaryo||'',t:Date.now()});konusBekle(false)};
   if($('kcYok'))$('kcYok').onclick=()=>{const n=prompt('Neden yapamadın? (ör. Claude açılmadı, ses çalışmadı) Bu not teslimle gider.');if(!n||!n.trim())return;st.ans[g.id]='YAPILAMADI: '+n.trim();if(alis){st.chkB=st.chkB||{};st.chkB[b.id]=Date.now()}xSave(st);render()};
   if($('kcSonra'))$('kcSonra').onclick=()=>{if(!confirm('Rapor eklenmeden geçiyorsun. Bu görev "rapor bekleniyor" olarak kalır; raporu bitiş ekranından ekleyebilirsin. Rapor eklenmeden '+(alis?'bölüm bitmez':'teslim edilemez')+'.'))return;
     if(!son){st.qi[b.id]=ti+1;xSave(st);return render()}akStop();xNextSection(EX,st,null,b)};
@@ -6886,8 +6934,8 @@ async function xEnd(){const cizim=ekranCizim,EX=await exLoad(AS.id).catch(()=>nu
    <div id="aklog" class="diag" hidden></div><div class="spacer"></div>${!sent&&kcE.length?`<div class="ak-note"><b>Rapor bekleniyor:</b> ${alis?'bu bölüm':'teslim'} için Claude konuşma raporu gerekli.${kcE.map(g=>`<div class="k-bek"><span class="grow">${esc(g.ad||g.id)}</span><button class="btn sm" data-kcr="${esc(g.id)}">📋 Raporu ekle</button><button class="btn sm" data-kcg="${esc(g.id)}">↻ Yeniden dene</button>${alis?'':`<button class="link small" data-kcy="${esc(g.id)}">Yapamadım</button>`}</div>`).join('')}</div>`:''}<div class="bottom">${sent||alis?'':`<button class="big-btn" id="aksend" ${GH.ok()&&!kcE.length?'':'disabled'}>Teslim et</button>`}${alis?'':'<button class="btn" id="akdl">Dosyaları indir</button>'}${EX.tur!=='sinav'&&!sent?'<button class="btn" id="akbackx">Cevaplara geri dön</button>':''}</div>`;
   $('akbk').onclick=EX.tur==='alistirma'?kitapGeri:()=>{AS={view:'list'};render()};
   {const kg=id=>{for(const b of EX.bolumler)if(b.tip==='kc'){const g=b.gorevler.find(x=>x.id===id);if(g)return {b,g}}return null};
-   const bek=(b,g)=>({tur:'sinav',ex:EX.id,g:g.id,bolum:alis?b.id:null,sinavModu:!!g.sinav,baslik:EX.baslik+' · '+(g.ad||b.ad),konu:EX.baslik+' · '+(g.ad||b.ad),mesaj:g.senaryo||g.konu});
-   $('screen').querySelectorAll('[data-kcr]').forEach(x=>x.onclick=()=>{const r=kg(x.dataset.kcr);if(!r)return;AKLS.set('ak-konus-bekle',Object.assign(bek(r.b,r.g),{t:Date.now()}));konusBekle(false)});
+   const bek=(b,g)=>({tur:'sinav',ex:EX.id,basla:st.basla,g:g.id,bolum:alis?b.id:null,sinavModu:!!g.sinav,baslik:EX.baslik+' · '+(g.ad||b.ad),konu:EX.baslik+' · '+(g.ad||b.ad),mesaj:g.senaryo||g.konu});
+   $('screen').querySelectorAll('[data-kcr]').forEach(x=>x.onclick=()=>{const r=kg(x.dataset.kcr);if(!r)return;const eb=kBekle();if(!(eb&&eb.tur==='sinav'&&eb.ex===EX.id&&eb.g===r.g.id&&eb.basla===st.basla))AKLS.set('ak-konus-bekle',Object.assign(bek(r.b,r.g),{t:Date.now()}));konusBekle(false)});
    $('screen').querySelectorAll('[data-kcg]').forEach(x=>x.onclick=()=>{const r=kg(x.dataset.kcg);if(r)konusGit(bek(r.b,r.g))});
    $('screen').querySelectorAll('[data-kcy]').forEach(x=>x.onclick=()=>{const n=prompt('Neden yapamadın? (ör. Claude açılmadı, ses çalışmadı) Bu not teslimle gider.');if(!n||!n.trim())return;st.ans[x.dataset.kcy]='YAPILAMADI: '+n.trim();xSave(st);render()})}
   if($('akconn'))$('akconn').onclick=()=>{AI={view:'bag'};setTab('ilerleme')};
@@ -7029,8 +7077,8 @@ async function okuBitti(baslik){
 function bgYarim(it){try{const a=it.ac||'';let m;const ts=kartEtiket(a);
   if(ts){const cs=etiketKartlari(ts),g=cs.filter(c=>P.c[c.id]).length;return g&&g<cs.length?`${g} / ${cs.length} kart görüldü`:''}
   if(a==='kart'){const s=[P.sess,P.sd].find(x=>sessCanli(x)&&x.kind==='daily');return s&&s.i>0?`${s.i} / ${s.q.length} kart yapıldı`:''}
-  if((m=/^ders:([^#]+)#(?!b\d+$)([\w-]+)$/.exec(a))){const z=AKLS.get('ak-dersz',{})[m[1]+'#'+m[2]];return z&&z.s>0&&!z.ok?'yarım kaldı':''}
-  if((m=/^ders:([^#]+)#b(\d+)$/.exec(a))){const y=AKLS.get('ak-ders-yer',{})[m[1]],z=AKLS.get('ak-dersz',{})[m[1]+'#b'+m[2]];return (y&&y.b===+m[2]&&y.r>.03)||(z&&z.s>0)?'yarım kaldı':''}
+  if((m=/^ders:([^#]+)#(?!b\d+$)([\w-]+)$/.exec(a))){const z=AKLS.get('ak-dersz',{})[m[1]+'#'+m[2]];return z&&!z.ok?(z.q?'sorular yapıldı, bölümü bitir':z.s>0?'yarım kaldı':''):''}
+  if((m=/^ders:([^#]+)#b(\d+)$/.exec(a))){const y=AKLS.get('ak-ders-yer',{})[m[1]],z=AKLS.get('ak-dersz',{})[m[1]+'#b'+m[2]];if(z&&z.q&&!z.ok)return 'sorular yapıldı, bölümü bitir';return (y&&y.b===+m[2]&&y.r>.03)||(z&&z.s>0)?'yarım kaldı':''}
   if((m=/^calisma:([^#]+)#(.+)$/.exec(a))){const s=xState(m[1]),bs=m[2].split(',').map(x=>x.trim());if(!s||!s.ans)return '';
     const n=Object.keys(s.ans).filter(q=>s.ans[q]!==''&&s.ans[q]!=null&&bs.some(b=>q.startsWith(b)&&/^\d+$/.test(q.slice(b.length)))).length;return n?n+' cevap yazıldı':''}
   if(a==='oku'){const H=planHikayeleri(it),b=H.find(x=>!(P.read||[]).includes(x.title))||H[0],p=b&&P.rpos[b.title];return p?({1:'dinlemede kaldı',2:'okumada kaldı',3:'sorularda kaldı'})[p.step]||'yarım kaldı':''}
@@ -7386,18 +7434,20 @@ function xBirles(a,b){if(!a||!b)return a||b;if((a.sifir||0)!==(b.sifir||0))retur
 // Teslim edilen ödevin depoya yalnız sonucu gider (kayıt şişmesin)
 const xTasi=s=>s.gonderildi&&!/-calisma$/.test(s.id)?{id:s.id,basla:s.basla,bitti:s.bitti,gonderildi:s.gonderildi,yol:s.yol,deneme:s.deneme,sifir:s.sifir,t:s.t,bi:s.bi||0,qi:{},ans:{},dinle:{},faz:{},son:{},kayit:{}}:s;
 const xImza=s=>JSON.stringify([s?.basla,s?.sifir,s?.bi,!!s?.bitti,s?.gonderildi||0,...['ans','chkB','kayit','dinle','faz','kesik','son'].map(f=>Object.entries(s?.[f]||{}).sort((p,q)=>p[0]<q[0]?-1:1))]);
-function yerelTopla(){const x={},dene={},sinav={},c=cihaz();try{for(const k of DEPO.anahtarlar()){
+// Ders cevabı iki cihazda farklıysa zamanı yeni olan kalır, silme de değişikliktir (2 Ocak; eskiden düzeltilen cevabın yerine eskisi dönebiliyordu)
+function deneBirles(a,ta,b,tb){const v=Object.assign({},a),t=Object.assign({},ta);Object.keys(b||{}).forEach(k=>{if(!(k in v)||(tb?.[k]||0)>(ta?.[k]||0)){v[k]=b[k];if(tb?.[k])t[k]=tb[k]}});return [v,t]}
+function yerelTopla(){const x={},dene={},deneT={},sinav={},c=cihaz();try{for(const k of DEPO.anahtarlar()){
     if(/^ak-x-.+-calisma$/.test(k))x[k.slice(5)]=AKLS.get(k,null);
     else if(k.startsWith('ak-x-')){const s=AKLS.get(k,null);if(s&&s.id&&(s.basla||s.sifir))x[k.slice(5)]=xTasi(s);if(s&&s.basla)sinav[k.slice(5)]={[c.id]:{ad:c.ad,basla:s.basla,bitti:s.bitti||0,gonderildi:s.gonderildi||0,yol:s.yol||'',t:s.t||s.basla}}}
-    else if(k.startsWith('ak-dene:'))dene[k.slice(8)]=AKLS.get(k,{})}}catch(e){}
+    else if(k.startsWith('ak-dene:')){dene[k.slice(8)]=AKLS.get(k,{});deneT[k.slice(8)]=AKLS.get('ak-dene-t:'+k.slice(8),{})}}}catch(e){}
   const dz={};Object.entries(AKLS.get('ak-dersz',{})).forEach(([z,v])=>{if(v&&(v.ok||v.s||v.e))dz[z]={ok:v.ok||0,e:v.e||0,s:Object.assign({},v.so||{},{[c.id]:v.s||0})}});
-  return {x,dene,dz,yer:AKLS.get('ak-ders-yer',{}),sinav,sayi:AKLS.get('ak-sayi',null),izle:izleOzet(),pratik:prKayit()}}
+  return {x,dene,deneT,dz,yer:AKLS.get('ak-ders-yer',{}),sinav,sayi:AKLS.get('ak-sayi',null),izle:izleOzet(),pratik:prKayit()}}
 // ders okuma: s = cihaz başına saniye (toplanır), e = sonu görüldü, ok = okundu. Eski biçim: sayı (okunma zamanı)
 const dzNorm=v=>typeof v==='number'?{ok:v,e:1,s:{}}:(v||{});
 function dzBirles(a,b){if(!a)return {ok:b.ok||0,e:b.e||0,s:Object.assign({},b.s||{})};const s=Object.assign({},a.s||{});Object.entries(b.s||{}).forEach(([c,v])=>{s[c]=Math.max(s[c]||0,v||0)});
   return {ok:a.ok&&b.ok?Math.min(a.ok,b.ok):(a.ok||b.ok||0),e:Math.max(a.e||0,b.e||0),s}}
-function yerelBirles(u,l){if(!u)return l;const cid=cihaz().id,o={x:Object.assign({},u.x||{}),dene:Object.assign({},u.dene||{}),dz:{},yer:Object.assign({},u.yer||{}),sinav:{},sayi:u.sayi||null,izle:Object.assign({},u.izle||{}),pratik:Object.assign({},u.pratik||{})};
-  Object.entries(l.x).forEach(([id,s])=>{o.x[id]=xTasi(xBirles(o.x[id],s))});Object.entries(l.dene).forEach(([f,v])=>{o.dene[f]=Object.assign({},o.dene[f]||{},v)});
+function yerelBirles(u,l){if(!u)return l;const cid=cihaz().id,o={x:Object.assign({},u.x||{}),dene:Object.assign({},u.dene||{}),deneT:Object.assign({},u.deneT||{}),dz:{},yer:Object.assign({},u.yer||{}),sinav:{},sayi:u.sayi||null,izle:Object.assign({},u.izle||{}),pratik:Object.assign({},u.pratik||{})};
+  Object.entries(l.x).forEach(([id,s])=>{o.x[id]=xTasi(xBirles(o.x[id],s))});Object.entries(l.dene).forEach(([f,v])=>{[o.dene[f],o.deneT[f]]=deneBirles(v,l.deneT?.[f],o.dene[f],o.deneT[f])});
   Object.entries(u.dz||{}).forEach(([z,v])=>{o.dz[z]=dzBirles(null,dzNorm(v))});Object.entries(l.dz).forEach(([z,v])=>{o.dz[z]=dzBirles(o.dz[z],v)});
   Object.entries(l.yer||{}).forEach(([f,v])=>{if(!o.yer[f]||(v.t||0)>(o.yer[f].t||0))o.yer[f]=v});
   // sınav/ödev: bu cihazın satırı yalnız bu cihazdan gelir (burada sıfırlanan deneme depoda kalmasın)
@@ -7415,7 +7465,7 @@ const kosMesgul=()=>!!REC||!!XCALAN||!!document.querySelector('dialog[open],[dat
 function yerelUygula(u){if(!u)return;const cid=cihaz().id;
   Object.entries(u.x||{}).forEach(([id,r])=>{if(!r)return;const acik=tab==='sinav'&&AS.id===id&&['kos','son'].includes(AS.view);if(acik&&kosMesgul())return;
     const l=xState(id),m=xBirles(l,r);if(acik&&xImza(m)===xImza(l))return;if(JSON.stringify(m)!==JSON.stringify(l)){AKLS.set(xKey(id),m);if(acik)setTimeout(()=>{if(tab==='sinav'&&AS.id===id&&!kosMesgul())render()},0)}});
-  Object.entries(u.dene||{}).forEach(([f,v])=>{const k='ak-dene:'+f,l=AKLS.get(k,{}),m=Object.assign({},v,l);if(JSON.stringify(m)!==JSON.stringify(l))AKLS.set(k,m)});
+  Object.entries(u.dene||{}).forEach(([f,v])=>{const k='ak-dene:'+f,l=AKLS.get(k,{}),lt=AKLS.get('ak-dene-t:'+f,{}),[m,mt]=deneBirles(l,lt,v,u.deneT?.[f]);if(JSON.stringify(m)!==JSON.stringify(l))AKLS.set(k,m);if(JSON.stringify(mt)!==JSON.stringify(lt))AKLS.set('ak-dene-t:'+f,mt)});
   {const dz=AKLS.get('ak-dersz',{});let deg=false;Object.entries(u.dz||{}).forEach(([z,v])=>{v=dzNorm(v);const d=dz[z]||{s:0},so=Object.assign({},d.so||{});
      Object.entries(v.s||{}).forEach(([c,t])=>{if(c!==cid&&(t||0)>(so[c]||0))so[c]=t});
      const n=Object.assign({},d,{so,e:Math.max(d.e||0,v.e||0),ok:d.ok||v.ok||0});if(JSON.stringify(n)!==JSON.stringify(d)){dz[z]=n;deg=true}});if(deg)AKLS.set('ak-dersz',dz)}
@@ -7448,11 +7498,11 @@ async function senkYaz(){const S_=senkDurum();if(!GH.ok())return;if(S_.yaziyor&&
 // Değişiklik sonrası yazmayı zamanla: birkaç saniye içinde, en fazla 10 saniyede bir (ms verilirse o kadar sonra)
 function senkPlanla(ms){const S_=senkDurum();if(!GH.ok())return;const bekle=ms!=null?ms:Math.max(3000,10000-(Date.now()-S_.sonYaz));clearTimeout(S_.zaman);S_.zaman=setTimeout(senkYaz,bekle)}
 async function senkBaslat(){if(!GH.ok())return;await senkCek();if(typeof render==='function'&&((tab==='tekrar'&&S.view==='home')||(tab==='ilerleme'&&AI.view==='ana')))render();senkPlanla(3000)}
-document.addEventListener('visibilitychange',()=>{if(!GH.ok())return;const S_=senkDurum();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')try{$('akta')?.yaz?.()}catch(e){}if(!GH.ok())return;const S_=senkDurum();
   if(document.visibilityState==='hidden'){konumKaydet();clearTimeout(S_.zaman);senkYaz()}
   else if(Date.now()-S_.sonCek>5000)senkBaslat()});
 // Uygulama kapanırken (iPhone'da kaydırıp kapatma, sekme kapatma) son durumu gönder
-window.addEventListener('pagehide',()=>{try{konumKaydet()}catch(e){}if(!GH.ok())return;clearTimeout(senkDurum().zaman);senkYaz()});
+window.addEventListener('pagehide',()=>{try{$('akta')?.yaz?.()}catch(e){}try{konumKaydet()}catch(e){}if(!GH.ok())return;clearTimeout(senkDurum().zaman);senkYaz()});
 // Açık duran cihaz öteki cihazın değişikliklerini 45 saniyede bir çeker; yalnız liste ekranlarını yeniden çizer (yazdığın yer bozulmaz)
 setInterval(()=>{if(GH.ok()&&document.visibilityState==='visible'&&Date.now()-senkDurum().sonCek>40000)senkCek().then(()=>{if((tab==='tekrar'&&S.view==='home')||(tab==='ilerleme'&&AI.view==='ana')||(tab==='ders'&&AD.view==='list'))render()})},15000);
 setTimeout(senkBaslat,1500);
@@ -7761,7 +7811,7 @@ const KSURPRIZ_SON=' Konuyu önceden görmedim. Takılırsam önce bekle, sonra 
 const KSURPRIZ={
  s13a:['Kuaförde yanlış anlaşma','Senaryo: Hazırlıksız konuşma 1. Kuaförden yeni çıktım ama saçım istediğim gibi olmadı; geri döndüm, sen kuaförsün. Neyin yanlış olduğunu sor. Ben ne istediğimi, ne olduğunu ve şimdi ne yapılmasını istediğimi anlatacağım. Bir kez itiraz et (Mais vous avez dit « court »…); sonunda bana yeni bir randevu öner.'],
  s13b:['Asansörde kaldık','Senaryo: Hazırlıksız konuşma 2. İkimiz asansörde kaldık; sen üst katta oturan bir komşusun ve biraz korkuyorsun. Ben seni sakinleştireceğim, kimi arayacağımızı ve ne yapacağımızı söyleyeceğim. Beklerken birbirimizi tanıyalım: bana işimi, ailemi ve binayı sor. Bir kez beklenmedik bir şey söyle: telefonunun şarjı bitiyor.'],
- s13c:['Yarım kalan hikâye','Senaryo: Hazırlıksız konuşma 3. Birlikte bir hikâye kuralım. Sen iki cümleyle başla (gece, bir kapı sesi, bir not) ve dur; ben üç cümleyle sürdüreyim. Sonra sen beklenmedik bir şey ekle, sıra yine bende olsun. Beş tur sürsün, sonu bana kalsın. Geçmiş zaman kullanalım.'],
+ s13c:['Yarım kalan hikâye','Senaryo: Hazırlıksız konuşma 3. Birlikte bir hikâye kuralım. Sen iki cümleyle başla (gece, bir kapı sesi, bir not) ve dur; ben üç cümleyle sürdüreyim. Sonra sen beklenmedik bir şey ekle, sıra yine bende olsun. Hikâyede sıra beş kez bana gelsin, sonu bana kalsın. Geçmiş zaman kullanalım.'],
  s13d:['Hafta sonu: şehirde mi, doğada mı?','Senaryo: Hazırlıksız konuşma 4. Bana şu görüş sorusunu sor: « Pour se reposer le week-end, vaut-il mieux rester en ville ou partir dans la nature ? » Sen sınav görevlisisin. Ben hazırlanmadan bir taraf seçeceğim, iki neden ve bir örnek vereceğim. İki kez itiraz et. Taraf değiştirirsem raporda yaz.'],
  s12a:['Kayıp çanta','Senaryo: Hazırlıksız konuşma 1. Otobüste çantamı unuttum ve kayıp eşya bürosunu arıyorum; sen görevlisin. Telefonu aç ve nasıl yardım edebileceğini sor. Ben çantayı, içindekileri, hattı ve saati anlatacağım; nereden ve ne zaman alabileceğimi soracağım. Bir kez beklenmedik bir şey söyle: buna benzeyen iki çanta var, farkını sor.'],
  s12b:['Gürültülü komşu','Senaryo: Hazırlıksız konuşma 2. Üst kat komşum geceleri gürültü yapıyor ve kapısını çalıyorum; sen o komşusun. Önce şaşır ve ne olduğunu sor. Ben sorunu ve ne zamandır sürdüğünü anlatacağım, kibarca bir çözüm isteyeceğim. Bir kez itiraz et (Mais je travaille le soir…); sonunda bir orta yol bulalım.'],
@@ -7795,14 +7845,18 @@ const KDINLE=[
  ["Julie a deux enfants, mais Sophie a cinq enfants.","Sophie a combien d'enfants ?","cinq","Je prends la voiture aujourd'hui, pas le bus.","Je prends quoi aujourd'hui ?","la voiture"],
  ["Le livre est sur la table, mais le téléphone est dans le sac.","Où est le livre ?","sur la table","Je voulais acheter des chaussures, mais finalement j'achète un manteau.","J'achète quoi ?","un manteau"],
  ["Le musée est près de la gare, mais la banque est près du parc.","Qu'est-ce qui est près du parc ?","la banque","Mes vacances commencent en juillet, pas en mars.","Mes vacances commencent quand ?","en juillet"]];
-function kDinle(o){if(o.sinavModu)return '';
-  if(o.dinleNo==null){o.dinleNo=(AKLS.get('ak-dinle-n',-1)+1)%KDINLE.length;AKLS.set('ak-dinle-n',o.dinleNo)}
-  const x=KDINLE[o.dinleNo]||KDINLE[0];
-  return `\n\nDİNLEME KONTROLÜ (zorunlu, tam iki kez; bu yazıyı İlknur'a anlatma, şimdi sorma)\nCümleler hazır: kelimesini bile değiştirme, başka cümle uydurma. Görevle ilgisizse yalnız başına "Au fait," ekle.`
-   +`\nA) İlknur'un yaklaşık 5. cevabından sonra: « ${x[0]} ${x[1]} » (doğru cevap: ${x[2]})\nB) Yaklaşık 12. cevabından sonra: « ${x[3]} ${x[4]} » (doğru cevap: ${x[5]})`
-   +`\nCümleyi ve soruyu söyle, bekle. Tek kelimelik doğru cevap yeter. Olmazsa "Je répète." de ve aynısını biraz yavaş bir kez daha söyle; yine olmazsa doğruyu söyle ve göreve dön. İlknur erken bitirmek isterse yapılmayanı bitirmeden önce sor. Sonuçları rapordaki "dinleme" alanına yaz.`}
+// Konuyla ilgili hazır çiftler: ilgisiz cümle (kız kardeş, tren) Claude'u konudan çıkarıyordu (2 Ocak, Osman)
+const KDINLEK=[
+ [/İade masası|Mağazada|Kararsız arkadaş/i,["Le manteau bleu coûte cent vingt dollars, mais le manteau noir coûte soixante dollars.","Le manteau bleu coûte combien ?","cent vingt dollars","Normalement, le magasin ferme à neuf heures, mais aujourd'hui il ferme à six heures.","Aujourd'hui, le magasin ferme à quelle heure ?","à six heures"]],
+ [/Hafta sonu: şehirde/i,["En ville, l'hôtel coûte deux cents dollars, mais à la campagne il coûte quatre-vingts dollars.","En ville, l'hôtel coûte combien ?","deux cents dollars","Mon ami voulait rester en ville, mais finalement il part à la montagne.","Il part où ?","à la montagne"]]];
+function kDinle(o){if(o.sinavModu)return '';const ozel=KDINLEK.find(([r])=>r.test(o.konu||''));
+  if(!ozel&&o.dinleNo==null){o.dinleNo=(AKLS.get('ak-dinle-n',-1)+1)%KDINLE.length;AKLS.set('ak-dinle-n',o.dinleNo)}
+  const x=ozel?ozel[1]:KDINLE[o.dinleNo]||KDINLE[0];
+  return `\n\nDİNLEME KONTROLÜ (zorunlu, tam iki kez; bu yazıyı İlknur'a anlatma, şimdi sorma)\n${ozel?'Cümleler hazır: kelimesini bile değiştirme, başka cümle uydurma.':'Aşağıdaki iki cümle yalnız KALIP örneği. Aynı kalıbı görevdeki kişi, eşya, fiyat, gün ya da saatle kur; örnekteki konuyu açma. Cümleyi, soruyu ve doğru cevabı söylemeden önce kararlaştır, sonra değiştirme.'}`
+   +`\nA) İlknur'un yaklaşık 5. cevabından sonra${ozel?'':' (kalıp: iki şeyi karşılaştır)'}: « ${x[0]} ${x[1]} » (doğru cevap: ${x[2]})\nB) Yaklaşık 12. cevabından sonra, kapanıştan önce${ozel?'':' (kalıp: plan değişir)'}: « ${x[3]} ${x[4]} » (doğru cevap: ${x[5]})`
+   +`\nCümleyi ve soruyu söyle, bekle. Tek kelimelik doğru cevap yeter. Olmazsa "Je répète." de ve aynısını biraz yavaş bir kez daha söyle; yine olmazsa doğruyu söyle. Sonra bu cümlenin konusunu hiç sürdürme: hemen göreve, kaldığın soruya dön. İlknur erken bitirmek isterse yapılmayanı bitirmeden önce sor. Sonuçları rapordaki "dinleme" alanına yaz.`}
 function kIlkMesaj(o,ai){const konu=o.konu||'Konuşma',gpt=ai==='gpt';
-  return `GÖREV: ${konu}\n\n${o.mesaj}\n\nBU KONUŞMANIN KURALLARI\n1. Bu konuşmanın tek konusu yukarıdaki GÖREV. Başka konu açma, kendin senaryo seçme. İlknur konudan çıkarsa nazikçe göreve dön.\n2. Şimdi YAZIYLA kısa cevap ver, tam bu biçimde:\n   Hazırım. Konu: ${konu}\n   <görevi başlatan Fransızca açılış cümlesi ve ilk soru>\n3. İlknur sesli modu açınca önce bu açılış cümlesini söyle, sonra aynı görevle devam et. Bitene kadar konu değişmez.`
+  return `GÖREV: ${konu}\n\n${o.mesaj}\n\nBU KONUŞMANIN KURALLARI\n1. Bu konuşmanın tek konusu yukarıdaki GÖREV. Her sorun bu görevin içinden olsun; rolünden çıkma, kendi hayatını anlatma, İlknur'un hayatına ait sorulara (görev istemiyorsa) geçme. Sorun tükenirse yeni konu açma: aynı görevde ayrıntı, neden ya da küçük bir engel sor. İlknur konudan çıkarsa bir cümleyle göreve dön. Görev bittiyse son bir özet iste ve konuşmayı kapat; süreyi doldurmak için konu değiştirme.\n2. Şimdi YAZIYLA kısa cevap ver, tam bu biçimde:\n   Hazırım. Konu: ${konu}\n   <görevi başlatan Fransızca açılış cümlesi ve ilk soru>\n3. İlknur sesli modu açınca önce bu açılış cümlesini söyle, sonra aynı görevle devam et. Bitene kadar konu değişmez.`
    +(o.durum?`\n\n${o.durum}${gpt?'':o.kalip||''}`:'')
    +(gpt&&KGPTD?`\n\n---\n\n${KGPTD}\n\n---`:'')
    +(gpt?'':kDinle(o))
@@ -7821,7 +7875,7 @@ function kSoz(o){const k=String(o.konu||'Konuşma').replace(/^.*·\s*/,'');
   if(o.tur==='ders')return `Konumuz: ${k}. Bu görevi bana yaptır: sorular sor, ben anlatayım.`;
   let m=String(o.mesaj||'').replace(/\s+/g,' ').trim();const sv=/^SINAV:/.test(m);
   m=m.replace(/^(Senaryo|SINAV):[^.]*\.\s*/,'');const c=((m.match(/^.*?\.(?=\s|$)/)||[m])[0]).slice(0,240);
-  return `${sv?'Bu bir sınav. ':''}Konumuz: ${k}. ${c}`}
+  return `${sv?'Bu bir sınav. ':''}Konumuz: ${k}. ${c}${/görev 2/.test(o.konu||'')?' Soruları ben soracağım, sen cevapla.':''}`}
 function kAc(ai,web){if(ai==='gpt')return window.open(KGPTW,'_blank','noopener');kAcClaude(web)}
 function kAcClaude(web){if(web||AKLS.get('ak-claude-yol','app')==='web')window.open(KWEB,'_blank','noopener');else location.href=KAPP}
 function kDialog(){let d=$('kdlg');if(!d){d=document.createElement('dialog');d.id='kdlg';d.className='k-dlg';document.body.appendChild(d);
@@ -7887,7 +7941,7 @@ function konusBekle(yeni){const b=kBekle();if(!b)return;const d=kDialog(),ai=b.a
   const ekle=async t=>{const s=$('kDS');t=String(t||'').trim();
     if(t.length<40||!/Konuşma raporu|Düzeltmeler/.test(t)){s.innerHTML=`<span style="color:var(--warn)">Bu bir konuşma raporuna benzemiyor. ${AD}\'da raporun ${ai==='gpt'?'kutusundaki':'altındaki'} <b>Kopyala</b>\'ya bas (rapor "Konuşma raporu" ile başlar), sonra yeniden dene.</span>`;$('kPanoE').textContent='📋 Yeniden dene';return}
     const dugme=[$('kPanoE'),$('kDK'),$('kTsk')].filter(Boolean),kilit=x=>dugme.forEach(q=>q.disabled=x);
-    s.textContent='Kaydediliyor…';kilit(true);try{await konusRaporEkle(b,t);AKLS.del('ak-konus-taslak');AKLS.del('ak-konus-elle');d.close()}
+    s.textContent='Kaydediliyor…';kilit(true);AKLS.set('ak-konus-taslak',{t:b.t,metin:t});try{await konusRaporEkle(b,t);AKLS.del('ak-konus-taslak');AKLS.del('ak-konus-elle');d.close()}
     catch(e){kilit(false);if(e.eksik||e.baska){s.innerHTML=`<span style="color:var(--warn)">${esc(e.message)}</span>${e.eksik?kZorlaDug(e):''}`;$('kPanoE').textContent='📋 Yeni raporu ekle';
         const z=s.querySelector('[data-zorla]');if(z)z.onclick=()=>{b.zorla=true;ekle(t)};return}
       AKLS.set('ak-konus-taslak',{t:b.t,metin:t});s.innerHTML=`<span style="color:var(--bad)">Kaydedilemedi: ${esc(e.message)}</span><br>Rapor bu cihazda saklandı; yeniden kopyalaman gerekmez. <button class="btn sm" id="kTekrar">↻ Yeniden dene</button>`;
@@ -7928,8 +7982,8 @@ async function konusRaporEkle(b,t){
   const o=kSuren={t,s:konusRaporYaz(b,t)};try{return await o.s}finally{if(kSuren===o)kSuren=null}}
 async function konusRaporYaz(b,t){
   if(b.ai!=='api'&&!b.zorla){const m=konusEksik(t);if(m)throw konusHata(m,'eksik')}
-  if(b.tur==='sinav'){const st=xState(b.ex);if(!st?.basla)throw new Error('sınav kaydı bu cihazda yok');
-    if(Object.entries(st.ans||{}).some(([g,v])=>g!==b.g&&v===konusDuzelt(t)))throw konusHata('Bu rapor bu sınavın başka bir konuşmasına eklenmiş. Bu konuşmanın raporunu kopyala.','baska');st.ans[b.g]=konusDuzelt(t);if(b.bolum){st.chkB=st.chkB||{};st.chkB[b.bolum]=Date.now()}xSave(st);
+  if(b.tur==='sinav'){const st=xState(b.ex);if(!st?.basla)throw new Error('sınav kaydı bu cihazda yok');if(b.basla&&b.basla!==st.basla)throw new Error('bu rapor sınavın önceki denemesine ait; yeni deneme için yeniden konuş');
+    if(Object.entries(st.ans||{}).some(([g,v])=>g!==b.g&&v===konusDuzelt(t)))throw konusHata('Bu rapor bu sınavın başka bir konuşmasına eklenmiş. Bu konuşmanın raporunu kopyala.','baska');st.ans[b.g]=konusDuzelt(t);if(b.bolum){st.chkB=st.chkB||{};st.chkB[b.bolum]=Date.now()}if(!xSave(st))throw new Error('bu cihaza kaydedilemedi');
     AKLS.del('ak-konus-bekle');toast('Rapor eklendi');if(tab==='sinav'&&(AS.view==='kos'||AS.view==='son')&&AS.id===b.ex)render();return}
   if(!GH.ok())throw new Error('GitHub bağlantısı yok (İlerleme → Bağlantı)');
   const r=await konusKaydet(t,b.tur==='plan'?b.id:null,b.t,b.zorla||b.ai==='api');AKLS.del('ak-konus-bekle');toast(r.ayni?'Bu rapor zaten kayıtlıydı; ikinci kez eklenmedi.':'Rapor kaydedildi');
@@ -9367,5 +9421,5 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=b4264d8aa9').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=eb4b4f2e05').then(r=>{r.update()});let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;try{if(typeof yenilemeUygun==='function'&&!yenilemeUygun())return}catch(e){}location.reload()})}</script>
 </body></html>

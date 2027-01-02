@@ -96,7 +96,7 @@
    "seri": "L'autre Osman",
    "no": 2,
    "toplam": 6,
-   "once": "Osman'a Montréal'den bir mesaj geldi: « À demain, chef ! »",
+   "once": "Osman'a bir mesaj geldi: « À demain, chef ! »",
    "tahmin": {
     "s": "İkinci mesajda ne olabilir?",
     "o": [
@@ -528,7 +528,7 @@
      "tr": "Günlerden cumartesi. Toronto'da kar yağıyor ama kafe sıcak. Osman ile İlknur orada."
     },
     {
-     "fr": "« Enchanté ! Je m'appelle Osman. Je suis chef à Montréal. » « Osman aussi ! Bonjour, chef ! »",
+     "fr": "« Enchanté ! Je m'appelle Osman. Je suis chef à Montréal. » « Moi aussi, je m'appelle Osman ! Bonjour, chef ! »",
      "tr": "« Memnun oldum! Adım Osman. Montréal'de şefim. » « Ben de Osman! Merhaba, şef! »",
      "v": [
       "tom",
@@ -787,7 +787,7 @@
      "c": "Nous sommes [[dix]] ce soir !",
      "ctr": "Bu akşam on kişiyiz!",
      "y": "Ils sont [[dix]] au restaurant.",
-     "ytr": "Restoranda on kişiler.",
+     "ytr": "Restoranda on kişi var.",
      "k": [
       "dix"
      ]
@@ -890,7 +890,7 @@
    ],
    "sen": [
     {
-     "s": "Osman'ın mesajını anlat: kolay mı, hangi dilde?",
+     "s": "Bir arkadaşın sana kolay bir Fransızca mesaj yazdı. *Facile* ve *en français* ile mesajı anlat.",
      "kok": [
       "facile",
       "ecrit",
@@ -1626,7 +1626,7 @@
    "no": 1,
    "ad": "Selam ver, adını söyle",
    "dk": 10,
-   "fikir": "Fransızcada her konuşma *Bonjour* ile başlar, dükkâna girerken bile. *Je m'appelle* aslında \"kendimi … diye çağırırım\" demek. Kelimelerin son harfi çoğu zaman okunmaz: *salut* = salü.",
+   "fikir": "Fransızcada konuşma selamla başlar: gündüz *Bonjour*, akşam *Bonsoir*, arkadaşa *Salut*, dükkâna girerken bile. *Je m'appelle* aslında \"kendimi … diye çağırırım\" demek. Kelimelerin son harfi çoğu zaman okunmaz: *salut* = salü.",
    "ornek": [
     {
      "fr": "Bonjour ! Ça va ?",
@@ -1825,7 +1825,7 @@
      "tr": "Bu kim?"
     }
    ],
-   "takil": "*est-ce que*'yi harf harf okumaya çalışır. Tek bir ses gibi öğret: **esk**. *Est-ce que tu…* = esk tü.",
+   "takil": "*est-ce que*'yi harf harf okumaya çalışır. Tane tane \"es kö\", hızlı konuşmada **esk** duyulur. *Est-ce que tu…* = esk tü.",
    "sorular": [
     {
      "s": "Bana burada olup olmadığımı sor.",
@@ -1991,8 +1991,8 @@
        "tr": "Restoranın şefi siz misiniz?"
       },
       {
-       "fr": "Où est-ce que vous travaillez ?",
-       "tr": "Nerede çalışıyorsunuz?"
+       "fr": "Vous êtes au travail ?",
+       "tr": "İşte misiniz?"
       },
       {
        "fr": "Vous parlez très bien !",
@@ -2908,7 +2908,7 @@
       },
       {
        "t": "secme",
-       "s": "Kerem ekranda kafeyi görünce ne diyor?",
+       "s": "Kerem kafe hakkında ne diyor?",
        "o": [
         "Küçük olduğunu",
         "Dolu olduğunu",

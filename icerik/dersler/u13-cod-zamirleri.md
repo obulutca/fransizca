@@ -425,7 +425,7 @@ Bir siteye girip ürün seçerken, sepete eklerken ve öderken göreceğin kelim
 > 3. *J'ai oublié mon ___.* — Şifremi unuttum. {{mot de passe}}
 > 4. *Les ___ de livraison sont de huit dollars.* — Teslimat ücreti sekiz dolar. {{frais}}
 > 5. *Cette taille n'est plus ___ stock.* — Bu beden artık stokta yok. {{en}}
-> 6. *Désolé, ce modèle est ___.* — Üzgünüz, bu model tükendi. {{épuisé}}
+> 6. *Désolé, ce modèle est ___.* — Üzgünüm, bu model tükendi. {{épuisé}}
 > 7. *Il y a un ___ de vingt pour cent.* (CA) — Yüzde yirmi indirim var. {{rabais}}
 > 8. *Avant d'acheter, je ___ les prix.* — Almadan önce fiyatları karşılaştırırım. {{compare}}
 > 9. *Quelle est votre ___ ?* (giyside) — Bedeniniz ne? {{taille}}
@@ -477,7 +477,7 @@ Bir siteye girip ürün seçerken, sepete eklerken ve öderken göreceğin kelim
 
 > **Fikir**
 >
-> Zamiri fiilin küçük bir ön eki gibi düşün: *le-prends*, *l'ai*, *les-cherche*. Olumsuz yaparken bu ikiliyi ayırmazsın; *ne* öne, *pas* arkaya gelir: *je ne le prends pas*. Türkçede de “onu almıyorum” derken “onu” ile fiil yan yana kalır, olumsuzluk fiilin içine girer. İngilizcede ise zamir en sonda bekler: *I'm not taking it*.
+> Zamiri fiilin küçük bir ön eki gibi düşün: *le prends*, *l'ai*, *les cherche* (çizgisiz yazılır). Olumsuz yaparken bu ikiliyi ayırmazsın; *ne* öne, *pas* arkaya gelir: *je ne le prends pas*. Türkçede de “onu almıyorum” derken “onu” ile fiil yan yana kalır, olumsuzluk fiilin içine girer. İngilizcede ise zamir en sonda bekler: *I'm not taking it*.
 >
 > Bu düzeni zaten kullandın. Dönüşlü fiilde *je ne me lève pas* — kalkmıyorum, derken *me* tam bu yerdeydi. Küçük kelimeler (*me, te, se, le, la, les*) aynı kapıdan girer: *ne* ile fiilin arası.
 >
@@ -723,7 +723,7 @@ Burada iki gün ve iki saat var. Eşleştir: *passés* → çarşamba 11 h 20 (g
 > 3. Olumlu → fiil + çizgi + *les*; yer bilgisi en sonda.
 > 4. Sonuç → *Rapportez-les au magasin.* — Onları mağazaya geri getirin.
 >
-> **5. Birlikte: “Bu iyi bir fiyat. Onu alalım!”**
+> **5. Birlikte: “Bu çantanın fiyatı iyi. Onu alalım!”**
 >
 > 1. “Onu” → *ce sac* (çanta) → *le*.
 > 2. Birlikte → *nous achetons* → *achetons*.
@@ -902,7 +902,7 @@ Burada iki gün ve iki saat var. Eşleştir: *passés* → çarşamba 11 h 20 (g
 
 > **Fikir**
 >
-> Şimdiye kadar cümlede tek fiil vardı, zamir onun önüne geçti. *Je vais acheter le sac* — Çantayı satın alacağım, cümlesinde ise iki fiil var. Kendine sor: çanta hangi işin nesnesi? Gitmenin değil, satın almanın. Zamir de ona ait olduğu fiilin, yani mastarın önünde durur: *Je vais l'acheter*.
+> Düz cümlede *je le prends*, olumlu emirde *prends-le* dedin; ikisinde de tek fiil vardı. *Je vais acheter le sac* — Çantayı satın alacağım, cümlesinde ise iki fiil var. Kendine sor: çanta hangi işin nesnesi? Gitmenin değil, satın almanın. Zamir de ona ait olduğu fiilin, yani mastarın önünde durur: *Je vais l'acheter*.
 >
 > Türkçede “onu satın alacağım” derken “onu” ile “satın al-” yine yan yana. İngilizcede *I'm going to buy it*: zamir yine sonda. Fransızcada mastar ile zamiri bir paket gibi öğren: *le rendre, la garder, les échanger, l'essayer*. Bu paketi *je vais, je peux, je veux, je voudrais, je dois* arkasına olduğu gibi takarsın.
 
@@ -953,7 +953,7 @@ Burada iki gün ve iki saat var. Eşleştir: *passés* → çarşamba 11 h 20 (g
 >
 > - Nesne mastara aitse zamiri mastarın önüne koy. *Je vais le prendre.* — Onu alacağım. (✗ *je le vais prendre*, ✗ *je vais prendre le*) *Venir de* kalıbında *de* sözcüğünü koru. *Je viens de le recevoir.* — Onu az önce aldım.
 > - *Pas* zamirden önce gelir: *Je ne peux pas l'ouvrir.* — Onu açamıyorum. *Peux pas* bitmeden paketi başlatma.
-> - *Je viens de le recevoir* cümlesinde *de* ile *le* birleşip *du* olmaz, çünkü buradaki *le* artikel değil zamir. *Du* yalnız isimden önce: *Je viens du magasin.* — Mağazadan geliyorum.
+> - *Je viens de le recevoir* cümlesinde *de* ile *le* birleşip *du* olmaz, çünkü buradaki *le* artikel değil zamir. *Du* yalnız bir isimle birlikte gelir: *Je viens du magasin.* — Mağazadan geliyorum.
 > - Plan ile olmuş işi ayır: *Je vais le rendre demain.* — Onu yarın iade edeceğim. *J'ai rendu le pull hier.* — Dün kazağı iade ettim. Geçmişte zamirin kendi kuralları var; bu ünitede geçmişi anlatırken ismi söyle.
 > - Emirde kısa çizgi vardı; burada çizgi yok: *Prends-le.* — Al onu. *Tu peux le prendre.* — Onu alabilirsin.
 
@@ -970,8 +970,8 @@ Burada iki gün ve iki saat var. Eşleştir: *passés* → çarşamba 11 h 20 (g
 > 9. Olumsuz yap: *Je vais le garder.* — Onu tutacağım. {{je ne vais pas le garder}}
 > 10. Olumsuz yap: *Il peut la remplacer.* — Onu değiştirebilir. {{il ne peut pas la remplacer}}
 > 11. Sıraya koy: *vais / les / je / rapporter / demain* — Onları yarın geri getireceğim. {{je vais les rapporter demain|demain je vais les rapporter|demain, je vais les rapporter}}
-> 12. Satıcıya sor: Onu (montu) deneyebilir miyim? (*pouvoir, essayer*) {{est-ce que je peux l'essayer|je peux l'essayer|puis-je l'essayer|je peux l'essayer, s'il vous plaît|est-ce que je peux l'essayer, s'il vous plaît|puis-je l'essayer, s'il vous plaît}}
-> 13. Görevliye sor: Onu (telefonu) tamir edebilir misiniz? {{pouvez-vous le réparer|est-ce que vous pouvez le réparer|vous pouvez le réparer|pourriez-vous le réparer|pouvez-vous le réparer, s'il vous plaît|est-ce que vous pouvez le réparer, s'il vous plaît|pourriez-vous le réparer, s'il vous plaît|vous pouvez le réparer, s'il vous plaît}}
+> 12. Satıcıya sor: Onu (montu) deneyebilir miyim? (*pouvoir, essayer*) {{est-ce que je peux l'essayer|je peux l'essayer|est-ce que je pourrais l'essayer|je pourrais l'essayer|pourrais-je l'essayer|puis-je l'essayer|je peux l'essayer, s'il vous plaît|est-ce que je peux l'essayer, s'il vous plaît|puis-je l'essayer, s'il vous plaît}}
+> 13. Görevliye sor: Onu (telefonu) tamir edebilir misiniz? {{pouvez-vous le réparer|est-ce que vous pouvez le réparer|vous pouvez le réparer|vous pourriez le réparer|est-ce que vous pourriez le réparer|pourriez-vous le réparer|pouvez-vous le réparer, s'il vous plaît|est-ce que vous pouvez le réparer, s'il vous plaît|pourriez-vous le réparer, s'il vous plaît|vous pouvez le réparer, s'il vous plaît}}
 > 14. Fransızca yaz: Onu (paketi) az önce aldım. (*venir de, recevoir*) {{je viens de le recevoir}}
 
 > **Konuş**
@@ -1187,14 +1187,14 @@ Telefondan sonra elinde şu tablo olmalı. Sağ sütunu kapat ve kendin söyle.
 
 > **Kendini dene 13**
 >
-> 1. *Quel est le problème avec le manteau ?* — Montun sorunu ne? {{la fermeture éclair est cassée|la fermeture éclair|la fermeture éclair ne fonctionne pas|fermuarı bozuk|fermuar bozuk}}
+> 1. *Quel est le problème avec le manteau ?* — Montun sorunu ne? {{la fermeture éclair est cassée|la fermeture éclair|la fermeture éclair ne fonctionne pas|la fermeture éclair ne marche pas|fermuarı bozuk|fermuar bozuk}}
 > 2. *Le manteau est épuisé en quelle couleur ?* — Montun hangi rengi tükenmiş? {{en bleu|bleu|le bleu|mavi}}
 > 3. Diyalogda *D'accord, je la garde.* deniyor. *La* neyin yerine geçiyor? {{l'étiquette|étiquette|etiket|etiketin}}
 > 4. *Qu'est-ce que la cliente a commandé ?* — Müşteri ne sipariş etmiş? {{un chargeur|chargeur|le chargeur|elle a commandé un chargeur|şarj aleti}}
-> 5. *Qu'est-ce que la cliente a reçu ?* — Müşteriye ne gelmiş? {{des écouteurs|les écouteurs|écouteurs|elle a reçu des écouteurs|le mauvais article|kulaklık}}
-> 6. *Quand est-ce que l'agent va expédier le chargeur ?* — Görevli şarj aletini ne zaman kargoya verecek? {{demain|il va l'expédier demain|yarın}}
-> 7. Fransızca söyle: Onu (montu) değiştirmek istiyorum. {{je voudrais l'échanger|je veux l'échanger|je voudrais le changer|j'aimerais l'échanger}}
-> 8. Fransızca sor: İade süresi ne kadar? {{quel est le délai de retour|quel est le délai|c'est quoi le délai de retour|quel est le délai pour un retour|combien de jours est-ce que j'ai pour retourner l'article|j'ai combien de jours pour le rendre|quel est le délai pour retourner un article}}
+> 5. *Qu'est-ce que la cliente a reçu ?* — Müşteriye ne gelmiş? {{des écouteurs|les écouteurs|une paire d'écouteurs|écouteurs|elle a reçu des écouteurs|le mauvais article|kulaklık}}
+> 6. *Quand est-ce que l'agent va expédier le chargeur ?* — Görevli şarj aletini ne zaman kargoya verecek? {{demain|il va l'expédier demain|ils vont l'expédier demain|l'agent va l'expédier demain|demain, il va l'expédier|yarın}}
+> 7. Fransızca söyle: Onu (montu) değiştirmek istiyorum. {{je voudrais l'échanger|je veux l'échanger|je veux le changer|je souhaite l'échanger|je voudrais le changer|j'aimerais l'échanger}}
+> 8. Fransızca sor: İade süresi ne kadar? {{quel est le délai de retour|combien de temps ai-je pour le rendre|j'ai combien de temps pour le retourner|j'ai combien de temps pour le rendre|quel est le délai|c'est quoi le délai de retour|quel est le délai pour un retour|combien de jours est-ce que j'ai pour retourner l'article|j'ai combien de jours pour le rendre|quel est le délai pour retourner un article}}
 
 > **Konuş**
 >

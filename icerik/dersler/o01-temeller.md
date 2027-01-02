@@ -56,10 +56,10 @@ Okunuş Türk harfleriyle: ö = kısa, zayıf bir "ö"; ⁿ = sesliyi burundan v
 > Fransızca yaz.
 >
 > 1. Merhaba! {{Bonjour !|Bonjour}}
-> 2. Nasılsın? {{Ça va ?|Comment ça va ?}}
-> 3. İyiyim, teşekkürler. {{Ça va bien, merci.|Ça va, merci.|Je vais bien, merci.}}
-> 4. Adım Osman. {{Je m'appelle Osman.}}
-> 5. Hoşça kal. {{Au revoir.}}
+> 2. Nasılsın? {{Ça va ?|Comment ça va ?|Comment vas-tu ?|Comment tu vas ?|Tu vas bien ?}}
+> 3. İyiyim, teşekkürler. {{Ça va bien, merci.|Ça va, merci.|Je vais bien, merci.|Bien, merci.}}
+> 4. Adım Osman. {{Je m'appelle Osman.|Moi, c'est Osman.|Je suis Osman.}}
+> 5. Hoşça kal. {{Au revoir.|Salut !|À bientôt !}}
 
 ## Ses 1 · ou, oi, au
 
@@ -106,7 +106,7 @@ Okunuş Türk harfleriyle: ö = kısa, zayıf bir "ö"; ⁿ = sesliyi burundan v
 > Okunuşunu Türk harfleriyle yaz.
 >
 > 1. *moi* {{mwa}}
-> 2. *vous* {{vu}}
+> 2. *vous* (sondaki s okunmaz) {{vu}}
 > 3. *toi* {{twa}}
 > 4. *ça* {{sa}}
 > 5. *salut* {{salü}}
@@ -124,7 +124,7 @@ Okunuş Türk harfleriyle: ö = kısa, zayıf bir "ö"; ⁿ = sesliyi burundan v
 > 1. Sondaki sessiz harfler genelde okunmaz: *petit* (pöti), *restaurant* (restoraⁿ), *Paris* (pari), *est* (e), *nous* (nu).
 > 2. İstisna: sonda **C, R, F, L** genelde okunur. İngilizce *CaReFuL* ile hatırla: *avec* (avek), *bonjour* (boⁿjur), *chef* (şef), *il* (il).
 > 3. İstisnanın istisnası: -er ile biten fiillerde r okunmaz: *parler* (parle).
-> 4. Sondaki -e ve -es okunmaz: *France* (fraⁿs), *contentes* (koⁿtaⁿt). Yalnız tek heceli kısa kelimelerde (*je*, *le*, *de*, *ne*, *que*) kısa "ö" olur; *les, des, mes, es* ise "e" okunur.
+> 4. Sondaki -e ve -es okunmaz: *France* (fraⁿs), *contentes* (koⁿtaⁿt). Yalnız tek heceli kısa kelimelerde (*je*, *le*, *de*, *ne*, *que*) kısa "ö" olur; *les* (le), *des* (de), *mes* (me) ve *es* (e) ise "e" ile okunur.
 >
 > **Altın kural:** sondaki -e, kendinden önceki sessiz harfi "kurtarır", o harf okunur: *petit* (pöti) → *petite* (pötit). Uyum konusunda (6. bölüm) çok kullanacağız.
 
@@ -132,9 +132,9 @@ Okunuş Türk harfleriyle: ö = kısa, zayıf bir "ö"; ⁿ = sesliyi burundan v
 
 > **Kural**
 >
-> **Kesme (zorunlu):** kısa bir kelimenin son seslisi, sesliyle başlayan kelimeden önce düşer, yerine kesme işareti gelir: je + ai → *j'ai* · ne + est → *n'est* · ce + est → *c'est* · le + ami → *l'ami* · que + il → *qu'il* · me + appelle → *m'appelle*.
+> **Kesme (zorunlu):** je, me, te, se, le, la, ce, ne, de, que kelimelerinin son seslisi, sesliyle başlayan kelimeden önce düşer (*tu* kısalmaz: *tu es*), yerine kesme işareti gelir: je + ai → *j'ai* · ne + est → *n'est* · ce + est → *c'est* · le + ami → *l'ami* · que + il → *qu'il* · me + appelle → *m'appelle*.
 >
-> **Bağlama (liaison):** normalde okunmayan son sessiz harf, sonraki kelime sesliyle başlıyorsa okunur ve ona bağlanır; -s ve -x burada z okunur: *vous êtes* (vu zet) · *les amis* (le zami) · *on est* (oⁿ ne) · *un autre* (eⁿ notr). İngilizcedeki "a pear" ama "an apple" gibi: iki sesli arasına ses köprüsü.
+> **Bağlama (liaison):** normalde okunmayan son sessiz harf, bazı kelime çiftlerinde, sonraki kelime sesliyle başlıyorsa okunur ve ona bağlanır (*et*'nin t'si hiç bağlanmaz); -s ve -x burada z okunur: *vous êtes* (vu zet) · *les amis* (le zami) · *on est* (oⁿ ne) · *un autre* (eⁿ notr). İngilizcedeki "a pear" ama "an apple" gibi: iki sesli arasına ses köprüsü.
 >
 > **Vurgu:** bir kelime grubunun son hecesine düşer, Türkçedeki gibi. Fransızca kelime kelime değil, akan gruplar halinde okunur.
 
@@ -185,7 +185,7 @@ Okunuş Türk harfleriyle: ö = kısa, zayıf bir "ö"; ⁿ = sesliyi burundan v
 
 > **Fikir**
 >
-> Fransızcada fiil şahsa göre çekilir, Türkçede olduğu gibi. Ama Türkçeden farklı olarak **özne zamiri hiçbir zaman düşmez.** Türkçede "geliyorum" yeter, çünkü -um eki şahsı söyler. Fransızcada çekimlerin çoğu aynı okunur (*tu es* ve *il est* ikisi de "e"), o yüzden *je* şart. Bu konuda Fransızca İngilizce gibidir: "I" nasıl düşmüyorsa *je* de düşmez.
+> Fransızcada fiil şahsa göre çekilir, Türkçede olduğu gibi. Ama Türkçeden farklı olarak **düz cümlede ve soruda özne düşmez.** (Yalnız emirde söylenmez; onu sonra göreceksin.) Türkçede "geliyorum" yeter, çünkü -um eki şahsı söyler. Fransızcada çekimlerin çoğu aynı okunur (*tu es* ve *il est* ikisi de "e"), o yüzden *je* şart. Bu konuda Fransızca İngilizce gibidir: "I" nasıl düşmüyorsa *je* de düşmez.
 
 > **Kural**
 >
@@ -314,7 +314,7 @@ Okunuş Türk harfleriyle: ö = kısa, zayıf bir "ö"; ⁿ = sesliyi burundan v
 > | *vous êtes* | vu zet | (siz) …-sınız | you are |
 > | *ils / elles sont* | il soⁿ / el soⁿ | (onlar) …-dırlar | they are |
 >
-> - **Meslekten önce artikel yok.** İngilizce "I am AN engineer" der, Fransızca Türkçe gibi: *Je suis ingénieur.* Milliyet de öyle: *Je suis turc.* Milliyet sıfatı küçük harfle yazılır (*turc*), ülke adı büyük (*la Turquie*).
+> - **être'den sonra yalnız mesleği söylüyorsan artikel yok.** İngilizce "I am AN engineer" der, Fransızca Türkçe gibi: *Je suis ingénieur.* Milliyet de öyle: *Je suis turc.* Milliyet sıfatı küçük harfle yazılır (*turc*), ülke adı büyük (*la Turquie*).
 > - *vous êtes* (vu zet) ve *on est* (oⁿ ne): bağlama zorunlu.
 > - *c'est* = bu …dır: *C'est Julie.* (Bu Julie.) · *C'est vrai.* (Doğru.) · *C'est vrai ?* (Gerçekten mi?)
 > - Yer: à = -de / -da: *Je suis à Toronto.* Hazır gruplar: *au travail* (işte), *à la maison* (evde).
@@ -345,12 +345,12 @@ Okunuş Türk harfleriyle: ö = kısa, zayıf bir "ö"; ⁿ = sesliyi burundan v
 >
 > Fransızca yaz:
 >
-> 7. Evdeyim. {{Je suis à la maison.}}
+> 7. Evdeyim. {{Je suis à la maison.|Je suis chez moi.}}
 > 8. Bu Julie. {{C'est Julie.}}
 > 9. Toronto'dayız. {{Nous sommes à Toronto.|On est à Toronto.}}
 > 10. Kerem işte. {{Kerem est au travail.}}
-> 11. Sen yorgunsun. (erkeğe) {{Tu es fatigué.}}
-> 12. Doğru mu? {{C'est vrai ?}}
+> 11. Sen yorgunsun. (erkeğe: *fatigué*, kadına: *fatiguée*) {{Tu es fatigué.|Tu es fatiguée.}}
+> 12. Doğru mu? {{C'est vrai ?|Est-ce vrai ?|Est-ce que c'est vrai ?}}
 
 ### Yer ve zaman kelimeleri
 
@@ -366,7 +366,7 @@ Okunuş Türk harfleriyle: ö = kısa, zayıf bir "ö"; ⁿ = sesliyi burundan v
 | vrai | vre | doğru | true |
 | très | tre | çok | very |
 
-## Ses 4 · c, g ve s: iki sesli harfler
+## Ses 4 · c, g ve s'nin iki okunuşu
 
 > **Fikir**
 >
@@ -410,7 +410,7 @@ Okunuş Türk harfleriyle: ö = kısa, zayıf bir "ö"; ⁿ = sesliyi burundan v
 >
 > 1. *quoi* {{kwa}}
 > 2. *merci* {{mersi}}
-> 3. *café* {{kafe}}
+> 3. *café* (é, "e" okunur) {{kafe}}
 > 4. *qui* {{ki}}
 > 5. *maison* {{mezoⁿ|mezon}}
 >
@@ -468,13 +468,13 @@ Okunuş Türk harfleriyle: ö = kısa, zayıf bir "ö"; ⁿ = sesliyi burundan v
 > 4. Vous êtes français. {{Vous n'êtes pas français.}}
 > 5. Elles sont au travail. {{Elles ne sont pas au travail.}}
 > 6. Tu es malade. {{Tu n'es pas malade.}}
-> 7. C'est vrai. {{Ce n'est pas vrai.}}
+> 7. C'est vrai. (*ne* araya girince *c'* yeniden *ce* olur) {{Ce n'est pas vrai.}}
 > 8. On est en retard. {{On n'est pas en retard.}}
 >
 > Fransızca yaz:
 >
-> 9. Şef ben değilim. {{Je ne suis pas le chef.}}
-> 10. Kerem Fransız değil, Türk. {{Kerem n'est pas français, il est turc.}}
+> 9. Şef ben değilim. {{Je ne suis pas le chef.|Ce n'est pas moi, le chef.|Le chef, ce n'est pas moi.}}
+> 10. Kerem Fransız değil, Türk. (*français* = Fransız, *turc* = Türk) {{Kerem n'est pas français, il est turc.|Kerem n'est pas français, mais il est turc.|Kerem n'est pas français, mais turc.}}
 
 ### Bağlayan ve cevap veren kelimeler
 
@@ -561,7 +561,7 @@ Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yaz
 | ç (cédille) | *ça*, *français* | c'yi a, o, u önünde s okutur |
 | ë (tréma) | *Noël* | yan yana iki sesliyi ayrı okutur: no-el |
 
-İpucu: circonflexe gördüğün yere bir "s" koy, çoğu zaman İngilizce kelimeyi bulursun: *hôtel* → hostel, *hôpital* → hospital, *forêt* → forest, *fête* → feast.
+İpucu: circonflexe gördüğün yere bir "s" koy, çoğu zaman İngilizce kelimeyi bulursun: *hôtel* → hostel, *hôpital* → hospital, *forêt* → forest.
 
 > **Çözümlü örnek**
 >
@@ -581,7 +581,7 @@ Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yaz
 > 4. *très* {{tre}}
 > 5. *suis* {{süi}}
 >
-> Circonflexe'in yerine "s" koy. Hangi İngilizce kelime çıkar?
+> Şapkayı kaldır, o sesliden sonra bir "s" ekle (ê → es). Hangi İngilizce kelime çıkar?
 >
 > 6. *forêt* {{forest}}
 > 7. *hôpital* {{hospital}}
@@ -637,11 +637,11 @@ Aksanlar yazımın parçasıdır. (Düz harfle yazman yeter; uygulama doğru yaz
 > Soruya cevap ver:
 >
 > 4. *Tu n'es pas malade ?* — (Aslında hastayım.) {{Si, je suis malade.}}
-> 5. "Julie nerede?" {{Où est Julie ?|Julie est où ?}}
-> 6. "Nasılsın?" {{Comment ça va ?|Ça va ?}}
+> 5. "Julie nerede?" {{Où est Julie ?|Julie est où ?|Où est-ce que Julie est ?|Où se trouve Julie ?}}
+> 6. "Nasılsın?" {{Comment ça va ?|Ça va ?|Comment vas-tu ?|Comment tu vas ?|Tu vas bien ?}}
 > 7. "Bu kim?" {{Qui est-ce ?|C'est qui ?}}
 > 8. Est-ce que ile: Elle est malade. {{Est-ce qu'elle est malade ?}}
-> 9. *Vous êtes le chef ?* — (Hayır, şef ben değilim.) {{Non, je ne suis pas le chef.}}
+> 9. *Vous êtes le chef ?* — (Hayır, şef ben değilim.) {{Non, je ne suis pas le chef.|Non, ce n'est pas moi, le chef.|Non, le chef, ce n'est pas moi.}}
 
 ### Soru kelimeleri
 
@@ -881,7 +881,7 @@ Sondaki sessiz harf susar; **C, R, F, L** genelde okunur. Sondaki -e okunmaz ama
 | Uyum | dişil +e, çoğul +s | *Elle est fatiguée. Ils sont contents.* |
 | Olumsuz soruya evet | Si, … | *Si, je suis malade.* |
 
-Akılda tutulacak 6 kural: özne zamiri asla düşmez · meslekten önce artikel yok · sesliden önce kesme (*n'est*, *c'est*, *j'ai*) · *vous êtes* = "vu zet" · son sessiz harf okunmaz (CaReFuL hariç), dişil -e onu okunur yapar · aksanları yaz.
+Akılda tutulacak 6 kural: düz cümlede özne düşmez · être'den sonra yalın meslekte artikel yok · sesliden önce kesme (*n'est*, *c'est*, *j'ai*) · *vous êtes* = "vu zet" · son sessiz harf okunmaz (CaReFuL hariç), dişil -e onu okunur yapar · aksanları yaz.
 
 ### İstersen dinle
 
